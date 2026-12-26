@@ -7,27 +7,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AI 안경 퍼터라이">
+<meta name="apple-mobile-web-app-title" content="AIMX Golf">
 <meta name="app-version" content="11">
-<meta name="description" content="AI 안경 퍼터라이 — 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23000000%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2725%27%20fill%3D%27none%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M25%2046V17%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M25%2017l16%208-16%208z%27%20fill%3D%27%2300ff88%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2746%27%20r%3D%274%27%20fill%3D%27%2300ff88%27%2F%3E%3C%2Fsvg%3E">
-<title>AI 안경 퍼터라이</title>
+<meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<title>AIMX Golf — SMART GOLF HUD</title>
 <style>
   :root {
     --bg: #000000;
-    --panel: #0d120f;
-    --border: #1e2b22;
-    --green: #00ff88;
+    --panel: #111317;
+    --border: #23282f;
+    --green: #b4f000;
     --amber: #ffb800;
     --red: #ff4d4d;
-    --cyan: #38bdf8;
-    --text: #f5f7f5;
-    --muted: #8fa396;
+    --cyan: #bef264;
+    --text: #f5f7f0;
+    --muted: #9aa398;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   button, select, summary, a, input, textarea {
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(34, 197, 94, 0.28);
+    -webkit-tap-highlight-color: rgba(163, 230, 53, 0.28);
   }
   button, select, summary, a, [role="button"] {
     cursor: pointer; -webkit-user-select: none; user-select: none;
@@ -78,7 +78,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .btn-icon:active { background: #17241b; filter: brightness(1.15); }
+  .btn-icon:active { background: #1a1e24; filter: brightness(1.15); }
   .btn-icon:disabled { opacity: 0.35; }
   .hole-title {
     font-size: 20px;
@@ -147,7 +147,7 @@
     background: var(--green); color: #000;
     font-family: inherit; font-size: 17px; font-weight: 900; letter-spacing: -0.01em;
     cursor: pointer; touch-action: manipulation;
-    box-shadow: 0 6px 18px rgba(0, 255, 136, 0.22);
+    box-shadow: 0 6px 18px rgba(180, 240, 0, 0.22);
     display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .find-btn:active { filter: brightness(1.08); }
@@ -159,7 +159,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     width: 100%; min-height: 56px; padding: 10px 14px;
     border-radius: 14px; border: 1px solid var(--green);
-    background: rgba(0, 255, 136, 0.12); color: var(--text);
+    background: rgba(180, 240, 0, 0.12); color: var(--text);
     font-family: inherit; font-size: 16px; font-weight: 800; text-align: left;
     cursor: pointer; touch-action: manipulation; line-height: 1.25;
   }
@@ -175,7 +175,7 @@
     padding: 0 12px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: #131c16;
+    background: #171a20;
     color: var(--text);
     font-family: inherit;
     font-size: 16px;
@@ -183,13 +183,13 @@
     width: 100%;
     min-width: 0;
   }
-  .course-select option { background: #0d120f; color: #f5f7f5; }
+  .course-select option { background: #111317; color: #f5f7f0; }
   .btn-small {
     min-height: 48px;
     padding: 0 12px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: #131c16;
+    background: #171a20;
     color: var(--cyan);
     font-size: 14px;
     font-weight: 700;
@@ -290,7 +290,7 @@
   .course-map-tag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .course-map-dist {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
-    background: rgba(0, 255, 136, 0.09); border: 1px solid rgba(0, 255, 136, 0.42);
+    background: rgba(180, 240, 0, 0.09); border: 1px solid rgba(180, 240, 0, 0.42);
     border-radius: 12px; padding: 8px 12px;
   }
   .course-map-dist-main { font-size: 21px; font-weight: 900; color: var(--green); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
@@ -317,7 +317,7 @@
     min-height: 48px;
     border-radius: 14px;
     border: 1px solid var(--border);
-    background: #131c16;
+    background: #171a20;
     color: var(--text);
     font-size: 15px;
     font-weight: 700;
@@ -335,7 +335,7 @@
     min-height: 50px;
     border-radius: 12px;
     border: 1px dashed var(--green);
-    background: rgba(0, 255, 136, 0.08);
+    background: rgba(180, 240, 0, 0.08);
     color: var(--green);
     font-family: inherit;
     font-size: 14px;
@@ -354,7 +354,7 @@
     min-height: 48px;
     border-radius: 12px;
     border: 1px solid var(--border);
-    background: #131c16;
+    background: #171a20;
     color: var(--text);
     font-size: 14px;
     font-weight: 700;
@@ -362,7 +362,7 @@
   }
   .chip.active {
     border-color: var(--cyan);
-    background: rgba(56, 189, 248, 0.18);
+    background: rgba(190, 242, 100, 0.18);
     color: var(--cyan);
   }
   .speed-row {
@@ -398,7 +398,7 @@
   .level-meter {
     width: 100%;
     height: 16px;
-    background: #141c17;
+    background: #171a20;
     border-radius: 999px;
     border: 1px solid var(--border);
     position: relative;
@@ -416,7 +416,7 @@
   }
   .attr {
     font-size: 11px;
-    color: #5b6b60;
+    color: #7c857a;
     text-align: center;
     line-height: 1.4;
   }
@@ -424,7 +424,7 @@
   .club-row { display:grid; grid-template-columns: minmax(0,1fr) 46px 62px 46px 14px; gap:6px; align-items:center; }
   .club-name { font-size:14px; font-weight:700; }
   .club-step { min-width:46px; min-height:46px; font-size:20px; }
-  .club-input { width:100%; min-height:48px; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--cyan); font-family:inherit; font-size:17px; font-weight:800; text-align:center; padding:0 4px; }
+  .club-input { width:100%; min-height:48px; border-radius:12px; border:1px solid var(--border); background:#0b0d10; color:var(--cyan); font-family:inherit; font-size:17px; font-weight:800; text-align:center; padding:0 4px; }
   .club-unit { font-size:12px; color:var(--muted); }
   .hidden { display: none !important; }
 
@@ -536,7 +536,7 @@
   .pro-forms { display: flex; flex-direction: column; gap: 12px; }
   .pro-forms.hidden { display: none; }
   .modal-input {
-    min-height: 48px; border-radius: 12px; border: 1px solid var(--border); background: #070b08;
+    min-height: 48px; border-radius: 12px; border: 1px solid var(--border); background: #0b0d10;
     color: var(--text); font-family: inherit; font-size: 16px; padding: 0 12px; width: 100%; min-width: 0;
   }
   a.btn-secondary { color: var(--text); text-decoration: none; }
@@ -547,7 +547,7 @@
   /* ===== 핸즈프리 그린 라이 (AimPoint · 시각 에이밍 가이드 · 수평 그리드) ===== */
   .view-hint {
     text-align: center; font-size: 14px; font-weight: 800; color: var(--cyan);
-    background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(190, 242, 100, 0.10); border: 1px solid rgba(190, 242, 100, 0.35);
     border-radius: 12px; padding: 8px 10px;
   }
   .aim-panel { display: flex; flex-direction: column; gap: 4px; }
@@ -557,11 +557,11 @@
   .aim-controls { display: flex; flex-direction: column; gap: 8px; }
   .aim-row {
     display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; align-items: center;
-    border: 1px solid var(--border); border-radius: 14px; padding: 4px; background: #0a0f0c;
+    border: 1px solid var(--border); border-radius: 14px; padding: 4px; background: #14171c;
   }
   .aim-row.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
   .aim-val-btn {
-    min-height: 52px; border-radius: 10px; border: none; background: #131c16; color: var(--text);
+    min-height: 52px; border-radius: 10px; border: none; background: #171a20; color: var(--text);
     cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
     font-family: inherit; padding: 2px 6px;
   }
@@ -580,9 +580,9 @@
   .cam-preview.hidden { display: none; }
   .grid-lines {
     position: absolute; inset: 0;
-    background-image: repeating-linear-gradient(to bottom, rgba(0, 255, 136, 0.30) 0px, rgba(0, 255, 136, 0.30) 1px, transparent 1px, transparent 48px);
+    background-image: repeating-linear-gradient(to bottom, rgba(180, 240, 0, 0.30) 0px, rgba(180, 240, 0, 0.30) 1px, transparent 1px, transparent 48px);
   }
-  .grid-center { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-1px); background: rgba(56, 189, 248, 0.75); }
+  .grid-center { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-1px); background: rgba(190, 242, 100, 0.75); }
   .grid-label {
     position: absolute; left: 50%; transform: translateX(-50%); color: var(--cyan); font-size: 12px; font-weight: 800;
     background: rgba(0, 0, 0, 0.78); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
@@ -592,15 +592,15 @@
 
   /* ===== 홈 라이 연습 (AimPoint 감각 훈련) ===== */
   .practice-box { display: flex; flex-direction: column; gap: 10px; }
-  .practice-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #0a0f0c; }
+  .practice-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #14171c; }
   .practice-panel.hidden { display: none; }
   .practice-score { font-size: 14px; font-weight: 800; color: var(--amber); }
   .practice-scenario { font-size: 20px; font-weight: 900; color: var(--text); text-align: center; line-height: 1.25; }
   .practice-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .practice-choices .chip { min-height: 48px; font-size: 15px; font-weight: 800; }
-  .practice-choices .chip.correct { border-color: var(--green); background: rgba(0, 255, 136, 0.18); color: var(--green); }
+  .practice-choices .chip.correct { border-color: var(--green); background: rgba(180, 240, 0, 0.18); color: var(--green); }
   .practice-choices .chip.wrong { border-color: var(--red); background: rgba(255, 77, 77, 0.15); color: var(--red); }
-  .practice-feedback { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); background: #131c16; border-radius: 12px; padding: 10px 12px; }
+  .practice-feedback { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); background: #171a20; border-radius: 12px; padding: 10px 12px; }
   .practice-feedback.hidden { display: none; }
 
   /* ===== v7: 5개 언어 선택 · 5탭 · 스코어카드 · Pro 가격 안내 ===== */
@@ -609,7 +609,7 @@
   .lang-group { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
   .lang-btn {
     min-height: 40px; min-width: 38px; padding: 0 9px; border-radius: 10px;
-    border: 1px solid var(--border); background: #0b110d; color: var(--muted);
+    border: 1px solid var(--border); background: #0b0d10; color: var(--muted);
     font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
     line-height: 1;
   }
@@ -638,19 +638,19 @@
   .score-hint { font-size: 12px; font-weight: 800; color: var(--cyan); text-align: center; letter-spacing: -0.01em; }
   /* 18Birdies 스타일: 전반(OUT) · 후반(IN) · 총합(TOTAL) */
   .score-nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .score-nine-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; background: #0a0f0c; }
-  .score-nine-cell.total { border-color: var(--green); background: rgba(0, 255, 136, 0.08); }
+  .score-nine-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; background: #14171c; }
+  .score-nine-cell.total { border-color: var(--green); background: rgba(180, 240, 0, 0.08); }
   .score-nine-label { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
   .score-nine-val { font-size: 26px; font-weight: 900; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
   .score-nine-cell.total .score-nine-val { color: var(--green); }
   .score-nine-par { font-size: 13px; font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
-  .score-hole-box { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #0a0f0c; }
+  .score-hole-box { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #14171c; }
   .score-hole-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .score-hole-title { font-size: 19px; font-weight: 900; }
   .score-badge { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 900; border: 1px solid var(--border); white-space: nowrap; }
   .score-badge.b-eagle { color: #ffd84d; border-color: #ffd84d; background: rgba(255, 216, 77, 0.14); }
-  .score-badge.b-birdie { color: var(--cyan); border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); }
-  .score-badge.b-par { color: var(--green); border-color: var(--green); background: rgba(0, 255, 136, 0.12); }
+  .score-badge.b-birdie { color: var(--cyan); border-color: var(--cyan); background: rgba(190, 242, 100, 0.16); }
+  .score-badge.b-par { color: var(--green); border-color: var(--green); background: rgba(180, 240, 0, 0.12); }
   .score-badge.b-bogey { color: var(--amber); border-color: var(--amber); background: rgba(255, 184, 0, 0.14); }
   .score-badge.b-double, .score-badge.b-triple { color: var(--red); border-color: var(--red); background: rgba(255, 77, 77, 0.14); }
   .score-badge.b-none { color: var(--muted); border-color: var(--border); }
@@ -662,13 +662,13 @@
   .score-cell {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
     min-height: 58px; padding: 4px 2px; border-radius: 10px; border: 1px solid var(--border);
-    background: #0a0f0c; color: var(--text); font-family: inherit; cursor: pointer;
+    background: #14171c; color: var(--text); font-family: inherit; cursor: pointer;
   }
   .score-cell:active { filter: brightness(1.2); }
   .score-cell .sc-hole { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1; }
   .score-cell .sc-score { font-size: 19px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .score-cell .sc-putts { font-size: 9px; font-weight: 700; color: var(--muted); line-height: 1; }
-  .score-cell.current { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green), 0 0 0 2px rgba(0, 255, 136, 0.25); background: rgba(0, 255, 136, 0.12); }
+  .score-cell.current { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green), 0 0 0 2px rgba(180, 240, 0, 0.25); background: rgba(180, 240, 0, 0.12); }
   .score-cell.b-eagle .sc-score { color: #ffd84d; }
   .score-cell.b-birdie .sc-score { color: var(--cyan); }
   .score-cell.b-par .sc-score { color: var(--green); }
@@ -679,33 +679,33 @@
   .score-hole-nav { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; align-items: center; flex: 1 1 190px; min-width: 0; }
   .score-nav-btn {
     min-width: 52px; min-height: 52px; padding: 0; border-radius: 12px; border: 1px solid var(--green);
-    background: rgba(0, 255, 136, 0.10); color: var(--green); font-family: inherit;
+    background: rgba(180, 240, 0, 0.10); color: var(--green); font-family: inherit;
     font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation;
   }
-  .score-nav-btn:active { filter: brightness(1.2); background: rgba(0, 255, 136, 0.2); }
+  .score-nav-btn:active { filter: brightness(1.2); background: rgba(180, 240, 0, 0.2); }
   .score-nav-btn:disabled { opacity: 0.35; }
   .score-hole-title { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .score-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .quick-btn {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
     min-height: 56px; padding: 5px 2px; border-radius: 12px; border: 1px solid var(--border);
-    background: #121a14; color: var(--text); font-family: inherit; line-height: 1.1;
+    background: #16191e; color: var(--text); font-family: inherit; line-height: 1.1;
     cursor: pointer; touch-action: manipulation;
   }
   .quick-btn:active { filter: brightness(1.2); }
   .quick-btn:disabled { opacity: 0.35; }
   .quick-btn .q-label { font-size: 13px; font-weight: 900; white-space: nowrap; }
   .quick-btn .q-val { font-size: 11px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .quick-btn.q-birdie { border-color: rgba(56, 189, 248, 0.5); }
+  .quick-btn.q-birdie { border-color: rgba(190, 242, 100, 0.5); }
   .quick-btn.q-birdie .q-label { color: var(--cyan); }
-  .quick-btn.q-par { border-color: rgba(0, 255, 136, 0.5); }
+  .quick-btn.q-par { border-color: rgba(180, 240, 0, 0.5); }
   .quick-btn.q-par .q-label { color: var(--green); }
   .quick-btn.q-bogey { border-color: rgba(255, 184, 0, 0.5); }
   .quick-btn.q-bogey .q-label { color: var(--amber); }
   .quick-btn.q-double { border-color: rgba(255, 77, 77, 0.5); }
   .quick-btn.q-double .q-label { color: var(--red); }
-  .quick-btn.q-birdie.active { border-color: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); background: rgba(56, 189, 248, 0.20); }
-  .quick-btn.q-par.active { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green); background: rgba(0, 255, 136, 0.16); }
+  .quick-btn.q-birdie.active { border-color: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); background: rgba(190, 242, 100, 0.20); }
+  .quick-btn.q-par.active { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green); background: rgba(180, 240, 0, 0.16); }
   .quick-btn.q-bogey.active { border-color: var(--amber); box-shadow: inset 0 0 0 2px var(--amber); background: rgba(255, 184, 0, 0.20); }
   .quick-btn.q-double.active { border-color: var(--red); box-shadow: inset 0 0 0 2px var(--red); background: rgba(255, 77, 77, 0.20); }
   @media (max-width: 430px) {
@@ -753,16 +753,16 @@
   .voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .voice-btn {
     flex: 1 1 150px; min-height: 48px; padding: 0 12px; border-radius: 14px;
-    border: 1px solid rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.10);
+    border: 1px solid rgba(190, 242, 100, 0.55); background: rgba(190, 242, 100, 0.10);
     color: var(--cyan); font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
   }
   .voice-btn:active { filter: brightness(1.15); }
   .voice-toggle {
     min-height: 48px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--border);
-    background: #131c16; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800;
+    background: #171a20; color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800;
     cursor: pointer; white-space: nowrap;
   }
-  .voice-toggle.on { border-color: var(--green); background: rgba(0, 255, 136, 0.14); color: var(--green); }
+  .voice-toggle.on { border-color: var(--green); background: rgba(180, 240, 0, 0.14); color: var(--green); }
   .voice-status { margin: 0 2px; }
   .voice-status.ok { color: var(--green); font-weight: 700; }
   .voice-status.err { color: var(--amber); font-weight: 700; }
@@ -772,7 +772,7 @@
   .live-wind-detail { font-size: 11.5px; }
   .shot-tracker {
     display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border);
-    border-radius: 16px; padding: 12px; background: #0a0f0c;
+    border-radius: 16px; padding: 12px; background: #14171c;
   }
   .shot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .shot-title { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; }
@@ -786,7 +786,7 @@
   .shot-stats-box summary::before { content: '▸ '; margin-right: 4px; }
   .shot-stats-box[open] summary::before { content: '▾ '; }
   .shot-stats-list { display: flex; flex-direction: column; gap: 4px; }
-  .shot-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(0, 255, 136, 0.06); border: 1px solid var(--border); font-size: 13px; }
+  .shot-stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-radius: 10px; background: rgba(180, 240, 0, 0.06); border: 1px solid var(--border); font-size: 13px; }
   .shot-stat-name { font-weight: 800; color: var(--text); }
   .shot-stat-val { font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
   .shot-status.ok { color: var(--green); font-weight: 700; }
@@ -799,13 +799,13 @@
   .wx-strip {
     display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
     border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px;
-    background: rgba(56, 189, 248, 0.06); font-size: 13px; font-weight: 800; color: var(--text);
+    background: rgba(190, 242, 100, 0.06); font-size: 13px; font-weight: 800; color: var(--text);
   }
   .wx-strip .wx-main { color: var(--text); font-variant-numeric: tabular-nums; }
   .wx-strip .wx-soon { color: var(--cyan); font-variant-numeric: tabular-nums; }
   .wx-box {
     display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border);
-    border-radius: 14px; padding: 10px 12px; background: #0a0f0c;
+    border-radius: 14px; padding: 10px 12px; background: #14171c;
   }
   .wx-box .wx-main { font-size: 15px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
   .wx-box .wx-soon { font-size: 13px; font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
@@ -813,7 +813,7 @@
   .wx-amt { font-size: 12px; }
   .radar-box {
     display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border);
-    border-radius: 16px; padding: 10px 12px; background: #0a0f0c;
+    border-radius: 16px; padding: 10px 12px; background: #14171c;
   }
   .radar-box > summary {
     min-height: 44px; display: flex; align-items: center; cursor: pointer;
@@ -824,7 +824,7 @@
   .radar-box[open] > summary::before { content: '▾ '; }
   .radar-view {
     position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto;
-    border-radius: 14px; overflow: hidden; background: #06110c; border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; background: #0b0d10; border: 1px solid var(--border);
   }
   .radar-tiles { position: absolute; inset: 0; }
   .radar-tile { position: absolute; display: block; pointer-events: none; -webkit-user-select: none; user-select: none; }
@@ -838,16 +838,16 @@
   .shot-hole-list { display: flex; flex-direction: column; gap: 4px; }
   .shot-hole-row {
     display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
-    background: rgba(56, 189, 248, 0.07); border: 1px solid var(--border); font-size: 13px; font-weight: 700;
+    background: rgba(190, 242, 100, 0.07); border: 1px solid var(--border); font-size: 13px; font-weight: 700;
   }
   .shot-hole-num {
     min-width: 18px; height: 18px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-    background: rgba(0, 255, 136, 0.16); color: var(--green); font-size: 11px; font-weight: 900;
+    background: rgba(180, 240, 0, 0.16); color: var(--green); font-size: 11px; font-weight: 900;
   }
   .shot-hole-main { flex: 1 1 auto; color: var(--text); font-variant-numeric: tabular-nums; }
   .shot-hole-dir { color: var(--cyan); font-weight: 800; font-variant-numeric: tabular-nums; }
   .shot-total-row { font-size: 12.5px; font-weight: 800; color: var(--muted); padding: 2px 4px; }
-  .shot-club-chip.pending { border-color: var(--green); background: rgba(0, 255, 136, 0.2); color: var(--green); }
+  .shot-club-chip.pending { border-color: var(--green); background: rgba(180, 240, 0, 0.2); color: var(--green); }
   /* 그린 탭 날씨 스트립은 Pro 잠금 홀에서도 계속 보이도록 예외 (데이터 없을 때는 .hidden 유지) */
   #tab-green.pro-locked > .wx-strip:not(.hidden) { display: flex !important; }
   @media (max-width: 759px) and (max-height: 640px) {
@@ -859,35 +859,35 @@
     .shot-hole-row { font-size: 12px; padding: 5px 8px; }
   }
   @media (min-height: 641px) {
-    .wx-box { border-radius: 16px; background: linear-gradient(180deg, rgba(18, 54, 39, 0.82), rgba(8, 29, 21, 0.94)); }
-    .radar-box { border-radius: 18px; background: linear-gradient(180deg, rgba(18, 54, 39, 0.82), rgba(8, 29, 21, 0.94)); }
+    .wx-box { border-radius: 16px; background: linear-gradient(180deg, rgba(26, 30, 36, 0.82), rgba(17, 19, 23, 0.94)); }
+    .radar-box { border-radius: 18px; background: linear-gradient(180deg, rgba(26, 30, 36, 0.82), rgba(17, 19, 23, 0.94)); }
     .shot-hole-row { border-radius: 12px; }
   }
 
   /* ===== v9: 일반 폰·데스크톱 뷰(min-height: 641px) — 다크 에메랄드/딥그린 프리미엄 카드 톤 (18Birdies 스타일) ===== */
   @media (min-height: 641px) {
     :root {
-      --bg: #04120c;
-      --panel: #0a1f17;
-      --border: rgba(60, 235, 155, 0.18);
-      --green: #2ee88f;
-      --muted: #90b4a3;
+      --bg: #08090b;
+      --panel: #111317;
+      --border: rgba(163, 230, 53, 0.18);
+      --green: #b4f000;
+      --muted: #9ba596;
     }
     html, body {
       background:
-        radial-gradient(1100px 640px at 50% -10%, rgba(16, 74, 51, 0.95) 0%, rgba(7, 33, 23, 0) 58%),
-        radial-gradient(900px 700px at 108% 108%, rgba(11, 52, 37, 0.85) 0%, rgba(4, 18, 12, 0) 60%),
-        #04120c;
+        radial-gradient(1100px 640px at 50% -10%, rgba(58, 76, 14, 0.95) 0%, rgba(8, 9, 11, 0) 58%),
+        radial-gradient(900px 700px at 108% 108%, rgba(40, 54, 12, 0.85) 0%, rgba(8, 9, 11, 0) 60%),
+        #08090b;
       background-attachment: fixed;
     }
     .wrap { max-width: 640px; padding: 20px 16px calc(32px + env(safe-area-inset-bottom)); gap: 14px; }
     .tab-voice { gap: 14px; }
     .brand-bar { font-size: 19px; padding: 4px 4px 0; letter-spacing: -0.01em; }
     .brand-ico { font-size: 21px; }
-    .brand-name { text-shadow: 0 0 18px rgba(46, 232, 143, 0.35); }
+    .brand-name { text-shadow: 0 0 18px rgba(163, 230, 53, 0.35); }
     .topbar { padding: 2px 2px 0; }
     .btn-icon, .unit-toggle, .lang-btn {
-      background: linear-gradient(180deg, rgba(20, 58, 42, 0.95), rgba(9, 30, 22, 0.95));
+      background: linear-gradient(180deg, rgba(26, 30, 36, 0.95), rgba(17, 19, 23, 0.95));
       border-color: var(--border);
       border-radius: 14px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -896,10 +896,10 @@
     .unit-toggle { min-height: 48px; padding: 0 16px; }
     .lang-group { gap: 4px; }
     .lang-btn { min-height: 40px; border-radius: 11px; }
-    .lang-btn.active { background: linear-gradient(135deg, #3af0a0, #12bf78); border-color: transparent; color: #032015; box-shadow: 0 4px 12px rgba(46, 232, 143, 0.3); }
+    .lang-btn.active { background: linear-gradient(135deg, #b4f000, #84cc16); border-color: transparent; color: #0c1204; box-shadow: 0 4px 12px rgba(163, 230, 53, 0.3); }
     .hole-title { font-size: 22px; }
     .course-bar, .card, .modal-card {
-      background: linear-gradient(165deg, rgba(18, 58, 42, 0.94) 0%, rgba(7, 28, 20, 0.97) 100%);
+      background: linear-gradient(165deg, rgba(26, 30, 36, 0.94) 0%, rgba(17, 19, 23, 0.97) 100%);
       border: 1px solid var(--border);
       border-radius: 22px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -908,65 +908,65 @@
     .card { padding: 18px; gap: 14px; }
     .modal-card { padding: 20px; border-radius: 24px; box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6); }
     .course-name { font-size: 21px; }
-    .course-badge { background: rgba(46, 232, 143, 0.10); }
+    .course-badge { background: rgba(163, 230, 53, 0.10); }
     .find-btn {
       min-height: 56px; border-radius: 16px;
-      background: linear-gradient(135deg, #3af0a0 0%, #11c47b 100%);
-      color: #032015; box-shadow: 0 10px 26px rgba(34, 210, 133, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: linear-gradient(135deg, #b4f000 0%, #84cc16 100%);
+      color: #0c1204; box-shadow: 0 10px 26px rgba(180, 240, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .course-select, .btn-small, .chip, .btn-secondary, .voice-toggle, .aim-val-btn, .club-input, .modal-input, .quick-btn, .score-cell, .score-nine-cell, .score-hole-box, .aim-row, .practice-panel, .shot-tracker {
-      background: linear-gradient(180deg, rgba(18, 54, 39, 0.82), rgba(8, 29, 21, 0.94));
+      background: linear-gradient(180deg, rgba(26, 30, 36, 0.82), rgba(17, 19, 23, 0.94));
       border-color: var(--border);
     }
     .course-select { min-height: 50px; border-radius: 14px; }
-    .course-select option { background: #0a1f17; }
+    .course-select option { background: #111317; }
     .btn-primary {
-      background: linear-gradient(135deg, #3af0a0 0%, #11c47b 100%);
-      color: #032015; font-weight: 900; border-radius: 15px; min-height: 50px;
-      box-shadow: 0 8px 22px rgba(34, 210, 133, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #b4f000 0%, #84cc16 100%);
+      color: #0c1204; font-weight: 900; border-radius: 15px; min-height: 50px;
+      box-shadow: 0 8px 22px rgba(180, 240, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
     .btn-secondary { border-radius: 15px; min-height: 50px; }
     .btn-small { border-radius: 13px; }
     .chip { border-radius: 13px; }
-    .chip.active { border-color: rgba(56, 189, 248, 0.7); background: rgba(56, 189, 248, 0.14); color: var(--cyan); }
+    .chip.active { border-color: rgba(190, 242, 100, 0.7); background: rgba(190, 242, 100, 0.14); color: var(--cyan); }
     .tabs {
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
       padding: 5px; border-radius: 18px; border: 1px solid var(--border);
-      background: rgba(5, 22, 15, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      background: rgba(10, 12, 14, 0.78); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     }
     .tab { min-height: 44px; border: none; border-radius: 13px; background: transparent; color: var(--muted); font-weight: 800; }
-    .tab.active { background: linear-gradient(135deg, #3af0a0 0%, #11c47b 100%); color: #032015; box-shadow: 0 6px 16px rgba(34, 210, 133, 0.34); }
-    .dist-big { text-shadow: 0 0 30px rgba(46, 232, 143, 0.38); letter-spacing: -0.03em; }
+    .tab.active { background: linear-gradient(135deg, #b4f000 0%, #84cc16 100%); color: #0c1204; box-shadow: 0 6px 16px rgba(180, 240, 0, 0.34); }
+    .dist-big { text-shadow: 0 0 30px rgba(163, 230, 53, 0.38); letter-spacing: -0.03em; }
     .plays-val { text-shadow: 0 0 18px rgba(255, 184, 0, 0.22); }
-    .fcb-row { border-top-color: rgba(60, 235, 155, 0.14); padding-top: 14px; }
-    .course-map { border-top-color: rgba(60, 235, 155, 0.14); padding-top: 14px; }
-    .course-map-dist { background: rgba(46, 232, 143, 0.08); border-color: rgba(60, 235, 155, 0.34); border-radius: 14px; padding: 10px 14px; }
-    .suggest-btn { border-radius: 14px; background: rgba(46, 232, 143, 0.08); }
+    .fcb-row { border-top-color: rgba(163, 230, 53, 0.14); padding-top: 14px; }
+    .course-map { border-top-color: rgba(163, 230, 53, 0.14); padding-top: 14px; }
+    .course-map-dist { background: rgba(163, 230, 53, 0.08); border-color: rgba(163, 230, 53, 0.34); border-radius: 14px; padding: 10px 14px; }
+    .suggest-btn { border-radius: 14px; background: rgba(163, 230, 53, 0.08); }
     .pro-pill { background: linear-gradient(135deg, rgba(255, 184, 0, 0.2), rgba(255, 184, 0, 0.06)); border-color: rgba(255, 184, 0, 0.6); border-radius: 999px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
-    .pro-pill.is-pro { background: linear-gradient(135deg, #3af0a0, #11c47b); box-shadow: 0 6px 16px rgba(34, 210, 133, 0.3); }
+    .pro-pill.is-pro { background: linear-gradient(135deg, #b4f000, #84cc16); box-shadow: 0 6px 16px rgba(180, 240, 0, 0.3); }
     .lock-box { border-radius: 16px; }
     .lock-title { font-size: 22px; }
     .price-banner { background: linear-gradient(135deg, rgba(255, 184, 0, 0.16), rgba(255, 184, 0, 0.05)); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
     .pro-list { gap: 8px; }
     .pro-list > div { background: rgba(255, 255, 255, 0.025); border-radius: 10px; padding: 6px 10px; }
-    .voice-btn { border-radius: 15px; min-height: 50px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.06)); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+    .voice-btn { border-radius: 15px; min-height: 50px; background: linear-gradient(135deg, rgba(190, 242, 100, 0.18), rgba(190, 242, 100, 0.06)); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
     .voice-toggle { min-height: 50px; border-radius: 15px; }
-    .voice-toggle.on { background: linear-gradient(135deg, rgba(46, 232, 143, 0.2), rgba(46, 232, 143, 0.08)); border-color: rgba(46, 232, 143, 0.6); color: var(--green); box-shadow: 0 6px 16px rgba(34, 210, 133, 0.2); }
+    .voice-toggle.on { background: linear-gradient(135deg, rgba(163, 230, 53, 0.2), rgba(163, 230, 53, 0.08)); border-color: rgba(163, 230, 53, 0.6); color: var(--green); box-shadow: 0 6px 16px rgba(180, 240, 0, 0.2); }
     .shot-tracker { border-radius: 18px; padding: 14px; }
     .shot-live { font-size: 22px; }
     .shot-stat-row { border-radius: 12px; }
     .score-nine-cell, .score-hole-box { border-radius: 16px; }
-    .score-nine-cell.total { background: linear-gradient(160deg, rgba(46, 232, 143, 0.16), rgba(46, 232, 143, 0.05)); border-color: rgba(46, 232, 143, 0.45); }
+    .score-nine-cell.total { background: linear-gradient(160deg, rgba(163, 230, 53, 0.16), rgba(163, 230, 53, 0.05)); border-color: rgba(163, 230, 53, 0.45); }
     .score-cell { border-radius: 12px; }
-    .score-cell.current { background: rgba(46, 232, 143, 0.14); box-shadow: inset 0 0 0 2px var(--green), 0 0 14px rgba(46, 232, 143, 0.3); }
-    .score-nav-btn { border-radius: 14px; background: rgba(46, 232, 143, 0.12); }
+    .score-cell.current { background: rgba(163, 230, 53, 0.14); box-shadow: inset 0 0 0 2px var(--green), 0 0 14px rgba(163, 230, 53, 0.3); }
+    .score-nav-btn { border-radius: 14px; background: rgba(163, 230, 53, 0.12); }
     .aim-row { border-radius: 16px; }
-    .aim-row.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px rgba(56, 189, 248, 0.22); }
+    .aim-row.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px rgba(190, 242, 100, 0.22); }
     .aim-val-btn { border-radius: 12px; }
     .green-speed .chip.active { border-color: rgba(255, 184, 0, 0.7); background: rgba(255, 184, 0, 0.14); }
-    .view-hint { border-radius: 14px; background: rgba(56, 189, 248, 0.08); }
+    .view-hint { border-radius: 14px; background: rgba(190, 242, 100, 0.08); }
     .status-line { font-size: 13.5px; line-height: 1.5; }
-    .attr { color: #587568; }
+    .attr { color: #6f7a6a; }
   }
   @media (min-height: 641px) and (max-width: 430px) {
     .brand-bar { font-size: 15px; gap: 5px; }
@@ -983,14 +983,14 @@
   /* 포커스 표시 — 메타 안경 D-pad/뉴럴밴드·키보드 조작에서 현재 선택된 버튼이 한눈에 보이도록 고대비 네온그린 링 */
   button:focus, select:focus, input:focus, textarea:focus, a:focus,
   button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
-    outline: 3px solid #00ff88;
+    outline: 3px solid #b4f000;
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px rgba(0, 255, 136, 0.35);
+    box-shadow: 0 0 0 4px rgba(180, 240, 0, 0.35);
   }
   /* ===== v11: ☁️ 동기화·로그인 (6자리 방 코드 실시간 동기화 · JSON 백업/복원 · Supabase 클라우드 슬롯) ===== */
   .sync-pill {
     min-height: 48px; padding: 0 16px; border-radius: 999px;
-    border: 1px solid var(--cyan); background: #07161d; color: var(--cyan);
+    border: 1px solid var(--cyan); background: #10140a; color: var(--cyan);
     font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
     touch-action: manipulation;
   }
@@ -1000,13 +1000,13 @@
   .sync-code-box { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
   .sync-dbox {
     height: 54px; display: flex; align-items: center; justify-content: center;
-    border-radius: 12px; border: 1px solid var(--border); background: #070b08;
+    border-radius: 12px; border: 1px solid var(--border); background: #0b0d10;
     color: var(--green); font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums;
   }
   .sync-dbox.filled { border-color: var(--green); }
   .sync-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .sync-key {
-    min-height: 52px; border-radius: 12px; border: 1px solid var(--border); background: #0d1711;
+    min-height: 52px; border-radius: 12px; border: 1px solid var(--border); background: #14180c;
     color: var(--text); font-family: inherit; font-size: 22px; font-weight: 900; cursor: pointer;
     touch-action: manipulation;
   }
@@ -1018,7 +1018,7 @@
   }
   .sync-toggle {
     min-height: 50px; width: 100%; border-radius: 14px; border: 1px solid var(--border);
-    background: #0a0f0c; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+    background: #14171c; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
     touch-action: manipulation;
   }
   .sync-toggle[aria-checked="true"], .sync-toggle.on { border-color: var(--green); background: var(--green); color: #000; }
@@ -1042,13 +1042,144 @@
     .sync-section { gap: 6px; padding-top: 8px; }
   }
 
+  /* ===== v11 브랜드: AIMX · SMART GOLF HUD · See. Aim. Play. (매트 블랙 + 네온 라임) ===== */
+  .brand-mark { display: block; width: 22px; height: 22px; }
+  .brand-ico { display: inline-flex; align-items: center; justify-content: center; }
+  .brand-name { letter-spacing: 0.08em; font-weight: 900; }
+  .brand-sub {
+    font-size: 9.5px; letter-spacing: 0.14em; font-weight: 800; color: var(--muted);
+    white-space: nowrap; margin-left: 2px; padding-top: 2px;
+  }
+  .brand-slogan { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: 0.02em; }
+  .brand-tagline {
+    border-top: 1px solid var(--border); padding-top: 10px; margin-top: 2px;
+    font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; letter-spacing: 0.02em;
+  }
+  @media (max-width: 430px) {
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .brand-sub { display: none; }
+    .brand-mark { width: 18px; height: 18px; }
+  }
+  @media (min-height: 641px) {
+    .brand-sub { font-size: 10.5px; }
+    .brand-mark { width: 26px; height: 26px; filter: drop-shadow(0 0 8px rgba(180, 240, 0, 0.45)); }
+  }
+  /* ===== v11: 스마트워치 초소형 뷰 (max-width: 260px) — 200~260px 화면에서도 깨지지 않는 컴팩트 레이아웃 ===== */
+  @media (max-width: 260px) {
+    .wrap { max-width: 100%; padding: 4px 4px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
+    .brand-bar { font-size: 11px; gap: 3px; padding: 0; }
+    .brand-ico, .brand-mark { width: 15px; height: 15px; }
+    .brand-sub { display: none; }
+    .lang-group { gap: 2px; }
+    .lang-btn { min-width: 22px; min-height: 28px; padding: 0 3px; font-size: 9px; border-radius: 7px; }
+    .topbar { gap: 4px; padding: 2px 0; }
+    .hole-nav { gap: 4px; }
+    .hole-title { font-size: 14px; }
+    .btn-icon { min-width: 34px; min-height: 34px; border-radius: 10px; font-size: 13px; }
+    .unit-toggle { min-height: 34px; padding: 0 6px; font-size: 10px; border-radius: 10px; }
+    .course-bar { padding: 6px; gap: 4px; border-radius: 12px; }
+    .course-head { gap: 4px; }
+    .course-name { font-size: 13px; }
+    .course-badge { font-size: 9px; padding: 2px 6px; }
+    .pro-pill, .sync-pill { min-height: 32px; padding: 0 8px; font-size: 10px; border-radius: 999px; }
+    .find-btn { min-height: 36px; padding: 0 8px; font-size: 11.5px; border-radius: 10px; }
+    .course-select { min-height: 34px; font-size: 11px; border-radius: 10px; }
+    .status-line { font-size: 10px; line-height: 1.35; }
+    .tabs { gap: 2px; }
+    .tab { min-height: 30px; padding: 0 2px; font-size: 9.5px; border-radius: 8px; }
+    .voice-bar { gap: 4px; }
+    .voice-btn, .voice-toggle { min-height: 32px; padding: 0 6px; font-size: 10px; border-radius: 9px; }
+    .card { padding: 8px; gap: 6px; border-radius: 12px; }
+    .dist-big { font-size: 32px; }
+    .dist-unit { font-size: 12px; }
+    .plays-val { font-size: 15px; }
+    .fcb-num { font-size: 13px; }
+    .plays-label, .fcb-label { font-size: 9px; }
+    .fcb-row { padding-top: 4px; gap: 4px; }
+    .course-map { padding-top: 6px; }
+    .course-map-head, .course-map-legend, .course-map-dist { display: none; }
+    .course-map-svg { max-width: 100%; }
+    .attr { display: none; }
+    .btn-primary, .btn-secondary { min-height: 34px; padding: 0 8px; font-size: 11px; border-radius: 10px; }
+    .chip, .quick-btn { min-height: 30px; padding: 0 5px; font-size: 10px; border-radius: 9px; }
+    .row-actions { flex-direction: column; }
+    .modal { padding: 4px; }
+    .modal-card { padding: 8px; gap: 6px; border-radius: 14px; }
+    .lock-title { font-size: 14px; }
+    .sync-section { gap: 4px; padding-top: 6px; }
+    .sync-code-box { gap: 3px; }
+    .sync-dbox { height: 28px; font-size: 14px; border-radius: 7px; }
+    .sync-keypad { gap: 4px; }
+    .sync-key { min-height: 30px; font-size: 14px; border-radius: 8px; }
+    .sync-row, .sync-row-3 { gap: 4px; }
+    .sync-row .btn-primary, .sync-row .btn-secondary, .sync-row-3 .btn-primary, .sync-row-3 .btn-secondary { min-height: 32px; font-size: 10px; padding: 0 4px; }
+    .sync-toggle { min-height: 32px; font-size: 11px; border-radius: 10px; }
+    .sync-actions .btn-secondary { min-height: 32px; font-size: 10px; flex-basis: 100%; }
+    .sync-paste { min-height: 56px; font-size: 10px; }
+    .modal-input { min-height: 34px; font-size: 12px; }
+    .score-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+    .score-cell { min-height: 34px; padding: 3px 2px; border-radius: 8px; }
+    .score-nine-cell, .score-hole-box { padding: 4px; border-radius: 10px; }
+  }
+
+  /* ===== v11 추가: 📤 공유(관전 링크) · 👀 관전 모드 · 💾 라운드 히스토리 ===== */
+  .watch-banner {
+    display: flex; flex-direction: column; gap: 6px;
+    border: 1px solid var(--green); border-radius: 16px; padding: 10px 12px;
+    background: rgba(180, 240, 0, 0.08);
+  }
+  .watch-banner.hidden { display: none; }
+  .watch-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .watch-title { font-size: 14px; font-weight: 900; color: var(--green); }
+  .watch-room-tag {
+    font-size: 13px; font-weight: 900; color: var(--text); background: #0b0d10;
+    border: 1px solid var(--border); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums;
+  }
+  a.watch-exit { min-height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+  .round-history { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .round-history-list { display: flex; flex-direction: column; gap: 8px; }
+  .round-history-list.hidden { display: none; }
+  .round-entry { border: 1px solid var(--border); border-radius: 14px; background: #0b0d10; overflow: hidden; }
+  .round-head {
+    width: 100%; min-height: 50px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center;
+    padding: 8px 12px; border: none; background: transparent; color: var(--text);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: left;
+  }
+  .round-date { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .round-course { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .round-score { color: var(--green); font-variant-numeric: tabular-nums; font-weight: 900; }
+  .round-detail { display: flex; flex-direction: column; gap: 8px; padding: 6px 12px 12px; border-top: 1px solid var(--border); }
+  .round-holes { display: flex; flex-wrap: wrap; gap: 4px; }
+  .round-hole-chip {
+    font-size: 11.5px; font-weight: 800; border: 1px solid var(--border); border-radius: 8px;
+    padding: 3px 6px; color: var(--text); font-variant-numeric: tabular-nums; background: #111317;
+  }
+  .round-del-btn { min-height: 44px; font-size: 13px; }
+  /* 관전 모드: 점수·샷·바람·핀 등 수정 컨트롤은 읽기 전용으로 잠근다 */
+  body.watch-mode #syncBtn { display: none !important; }
+  body.watch-mode #scoreQuick, body.watch-mode #scoreStrokesMinus, body.watch-mode #scoreStrokesPlus,
+  body.watch-mode #scorePuttsMinus, body.watch-mode #scorePuttsPlus, body.watch-mode #scoreResetBtn,
+  body.watch-mode #shotClubChips, body.watch-mode #shotFinishBtn, body.watch-mode #shotResetBtn,
+  body.watch-mode #windUp, body.watch-mode #windDown, body.watch-mode #windDirs, body.watch-mode .aim-controls,
+  body.watch-mode #findNearbyBtn, body.watch-mode #roundSaveBtn { opacity: 0.35; pointer-events: none; }
+  @media (max-width: 260px) {
+    .watch-title { font-size: 11px; }
+    .watch-room-tag { font-size: 10px; padding: 1px 6px; }
+    .round-head { min-height: 36px; font-size: 10.5px; padding: 4px 6px; gap: 4px; }
+    .round-detail { padding: 4px 6px 8px; gap: 4px; }
+    .round-hole-chip { font-size: 9.5px; padding: 2px 4px; }
+    .round-del-btn { min-height: 32px; font-size: 11px; }
+  }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="col-left">
   <div class="brand-bar" data-i18n-aria="app_name_aria" aria-label="앱 이름">
-    <span class="brand-ico" aria-hidden="true">⛳</span><span class="brand-name" data-i18n="brand">AI 안경 퍼터라이</span>
+    <span class="brand-ico" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="brand-name" data-i18n="brand">AIMX</span><span class="brand-sub" data-i18n="brand_sub">SMART GOLF HUD</span>
     <span class="brand-spacer"></span>
     <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
       <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
@@ -1057,6 +1188,15 @@
       <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
       <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
     </div>
+  </div>
+  <!-- v11: 👀 관전 모드 배너 (?watch=<6자리 방 코드> 로 들어오면 표시) -->
+  <div class="watch-banner hidden" id="watchBanner" role="status" aria-live="polite">
+    <div class="watch-banner-head">
+      <span class="watch-title" id="watchBannerTitle" data-i18n="watch_banner_title">👀 관전 모드 (읽기 전용)</span>
+      <span class="watch-room-tag" id="watchRoomTag">#000000</span>
+    </div>
+    <div class="status-line" id="watchStatus">같은 방의 플레이를 불러오는 중…</div>
+    <a class="btn-secondary watch-exit" id="watchExitLink" href="./" data-i18n="watch_exit">← 내 플레이로 돌아가기</a>
   </div>
   <div class="topbar">
     <div class="hole-nav">
@@ -1158,43 +1298,43 @@
         <span class="course-map-dist-sub" id="mapDistSub">GPS를 켜면 내 위치 기준</span>
       </div>
       <svg class="course-map-svg" id="courseMapSvg" viewBox="0 0 320 200" role="img" data-i18n-aria="map_aria" aria-label="티박스에서 그린까지 실제 홀 코스 레이아웃">
-        <rect x="0" y="0" width="320" height="200" rx="14" fill="#040a06" stroke="#1e2b22"/>
+        <rect x="0" y="0" width="320" height="200" rx="14" fill="#0a0c09" stroke="#23282f"/>
         <g id="mapLayout">
-          <line id="mapMeLine" x1="160" y1="186" x2="160" y2="80" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 4"/>
-          <line id="mapFairway" x1="160" y1="186" x2="160" y2="40" stroke="#00ff88" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
-          <polygon id="mapGreenGlow" points="" fill="none" stroke="#00ff88" stroke-opacity="0.20" stroke-width="8" stroke-linejoin="round"/>
-          <polygon id="mapGreen" points="" fill="rgba(0,255,136,0.16)" stroke="#00ff88" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle id="mapFrontDot" r="2.6" fill="#f5f7f5"/>
-          <text id="mapFrontLbl" fill="#f5f7f5" font-size="9" font-weight="800">F</text>
+          <line id="mapMeLine" x1="160" y1="186" x2="160" y2="80" stroke="#bef264" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 4"/>
+          <line id="mapFairway" x1="160" y1="186" x2="160" y2="40" stroke="#b4f000" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <polygon id="mapGreenGlow" points="" fill="none" stroke="#b4f000" stroke-opacity="0.20" stroke-width="8" stroke-linejoin="round"/>
+          <polygon id="mapGreen" points="" fill="rgba(180, 240, 0,0.16)" stroke="#b4f000" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle id="mapFrontDot" r="2.6" fill="#f5f7f0"/>
+          <text id="mapFrontLbl" fill="#f5f7f0" font-size="9" font-weight="800">F</text>
           <circle id="mapCenterDot" r="3.2" fill="#ffb800"/>
           <text id="mapCenterLbl" fill="#ffb800" font-size="9" font-weight="800">C</text>
-          <circle id="mapBackDot" r="2.6" fill="#f5f7f5"/>
-          <text id="mapBackLbl" fill="#f5f7f5" font-size="9" font-weight="800">B</text>
+          <circle id="mapBackDot" r="2.6" fill="#f5f7f0"/>
+          <text id="mapBackLbl" fill="#f5f7f0" font-size="9" font-weight="800">B</text>
           <g id="mapShots"></g>
           <g id="mapTee">
-            <circle cx="0" cy="0" r="3" fill="#00ff88"/>
-            <rect x="-18" y="-26" width="36" height="17" rx="6" fill="#000" stroke="#00ff88" stroke-width="1.5"/>
-            <text x="0" y="-13" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="900">TEE</text>
+            <circle cx="0" cy="0" r="3" fill="#b4f000"/>
+            <rect x="-18" y="-26" width="36" height="17" rx="6" fill="#000" stroke="#b4f000" stroke-width="1.5"/>
+            <text x="0" y="-13" text-anchor="middle" fill="#b4f000" font-size="10" font-weight="900">TEE</text>
           </g>
           <g id="mapMe">
-            <circle r="10" fill="rgba(56,189,248,0.25)"/>
-            <circle r="4.5" fill="#38bdf8" stroke="#f5f7f5" stroke-width="1.6"/>
-            <text id="mapMeLabel" x="10" y="4.5" fill="#38bdf8" font-size="11.5" font-weight="900" data-i18n="map_me">나</text>
+            <circle r="10" fill="rgba(190, 242, 100,0.25)"/>
+            <circle r="4.5" fill="#bef264" stroke="#f5f7f0" stroke-width="1.6"/>
+            <text id="mapMeLabel" x="10" y="4.5" fill="#bef264" font-size="11.5" font-weight="900" data-i18n="map_me">나</text>
           </g>
         </g>
         <g id="mapManual" class="hidden">
-          <circle cx="160" cy="92" r="38" fill="none" stroke="#00ff88" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
-          <circle cx="160" cy="92" r="22" fill="none" stroke="#00ff88" stroke-opacity="0.8" stroke-width="2"/>
-          <line x1="114" y1="92" x2="206" y2="92" stroke="#00ff88" stroke-opacity="0.4" stroke-width="1.5"/>
-          <line x1="160" y1="46" x2="160" y2="138" stroke="#00ff88" stroke-opacity="0.4" stroke-width="1.5"/>
-          <path d="M160 90 V58" stroke="#f5f7f5" stroke-width="2"/>
+          <circle cx="160" cy="92" r="38" fill="none" stroke="#b4f000" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="160" cy="92" r="22" fill="none" stroke="#b4f000" stroke-opacity="0.8" stroke-width="2"/>
+          <line x1="114" y1="92" x2="206" y2="92" stroke="#b4f000" stroke-opacity="0.4" stroke-width="1.5"/>
+          <line x1="160" y1="46" x2="160" y2="138" stroke="#b4f000" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M160 90 V58" stroke="#f5f7f0" stroke-width="2"/>
           <path d="M160 58 l13 4.8 -13 4.8z" fill="#ffb800"/>
           <circle cx="160" cy="92" r="3.5" fill="#ffb800"/>
-          <text id="mapManualTitle" x="160" y="162" text-anchor="middle" fill="#f5f7f5" font-size="12.5" font-weight="800">타깃 안내</text>
-          <text id="mapManualSub" x="160" y="180" text-anchor="middle" fill="#8fa396" font-size="10" font-weight="700">GPS를 켜면 코스 레이아웃을 그려요</text>
+          <text id="mapManualTitle" x="160" y="162" text-anchor="middle" fill="#f5f7f0" font-size="12.5" font-weight="800">타깃 안내</text>
+          <text id="mapManualSub" x="160" y="180" text-anchor="middle" fill="#9aa398" font-size="10" font-weight="700">GPS를 켜면 코스 레이아웃을 그려요</text>
         </g>
       </svg>
-      <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#38bdf8; font-weight:800;">● 나</span> 내 위치</div>
+      <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#bef264; font-weight:800;">● 나</span> 내 위치</div>
     </div>
 
     <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
@@ -1295,8 +1435,8 @@
       <div class="radar-view" id="radarView" role="img" data-i18n-aria="radar_aria" aria-label="현재 위치 반경 5km 비구름 레이더 지도">
         <div class="radar-tiles" id="radarTiles"></div>
         <svg class="radar-overlay" viewBox="0 0 100 100" aria-hidden="true">
-          <circle id="radarCircle" cx="50" cy="50" r="39" fill="none" stroke="#00ff88" stroke-width="0.6" stroke-dasharray="2 1.6" stroke-opacity="0.9"/>
-          <circle cx="50" cy="50" r="1.5" fill="#00ff88"/>
+          <circle id="radarCircle" cx="50" cy="50" r="39" fill="none" stroke="#b4f000" stroke-width="0.6" stroke-dasharray="2 1.6" stroke-opacity="0.9"/>
+          <circle cx="50" cy="50" r="1.5" fill="#b4f000"/>
         </svg>
       </div>
       <div class="status-line radar-status hidden" id="radarStatus" aria-live="polite"></div>
@@ -1319,28 +1459,28 @@
       <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지 · 스팀프10</div>
       <div class="aim-accuracy" id="aimAccuracy" data-i18n="aim_accuracy">1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵</div>
       <svg class="aim-svg" viewBox="0 0 320 210" role="img" data-i18n-aria="aim_svg_aria" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
-        <rect x="0" y="0" width="320" height="210" rx="14" fill="#070b08" stroke="#1e2b22"/>
+        <rect x="0" y="0" width="320" height="210" rx="14" fill="#0b0d10" stroke="#23282f"/>
         <!-- 현재 홀의 실제 그린 폴리곤 윤곽 (은은한 네온그린) -->
         <g id="aimGreenLayer">
-          <polygon id="aimGreenGlow" points="" fill="none" stroke="#00ff88" stroke-opacity="0.16" stroke-width="8" stroke-linejoin="round"/>
-          <polygon id="aimGreenPoly" points="" fill="rgba(0,255,136,0.09)" stroke="#00ff88" stroke-opacity="0.6" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon id="aimGreenGlow" points="" fill="none" stroke="#b4f000" stroke-opacity="0.16" stroke-width="8" stroke-linejoin="round"/>
+          <polygon id="aimGreenPoly" points="" fill="rgba(180, 240, 0,0.09)" stroke="#b4f000" stroke-opacity="0.6" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
-        <text id="aimGreenNote" x="308" y="198" text-anchor="end" fill="#8fa396" font-size="11" font-weight="700"></text>
-        <line x1="160" y1="22" x2="160" y2="186" stroke="#1e2b22" stroke-dasharray="3 5"/>
+        <text id="aimGreenNote" x="308" y="198" text-anchor="end" fill="#9aa398" font-size="11" font-weight="700"></text>
+        <line x1="160" y1="22" x2="160" y2="186" stroke="#23282f" stroke-dasharray="3 5"/>
         <path id="aimCurve" d="M160 172 Q160 113 160 54" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#00ff88" stroke-width="2" stroke-dasharray="3 5"/>
+        <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#b4f000" stroke-width="2" stroke-dasharray="3 5"/>
         <g id="aimTargetX" transform="translate(160,54)">
-          <line x1="-7" y1="-7" x2="7" y2="7" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="-7" y1="7" x2="7" y2="-7" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="-7" y1="-7" x2="7" y2="7" stroke="#bef264" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="-7" y1="7" x2="7" y2="-7" stroke="#bef264" stroke-width="3.5" stroke-linecap="round"/>
         </g>
-        <circle cx="160" cy="54" r="10" fill="#000" stroke="#f5f7f5" stroke-width="2.5"/>
-        <path d="M160 54 V28" stroke="#f5f7f5" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="160" cy="54" r="10" fill="#000" stroke="#f5f7f0" stroke-width="2.5"/>
+        <path d="M160 54 V28" stroke="#f5f7f0" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M160 28 l14 5 -14 5z" fill="#ffb800"/>
-        <circle cx="160" cy="172" r="7" fill="#f5f7f5"/>
-        <text x="12" y="22" fill="#8fa396" font-size="12" data-i18n="svg_hole_top">홀컵 (위)</text>
-        <text x="12" y="198" fill="#8fa396" font-size="12" data-i18n="svg_ball_bottom">내 공 (아래)</text>
-        <text id="aimTargetLabel" x="176" y="44" fill="#38bdf8" font-size="12" font-weight="700" data-i18n="aim_target_x">겨냥 X</text>
-        <text id="aimSideLabel" x="308" y="22" fill="#00ff88" font-size="12" font-weight="700" text-anchor="end"></text>
+        <circle cx="160" cy="172" r="7" fill="#f5f7f0"/>
+        <text x="12" y="22" fill="#9aa398" font-size="12" data-i18n="svg_hole_top">홀컵 (위)</text>
+        <text x="12" y="198" fill="#9aa398" font-size="12" data-i18n="svg_ball_bottom">내 공 (아래)</text>
+        <text id="aimTargetLabel" x="176" y="44" fill="#bef264" font-size="12" font-weight="700" data-i18n="aim_target_x">겨냥 X</text>
+        <text id="aimSideLabel" x="308" y="22" fill="#b4f000" font-size="12" font-weight="700" text-anchor="end"></text>
       </svg>
     </div>
 
@@ -1410,7 +1550,7 @@
       </div>
       <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px; display:flex; flex-direction:column; gap:6px;">
         <label for="puttNote" class="plays-label" data-i18n="putt_note_label">나만의 그린 라이 보는 법 · 메모</label>
-        <textarea id="puttNote" rows="2" data-i18n-ph="putt_note_ph" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
+        <textarea id="puttNote" rows="2" data-i18n-ph="putt_note_ph" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#0b0d10; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
       </div>
     </details>
   </section>
@@ -1424,16 +1564,16 @@
         <div class="practice-score" id="practiceScore">연속 정답 0 · 최고 0</div>
         <div class="practice-scenario" id="practiceScenario">3걸음 (3m) · 우 2% 경사 · 평지</div>
         <svg class="aim-svg" viewBox="0 0 320 150" role="img" data-i18n-aria="practice_svg_aria" aria-label="연습 상황 그린의 휘어짐 곡선">
-          <rect x="0" y="0" width="320" height="150" rx="14" fill="#070b08" stroke="#1e2b22"/>
-          <line x1="160" y1="18" x2="160" y2="136" stroke="#1e2b22" stroke-dasharray="3 5"/>
+          <rect x="0" y="0" width="320" height="150" rx="14" fill="#0b0d10" stroke="#23282f"/>
+          <line x1="160" y1="18" x2="160" y2="136" stroke="#23282f" stroke-dasharray="3 5"/>
           <path id="practiceCurve" d="M 160 128 Q 160 84 160 40" fill="none" stroke="#ffb800" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-          <circle cx="160" cy="40" r="9" fill="#000" stroke="#f5f7f5" stroke-width="2.5"/>
-          <path d="M160 40 V20" stroke="#f5f7f5" stroke-width="2.5"/>
+          <circle cx="160" cy="40" r="9" fill="#000" stroke="#f5f7f0" stroke-width="2.5"/>
+          <path d="M160 40 V20" stroke="#f5f7f0" stroke-width="2.5"/>
           <path d="M160 20 l12 4.5 -12 4.5z" fill="#ffb800"/>
-          <circle cx="160" cy="128" r="6" fill="#f5f7f5"/>
-          <text x="10" y="20" fill="#8fa396" font-size="11" data-i18n="svg_hole_top">홀컵 (위)</text>
-          <text x="10" y="142" fill="#8fa396" font-size="11" data-i18n="svg_ball_bottom">내 공 (아래)</text>
-          <text id="practiceSlopeMark" x="310" y="20" fill="#00ff88" font-size="12" font-weight="700" text-anchor="end"></text>
+          <circle cx="160" cy="128" r="6" fill="#f5f7f0"/>
+          <text x="10" y="20" fill="#9aa398" font-size="11" data-i18n="svg_hole_top">홀컵 (위)</text>
+          <text x="10" y="142" fill="#9aa398" font-size="11" data-i18n="svg_ball_bottom">내 공 (아래)</text>
+          <text id="practiceSlopeMark" x="310" y="20" fill="#b4f000" font-size="12" font-weight="700" text-anchor="end"></text>
         </svg>
         <div class="practice-choices" id="practiceChoices"></div>
         <div class="practice-feedback hidden" id="practiceFeedback"></div>
@@ -1510,6 +1650,14 @@
     <div class="score-hint" id="scoreHint" data-i18n="score_grid_hint">수정할 홀을 누르세요</div>
     <div class="score-grid" id="scoreGrid" role="list" data-i18n-aria="score_grid_aria" aria-label="18홀 스코어 요약"></div>
 
+    <div class="round-history" id="roundHistoryBox">
+      <div class="row-actions">
+        <button type="button" class="btn-primary" id="roundSaveBtn" data-i18n="round_save">💾 라운드 저장</button>
+        <button type="button" class="btn-secondary" id="roundHistoryToggle" data-i18n="round_history">📜 지난 라운드 기록</button>
+      </div>
+      <div class="status-line" id="roundHistoryStatus" aria-live="polite"></div>
+      <div class="round-history-list hidden" id="roundHistoryList"></div>
+    </div>
     <div class="row-actions">
       <button type="button" class="btn-primary" id="scoreShareBtn" data-i18n="score_share">📤 친구에게 공유하기</button>
       <button type="button" class="btn-secondary" id="scoreResetBtn" data-i18n="score_reset">↺ 이 코스 기록 지우기</button>
@@ -1525,8 +1673,9 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <div class="plays-label" id="proBrandLine">AI 안경 퍼터라이 · SMART GOLF HUD</div>
-          <div class="lock-title" id="proTitle">AI 안경 퍼터라이 Pro 열기</div>
+          <div class="plays-label" id="proBrandLine">AIMX · SMART GOLF HUD</div>
+          <div class="lock-title" id="proTitle">AIMX Golf Pro 열기</div>
+          <div class="brand-slogan" id="proSlogan" data-i18n="brand_slogan">See. Aim. Play.</div>
         </div>
         <button class="btn-icon" id="proClose" type="button" data-i18n-aria="pro_close_aria" aria-label="닫기">✕</button>
       </div>
@@ -1568,6 +1717,7 @@
         </div>
         <button class="btn-secondary" id="gumroadBuy" type="button">🛒 Gumroad에서 Pro 구매하기</button>
       </div>
+      <div class="brand-tagline" id="proTagline">Smart Golf HUD for Display Glasses · See. Aim. Play.</div>
     </div>
   </div>
 
@@ -1576,7 +1726,7 @@
     <div class="modal-card" id="syncCard">
       <div class="modal-head">
         <div>
-          <div class="plays-label">SMART GOLF HUD · SYNC</div>
+          <div class="plays-label">AIMX · SYNC</div>
           <div class="lock-title" id="syncTitle" data-i18n="sync_title">☁️ 동기화·로그인</div>
         </div>
         <button class="btn-icon" id="syncClose" type="button" data-i18n-aria="sync_close_aria" aria-label="닫기">✕</button>
@@ -1614,6 +1764,11 @@
         </div>
         <button type="button" class="sync-toggle" id="syncToggleBtn" role="switch" aria-checked="false" data-i18n-aria="sync_toggle_aria" aria-label="실시간 동기화 켜기/끄기" data-i18n="sync_toggle_off">동기화 꺼짐</button>
         <div class="status-line" id="syncStatus" aria-live="polite"></div>
+        <div class="sync-row">
+          <button type="button" class="btn-primary" id="shareInviteBtn" data-i18n="share_watch_btn">📤 친구에게 공유 (관전 링크)</button>
+          <button type="button" class="btn-secondary" id="copyWatchLinkBtn" data-i18n="share_watch_copy_btn">🔗 관전 링크 복사</button>
+        </div>
+        <div class="status-line" id="shareStatus" aria-live="polite"></div>
       </div>
 
       <div class="sync-section">
@@ -1652,7 +1807,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AI Golf HUD · v11</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v11</span>
       </div>
     </div>
   </div>
@@ -1709,7 +1864,7 @@
   // 저장소(로컬스토리지)가 막힌 브라우저·앱 웹뷰에서도 스크립트 전체가 멈추지 않도록 안전하게 감싼다.
   const store = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
-    set(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} try { onStoreWrite(k); } catch (_) {} },
+    set(k, v) { try { if (watchMode && !syncApplying && isSyncedKey(k)) return; } catch (_) {} try { window.localStorage.setItem(k, v); } catch (_) {} try { onStoreWrite(k); } catch (_) {} },
     remove(k) { try { window.localStorage.removeItem(k); } catch (_) {} try { onStoreWrite(k); } catch (_) {} }
   };
   function loadPro() {
@@ -1991,8 +2146,33 @@
       cloud_err: "⚠️ 오류: {msg}",
       privacy_link: "개인정보처리방침",
       sync_room_bad: "방 코드는 숫자 6자리예요.",
-      brand: "AI 안경 퍼터라이",
-      doc_title: "AI 안경 퍼터라이",
+      brand: "AIMX",
+      doc_title: "AIMX Golf — SMART GOLF HUD",
+      brand_sub: "SMART GOLF HUD",
+      brand_slogan: "See. Aim. Play.",
+      share_watch_btn: "📤 친구에게 공유 (관전 링크)",
+      share_watch_copy_btn: "🔗 관전 링크 복사",
+      share_watch_title: "AIMX Golf — 실시간 관전",
+      share_watch_text: "👀 내 라운드를 실시간으로 볼 수 있어요 → {link}",
+      share_watch_shared: "📤 공유 창을 열었어요 · 관전 링크 {link}",
+      share_watch_copied: "🔗 관전 링크를 복사했어요 · {link}",
+      share_watch_copy_fail: "⚠️ 공유하거나 복사하지 못했어요 · 링크: {link}",
+      watch_banner_title: "👀 관전 모드 (읽기 전용)",
+      watch_status_connecting: "같은 방의 플레이를 불러오는 중… · 방 {room}",
+      watch_status_online: "👀 실시간 관전 중 · 방 {room} · 마지막 갱신 {time}",
+      watch_status_offline: "⚠️ 연결이 끊겼어요 · 다시 연결하는 중…",
+      watch_waiting_first: "아직 플레이어의 기록을 기다리는 중이에요. 플레이어가 ☁️ 동기화를 켜면 바로 표시돼요.",
+      watch_exit: "← 내 플레이로 돌아가기",
+      round_save: "💾 라운드 저장",
+      round_history: "📜 지난 라운드 기록",
+      round_saved: "💾 라운드를 기록장에 저장했어요 · {total}타 ({par})",
+      round_deleted: "🗑 라운드를 삭제했어요.",
+      round_delete_arm: "⚠️ 다시 누르면 삭제",
+      round_delete_btn: "🗑 삭제",
+      round_empty: "저장된 라운드 기록이 아직 없어요.",
+      round_count: "📜 지난 라운드 {n}개",
+      round_total_line: "총 {total}타 · {par} · 퍼트 {putts}",
+      round_hole_chip: "{n}홀 {s}",
       app_name_aria: "앱 이름",
       lang_label: "언어",
       prev_hole: "이전 홀",
@@ -2529,8 +2709,33 @@
       cloud_err: "⚠️ Error: {msg}",
       privacy_link: "Privacy Policy",
       sync_room_bad: "Room code must be 6 digits.",
-      brand: "AI Golf HUD",
-      doc_title: "AI Golf HUD",
+      brand: "AIMX",
+      doc_title: "AIMX Golf — SMART GOLF HUD",
+      brand_sub: "SMART GOLF HUD",
+      brand_slogan: "See. Aim. Play.",
+      share_watch_btn: "📤 Share with friends (watch link)",
+      share_watch_copy_btn: "🔗 Copy watch link",
+      share_watch_title: "AIMX Golf — Live watch",
+      share_watch_text: "👀 Watch my round live → {link}",
+      share_watch_shared: "📤 Share sheet opened · watch link {link}",
+      share_watch_copied: "🔗 Watch link copied · {link}",
+      share_watch_copy_fail: "⚠️ Couldn't share or copy · link: {link}",
+      watch_banner_title: "👀 Spectator mode (read-only)",
+      watch_status_connecting: "Loading the room's round… · Room {room}",
+      watch_status_online: "👀 Watching live · Room {room} · updated {time}",
+      watch_status_offline: "⚠️ Connection lost · reconnecting…",
+      watch_waiting_first: "Waiting for the player's data. It appears as soon as they turn on ☁️ sync.",
+      watch_exit: "← Back to my own play",
+      round_save: "💾 Save round",
+      round_history: "📜 Round history",
+      round_saved: "💾 Round saved to history · {total} ({par})",
+      round_deleted: "🗑 Round deleted.",
+      round_delete_arm: "⚠️ Tap again to delete",
+      round_delete_btn: "🗑 Delete",
+      round_empty: "No saved rounds yet.",
+      round_count: "📜 {n} saved rounds",
+      round_total_line: "Total {total} · {par} · {putts} putts",
+      round_hole_chip: "H{n} {s}",
       app_name_aria: "App name",
       lang_label: "Language",
       prev_hole: "Previous hole",
@@ -3067,8 +3272,33 @@
       cloud_err: "⚠️ エラー：{msg}",
       privacy_link: "プライバシーポリシー",
       sync_room_bad: "ルームコードは6桁の数字です。",
-      brand: "AIゴルフHUD",
-      doc_title: "AIゴルフHUD",
+      brand: "AIMX",
+      doc_title: "AIMX Golf — SMART GOLF HUD",
+      brand_sub: "SMART GOLF HUD",
+      brand_slogan: "See. Aim. Play.",
+      share_watch_btn: "📤 友達に共有（観戦リンク）",
+      share_watch_copy_btn: "🔗 観戦リンクをコピー",
+      share_watch_title: "AIMX Golf — ライブ観戦",
+      share_watch_text: "👀 私のラウンドをライブ観戦 → {link}",
+      share_watch_shared: "📤 共有シートを開きました · 観戦リンク {link}",
+      share_watch_copied: "🔗 観戦リンクをコピーしました · {link}",
+      share_watch_copy_fail: "⚠️ 共有・コピーできません · リンク: {link}",
+      watch_banner_title: "👀 観戦モード（読み取り専用）",
+      watch_status_connecting: "同じルームのラウンドを読み込み中… · ルーム {room}",
+      watch_status_online: "👀 ライブ観戦中 · ルーム {room} · 最終更新 {time}",
+      watch_status_offline: "⚠️ 接続が切れました · 再接続中…",
+      watch_waiting_first: "プレイヤーの記録を待っています。☁️ 同期をオンにすると表示されます。",
+      watch_exit: "← 自分のプレイに戻る",
+      round_save: "💾 ラウンドを保存",
+      round_history: "📜 過去のラウンド記録",
+      round_saved: "💾 ラウンドを記録に保存しました · {total} ({par})",
+      round_deleted: "🗑 ラウンドを削除しました。",
+      round_delete_arm: "⚠️ もう一度押すと削除",
+      round_delete_btn: "🗑 削除",
+      round_empty: "保存されたラウンド記録はまだありません。",
+      round_count: "📜 過去のラウンド {n}件",
+      round_total_line: "合計 {total} · {par} · パット {putts}",
+      round_hole_chip: "{n}H {s}",
       app_name_aria: "アプリ名",
       lang_label: "言語",
       prev_hole: "前のホール",
@@ -3605,8 +3835,33 @@
       cloud_err: "⚠️ 错误：{msg}",
       privacy_link: "隐私政策",
       sync_room_bad: "房间码必须是6位数字。",
-      brand: "AI 高尔夫 HUD",
-      doc_title: "AI 高尔夫 HUD",
+      brand: "AIMX",
+      doc_title: "AIMX Golf — SMART GOLF HUD",
+      brand_sub: "SMART GOLF HUD",
+      brand_slogan: "See. Aim. Play.",
+      share_watch_btn: "📤 分享给朋友（观战链接）",
+      share_watch_copy_btn: "🔗 复制观战链接",
+      share_watch_title: "AIMX Golf — 实时观战",
+      share_watch_text: "👀 实时观看我的球局 → {link}",
+      share_watch_shared: "📤 已打开分享面板 · 观战链接 {link}",
+      share_watch_copied: "🔗 已复制观战链接 · {link}",
+      share_watch_copy_fail: "⚠️ 无法分享或复制 · 链接：{link}",
+      watch_banner_title: "👀 观战模式（只读）",
+      watch_status_connecting: "正在加载该房间的球局… · 房间 {room}",
+      watch_status_online: "👀 实时观战中 · 房间 {room} · 最近更新 {time}",
+      watch_status_offline: "⚠️ 连接已断开 · 正在重连…",
+      watch_waiting_first: "正在等待玩家的数据。玩家开启 ☁️ 同步后就会显示。",
+      watch_exit: "← 返回我的球局",
+      round_save: "💾 保存本轮成绩",
+      round_history: "📜 历史成绩",
+      round_saved: "💾 已保存本轮成绩 · {total} ({par})",
+      round_deleted: "🗑 已删除该轮成绩。",
+      round_delete_arm: "⚠️ 再点一次删除",
+      round_delete_btn: "🗑 删除",
+      round_empty: "还没有保存的成绩记录。",
+      round_count: "📜 已保存 {n} 轮",
+      round_total_line: "总计 {total} 杆 · {par} · 推杆 {putts}",
+      round_hole_chip: "{n}洞 {s}",
       app_name_aria: "应用名称",
       lang_label: "语言",
       prev_hole: "上一洞",
@@ -4143,8 +4398,33 @@
       cloud_err: "⚠️ Erreur : {msg}",
       privacy_link: "Politique de confidentialité",
       sync_room_bad: "Le code de salle doit comporter 6 chiffres.",
-      brand: "AI Golf HUD",
-      doc_title: "AI Golf HUD",
+      brand: "AIMX",
+      doc_title: "AIMX Golf — SMART GOLF HUD",
+      brand_sub: "SMART GOLF HUD",
+      brand_slogan: "See. Aim. Play.",
+      share_watch_btn: "📤 Partager (lien de suivi)",
+      share_watch_copy_btn: "🔗 Copier le lien de suivi",
+      share_watch_title: "AIMX Golf — Suivi en direct",
+      share_watch_text: "👀 Suivez ma partie en direct → {link}",
+      share_watch_shared: "📤 Menu de partage ouvert · lien {link}",
+      share_watch_copied: "🔗 Lien de suivi copié · {link}",
+      share_watch_copy_fail: "⚠️ Partage ou copie impossible · lien : {link}",
+      watch_banner_title: "👀 Mode spectateur (lecture seule)",
+      watch_status_connecting: "Chargement de la partie… · Salle {room}",
+      watch_status_online: "👀 Suivi en direct · Salle {room} · mis à jour {time}",
+      watch_status_offline: "⚠️ Connexion perdue · reconnexion…",
+      watch_waiting_first: "En attente des données du joueur. Elles s'afficheront dès qu'il active ☁️ Synchro.",
+      watch_exit: "← Revenir à ma partie",
+      round_save: "💾 Enregistrer la partie",
+      round_history: "📜 Historique des parties",
+      round_saved: "💾 Partie enregistrée · {total} ({par})",
+      round_deleted: "🗑 Partie supprimée.",
+      round_delete_arm: "⚠️ Appuyez à nouveau pour supprimer",
+      round_delete_btn: "🗑 Supprimer",
+      round_empty: "Aucune partie enregistrée.",
+      round_count: "📜 {n} parties enregistrées",
+      round_total_line: "Total {total} · {par} · {putts} putts",
+      round_hole_chip: "T{n} {s}",
       app_name_aria: "Nom de l’application",
       lang_label: "Langue",
       prev_hole: "Trou précédent",
@@ -4735,6 +5015,8 @@
     try { refreshRadarUI(); } catch (_) {}
     try { syncRenderState(); } catch (_) {}
     try { syncRenderCloud(); } catch (_) {}
+    try { if (roundListOpen) renderRoundHistory(); } catch (_) {}
+    try { if (watchMode) { const wb = $('watchBannerTitle'); if (wb) wb.textContent = t('watch_banner_title'); watchSetStatus(watchStatusKind); } } catch (_) {}
   }
 
 
@@ -6118,7 +6400,7 @@
     } catch (_) { scoreData = {}; }
     scoreResetArmedUntil = 0;
   }
-  function saveScores() { store.set(scoreKey(), JSON.stringify(scoreData)); }
+  function saveScores() { if (watchMode) { scoreLoadedKey = null; ensureScoresLoaded(); return; } store.set(scoreKey(), JSON.stringify(scoreData)); }
   function scoreHoleNumbers() {
     const cur = currentCourse;
     if (cur && cur.unnumbered) return [1];
@@ -6287,38 +6569,25 @@
   async function shareScore() {
     const cur = currentCourse;
     const cname = cur ? cur.name : (liveTarget ? liveTarget.name : t('course_auto'));
-    const text = buildShareText();
+    const room = currentShareRoom();
+    if (!watchMode && !syncActive) { try { syncStart(room); } catch (_) {} }
+    const link = watchLink(room);
+    const text = buildShareText() + '\n\n' + t('share_watch_text', { link: link });
     const title = t('share_title', { course: cname });
+    // 1순위: Web Share API — 폰의 카카오톡·문자(SMS)·연락처 공유 시트로 바로 보낸다
     if (navigator && typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title, text });
-        return;
+        await navigator.share({ title: title, text: text, url: link });
+        setScoreStatus(t('share_watch_shared', { link: link }), 'ok');
+        return true;
       } catch (e) {
-        if (e && e.name === 'AbortError') return;
+        if (e && e.name === 'AbortError') return false;
       }
     }
-    let ok = false;
-    try {
-      if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (_) {}
-    if (!ok) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '0';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        if (ta.select) ta.select();
-        ok = !!(document.execCommand && document.execCommand('copy'));
-        if (document.body.removeChild) document.body.removeChild(ta);
-      } catch (_) {}
-    }
+    // 폴백: 클립보드 복사
+    const ok = await copyShareText(text);
     setScoreStatus(ok ? t('score_copied') : t('score_share_fail'), ok ? 'ok' : 'err');
+    return ok;
   }
   function stepScoreHole(dir) {
     const cur = currentCourse;
@@ -7271,7 +7540,7 @@
       const ln = svgEl('line');
       ln.setAttribute('x1', a.x.toFixed(1)); ln.setAttribute('y1', a.y.toFixed(1));
       ln.setAttribute('x2', b.x.toFixed(1)); ln.setAttribute('y2', b.y.toFixed(1));
-      ln.setAttribute('stroke', o.stroke || '#00ff88');
+      ln.setAttribute('stroke', o.stroke || '#b4f000');
       ln.setAttribute('stroke-width', o.w || '2.4');
       ln.setAttribute('stroke-linecap', 'round');
       if (dash) ln.setAttribute('stroke-dasharray', dash);
@@ -7281,14 +7550,14 @@
       const ar = svgEl('polygon');
       const bx = b.x - ux * 7, by = b.y - uy * 7;
       ar.setAttribute('points', `${b.x.toFixed(1)},${b.y.toFixed(1)} ${(bx + px * 3.4).toFixed(1)},${(by + py * 3.4).toFixed(1)} ${(bx - px * 3.4).toFixed(1)},${(by - py * 3.4).toFixed(1)}`);
-      ar.setAttribute('fill', o.stroke || '#00ff88');
+      ar.setAttribute('fill', o.stroke || '#b4f000');
       ar.setAttribute('class', cls + '-arrow');
       if (o.shot != null) ar.setAttribute('data-shot', String(o.shot));
       layer.appendChild(ar);
       const dot = svgEl('circle');
       dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', a.y.toFixed(1));
       dot.setAttribute('r', '2.6');
-      dot.setAttribute('fill', o.dot || '#38bdf8');
+      dot.setAttribute('fill', o.dot || '#bef264');
       dot.setAttribute('class', cls + '-dot');
       if (o.shot != null) dot.setAttribute('data-shot', String(o.shot));
       layer.appendChild(dot);
@@ -7301,8 +7570,8 @@
         txt.setAttribute('text-anchor', 'middle');
         txt.setAttribute('font-size', '9.5');
         txt.setAttribute('font-weight', '800');
-        txt.setAttribute('fill', o.labelFill || '#c8ffe4');
-        txt.setAttribute('stroke', '#040a06');
+        txt.setAttribute('fill', o.labelFill || '#e4f9b8');
+        txt.setAttribute('stroke', '#0a0c09');
         txt.setAttribute('stroke-width', '3');
         txt.setAttribute('paint-order', 'stroke');
         txt.setAttribute('stroke-linejoin', 'round');
@@ -7318,7 +7587,7 @@
       const b = toSvg(clampFn(s.t[0], s.t[1]));
       const dir = shotDirText(s.side, s.d);
       const label = shotClubCode(s.club) + ' ' + fmt(s.d) + unit + (dir ? ' · ' + dir : '');
-      drawSeg(a, b, 'shot-line', null, label, { shot: i, stroke: i % 2 === 0 ? '#00ff88' : '#38bdf8' });
+      drawSeg(a, b, 'shot-line', null, label, { shot: i, stroke: i % 2 === 0 ? '#b4f000' : '#bef264' });
     }
     if (shotPending) {
       const a = toSvg(clampFn(shotPending.f[0], shotPending.f[1]));
@@ -8007,7 +8276,7 @@
   const SYNC_KEY_DEVICE = 'golf_sync_device';
   const CLOUD_KEY_SESSION = 'golf_cloud_session';
   const SYNC_NTFY_BASE = 'https://ntfy.sh';
-  const SYNC_TOPIC_PREFIX = 'erinstudio-golfhud-r';
+  const SYNC_TOPIC_PREFIX = 'aimx-golfhud-r';
   const SYNC_MIN_INTERVAL_MS = 6000;   // ntfy.sh 요청 한도(실질 1건/5초)를 넘지 않게 발행 간격을 지킨다
   const SYNC_DEBOUNCE_MS = 700;
   const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats'];
@@ -8029,7 +8298,7 @@
     const add = (k) => { if (out.indexOf(k) < 0) out.push(k); };
     ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_lang', 'golf_wind_speed', 'golf_wind_dir', 'golf_aim_dist',
       'golf_aim_slope', 'golf_aim_elev', 'golf_green_speed', 'golf_voice_auto', 'golf_putt_note', 'golf_practice_best',
-      'golf_shot_stats'].forEach(add);
+      'golf_shot_stats', 'golf_round_history'].forEach(add);
     DEFAULT_CLUBS.forEach((c) => add(clubKey(c.id)));
     for (let h = 1; h <= 18; h++) add(holeKey(h));
     ['redwoods', 'burnaby', 'canal', 'ridge', 'live', 'none', 'manual', 'auto'].forEach((id) => {
@@ -8317,6 +8586,7 @@
     return s;
   }
   function syncStart(room) {
+    if (watchMode) return false;
     const r = String(room == null ? syncRoomInput : room).replace(/[^0-9]/g, '').slice(0, 6);
     if (r.length !== 6) {
       syncRoomInput = r;
@@ -8400,7 +8670,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AI Golf HUD', version: 11, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 11, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -8703,6 +8973,382 @@
   $('cloudEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cloudSignIn('login'); } });
   $('cloudPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cloudSignIn('login'); } });
 
+  // ===== v11 추가: 📤 공유(Web Share + 관전 링크) · 👀 관전 모드 · 💾 라운드 히스토리 =====
+  const WATCH_PUBLIC_BASE = 'https://kyungyunchae.github.io/golf-hud/';
+  const ROUND_KEY = 'golf_round_history';
+  const ROUND_MAX = 50;
+  let watchMode = false;
+  let watchRoom = '';
+  let watchEs = null, watchWs = null, watchBc = null;
+  let watchConnected = false;
+  let watchLastAt = 0;
+  let watchLastTime = '';
+  let watchStatusKind = 'connecting';
+  let roundListOpen = false;
+  let roundOpenId = null;
+  let roundDeleteArmId = '';
+  let roundDeleteArmUntil = 0;
+
+  // ---------- 공유 (Web Share API 우선 → 클립보드 폴백) ----------
+  function watchLink(room) { return WATCH_PUBLIC_BASE + '?watch=' + room; }
+  async function copyShareText(text) {
+    try {
+      if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      if (ta.select) ta.select();
+      const ok = !!(document.execCommand && document.execCommand('copy'));
+      if (document.body.removeChild) document.body.removeChild(ta);
+      return ok;
+    } catch (_) { return false; }
+  }
+  function syncSetShareStatus(msg) { const el = $('shareStatus'); if (el) el.textContent = msg || ''; }
+  // 공유할 방 코드: 관전 중이면 그 방, 동기화 중이면 그 방, 입력/저장된 코드, 없으면 새로 만든다
+  function currentShareRoom() {
+    if (watchMode && watchRoom) return watchRoom;
+    if (syncActive && syncRoom) return syncRoom;
+    if (/^[0-9]{6}$/.test(syncRoomInput)) return syncRoomInput;
+    const saved = store.get(SYNC_KEY_ROOM) || '';
+    if (/^[0-9]{6}$/.test(saved)) { syncRoomInput = saved; return saved; }
+    const r = syncNewCode();
+    store.set(SYNC_KEY_ROOM, r);
+    return r;
+  }
+  async function shareWatchInvite() {
+    const room = currentShareRoom();
+    if (!watchMode && !syncActive) { try { syncStart(room); } catch (_) {} }
+    const link = watchLink(room);
+    const text = t('share_watch_text', { link: link });
+    const title = t('share_watch_title');
+    // 1순위: Web Share API (카카오톡·문자·연락처)
+    if (navigator && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: title, text: text, url: link });
+        syncSetShareStatus(t('share_watch_shared', { link: link }));
+        return true;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return false;
+      }
+    }
+    // 폴백: 클립보드 복사
+    const ok = await copyShareText(text);
+    syncSetShareStatus(ok ? t('share_watch_copied', { link: link }) : t('share_watch_copy_fail', { link: link }));
+    return ok;
+  }
+  async function copyWatchLinkOnly() {
+    const room = currentShareRoom();
+    if (!watchMode && !syncActive) { try { syncStart(room); } catch (_) {} }
+    const link = watchLink(room);
+    const ok = await copyShareText(t('share_watch_text', { link: link }));
+    syncSetShareStatus(ok ? t('share_watch_copied', { link: link }) : t('share_watch_copy_fail', { link: link }));
+    return ok;
+  }
+
+  // ---------- 👀 관전 모드 (?watch=<6자리>) : 읽기 전용 실시간 수신 ----------
+  function watchSetStatus(kind) {
+    watchStatusKind = kind || 'connecting';
+    const el = $('watchStatus');
+    if (!el) return;
+    if (watchStatusKind === 'online') el.textContent = t('watch_status_online', { room: watchRoom, time: watchLastTime || syncTimeLabel() });
+    else if (watchStatusKind === 'offline') el.textContent = t('watch_status_offline');
+    else el.textContent = watchLastAt ? t('watch_status_online', { room: watchRoom, time: watchLastTime }) : t('watch_status_connecting', { room: watchRoom });
+  }
+  function watchCloseTransports() {
+    try { if (watchEs && watchEs.close) watchEs.close(); } catch (_) {}
+    try { if (watchWs && watchWs.close) watchWs.close(); } catch (_) {}
+    try { if (watchBc && watchBc.close) watchBc.close(); } catch (_) {}
+    watchEs = null; watchWs = null; watchBc = null;
+  }
+  function watchPost(payload) {
+    if (watchBc) { try { watchBc.postMessage(payload); } catch (_) {} }
+    if (typeof fetch === 'function') {
+      try {
+        const p = fetch(SYNC_NTFY_BASE + '/' + syncTopic(watchRoom), { method: 'POST', body: payload });
+        if (p && typeof p.then === 'function') p.then(function () {}, function () {});
+      } catch (_) {}
+    }
+  }
+  function watchSendHello() {
+    // 관전자가 방에 들어왔음을 알려 플레이어가 최신 상태를 다시 보내게 한다 (관전자는 상태를 보내지 않는다)
+    try {
+      watchPost(JSON.stringify({ app: 'golf-hud', kind: 'hello', v: 11, room: watchRoom, from: getSyncDeviceId(), at: Date.now(), watch: 1 }));
+    } catch (_) {}
+  }
+  function watchOpen() {
+    watchCloseTransports();
+    const topic = syncTopic(watchRoom);
+    const onOpen = () => {
+      watchConnected = true;
+      watchSetStatus(watchLastAt ? 'online' : 'connecting');
+      watchSendHello();
+    };
+    const onMsg = (ev) => {
+      try {
+        const env = JSON.parse(ev && ev.data ? ev.data : '{}');
+        if (env && typeof env.message === 'string') watchHandleRaw(env.message);
+      } catch (_) {}
+    };
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        watchBc = new BroadcastChannel('golf-hud-sync-' + watchRoom);
+        watchBc.onmessage = (ev) => { try { watchHandleRaw(typeof ev.data === 'string' ? ev.data : JSON.stringify(ev.data)); } catch (_) {} };
+      } catch (_) { watchBc = null; }
+    }
+    if (typeof EventSource !== 'undefined') {
+      try {
+        watchEs = new EventSource(SYNC_NTFY_BASE + '/' + topic + '/sse');
+        watchEs.onopen = onOpen;
+        watchEs.onmessage = onMsg;
+        watchEs.onerror = () => { watchConnected = false; watchSetStatus('offline'); };
+        return;
+      } catch (_) { watchEs = null; }
+    }
+    if (typeof WebSocket !== 'undefined') {
+      try {
+        watchWs = new WebSocket('wss://ntfy.sh/' + topic + '/ws');
+        watchWs.onopen = onOpen;
+        watchWs.onmessage = onMsg;
+        watchWs.onerror = () => { watchConnected = false; watchSetStatus('offline'); };
+        watchWs.onclose = () => { watchConnected = false; watchSetStatus('offline'); };
+        return;
+      } catch (_) { watchWs = null; }
+    }
+    watchSendHello();
+  }
+  function watchHandleRaw(raw) {
+    if (!raw) return;
+    let msg = null;
+    try { msg = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (_) { return; }
+    if (!msg || msg.app !== 'golf-hud' || msg.kind !== 'state') return;
+    if (String(msg.room) !== String(watchRoom)) return;
+    const at = Number(msg.at) || 0;
+    if (at && at <= watchLastAt) return;
+    if (at) watchLastAt = at;
+    const data = msg.data && typeof msg.data === 'object' ? msg.data : {};
+    let n = 0;
+    syncApplying = true;
+    try {
+      for (const k of Object.keys(data)) {
+        if (!isSyncedKey(k)) continue;
+        const v = data[k];
+        if (v === null || v === undefined) store.remove(k); else store.set(k, String(v));
+        n++;
+      }
+    } finally { syncApplying = false; }
+    watchConnected = true;
+    watchLastTime = syncTimeLabel(new Date(at || Date.now()));
+    if (n) { try { applySyncedState(); } catch (_) {} }
+    watchSetStatus('online');
+  }
+  function watchInit(code) {
+    watchMode = true;
+    watchRoom = String(code || '').replace(/[^0-9]/g, '').slice(0, 6);
+    try { if (document.body && document.body.classList) document.body.classList.add('watch-mode'); } catch (_) {}
+    const b = $('watchBanner');
+    if (b) b.classList.remove('hidden');
+    const tag = $('watchRoomTag');
+    if (tag) tag.textContent = '#' + watchRoom;
+    const wb = $('watchBannerTitle');
+    if (wb) wb.textContent = t('watch_banner_title');
+    const ex = $('watchExitLink');
+    if (ex) ex.setAttribute('href', './');
+    watchSetStatus('connecting');
+    try { setTab('score'); } catch (_) {}
+    watchOpen();
+    return true;
+  }
+  function initWatchFromUrl() {
+    let code = '';
+    try { code = (new URLSearchParams(location.search).get('watch') || '').replace(/[^0-9]/g, ''); } catch (_) {}
+    if (!code) { try { const m = /[?&]watch=(\d{1,6})/.exec(location.search || ''); code = m ? m[1] : ''; } catch (_) {} }
+    if (code.length !== 6) return false;
+    return watchInit(code);
+  }
+
+  // ---------- 💾 라운드 히스토리 (기록장) ----------
+  function roundToParTxt(diff) {
+    const d = Number(diff) || 0;
+    return d === 0 ? 'E' : (d > 0 ? '+' + d : String(d));
+  }
+  function todayYmd() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function loadRoundHistory() {
+    try {
+      const arr = JSON.parse(store.get(ROUND_KEY) || '[]');
+      return Array.isArray(arr) ? arr.filter((r) => r && typeof r === 'object') : [];
+    } catch (_) { return []; }
+  }
+  function saveRoundHistory(arr) {
+    try { store.set(ROUND_KEY, JSON.stringify(arr.slice(0, ROUND_MAX))); return true; } catch (_) { return false; }
+  }
+  function roundCourseInfo() {
+    try {
+      const cur = currentCourse;
+      if (cur && !cur.live && cur.id) return { id: cur.id, name: courseLabel(cur.id) };
+      if (cur) return { id: scoreCourseId(), name: cur.name };
+    } catch (_) {}
+    try { if (liveTarget) return { id: 'live', name: liveTarget.name }; } catch (_) {}
+    const cid = scoreCourseId();
+    if (cid && cid !== 'none' && cid !== 'auto') { try { return { id: cid, name: courseLabel(cid) }; } catch (_) {} }
+    return { id: cid || 'none', name: t('course_auto') };
+  }
+  function saveCurrentRound() {
+    if (watchMode) return null;
+    ensureScoresLoaded();
+    const nums = scoreHoleNumbers();
+    const tot = scoreTotals(nums);
+    const info = roundCourseInfo();
+    const holes = nums.map((n) => {
+      const e = scoreEntry(n);
+      const raw = scoreData[n];
+      return { n: n, s: e.s, p: e.p, par: e.par, rec: !!(raw && raw.s != null) };
+    });
+    const entry = {
+      id: 'r' + Date.now() + Math.floor(Math.random() * 1000),
+      savedAt: new Date().toISOString(), date: todayYmd(),
+      courseId: info.id, course: info.name,
+      total: tot.total, par: tot.parTotal, diff: tot.diff, putts: tot.putts, holes: holes
+    };
+    const arr = loadRoundHistory();
+    arr.unshift(entry);
+    saveRoundHistory(arr);
+    roundOpenId = entry.id;
+    roundListOpen = true;
+    roundDeleteArmId = '';
+    renderRoundHistory();
+    const st = $('roundHistoryStatus');
+    if (st) st.textContent = t('round_saved', { total: entry.total, par: roundToParTxt(entry.diff) });
+    return entry;
+  }
+  function renderRoundHistory() {
+    const list = $('roundHistoryList');
+    if (!list) return;
+    list.classList.toggle('hidden', !roundListOpen);
+    const arr = loadRoundHistory();
+    list.innerHTML = '';
+    if (roundListOpen) {
+      const st0 = $('roundHistoryStatus');
+      if (st0) st0.textContent = t('round_count', { n: arr.length });
+    }
+    if (!arr.length) {
+      const empty = document.createElement('div');
+      empty.className = 'status-line';
+      empty.textContent = t('round_empty');
+      list.appendChild(empty);
+      return;
+    }
+    arr.forEach((r) => {
+      const box = document.createElement('div');
+      box.className = 'round-entry' + (roundOpenId === r.id ? ' open' : '');
+      box.setAttribute('data-round-id', String(r.id));
+      const head = document.createElement('button');
+      head.type = 'button';
+      head.className = 'round-head';
+      head.setAttribute('data-action', 'toggle');
+      head.setAttribute('data-id', String(r.id));
+      const d = document.createElement('span');
+      d.className = 'round-date';
+      d.textContent = r.date || '';
+      const nm = document.createElement('span');
+      nm.className = 'round-course';
+      nm.textContent = r.course || '';
+      const sc = document.createElement('span');
+      sc.className = 'round-score';
+      sc.textContent = (r.total != null ? String(r.total) : '--') + ' (' + roundToParTxt(r.diff) + ')';
+      head.appendChild(d); head.appendChild(nm); head.appendChild(sc);
+      box.appendChild(head);
+      if (roundOpenId === r.id) {
+        const det = document.createElement('div');
+        det.className = 'round-detail';
+        const line = document.createElement('div');
+        line.className = 'status-line';
+        line.textContent = t('round_total_line', { total: r.total, par: roundToParTxt(r.diff), putts: r.putts != null ? r.putts : 0 });
+        det.appendChild(line);
+        const chips = document.createElement('div');
+        chips.className = 'round-holes';
+        (Array.isArray(r.holes) ? r.holes : []).forEach((h) => {
+          const c = document.createElement('span');
+          c.className = 'round-hole-chip';
+          c.textContent = t('round_hole_chip', { n: h.n, s: h.s });
+          chips.appendChild(c);
+        });
+        det.appendChild(chips);
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'btn-secondary round-del-btn';
+        del.setAttribute('data-action', 'delete');
+        del.setAttribute('data-id', String(r.id));
+        del.textContent = (roundDeleteArmId === r.id && Date.now() < roundDeleteArmUntil) ? t('round_delete_arm') : t('round_delete_btn');
+        det.appendChild(del);
+        box.appendChild(det);
+      }
+      list.appendChild(box);
+    });
+  }
+
+  // ---------- 훅 확장 (테스트·네이티브 셸) ----------
+  try {
+    if (window.__golfSync) {
+      window.__golfSync.watch = {
+        init: watchInit, state: function () { return { mode: watchMode, room: watchRoom, connected: watchConnected, lastAt: watchLastAt }; },
+        link: watchLink, share: shareWatchInvite, copyLink: copyWatchLinkOnly
+      };
+      window.__golfSync.share = shareScore;
+      window.__golfSync.round = { save: saveCurrentRound, list: loadRoundHistory, render: renderRoundHistory, key: ROUND_KEY };
+    }
+  } catch (_) {}
+
+  // ---------- 이벤트 ----------
+  $('shareInviteBtn').addEventListener('click', () => { try { shareWatchInvite(); } catch (_) {} });
+  $('copyWatchLinkBtn').addEventListener('click', () => { try { copyWatchLinkOnly(); } catch (_) {} });
+  $('roundSaveBtn').addEventListener('click', () => { try { saveCurrentRound(); } catch (_) {} });
+  $('roundHistoryToggle').addEventListener('click', () => {
+    roundListOpen = !roundListOpen;
+    roundOpenId = null;
+    roundDeleteArmId = '';
+    renderRoundHistory();
+  });
+  $('roundHistoryList').addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
+    if (!el) return;
+    const act = el.getAttribute('data-action');
+    const id = el.getAttribute('data-id');
+    if (act === 'toggle') {
+      roundOpenId = (roundOpenId === id) ? null : id;
+      roundDeleteArmId = '';
+      renderRoundHistory();
+      return;
+    }
+    if (act === 'delete') {
+      const now = Date.now();
+      if (roundDeleteArmId === id && now < roundDeleteArmUntil) {
+        const arr = loadRoundHistory().filter((r) => r.id !== id);
+        saveRoundHistory(arr);
+        roundDeleteArmId = '';
+        if (roundOpenId === id) roundOpenId = null;
+        renderRoundHistory();
+        const st = $('roundHistoryStatus');
+        if (st) st.textContent = t('round_deleted');
+      } else {
+        roundDeleteArmId = id;
+        roundDeleteArmUntil = now + 3000;
+        renderRoundHistory();
+      }
+    }
+  });
+
   // 초기 렌더
   const langBar0 = $('langBar');
   if (langBar0) {
@@ -8744,10 +9390,14 @@
     }
   } catch (_) {}
 
+  // v11: ?watch=<6자리 방 코드> 이면 관전 모드(읽기 전용)로 시작
+  try { initWatchFromUrl(); } catch (_) {}
+
   // ===== 앱 열자마자 GPS 자동 시작 =====
   // navigator.geolocation 이 있으면 페이지 로드 시 자동으로 1회 시작한다.
   // 권한 거부·미지원이어도 크래시 없이 조용히 수동 안내만 표시한다.
   function autoStartGps() {
+    if (watchMode) return;
     try {
       if (!navigator.geolocation) {
         $('gpsStatus').textContent = t('gps_unsupported');

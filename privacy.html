@@ -4,18 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>개인정보처리방침 · AI Golf HUD (AI 안경 퍼터라이)</title>
-<meta name="description" content="AI Golf HUD (AI 안경 퍼터라이) 개인정보처리방침 — 위치(GPS)·카메라·음성·로컬 저장 데이터, 방 코드 동기화, JSON 백업, 선택적 클라우드 계정 안내 (한국어 / English)">
+<title>개인정보처리방침 · AIMX Golf — SMART GOLF HUD</title>
+<meta name="description" content="AIMX Golf (AIMX · SMART GOLF HUD · See. Aim. Play.) 개인정보처리방침 — 위치(GPS)·카메라·음성·로컬 저장 데이터, 방 코드 동기화, JSON 백업, 선택적 클라우드 계정 안내 (한국어 / English)">
 <style>
-  :root { --bg:#000; --panel:#0d120f; --border:#1e2b22; --green:#00ff88; --cyan:#38bdf8; --text:#f5f7f5; --muted:#8fa396; }
+  :root { --bg:#08090b; --panel:#111317; --border:#23282f; --green:#b4f000; --cyan:#a3e635; --text:#f5f7f0; --muted:#9aa398; }
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Segoe UI", sans-serif; line-height: 1.65; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 60px; }
   header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
   .brand { font-size:20px; font-weight:900; color:var(--green); letter-spacing:-0.02em; }
   .brand small { display:block; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:0; }
+  .brand-row { display:inline-flex; align-items:center; gap:8px; }
+  .brand-mark { display:block; }
   .langs { display:flex; gap:8px; flex-wrap:wrap; }
-  .langs a { color:var(--text); text-decoration:none; border:1px solid var(--border); background:#0a0f0c; border-radius:999px; padding:8px 14px; font-weight:800; font-size:13px; }
+  .langs a { color:var(--text); text-decoration:none; border:1px solid var(--border); background:#111317; border-radius:999px; padding:8px 14px; font-weight:800; font-size:13px; }
   .langs a.primary { border-color:var(--cyan); color:var(--cyan); }
   h2 { font-size:22px; margin:30px 0 10px; color:var(--green); letter-spacing:-0.01em; }
   h3 { font-size:16px; margin:20px 0 6px; color:var(--text); }
@@ -30,8 +32,8 @@
   .badge.opt { background:var(--cyan); }
   table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:14px; }
   th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:#0a0f0c; color:var(--green); font-weight:800; }
-  code { background:#0a0f0c; border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:13px; }
+  th { background:#111317; color:var(--green); font-weight:800; }
+  code { background:#111317; border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:13px; }
   hr.sep { border:none; border-top:1px dashed var(--border); margin:42px 0 10px; }
   footer { margin-top:34px; border-top:1px solid var(--border); padding-top:14px; color:var(--muted); font-size:13px; }
   .toc { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; margin:6px 0 4px; }
@@ -43,7 +45,10 @@
 <div class="wrap">
 
 <header class="top">
-  <div class="brand">⛳ AI Golf HUD <small>AI 안경 퍼터라이 · 개인정보처리방침 / Privacy Policy · v11 · 시행일 2026-12-26</small></div>
+  <div class="brand">
+    <span class="brand-row"><svg class="brand-mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>AIMX Golf</span>
+    <small>SMART GOLF HUD · Smart Golf HUD for Display Glasses · See. Aim. Play. · 개인정보처리방침 / Privacy Policy · v11 · 시행일 2026-12-26</small>
+  </div>
   <nav class="langs" aria-label="Language">
     <a class="primary" href="#ko">한국어</a>
     <a href="#en">English</a>
@@ -55,9 +60,9 @@
 <!-- 한국어 -->
 <!-- ============================================================ -->
 <article id="ko" lang="ko">
-  <h2>AI Golf HUD 개인정보처리방침 (한국어)</h2>
-  <p class="lead">시행일: 2026년 12월 26일 · 버전 11 · 앱 이름: AI 안경 퍼터라이 (AI Golf HUD) · 패키지 ID: <code>com.erinstudio.golfhud</code></p>
-  <p>AI Golf HUD(이하 “앱”)는 골프장에서 그린 거리·바람 보정·퍼팅 라이·스코어카드·연속 샷 기록을 스마트 안경과 폰에서 보여 주는 골프 보조 앱입니다. 이 방침은 앱이 어떤 정보를 기기 안에서 쓰고, 어떤 경우에만 외부로 보내는지, 그리고 이용자가 그 데이터를 어떻게 지울 수 있는지 설명합니다.</p>
+  <h2>AIMX Golf 개인정보처리방침 (한국어)</h2>
+  <p class="lead">시행일: 2026년 12월 26일 · 버전 11 · 앱 이름: AIMX (AIMX Golf) · 패키지 ID: <code>com.aimx.golfhud</code></p>
+  <p>AIMX Golf(이하 “앱”)는 골프장에서 그린 거리·바람 보정·퍼팅 라이·스코어카드·연속 샷 기록을 스마트 안경과 폰에서 보여 주는 골프 보조 앱입니다. 이 방침은 앱이 어떤 정보를 기기 안에서 쓰고, 어떤 경우에만 외부로 보내는지, 그리고 이용자가 그 데이터를 어떻게 지울 수 있는지 설명합니다.</p>
   <div class="card">
     <p style="margin:0"><span class="badge">기본 원칙</span> 앱은 계정 가입 없이도 모든 기본 기능을 쓸 수 있습니다. <strong>위치(GPS) 좌표와 음성·마이크 내용은 우리 쪽 서버로 저장·전송하지 않습니다.</strong> 앱 데이터는 기본적으로 이용자 기기 안에만 저장됩니다.</p>
   </div>
@@ -147,7 +152,7 @@
 
   <h3 id="ko-8">8. 보관 기간과 삭제 방법</h3>
   <ul>
-    <li><strong>기기 데이터</strong>: 이용자가 지울 때까지 기기에 남습니다. 앱 삭제, 또는 기기 설정 → 앱 → AI Golf HUD → 저장공간 → 데이터 삭제로 모두 지울 수 있습니다. 지우기 전에 “백업 파일 내려받기”로 보관해 둘 수 있습니다.</li>
+    <li><strong>기기 데이터</strong>: 이용자가 지울 때까지 기기에 남습니다. 앱 삭제, 또는 기기 설정 → 앱 → AIMX Golf → 저장공간 → 데이터 삭제로 모두 지울 수 있습니다. 지우기 전에 “백업 파일 내려받기”로 보관해 둘 수 있습니다.</li>
     <li><strong>동기화 메시지</strong>: ntfy.sh 에서 일시 보관 후 자동 삭제(약 12시간). 동기화를 끄면 더 이상 보내지 않습니다.</li>
     <li><strong>백업 파일</strong>: 이용자가 저장한 위치에만 있으며 이용자가 직접 삭제합니다.</li>
     <li><strong>클라우드 데이터</strong>: 로그아웃 후 삭제 요청(아래 연락처) 시 지체 없이 삭제합니다.</li>
@@ -166,9 +171,9 @@
 <!-- English -->
 <!-- ============================================================ -->
 <article id="en" lang="en">
-  <h2>AI Golf HUD Privacy Policy (English)</h2>
-  <p class="lead">Effective date: December 26, 2026 · Version 11 · App: AI Golf HUD (AI 안경 퍼터라이) · Package ID: <code>com.erinstudio.golfhud</code></p>
-  <p>AI Golf HUD (the “App”) is a golf assistant that shows green distances, wind adjustment, putting reads, a scorecard and shot tracking on smart glasses and phones. This policy explains what the App uses on your device, when anything leaves your device, and how you can delete it.</p>
+  <h2>AIMX Golf Privacy Policy (English)</h2>
+  <p class="lead">Effective date: December 26, 2026 · Version 11 · App: AIMX Golf (AIMX) · Package ID: <code>com.aimx.golfhud</code></p>
+  <p>AIMX Golf (the “App”) is a golf assistant that shows green distances, wind adjustment, putting reads, a scorecard and shot tracking on smart glasses and phones. This policy explains what the App uses on your device, when anything leaves your device, and how you can delete it.</p>
   <div class="card">
     <p style="margin:0"><span class="badge">Core principle</span> Every core feature works without an account. <strong>GPS coordinates and microphone/speech content are not stored or sent to our servers.</strong> App data is kept on your device by default.</p>
   </div>
@@ -258,7 +263,7 @@
 
   <h3 id="en-8">8. Retention and deletion</h3>
   <ul>
-    <li><strong>On-device data</strong>: stays until you delete it — uninstall the App, or Settings → Apps → AI Golf HUD → Storage → Clear data. You can keep a copy first with Download backup file.</li>
+    <li><strong>On-device data</strong>: stays until you delete it — uninstall the App, or Settings → Apps → AIMX Golf → Storage → Clear data. You can keep a copy first with Download backup file.</li>
     <li><strong>Sync messages</strong>: kept temporarily by ntfy.sh and deleted automatically (about 12 hours). Turning sync off stops sending.</li>
     <li><strong>Backup files</strong>: only where you saved them; you delete them yourself.</li>
     <li><strong>Cloud data</strong>: deleted without undue delay after a deletion request to the contact below.</li>
@@ -272,7 +277,7 @@
 </article>
 
 <footer>
-  <p>© 2026 Erin Studio · AI Golf HUD (AI 안경 퍼터라이) · <a href="./">앱 열기 / Open the app</a> · <a href="https://kyungyunchae.github.io/golf-hud/">kyungyunchae.github.io/golf-hud</a></p>
+  <p>© 2026 Erin Studio · AIMX Golf — SMART GOLF HUD · See. Aim. Play. · <a href="./">앱 열기 / Open the app</a> · <a href="https://kyungyunchae.github.io/golf-hud/">kyungyunchae.github.io/golf-hud</a></p>
   <p>이 페이지는 오프라인에서도 동작하며 쿠키·추적 스크립트를 사용하지 않습니다. / This page works offline and uses no cookies or tracking scripts.</p>
 </footer>
 
