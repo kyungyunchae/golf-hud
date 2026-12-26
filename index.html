@@ -464,22 +464,16 @@
       max-width: 1280px;
       display: grid;
       grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr);
-      grid-template-rows: auto auto auto auto 1fr;
+      grid-template-rows: auto auto;
       grid-template-areas:
-        "brand card"
-        "top card"
-        "course card"
-        "tabs card"
+        "left card"
         "attr attr";
       align-items: start;
       column-gap: 16px;
       row-gap: 10px;
       padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
     }
-    .brand-bar { grid-area: brand; }
-    .topbar { grid-area: top; }
-    .course-bar { grid-area: course; }
-    .tab-voice { grid-area: tabs; }
+    .col-left { grid-area: left; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
     #tab-green, #tab-wind, #tab-putt, #tab-practice, #tab-score { grid-area: card; }
     .attr { grid-area: attr; align-self: end; }
     .card { min-height: 0; }
@@ -751,6 +745,7 @@
   }
 
   /* ===== v9: 🔊 음성 캐디 · 🌤️ 실시간 바람 · 📏 샷 비거리 측정 (공통) ===== */
+  .col-left { display: contents; }
   .tab-voice { display: flex; flex-direction: column; gap: 10px; }
   .voice-box { display: flex; flex-direction: column; gap: 6px; }
   .voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -904,6 +899,7 @@
   }
   @media (min-height: 641px) and (min-width: 760px) and (min-aspect-ratio: 1/1) {
     .wrap { max-width: 1320px; padding: 24px 28px calc(24px + env(safe-area-inset-bottom)); column-gap: 24px; row-gap: 16px; }
+    .col-left { gap: 14px; }
   }
 
   /* 포커스 표시 — 메타 안경 D-pad/뉴럴밴드·키보드 조작에서 현재 선택된 버튼이 한눈에 보이도록 고대비 네온그린 링 */
@@ -917,6 +913,7 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="col-left">
   <div class="brand-bar" data-i18n-aria="app_name_aria" aria-label="앱 이름">
     <span class="brand-ico" aria-hidden="true">⛳</span><span class="brand-name" data-i18n="brand">AI 안경 퍼터라이</span>
     <span class="brand-spacer"></span>
@@ -974,6 +971,7 @@
       <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
     </div>
     <div class="status-line voice-status hidden" id="voiceStatus" aria-live="polite"></div>
+  </div>
   </div>
   </div>
 
