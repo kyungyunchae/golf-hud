@@ -281,6 +281,21 @@
   }
   .fcb-label { font-size: 12px; color: var(--muted); }
   .fcb-num { font-size: 22px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+  /* ===== 실측 홀 코스 레이아웃 미니맵 (티→그린 방향 위쪽 정렬) ===== */
+  .course-map { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .course-map-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .course-map-title { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; }
+  .course-map-tag { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .course-map-dist {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px;
+    background: rgba(0, 255, 136, 0.09); border: 1px solid rgba(0, 255, 136, 0.42);
+    border-radius: 12px; padding: 8px 12px;
+  }
+  .course-map-dist-main { font-size: 21px; font-weight: 900; color: var(--green); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .course-map-dist-sub { font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .course-map-svg { width: 100%; max-width: 440px; height: auto; margin: 0 auto; display: block; }
+  .course-map-legend { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.4; }
   .row-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -435,6 +450,11 @@
     .row-actions .btn-primary, .row-actions .btn-secondary { min-height: 44px; font-size: 14px; }
     .aim-sentence { font-size: 24px; }
     .aim-svg { max-height: 170px; }
+    .course-map { gap: 6px; padding-top: 8px; }
+    .course-map-dist { padding: 6px 10px; }
+    .course-map-dist-main { font-size: 17px; }
+    .course-map-svg { max-width: 269px; }
+    .course-map-legend { display: none; }
     .attr { display: none; }
   }
 
@@ -669,6 +689,55 @@
       </div>
     </div>
 
+    <!-- 실측 홀 코스 레이아웃 미니맵 (티 → 그린 방향이 위쪽) -->
+    <div class="course-map" id="courseMap">
+      <div class="course-map-head">
+        <span class="course-map-title">🗺 실측 코스 레이아웃</span>
+        <span class="course-map-tag" id="mapTag">코스 대기</span>
+      </div>
+      <div class="course-map-dist" id="mapDistBox">
+        <span class="course-map-dist-main" id="mapDistText">그린 중앙까지 --</span>
+        <span class="course-map-dist-sub" id="mapDistSub">GPS를 켜면 내 위치 기준</span>
+      </div>
+      <svg class="course-map-svg" id="courseMapSvg" viewBox="0 0 320 200" role="img" aria-label="티박스에서 그린까지 실제 홀 코스 레이아웃">
+        <rect x="0" y="0" width="320" height="200" rx="14" fill="#040a06" stroke="#1e2b22"/>
+        <g id="mapLayout">
+          <line id="mapMeLine" x1="160" y1="186" x2="160" y2="80" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="3 4"/>
+          <line id="mapFairway" x1="160" y1="186" x2="160" y2="40" stroke="#00ff88" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <polygon id="mapGreenGlow" points="" fill="none" stroke="#00ff88" stroke-opacity="0.20" stroke-width="8" stroke-linejoin="round"/>
+          <polygon id="mapGreen" points="" fill="rgba(0,255,136,0.16)" stroke="#00ff88" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle id="mapFrontDot" r="2.6" fill="#f5f7f5"/>
+          <text id="mapFrontLbl" fill="#f5f7f5" font-size="9" font-weight="800">F</text>
+          <circle id="mapCenterDot" r="3.2" fill="#ffb800"/>
+          <text id="mapCenterLbl" fill="#ffb800" font-size="9" font-weight="800">C</text>
+          <circle id="mapBackDot" r="2.6" fill="#f5f7f5"/>
+          <text id="mapBackLbl" fill="#f5f7f5" font-size="9" font-weight="800">B</text>
+          <g id="mapTee">
+            <circle cx="0" cy="0" r="3" fill="#00ff88"/>
+            <rect x="-18" y="-26" width="36" height="17" rx="6" fill="#000" stroke="#00ff88" stroke-width="1.5"/>
+            <text x="0" y="-13" text-anchor="middle" fill="#00ff88" font-size="10" font-weight="900">TEE</text>
+          </g>
+          <g id="mapMe">
+            <circle r="10" fill="rgba(56,189,248,0.25)"/>
+            <circle r="4.5" fill="#38bdf8" stroke="#f5f7f5" stroke-width="1.6"/>
+            <text x="10" y="4.5" fill="#38bdf8" font-size="11.5" font-weight="900">나</text>
+          </g>
+        </g>
+        <g id="mapManual" class="hidden">
+          <circle cx="160" cy="92" r="38" fill="none" stroke="#00ff88" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"/>
+          <circle cx="160" cy="92" r="22" fill="none" stroke="#00ff88" stroke-opacity="0.8" stroke-width="2"/>
+          <line x1="114" y1="92" x2="206" y2="92" stroke="#00ff88" stroke-opacity="0.4" stroke-width="1.5"/>
+          <line x1="160" y1="46" x2="160" y2="138" stroke="#00ff88" stroke-opacity="0.4" stroke-width="1.5"/>
+          <path d="M160 90 V58" stroke="#f5f7f5" stroke-width="2"/>
+          <path d="M160 58 l13 4.8 -13 4.8z" fill="#ffb800"/>
+          <circle cx="160" cy="92" r="3.5" fill="#ffb800"/>
+          <text id="mapManualTitle" x="160" y="162" text-anchor="middle" fill="#f5f7f5" font-size="12.5" font-weight="800">타깃 안내</text>
+          <text id="mapManualSub" x="160" y="180" text-anchor="middle" fill="#8fa396" font-size="10" font-weight="700">GPS를 켜면 코스 레이아웃을 그려요</text>
+        </g>
+      </svg>
+      <div class="course-map-legend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#38bdf8; font-weight:800;">● 나</span> 내 위치</div>
+    </div>
+
     <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
       <div>
         <div class="plays-label">추천 클럽 (체감 거리 기준)</div>
@@ -743,6 +812,12 @@
       <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지</div>
       <svg class="aim-svg" viewBox="0 0 320 210" role="img" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
         <rect x="0" y="0" width="320" height="210" rx="14" fill="#070b08" stroke="#1e2b22"/>
+        <!-- 현재 홀의 실제 그린 폴리곤 윤곽 (은은한 네온그린) -->
+        <g id="aimGreenLayer">
+          <polygon id="aimGreenGlow" points="" fill="none" stroke="#00ff88" stroke-opacity="0.16" stroke-width="8" stroke-linejoin="round"/>
+          <polygon id="aimGreenPoly" points="" fill="rgba(0,255,136,0.09)" stroke="#00ff88" stroke-opacity="0.6" stroke-width="1.8" stroke-linejoin="round"/>
+        </g>
+        <text id="aimGreenNote" x="308" y="198" text-anchor="end" fill="#8fa396" font-size="11" font-weight="700"></text>
         <line x1="160" y1="22" x2="160" y2="186" stroke="#1e2b22" stroke-dasharray="3 5"/>
         <path id="aimCurve" d="M160 172 Q160 113 160 54" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
         <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#00ff88" stroke-width="2" stroke-dasharray="3 5"/>
@@ -790,7 +865,7 @@
 
     <details class="putt-more">
       <summary>📐 수평계 센서 · 그린 라이 메모 (보조)</summary>
-      <div class="status-line" style="margin-top:6px;">수평계 사용법: 안경(또는 폰)을 <b>내 공 뒤</b>에 평평하게 대고 <b>홀컵 방향을 위(12시)</b>로 향하게 한 뒤 <b>0점 맞추기</b>를 누르세요.</div>
+      <div class="status-line" style="margin-top:6px;">수평계 사용법: 안경(또는 폰)을 <b>내 공 뒤</b>에 평평하게 대고 <b>홀컵 방향을 위(12시)</b>로 향하게 한 뒤 <b>🎯 원터치 영점 맞추기</b>를 누르세요. 측정한 경사는 <b>📐 AimPoint에 반영</b> 버튼으로 바로 AimPoint 값에 넣을 수 있어요.</div>
       <div class="putt-box" style="margin-top:8px;">
         <div class="putt-aim" id="puttAim">똑바로 (0컵)</div>
         <div class="putt-sub" id="puttSlopeText">좌우 0.0% · 오르막/내리막 0.0%</div>
@@ -800,7 +875,11 @@
       </div>
       <div class="row-actions" style="margin-top:8px;">
         <button type="button" class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
-        <button type="button" class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
+        <button type="button" class="btn-secondary" id="resetSlopeBtn">↺ 측정값 0으로</button>
+      </div>
+      <div class="row-actions" style="margin-top:8px;">
+        <button type="button" class="btn-secondary" id="calibrateBtn">🎯 원터치 영점 맞추기</button>
+        <button type="button" class="btn-primary" id="applySlopeBtn">📐 AimPoint에 반영</button>
       </div>
       <div class="wind-grid" id="manualSlope" style="margin-top:8px;">
         <button type="button" class="chip" data-lr="-1">좌 1컵</button>
@@ -1301,6 +1380,213 @@
     let t = -(ax * dx + ay * dy) / (dx * dx + dy * dy);
     t = Math.max(0, Math.min(1, t));
     return Math.hypot(ax + t * dx, ay + t * dy);
+  }
+
+  // ===== 실측 홀 코스 레이아웃 · 그린 윤곽 지오메트리 =====
+  // 홀의 티·그린 좌표를 '티 → 그린 중앙' 방향이 위(+y)를 향하도록 회전한 로컬 미터 좌표(그린 중앙 기준)
+  function holeLocalFrame(h) {
+    if (!h || !h.c || !h.g || h.g.length < 3) return null;
+    const mLat = 111320, mLon = 111320 * Math.cos(h.c[0] * Math.PI / 180);
+    let upx = 0, upy = 1; // 티 좌표가 없으면 북쪽이 위
+    if (h.tee) {
+      const ex = (h.c[1] - h.tee[1]) * mLon;
+      const ny = (h.c[0] - h.tee[0]) * mLat;
+      const L = Math.hypot(ex, ny);
+      if (L > 0.5) { upx = ex / L; upy = ny / L; }
+    }
+    const rx = upy, ry = -upx; // 오른쪽 = 위 벡터를 시계방향으로 90° 회전
+    const toLocal = (lat, lon) => {
+      const ex = (lon - h.c[1]) * mLon, ny = (lat - h.c[0]) * mLat;
+      return { x: ex * rx + ny * ry, y: ex * upx + ny * upy };
+    };
+    const ring = h.g.map((p) => toLocal(p[0], p[1]));
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of ring) {
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    const tee = h.tee ? toLocal(h.tee[0], h.tee[1]) : null;
+    return { toLocal, ring, tee, minX, maxX, minY, maxY };
+  }
+
+  function svgPointsAttr(pts) {
+    return pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  }
+  function fmtBoth(m) {
+    if (m == null || isNaN(m)) return '--';
+    return `${Math.round(m)}m / ${Math.round(m * 1.09361)}yd`;
+  }
+  function setSvgAttr(id, k, v) { const el = $(id); if (el) el.setAttribute(k, v); }
+  function setSvgPos(id, x, y) { const el = $(id); if (el) el.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})`); }
+
+  // 그린 거리 탭 — 실제 홀 데이터(tee·c·g)를 플레이 방향 위쪽으로 회전·정렬한 코스 레이아웃 SVG
+  function renderCourseMap() {
+    const svg = $('courseMapSvg');
+    if (!svg) return;
+    const layout = $('mapLayout'), manual = $('mapManual');
+    const distT = $('mapDistText'), distS = $('mapDistSub'), tag = $('mapTag');
+    const cur = currentCourse;
+    const h = currentHoleObj();
+    const target = getTarget();
+    const gpsOn = !!currentPos;
+    const frame = (target && target.type === 'green' && h) ? holeLocalFrame(h) : null;
+    if (!frame) {
+      // 좌표 없는 수동 핀 모드 / 코스 대기: 간단한 타깃 안내
+      layout.classList.add('hidden');
+      manual.classList.remove('hidden');
+      const pin = target && target.type === 'pin' ? target.pin : null;
+      if (pin) {
+        tag.textContent = cur ? `${shortCourseName(cur.name)} · 수동 핀` : '수동 핀 모드';
+        $('mapManualTitle').textContent = '수동 핀 모드';
+        $('mapManualSub').textContent = gpsOn ? '저장한 핀 방향으로 남은 거리를 계산해요' : 'GPS를 켜면 이 핀까지 남은 거리를 표시해요';
+        if (gpsOn) {
+          const d = haversine(currentPos.lat, currentPos.lon, pin.lat, pin.lon);
+          distT.textContent = `핀까지 ${fmtBoth(d)}`;
+          distS.textContent = `내 위치 기준 · GPS ±${Math.round(currentPos.acc || 0)}m`;
+        } else {
+          distT.textContent = '핀까지 --';
+          distS.textContent = 'GPS 켜면 내 위치 기준';
+        }
+      } else {
+        tag.textContent = '코스 대기';
+        $('mapManualTitle').textContent = '타깃 안내';
+        $('mapManualSub').textContent = 'GPS를 켜면 가까운 코스의 실제 레이아웃을 그려요';
+        distT.textContent = '그린 중앙까지 --';
+        distS.textContent = 'GPS를 켜 주세요';
+      }
+      svg.setAttribute('aria-label', `타깃 안내 · ${distT.textContent}`);
+      return;
+    }
+    layout.classList.remove('hidden');
+    manual.classList.add('hidden');
+
+    const ring = frame.ring;
+    const meLocal = gpsOn ? frame.toLocal(currentPos.lat, currentPos.lon) : null;
+    let minX = frame.minX, maxX = frame.maxX, minY = frame.minY, maxY = frame.maxY;
+    if (frame.tee) {
+      minX = Math.min(minX, frame.tee.x); maxX = Math.max(maxX, frame.tee.x);
+      minY = Math.min(minY, frame.tee.y); maxY = Math.max(maxY, frame.tee.y);
+    }
+    // 내 위치가 너무 멀리 있으면 지도 안쪽으로 제한해 표시
+    let me = meLocal;
+    if (me) {
+      const teeR = frame.tee ? Math.hypot(frame.tee.x, frame.tee.y) : 0;
+      const maxR = Math.max(teeR * 1.2, 80);
+      const r = Math.hypot(me.x, me.y);
+      if (r > maxR) { const k = maxR / r; me = { x: me.x * k, y: me.y * k }; }
+      minX = Math.min(minX, me.x); maxX = Math.max(maxX, me.x);
+      minY = Math.min(minY, me.y); maxY = Math.max(maxY, me.y);
+    }
+    const padX = 18, padT = 14, padB = 12;
+    const availW = 320 - padX * 2, availH = 200 - padT - padB;
+    // 긴 홀에서도 그린 윤곽이 또렷하게 보이도록 그린만 중심 기준으로 확대(최대 3.6배)
+    let scale = 1, greenMag = 1;
+    for (let iter = 0; iter < 5; iter++) {
+      const fMinX = Math.min(minX, frame.minX * greenMag), fMaxX = Math.max(maxX, frame.maxX * greenMag);
+      const fMinY = Math.min(minY, frame.minY * greenMag), fMaxY = Math.max(maxY, frame.maxY * greenMag);
+      const bw = Math.max(1, fMaxX - fMinX), bh = Math.max(1, fMaxY - fMinY);
+      scale = Math.min(availW / bw, availH / bh, 2.8);
+      const natural = Math.max(frame.maxX - frame.minX, frame.maxY - frame.minY) * scale;
+      const nextMag = Math.min(3.6, Math.max(1, 34 / Math.max(1, natural)));
+      if (Math.abs(nextMag - greenMag) < 0.01) break;
+      greenMag = nextMag;
+    }
+    const fMinX = Math.min(minX, frame.minX * greenMag), fMaxX = Math.max(maxX, frame.maxX * greenMag);
+    const fMinY = Math.min(minY, frame.minY * greenMag), fMaxY = Math.max(maxY, frame.maxY * greenMag);
+    const midX = (fMinX + fMaxX) / 2, midY = (fMinY + fMaxY) / 2;
+    const vcx = 160, vcy = padT + availH / 2;
+    const toSvg = (p) => ({ x: vcx + (p.x - midX) * scale, y: vcy - (p.y - midY) * scale });
+    const gc = toSvg({ x: 0, y: 0 });
+    const gScale = scale * greenMag;
+    const gpt = (x, y) => ({ x: gc.x + x * gScale, y: gc.y - y * gScale });
+    const greenPts = ring.map((p) => gpt(p.x, p.y));
+    const fPt = gpt(0, frame.minY), bPt = gpt(0, frame.maxY), cPt = gpt(0, 0);
+    const gp = svgPointsAttr(greenPts);
+    setSvgAttr('mapGreen', 'points', gp);
+    setSvgAttr('mapGreenGlow', 'points', gp);
+    const placeDot = (id, p) => { setSvgAttr(id, 'cx', p.x.toFixed(1)); setSvgAttr(id, 'cy', p.y.toFixed(1)); };
+    placeDot('mapFrontDot', fPt); placeDot('mapCenterDot', cPt); placeDot('mapBackDot', bPt);
+    setSvgAttr('mapFrontLbl', 'x', (fPt.x + 6).toFixed(1)); setSvgAttr('mapFrontLbl', 'y', (fPt.y + 3).toFixed(1));
+    setSvgAttr('mapCenterLbl', 'x', (cPt.x + 7).toFixed(1)); setSvgAttr('mapCenterLbl', 'y', (cPt.y + 3).toFixed(1));
+    setSvgAttr('mapBackLbl', 'x', (bPt.x + 6).toFixed(1)); setSvgAttr('mapBackLbl', 'y', (bPt.y + 3).toFixed(1));
+    // 티박스 → 그린 방향 점선
+    const teeEl = $('mapTee'), fairEl = $('mapFairway');
+    if (frame.tee) {
+      const tp = toSvg(frame.tee);
+      setSvgPos('mapTee', tp.x, tp.y);
+      teeEl.classList.remove('hidden');
+      fairEl.classList.remove('hidden');
+      fairEl.setAttribute('x1', tp.x.toFixed(1)); fairEl.setAttribute('y1', tp.y.toFixed(1));
+      fairEl.setAttribute('x2', gc.x.toFixed(1)); fairEl.setAttribute('y2', gc.y.toFixed(1));
+    } else {
+      teeEl.classList.add('hidden');
+      fairEl.classList.add('hidden');
+    }
+    // 내 현재 위치(● 나) + 내 위치 → 그린 중앙 점선
+    const meEl = $('mapMe'), meLine = $('mapMeLine');
+    if (me) {
+      const mp = toSvg(me);
+      setSvgPos('mapMe', mp.x, mp.y);
+      meEl.classList.remove('hidden');
+      meLine.classList.remove('hidden');
+      meLine.setAttribute('x1', mp.x.toFixed(1)); meLine.setAttribute('y1', mp.y.toFixed(1));
+      meLine.setAttribute('x2', gc.x.toFixed(1)); meLine.setAttribute('y2', gc.y.toFixed(1));
+    } else {
+      meEl.classList.add('hidden');
+      meLine.classList.add('hidden');
+    }
+    // 헤더 태그
+    const cname = cur ? ((!cur.live && COURSE_SHORT[cur.id]) ? COURSE_SHORT[cur.id] : shortCourseName(cur.name)) : '';
+    const holeTxt = (cur && cur.unnumbered) ? '가장 가까운 그린' : `${hole}번 홀${h && h.par ? ` · Par ${h.par}` : ''}`;
+    tag.textContent = cname ? `${cname} · ${holeTxt}` : holeTxt;
+
+    // 남은 거리: GPS 켜짐 → 내 위치에서 그린 중앙까지 실시간 / 꺼짐 → 티박스→그린 중앙 기준 홀 거리
+    if (gpsOn) {
+      const d = haversine(currentPos.lat, currentPos.lon, h.c[0], h.c[1]);
+      distT.textContent = `그린 중앙까지 ${fmtBoth(d)}`;
+      distS.textContent = `내 위치 기준 · GPS ±${Math.round(currentPos.acc || 0)}m`;
+    } else if (h.tee) {
+      const d = haversine(h.tee[0], h.tee[1], h.c[0], h.c[1]);
+      distT.textContent = `홀 거리 ${fmtBoth(d)}`;
+      distS.textContent = '티박스 → 그린 중앙 · GPS 켜면 내 위치 기준';
+    } else {
+      distT.textContent = '그린 중앙까지 --';
+      distS.textContent = 'GPS를 켜면 내 위치 기준으로 계산해요';
+    }
+    svg.setAttribute('aria-label', `${tag.textContent} 코스 레이아웃 · ${distT.textContent}`);
+  }
+
+  // 퍼팅 라이 SVG 배경 — 현재 홀의 실제 그린 폴리곤(g)을 은은한 네온그린 윤곽선으로 표시
+  function renderAimGreen() {
+    const layer = $('aimGreenLayer');
+    if (!layer) return;
+    const h = currentHoleObj();
+    const cur = currentCourse;
+    const frame = (cur && h) ? holeLocalFrame(h) : null;
+    const note = $('aimGreenNote');
+    if (!frame) {
+      layer.classList.add('hidden');
+      if (note) note.textContent = (cur || courseSel === 'manual') ? '수동 핀 모드 · 실제 그린 윤곽 없음' : '그린 좌표 없음';
+      return;
+    }
+    layer.classList.remove('hidden');
+    // 퍼팅 뷰는 내 공(160,172) → 홀컵(160,54)이 위를 향하므로, 그린도 티→그린 방향을 위로 정렬해 놓는다.
+    const maxAbsX = Math.max(Math.abs(frame.minX), Math.abs(frame.maxX), 1);
+    const upLen = Math.max(1, frame.maxY);
+    const downLen = Math.max(1, Math.abs(frame.minY));
+    const gcx = 160, gcy = 82;
+    const s = Math.min(118 / maxAbsX, 60 / upLen, 78 / downLen, 8);
+    const pts = frame.ring.map((p) => ({ x: gcx + p.x * s, y: gcy - p.y * s }));
+    const attr = svgPointsAttr(pts);
+    setSvgAttr('aimGreenPoly', 'points', attr);
+    setSvgAttr('aimGreenGlow', 'points', attr);
+    if (note) {
+      const nm = cur ? ((!cur.live && COURSE_SHORT[cur.id]) ? COURSE_SHORT[cur.id] : shortCourseName(cur.name)) : '';
+      const holeShort = (cur && cur.unnumbered) ? '가까운 그린' : `${hole}번`;
+      note.textContent = `실제 그린 · ${nm ? nm + ' ' : ''}${holeShort}`;
+    }
   }
 
   // ===== 코스 자동 인식 / 선택 =====
@@ -1920,6 +2206,8 @@
     $('distUnit').textContent = unit;
 
     const target = getTarget();
+    renderCourseMap();
+    renderAimGreen();
     let fd = null, cd = null, bd = null;
 
     if (target) {
@@ -2040,6 +2328,7 @@
     $('aimTargetLabel').setAttribute('x', (tx + 12).toFixed(1));
     $('aimCurve').setAttribute('d', `M ${ballX} ${ballY} Q ${(cupX + off * 2.1).toFixed(1)} ${((ballY + cupY) / 2).toFixed(1)} ${cupX} ${cupY}`);
     $('aimSideLabel').textContent = a.aimDir === 'straight' ? '직선' : (a.aimDir === 'left' ? '← 왼쪽 겨냥' : '오른쪽 겨냥 →');
+    renderAimGreen();
   }
   function syncAimRow() {
     [0, 1, 2].forEach((i) => $('aimRow' + i).classList.toggle('selected', i === aimRow));
@@ -2622,8 +2911,20 @@
   });
 
   // Putting sensor & manual
+  let lastOrient = null;   // 마지막 모션 센서 원본 각도 (영점 캘리브레이션용)
+  let pendingZero = false; // 센서 값이 아직 없을 때 첫 값이 들어오면 영점으로 맞춘다
   function onOrient(e) {
     if (e.beta == null || e.gamma == null) return;
+    lastOrient = { beta: e.beta, gamma: e.gamma };
+    if (pendingZero) {
+      // 원터치 영점: 지금 기기가 놓인 자세를 0% 기준으로 저장
+      baseBeta = e.beta; baseGamma = e.gamma;
+      pendingZero = false;
+      lrSlope = 0; udSlope = 0;
+      updatePuttUI();
+      $('puttStatus').textContent = '✅ 지금 자세를 영점(0%)으로 맞췄어요 · 이제 이 기준으로 좌우·오르막 경사를 읽어요.';
+      return;
+    }
     const dBeta = e.beta - baseBeta;
     const dGamma = e.gamma - baseGamma;
     udSlope = Math.tan(dBeta * Math.PI / 180) * 100;
@@ -2631,32 +2932,73 @@
     updatePuttUI();
   }
 
-  $('sensorBtn').addEventListener('click', async () => {
-    if (sensorActive) {
-      window.removeEventListener('deviceorientation', onOrient);
-      sensorActive = false;
-      $('sensorBtn').textContent = '📐 수평계 센서 켜기';
-      $('puttStatus').textContent = '센서를 껐어요.';
-      return;
-    }
+  async function startSensor() {
+    if (sensorActive) return true;
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
       try {
         const res = await DeviceOrientationEvent.requestPermission();
         if (res !== 'granted') {
           $('puttStatus').textContent = '모션 센서 권한이 거부되었어요.';
-          return;
+          return false;
         }
       } catch (_) {}
     }
     window.addEventListener('deviceorientation', onOrient);
     sensorActive = true;
     $('sensorBtn').textContent = '🟢 수평계 작동 중';
-    $('puttStatus').textContent = '폰을 그린에 평평하게 대면 경사를 실시간으로 읽어요.';
+    return true;
+  }
+
+  $('sensorBtn').addEventListener('click', async () => {
+    if (sensorActive) {
+      window.removeEventListener('deviceorientation', onOrient);
+      sensorActive = false;
+      pendingZero = false;
+      $('sensorBtn').textContent = '📐 수평계 센서 켜기';
+      $('puttStatus').textContent = '센서를 껐어요.';
+      return;
+    }
+    const ok = await startSensor();
+    if (!ok) return;
+    $('puttStatus').textContent = '폰을 그린에 평평하게 대면 경사를 실시간으로 읽어요. 자세가 어긋나 보이면 🎯 원터치 영점 맞추기를 누르세요.';
+  });
+
+  // 🎯 원터치 영점 맞추기: 지금 기기 자세를 0% 기준으로 저장 (센서가 꺼져 있으면 자동으로 켬)
+  $('calibrateBtn').addEventListener('click', async () => {
+    if (!sensorActive) {
+      const ok = await startSensor();
+      if (!ok) return;
+    }
+    if (lastOrient) {
+      baseBeta = lastOrient.beta; baseGamma = lastOrient.gamma;
+      pendingZero = false;
+      lrSlope = 0; udSlope = 0;
+      updatePuttUI();
+      $('puttStatus').textContent = `✅ 원터치 영점 완료 · 지금 기울기(β ${lastOrient.beta.toFixed(0)}°, γ ${lastOrient.gamma.toFixed(0)}°)를 0%로 맞췄어요.`;
+    } else {
+      pendingZero = true;
+      $('puttStatus').textContent = '센서 값을 기다리는 중이에요 · 첫 측정값이 들어오면 그 자세를 0%로 맞춰요.';
+    }
+  });
+
+  // 📐 측정 경사를 AimPoint 값(좌우 경사·오르막/내리막)에 바로 반영
+  $('applySlopeBtn').addEventListener('click', () => {
+    const slopeStep = Math.max(-3, Math.min(3, Math.round(lrSlope)));
+    puttSlopeIdx = Math.max(0, Math.min(PUTT_SLOPES.length - 1, slopeStep + 3));
+    const elev = udSlope >= 0.8 ? 'uphill' : (udSlope <= -0.8 ? 'downhill' : 'flat');
+    puttElevIdx = Math.max(0, PUTT_ELEVS.indexOf(elev));
+    store.set('golf_aim_slope', String(puttSlopeIdx));
+    store.set('golf_aim_elev', String(puttElevIdx));
+    renderAimUI();
+    const a = computeAim();
+    const udText = udSlope > 0.8 ? `오르막 ${udSlope.toFixed(1)}%` : (udSlope < -0.8 ? `내리막 ${Math.abs(udSlope).toFixed(1)}%` : '평지');
+    $('puttStatus').textContent = `🎯 측정 경사(좌우 ${lrSlope.toFixed(1)}% · ${udText})를 AimPoint에 반영했어요 → ${a.sentence}`;
   });
 
   $('resetSlopeBtn').addEventListener('click', () => {
     lrSlope = 0; udSlope = 0;
     updatePuttUI();
+    $('puttStatus').textContent = '측정값을 0으로 되돌렸어요. (영점 기준을 다시 잡으려면 🎯 원터치 영점 맞추기)'; 
   });
 
   document.querySelectorAll('#manualSlope .chip').forEach((chip) => {
