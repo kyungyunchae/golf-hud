@@ -1242,6 +1242,10 @@
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
   .map3d { position: absolute; inset: 0; }
+  /* MapLibre 가 컨테이너에 .maplibregl-map(position:relative·overflow:hidden)을 붙여도 꽉 차게 유지 */
+  .map3d.maplibregl-map, .map3d-stage .maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .map3d .maplibregl-canvas-container { width: 100%; height: 100%; }
+  .map3d .maplibregl-canvas { outline: none; }
   .map3d-badge {
     position: absolute; top: 8px; left: 8px; z-index: 5; pointer-events: none;
     background: rgba(6, 8, 6, 0.78); border: 1px solid rgba(163, 230, 53, 0.5); color: #a3e635;
