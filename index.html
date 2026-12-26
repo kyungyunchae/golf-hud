@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="15">
+<meta name="app-version" content="16">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -2776,7 +2776,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v15</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v16</span>
       </div>
     </div>
   </div>
@@ -8705,6 +8705,8 @@
   // ---------- v13 steering: 🔊 음성 지원 보강 (안경·웹뷰 호환: 오디오 언락 · 보이스 폴백 · 명확한 오류 안내 · 말로 묻기) ----------
   let voiceSpokenOnce = false;
   let voiceSeq = 0;
+  let voiceSynthFailed = false;   // v16: speechSynthesis 가 한 번 실패하면 true — 다음 클릭부터 speechSynthesis 를 건너뛰고 <audio> TTS 로 직행
+  let voiceSynthFailCode = '';    // v16: 그 실패 코드 (synthesis-failed 등)
   let voiceVoices = [];
   let voiceVoicesHooked = false;
   let voiceListening = false;
@@ -8852,6 +8854,8 @@
     //      · speechSynthesis 경로: 아래 unlockAudioForSpeech() 가 unlockVoiceAudioEl() 를 동기 호출
     //      · 미지원 경로: 아래에서 곧바로 unlockVoiceAudioEl() → 같은 호출 스택에서 TTS 재생
     //      600ms 뒤 폴백에서도 새 Audio 를 만들지 않고 그 이미 unlock 된 엘리먼트의 src 만 바꿔 play() 한다.
+    // v16: speechSynthesis 가 한 번 실패하면(voiceSynthFailed) 다음 클릭부터는 speechSynthesis 를 건너뛰고
+    //      클릭과 같은 호출 스택에서 즉시 <audio> TTS 를 재생한다 (user activation 100% 유지 · 지연 0ms).
     let text = '';
     try { text = buildVoiceText(); } catch (_) { text = ''; }
     if (!text) return false;
@@ -8862,8 +8866,8 @@
       try { renderVoiceUI(); } catch (_) {}
       setVoiceStatus('🔊 ' + text, 'ok');
     };
-    if (!speechSupported()) {
-      // speechSynthesis 미지원 → 클릭과 같은 호출 스택에서 단일 voiceAudioEl unlock + <audio> TTS 폴백
+    if (!speechSupported() || voiceSynthFailed) {
+      // speechSynthesis 미지원 또는 v16: 이전에 speechSynthesis 실패 → 클릭과 같은 호출 스택에서 단일 voiceAudioEl unlock + <audio> TTS 즉시 재생
       try { unlockVoiceAudioEl(); } catch (_) {}
       stopVoiceAudio();
       if (voiceAudioFallbackPlay(text, seq)) { spokenUi(); return true; }
@@ -8874,9 +8878,14 @@
     let started = false;
     let fellBack = false;
     const startFallback = (why) => {
-      if (seq !== voiceSeq || started || fellBack) return false;
+      // v16: onstart 가 이미 왔다(★started=true) 뒤의 onerror('synthesis-failed') 에서도 폴백해야 하므로
+      //      started 체크를 제거한다. no-start 타이머 경로에서만 !started 를 확인한다.
+      if (seq !== voiceSeq || fellBack) return false;
+      if (why === 'no-start' && started) return false;
       fellBack = true;
+      if (voiceStartTimer) { try { clearTimeout(voiceStartTimer); } catch (_) {} voiceStartTimer = null; }
       voiceLastError = why || 'no-start';
+      try { markVoiceSynthFailed(voiceLastError); } catch (_) {}
       let ok = false;
       try { ok = voiceAudioFallbackPlay(text, seq); } catch (_) { ok = false; }
       if (ok) { spokenUi(); return true; }
@@ -8904,8 +8913,9 @@
           if (code === 'interrupted' || code === 'canceled' || code === 'cancelled') return;
           if (seq !== voiceSeq) return;
           voiceLastError = code || 'error';
-          // onstart 전 오류 → <audio> TTS 폴백 시도, 폴백도 불가하면 기존 오류 안내
-          if (!started && startFallback(code || 'error')) return;
+          if (fellBack) return; // 이미 <audio> 폴백이 재생 중이면 늦게 온 synth 오류로 상태를 덮지 않는다
+          // v16: onstart 뒤에 onerror('synthesis-failed') 가 와도(started=true 여도) 무조건 <audio> TTS 폴백을 시도한다
+          if (!fellBack && startFallback(code || 'error')) return;
           setVoiceStatus(t('voice_error_hint') + (code ? ' (' + code + ')' : ''), 'err');
         };
         u.onend = () => {
@@ -8920,7 +8930,7 @@
       try { renderVoiceUI(); } catch (_) {}
       setVoiceStatus('🔊 ' + text, 'ok');
       // 600ms 안에 onstart 가 오지 않으면 무음으로 보고 <audio> TTS 폴백 (이미 unlock 된 voiceAudioEl 재사용)
-      voiceStartTimer = setTimeout(() => { voiceStartTimer = null; startFallback('no-start'); }, VOICE_START_TIMEOUT_MS);
+      voiceStartTimer = setTimeout(() => { voiceStartTimer = null; if (!started) startFallback('no-start'); }, VOICE_START_TIMEOUT_MS);
       return true;
     } catch (_) {
       if (startFallback('throw')) return true;
@@ -10870,7 +10880,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 15, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 16, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -13115,6 +13125,13 @@
   })();
 
   // ===================== v15: 🔊 음성 재생 실패 수정 — 단일 영구 Audio(voiceAudioEl) 언락 · no-referrer · 백업 TTS 호스트 =====================
+  // v16: speechSynthesis 가 synthesis-failed 등으로 한 번 실패하면 voiceSynthFailed=true → 다음 클릭부터 <audio> TTS 직행
+  const VOICE_SYNTH_FAIL_CODES = { 'synthesis-failed': 1, 'audio-hardware': 1, 'audio-busy': 1, 'language-unavailable': 1, 'voice-unavailable': 1, 'network': 1, 'no-start': 1, 'throw': 1 };
+  function markVoiceSynthFailed(code) {
+    const c = String(code || '');
+    if (VOICE_SYNTH_FAIL_CODES[c]) { voiceSynthFailed = true; voiceSynthFailCode = c; }
+  }
+  function resetVoiceSynthFailed() { voiceSynthFailed = false; voiceSynthFailCode = ''; }
   const VOICE_START_TIMEOUT_MS = 600;   // speak() 후 이 시간 안에 onstart 가 없으면 무음으로 보고 <audio> TTS 폴백
   const VOICE_AUDIO_UNLOCK_SRC = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
   const VOICE_AUDIO_TTS_HOSTS = [
@@ -13270,6 +13287,13 @@
       buddy: { uri: function () { return AIMX_BUDDY_URI; }, apply: applyBuddyArt },
       windHero: { update: updateWindHero },
       voice: { build: buildVoiceText, speak: speakCurrentTab, startTimeoutMs: VOICE_START_TIMEOUT_MS, audioUrl: voiceAudioTtsUrl, split: voiceSplitChunks, stopAudio: stopVoiceAudio, audioEl: function () { return voiceAudioEl; }, startTimer: function () { return !!voiceStartTimer; } }
+    };
+    window.__golfV16 = {
+      voice: {
+        synthFailed: function () { return voiceSynthFailed; }, synthFailCode: function () { return voiceSynthFailCode; },
+        resetSynth: resetVoiceSynthFailed, fatalCodes: function () { return Object.keys(VOICE_SYNTH_FAIL_CODES); },
+        speak: speakCurrentTab
+      }
     };
     window.__golfV15 = {
       voice: {
