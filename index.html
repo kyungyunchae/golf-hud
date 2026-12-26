@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="14">
+<meta name="app-version" content="15">
+<meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>AIMX Golf — SMART GOLF HUD</title>
@@ -1802,6 +1803,41 @@
     .tutorial-actions .btn-primary, .tutorial-actions .btn-secondary { min-height: 38px; font-size: 11.5px; padding: 0 6px; }
   }
 
+  /* ===================== v15: 🎓 튜토리얼 정리(1장 요약 카드) · 🔊 음성 수정 ===================== */
+  .tutorial-card { max-width: 430px; gap: 12px; padding: 20px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px; overflow: visible; }
+  .tut15-head { display: flex; align-items: center; gap: 12px; }
+  .tut15-buddy { width: 52px; height: 52px; border-radius: 16px; background-color: #101609; border: 1px solid rgba(163, 230, 53, 0.4); }
+  .tut15-head-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .tut15-title { font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.2; letter-spacing: -0.2px; }
+  .tut15-desc { font-size: 14px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+  .tut15-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .tut15-list li { font-size: 15px; font-weight: 800; color: var(--text); line-height: 1.35; padding: 10px 12px; border-radius: 12px; background: rgba(163, 230, 53, 0.07); border: 1px solid rgba(163, 230, 53, 0.18); }
+  .tut15-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .tut15-actions .btn-primary { width: 100%; min-height: 52px; font-size: 16.5px; border-radius: 14px; }
+  .tut15-actions .btn-secondary { width: 100%; min-height: 44px; font-size: 14px; border-radius: 14px; }
+  @media (max-width: 430px) and (min-height: 641px) {
+    .tutorial-card { gap: 11px; padding: 18px 14px calc(16px + env(safe-area-inset-bottom)); }
+    .tut15-buddy { width: 46px; height: 46px; border-radius: 14px; }
+    .tut15-title { font-size: 21px; }
+    .tut15-desc { font-size: 13.5px; }
+    .tut15-list { gap: 6px; }
+    .tut15-list li { font-size: 14px; padding: 9px 10px; }
+    .tut15-actions .btn-primary { min-height: 52px; font-size: 16px; }
+    .tut15-actions .btn-secondary { min-height: 44px; font-size: 13.5px; }
+  }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .tutorial-card { gap: 7px; padding: 10px 12px; max-width: 520px; border-radius: 16px; }
+    .tut15-head { gap: 8px; }
+    .tut15-buddy { width: 38px; height: 38px; border-radius: 11px; }
+    .tut15-title { font-size: 16.5px; }
+    .tut15-desc { font-size: 11.5px; }
+    .tut15-list { gap: 4px; }
+    .tut15-list li { font-size: 12px; padding: 5px 8px; border-radius: 9px; }
+    .tut15-actions { flex-direction: row; gap: 8px; }
+    .tut15-actions .btn-primary { flex: 1 1 auto; width: auto; min-height: 40px; font-size: 13px; }
+    .tut15-actions .btn-secondary { flex: 0 0 auto; width: auto; min-height: 40px; font-size: 12px; padding: 0 10px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1867,7 +1903,7 @@
     <button type="button" data-focus-key="tab-wind" class="tab" data-tab="wind">바람 보정</button>
     <button type="button" data-focus-key="tab-putt" class="tab" data-tab="putt">퍼팅 라이</button>
     <button type="button" data-focus-key="tab-score" class="tab" data-tab="score" data-i18n="tab_score">스코어</button>
-    <button type="button" data-focus-key="tab-practice" class="tab" data-tab="practice" data-i18n="tab_practice">라이 연습</button>
+    <button type="button" data-focus-key="tab-profile" class="tab" data-tab="profile" data-i18n="tab_profile">내 계정</button>
   </div>
 
   <!-- v9: 🔊 5개 국어 음성 캐디 (현재 탭 핵심 정보 낭독 + 자동 읽기 토글) -->
@@ -2254,7 +2290,6 @@
         <button type="button" class="btn-icon" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값">▶</button>
       </div>
     </div>
-    <button type="button" class="btn-secondary goto-practice" id="puttPracticeBtn" data-goto-tab="practice" data-i18n="goto_practice">🎯 라이 연습 (무료)</button>
     <div class="status-line" id="aimKeyHint" data-i18n="aim_key_hint">방향키로 버튼 이동 · Enter로 선택 · 1~5 탭</div>
 
     <div class="row-actions">
@@ -2300,6 +2335,7 @@
   </section>
 
   <!-- 라이 연습 탭 (누구나 무료) -->
+  <!-- v15: 라이 연습 패널은 숨김(UI 진입점 제거 — 상단 5번째 탭은 내 계정 tab-profile 로 교체, 테스트용 activateTab('practice') 로만 접근 가능) -->
   <section class="card hidden" id="tab-practice">
     <div class="practice-box">
       <div class="lock-title" style="font-size:19px;"><span data-i18n="practice_title">🎯 라이 연습</span> <span style="color:var(--green);font-size:13px;font-weight:800;" data-i18n="practice_free">무료</span></div>
@@ -2535,7 +2571,6 @@
         <button type="button" class="profile-sync-btn" id="profileSyncBtn" data-sync-open="" data-i18n="profile_sync_btn">☁️ 클라우드·동기화</button>
         <button type="button" class="profile-sync-btn tutorial-reopen" id="profileTutorialBtn" data-tutorial-open data-focus-key="profile-tutorial-btn" data-i18n="tutorial_reopen_btn">❓ 튜토리얼 다시 보기</button>
         <div class="status-line profile-sync-desc" data-i18n="profile_sync_desc">폰↔안경 6자리 방 코드 실시간 동기화 · JSON 백업 · 클라우드 계정</div>
-        <button type="button" class="btn-secondary goto-practice" id="profilePracticeBtn" data-goto-tab="practice" data-i18n="profile_practice_btn">🎯 라이 연습 (무료)</button>
       </div>
     </div>
   </section>
@@ -2578,28 +2613,26 @@
     </div>
   </div>
 
-  <!-- v14: 🎓 첫 실행 4단계 인터랙티브 튜토리얼 모달 (AIMX 버디 마스코트 · 움직이는 시각 배지 · 건너뛰기/다음/다시 보지 않기) -->
-  <div class="modal tutorial-modal hidden" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" data-step="1">
+  <!-- v15: 🎓 첫 실행 튜토리얼 — 1장짜리 핵심 요약 (큰 제목 · 한 줄 설명 · 핵심 4줄 · 큰 버튼 2개) -->
+  <div class="modal tutorial-modal hidden" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle">
     <div class="modal-card tutorial-card" id="tutorialCard">
-      <div class="tutorial-head">
-        <div class="tutorial-buddy-wrap">
-          <div class="tutorial-buddy buddy-art" id="tutorialBuddy" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></div>
-          <span class="tutorial-step-badge" id="tutorialStepBadge">1 / 4</span>
-        </div>
-        <div class="tutorial-head-text">
-          <div class="plays-label" id="tutorialKicker">AIMX 버디 · 퀵 투어</div>
-          <div class="lock-title" id="tutorialTitle">AIMX 버디와 30초 둘러보기</div>
+      <div class="tut15-head">
+        <div class="tut15-buddy buddy-art" id="tutorialBuddy" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></div>
+        <div class="tut15-head-text">
+          <div class="tut15-title" id="tutorialTitle">AIMX 버디 사용법</div>
+          <div class="tut15-desc" id="tutorialDesc">플레이·바람·퍼팅·스코어 — 4개 탭이면 끝이에요.</div>
         </div>
         <button class="btn-icon" id="tutorialCloseBtn" type="button" data-i18n-aria="tutorial_close_aria" aria-label="튜토리얼 닫기">✕</button>
       </div>
-      <div class="tutorial-visual" id="tutorialVisual" aria-hidden="true"></div>
-      <div class="tutorial-dots" id="tutorialDots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
-      <div class="tutorial-step-title" id="tutorialStepTitle">① 안경·폰 거리 &amp; 맨 아래 3D 지도</div>
-      <div class="tutorial-step-desc" id="tutorialStepDesc"></div>
-      <div class="tutorial-actions">
-        <button type="button" class="btn-secondary tutorial-skip" id="tutorialSkipBtn" data-i18n="tutorial_skip">건너뛰기</button>
-        <button type="button" class="btn-secondary tutorial-never" id="tutorialNeverBtn" data-i18n="tutorial_never">다시 보지 않기</button>
-        <button type="button" class="btn-primary tutorial-next" id="tutorialNextBtn" data-i18n="tutorial_next">다음 →</button>
+      <ul class="tut15-list" id="tutorialList">
+        <li id="tutorialItem1" data-i18n="tutorial_i1">① 거리·추천 클럽 — 아래로 내리면 3D 위성 지도</li>
+        <li id="tutorialItem2" data-i18n="tutorial_i2">② 바람 — 5km 비구름 레이더 · 바람 보정</li>
+        <li id="tutorialItem3" data-i18n="tutorial_i3">③ 퍼팅 라이 — 원탭으로 경사 확인</li>
+        <li id="tutorialItem4" data-i18n="tutorial_i4">④ 스코어 — 점수 입력 · 통계 · 내 프로필</li>
+      </ul>
+      <div class="tut15-actions">
+        <button type="button" class="btn-primary" id="tutorialStartBtn" data-i18n="tutorial_start">시작하기</button>
+        <button type="button" class="btn-secondary" id="tutorialNeverBtn" data-i18n="tutorial_never">다시 보지 않기</button>
       </div>
     </div>
   </div>
@@ -2743,7 +2776,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v14</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v15</span>
       </div>
     </div>
   </div>
@@ -3017,12 +3050,20 @@
   const LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   const I18N = {
     ko: {
+      tutorial_desc: "플레이·바람·퍼팅·스코어 — 4개 탭이면 끝이에요.",
+      tutorial_i1: "① 거리·추천 클럽 — 아래로 내리면 3D 위성 지도",
+      tutorial_i2: "② 바람 — 5km 비구름 레이더 · 바람 보정",
+      tutorial_i3: "③ 퍼팅 라이 — 원탭으로 경사 확인",
+      tutorial_i4: "④ 스코어 — 점수 입력 · 통계 · 내 프로필",
+      tutorial_start: "시작하기",
+      tab_profile: "내 계정",
+      voice_ask_denied: "🎤 마이크 권한이 막혀 있어요 — 폰 크롬에서 마이크를 허용해 주세요",
       buddy_alt: "AIMX 버디",
       tutorial_btn_aria: "튜토리얼 다시 보기",
       tutorial_reopen_btn: "❓ 튜토리얼 다시 보기",
       tutorial_close_aria: "튜토리얼 닫기",
       tutorial_kicker: "AIMX 버디 · 퀵 투어",
-      tutorial_title: "AIMX 버디와 30초 둘러보기",
+      tutorial_title: "AIMX 버디 사용법",
       tutorial_skip: "건너뛰기",
       tutorial_next: "다음 →",
       tutorial_done: "완료 ✓",
@@ -3071,11 +3112,11 @@
       pq_dist_5: "5걸음",
       pq_dist_8: "8걸음",
       voice_btn_again: "🔊 다시 듣기",
-      voice_error_hint: "🔇 음성 재생 실패 — 블루투스·볼륨 확인",
+      voice_error_hint: "🔇 이 브라우저에서 음성 재생이 막혔어요",
       voice_ask_btn: "🎤 말로 묻기",
       voice_ask_listening_btn: "🎙 듣는 중…",
       voice_ask_listening_msg: "🎙 듣는 중… 질문을 말해 보세요 (예: 그린 거리, 퍼팅, 바람)",
-      voice_ask_unsupported: "🎤 이 기기·브라우저에서는 말로 묻기를 지원하지 않아요 (음성 인식 미지원)",
+      voice_ask_unsupported: "🎤 안경 화면에선 마이크 인식이 안 돼요 — 폰 크롬에서 열어 주세요",
       voice_ask_heard: "🎤 “{text}”",
       voice_ask_error: "🎤 음성을 듣지 못했어요 — 다시 눌러 말해 보세요",
       voice_ask_aria: "말로 묻기 (음성 인식)",
@@ -3759,12 +3800,20 @@
       pin_cleared: "{n}번 홀 수동 핀을 지우고 자동 그린 좌표로 되돌렸어요.",
     },
     en: {
+      tutorial_desc: "Play, Wind, Putt, Score — that's all four tabs.",
+      tutorial_i1: "① Distance & club — scroll down for the 3D satellite map",
+      tutorial_i2: "② Wind — 5 km rain radar & wind-adjusted distance",
+      tutorial_i3: "③ Putting line — one-tap slope check",
+      tutorial_i4: "④ Score — strokes, stats & my profile",
+      tutorial_start: "Get started",
+      tab_profile: "My account",
+      voice_ask_denied: "🎤 Microphone permission is blocked — allow the mic in Chrome on your phone",
       buddy_alt: "AIMX Buddy",
       tutorial_btn_aria: "Open the tutorial again",
       tutorial_reopen_btn: "❓ Replay the tutorial",
       tutorial_close_aria: "Close the tutorial",
       tutorial_kicker: "AIMX BUDDY · QUICK TOUR",
-      tutorial_title: "30-second tour with AIMX Buddy",
+      tutorial_title: "How to use AIMX Buddy",
       tutorial_skip: "Skip",
       tutorial_next: "Next →",
       tutorial_done: "Done ✓",
@@ -3813,11 +3862,11 @@
       pq_dist_5: "5 paces",
       pq_dist_8: "8 paces",
       voice_btn_again: "🔊 Listen again",
-      voice_error_hint: "🔇 Voice playback failed — check Bluetooth & volume",
+      voice_error_hint: "🔇 Voice playback is blocked in this browser",
       voice_ask_btn: "🎤 Ask by voice",
       voice_ask_listening_btn: "🎙 Listening…",
       voice_ask_listening_msg: "🎙 Listening… ask something (e.g. green distance, putt, wind)",
-      voice_ask_unsupported: "🎤 Voice questions aren't supported on this device or browser (speech recognition unavailable)",
+      voice_ask_unsupported: "🎤 Mic recognition doesn't work on the glasses screen — open in Chrome on your phone",
       voice_ask_heard: "🎤 “{text}”",
       voice_ask_error: "🎤 Couldn't hear you — tap again and speak",
       voice_ask_aria: "Ask by voice (speech recognition)",
@@ -4501,12 +4550,20 @@
       pin_cleared: "Cleared the manual pin for hole {n} and restored auto green coordinates.",
     },
     ja: {
+      tutorial_desc: "プレイ・風・パット・スコアの4タブだけ。",
+      tutorial_i1: "① 距離・推奨クラブ — 下へスクロールで3D衛星マップ",
+      tutorial_i2: "② 風 — 5km雨雲レーダー・風補正",
+      tutorial_i3: "③ パットライン — ワンタップで傾斜チェック",
+      tutorial_i4: "④ スコア — 打数入力・統計・マイプロフィール",
+      tutorial_start: "はじめる",
+      tab_profile: "マイアカウント",
+      voice_ask_denied: "🎤 マイクの許可がブロックされています — スマホの Chrome でマイクを許可してください",
       buddy_alt: "AIMXバディ",
       tutorial_btn_aria: "チュートリアルをもう一度見る",
       tutorial_reopen_btn: "❓ チュートリアルをもう一度",
       tutorial_close_aria: "チュートリアルを閉じる",
       tutorial_kicker: "AIMXバディ · クイックツアー",
-      tutorial_title: "AIMXバディと30秒ツアー",
+      tutorial_title: "AIMXバディの使い方",
       tutorial_skip: "スキップ",
       tutorial_next: "次へ →",
       tutorial_done: "完了 ✓",
@@ -4555,11 +4612,11 @@
       pq_dist_5: "5歩",
       pq_dist_8: "8歩",
       voice_btn_again: "🔊 もう一度聞く",
-      voice_error_hint: "🔇 音声の再生に失敗 — Bluetooth・音量を確認",
+      voice_error_hint: "🔇 このブラウザでは音声再生がブロックされています",
       voice_ask_btn: "🎤 音声で質問",
       voice_ask_listening_btn: "🎙 聞き取り中…",
       voice_ask_listening_msg: "🎙 聞き取り中… 質問を話してください（例：グリーン距離、パット、風）",
-      voice_ask_unsupported: "🎤 この端末・ブラウザでは音声で質問できません（音声認識非対応）",
+      voice_ask_unsupported: "🎤 グラス画面ではマイク認識ができません — スマホの Chrome で開いてください",
       voice_ask_heard: "🎤 “{text}”",
       voice_ask_error: "🎤 音声を聞き取れませんでした — もう一度押して話してください",
       voice_ask_aria: "音声で質問（音声認識）",
@@ -5243,12 +5300,20 @@
       pin_cleared: "第{n}ホールの手動ピンを消して自動グリーン座標に戻しました。",
     },
     zh: {
+      tutorial_desc: "打球、风、推杆、记分——就这四个标签。",
+      tutorial_i1: "① 距离与推荐球杆 — 下滑查看3D卫星地图",
+      tutorial_i2: "② 风 — 5公里雨云雷达 · 风补偿",
+      tutorial_i3: "③ 推杆线 — 一键查看坡度",
+      tutorial_i4: "④ 记分 — 杆数 · 统计 · 我的资料",
+      tutorial_start: "开始",
+      tab_profile: "我的账户",
+      voice_ask_denied: "🎤 麦克风权限被阻止 — 请在手机 Chrome 中允许麦克风",
       buddy_alt: "AIMX 伙伴",
       tutorial_btn_aria: "再次查看教程",
       tutorial_reopen_btn: "❓ 重新查看教程",
       tutorial_close_aria: "关闭教程",
       tutorial_kicker: "AIMX 伙伴 · 快速导览",
-      tutorial_title: "和 AIMX 伙伴 30 秒快速了解",
+      tutorial_title: "AIMX 伙伴使用说明",
       tutorial_skip: "跳过",
       tutorial_next: "下一步 →",
       tutorial_done: "完成 ✓",
@@ -5297,11 +5362,11 @@
       pq_dist_5: "5步",
       pq_dist_8: "8步",
       voice_btn_again: "🔊 再听一次",
-      voice_error_hint: "🔇 语音播放失败 — 请检查蓝牙与音量",
+      voice_error_hint: "🔇 此浏览器阻止了语音播放",
       voice_ask_btn: "🎤 语音提问",
       voice_ask_listening_btn: "🎙 聆听中…",
       voice_ask_listening_msg: "🎙 正在聆听… 请说出问题（例如：果岭距离、推杆、风）",
-      voice_ask_unsupported: "🎤 此设备或浏览器不支持语音提问（不支持语音识别）",
+      voice_ask_unsupported: "🎤 眼镜画面无法识别麦克风 — 请在手机 Chrome 中打开",
       voice_ask_heard: "🎤 “{text}”",
       voice_ask_error: "🎤 没有听清 — 请再按一次并说话",
       voice_ask_aria: "语音提问（语音识别）",
@@ -5985,12 +6050,20 @@
       pin_cleared: "已清除第 {n} 洞手动旗杆，恢复自动果岭坐标。",
     },
     fr: {
+      tutorial_desc: "Jeu, Vent, Putt, Score — quatre onglets, c'est tout.",
+      tutorial_i1: "① Distance & club — faites défiler pour la carte satellite 3D",
+      tutorial_i2: "② Vent — radar de pluie 5 km & distance ajustée",
+      tutorial_i3: "③ Ligne de putt — pente en un tap",
+      tutorial_i4: "④ Score — coups · stats · mon profil",
+      tutorial_start: "Commencer",
+      tab_profile: "Mon compte",
+      voice_ask_denied: "🎤 L'autorisation micro est bloquée — autorisez le micro dans Chrome sur votre téléphone",
       buddy_alt: "AIMX Buddy",
       tutorial_btn_aria: "Revoir le tutoriel",
       tutorial_reopen_btn: "❓ Revoir le tutoriel",
       tutorial_close_aria: "Fermer le tutoriel",
       tutorial_kicker: "AIMX BUDDY · VISITE RAPIDE",
-      tutorial_title: "30 secondes avec AIMX Buddy",
+      tutorial_title: "Utiliser AIMX Buddy",
       tutorial_skip: "Passer",
       tutorial_next: "Suivant →",
       tutorial_done: "Terminé ✓",
@@ -6039,11 +6112,11 @@
       pq_dist_5: "5 pas",
       pq_dist_8: "8 pas",
       voice_btn_again: "🔊 Réécouter",
-      voice_error_hint: "🔇 Échec de la lecture — vérifiez Bluetooth et volume",
+      voice_error_hint: "🔇 La lecture audio est bloquée dans ce navigateur",
       voice_ask_btn: "🎤 Demander à la voix",
       voice_ask_listening_btn: "🎙 Écoute…",
       voice_ask_listening_msg: "🎙 Écoute… posez votre question (ex. distance du green, putt, vent)",
-      voice_ask_unsupported: "🎤 Les questions vocales ne sont pas prises en charge sur cet appareil ou navigateur (reconnaissance vocale indisponible)",
+      voice_ask_unsupported: "🎤 Le micro ne fonctionne pas sur l'écran lunettes — ouvrez dans Chrome sur votre téléphone",
       voice_ask_heard: "🎤 « {text} »",
       voice_ask_error: "🎤 Je n'ai pas entendu — appuyez de nouveau et parlez",
       voice_ask_aria: "Demander à la voix (reconnaissance vocale)",
@@ -8210,11 +8283,11 @@
       ? ($('clubEditor').classList.contains('hidden') ? t('club_edit') : t('club_edit_close'))
       : t('club_edit_pro');
     const tabOf = (name) => document.querySelector(`.tab[data-tab="${name}"]`);
-    const greenTab = tabOf('green'), windTab = tabOf('wind'), puttTab = tabOf('putt'), practiceTab = tabOf('practice'), scoreTab = tabOf('score');
+    const greenTab = tabOf('green'), windTab = tabOf('wind'), puttTab = tabOf('putt'), profileTab = tabOf('profile'), scoreTab = tabOf('score');
     if (greenTab) greenTab.textContent = t('tab_green');
     if (windTab) windTab.textContent = (!pro && locked) ? t('tab_wind_locked') : t('tab_wind');
     if (puttTab) puttTab.textContent = (!pro && puttLocked) ? t('tab_putt_locked') : t('tab_putt');
-    if (practiceTab) practiceTab.textContent = t('tab_practice');
+    if (profileTab) profileTab.textContent = t('tab_profile');
     if (scoreTab) scoreTab.textContent = t('tab_score');
     const gb2 = $('gpsBtn'); if (gb2) gb2.textContent = (watchId != null) ? t('gps_btn_on') : t('gps_btn');
     const bl = $('proBrandLine'); if (bl) bl.textContent = t('pro_brandline', { brand: t('brand') });
@@ -8679,7 +8752,9 @@
     } catch (_) { return null; }
   }
   // 사용자 제스처 안에서 오디오 잠금 해제: speechSynthesis cancel → resume, 짧은 AudioContext 무음 재생
+  // v15: 단일 영구 voiceAudioEl 도 무음 WAV data URI 로 동기 재생해 unlock (모바일 Chrome/Android WebView)
   function unlockAudioForSpeech() {
+    try { unlockVoiceAudioEl(); } catch (_) {}
     try {
       const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
       if (synth) {
@@ -8750,7 +8825,14 @@
           voiceTimer = setTimeout(() => { voiceTimer = null; try { speakCurrentTab(); } catch (_) {} }, 80);
         } catch (_) {}
       };
-      voiceRecog.onerror = () => { setVoiceStatus(t('voice_ask_error'), 'err'); };
+      voiceRecog.onerror = (ev) => {
+        const code = (ev && ev.error) ? String(ev.error) : '';
+        if (code === 'not-allowed' || code === 'service-not-allowed') {
+          setVoiceStatus(t('voice_ask_denied') + (code ? ' (' + code + ')' : ''), 'err');
+          return;
+        }
+        setVoiceStatus(t('voice_ask_error') + (code ? ' (' + code + ')' : ''), 'err');
+      };
       voiceRecog.onend = () => { voiceListening = false; voiceRecog = null; try { renderVoiceUI(); } catch (_) {} };
       voiceListening = true;
       try { renderVoiceUI(); } catch (_) {}
@@ -8766,6 +8848,10 @@
   }
 
   function speakCurrentTab() {
+    // v15: 클릭(사용자 제스처) 순간에 동기적으로 단일 voiceAudioEl 을 무음 WAV 로 unlock.
+    //      · speechSynthesis 경로: 아래 unlockAudioForSpeech() 가 unlockVoiceAudioEl() 를 동기 호출
+    //      · 미지원 경로: 아래에서 곧바로 unlockVoiceAudioEl() → 같은 호출 스택에서 TTS 재생
+    //      600ms 뒤 폴백에서도 새 Audio 를 만들지 않고 그 이미 unlock 된 엘리먼트의 src 만 바꿔 play() 한다.
     let text = '';
     try { text = buildVoiceText(); } catch (_) { text = ''; }
     if (!text) return false;
@@ -8777,7 +8863,8 @@
       setVoiceStatus('🔊 ' + text, 'ok');
     };
     if (!speechSupported()) {
-      // speechSynthesis 미지원 → <audio> TTS 폴백 시도
+      // speechSynthesis 미지원 → 클릭과 같은 호출 스택에서 단일 voiceAudioEl unlock + <audio> TTS 폴백
+      try { unlockVoiceAudioEl(); } catch (_) {}
       stopVoiceAudio();
       if (voiceAudioFallbackPlay(text, seq)) { spokenUi(); return true; }
       voiceLastError = 'unsupported';
@@ -8797,7 +8884,7 @@
     };
     try {
       const synth = window.speechSynthesis;
-      // 사용자 제스처 안에서 오디오 잠금 해제 (cancel → resume → 짧은 AudioContext 무음)
+      // 사용자 제스처 안에서 오디오 잠금 해제 (cancel → resume → 짧은 AudioContext 무음 → voiceAudioEl 무음 WAV)
       unlockAudioForSpeech();
       hookVoiceEvents();
       stopVoiceAudio();
@@ -8832,7 +8919,7 @@
       voiceLastError = '';
       try { renderVoiceUI(); } catch (_) {}
       setVoiceStatus('🔊 ' + text, 'ok');
-      // 600ms 안에 onstart 가 오지 않으면 무음으로 보고 <audio> TTS 폴백
+      // 600ms 안에 onstart 가 오지 않으면 무음으로 보고 <audio> TTS 폴백 (이미 unlock 된 voiceAudioEl 재사용)
       voiceStartTimer = setTimeout(() => { voiceStartTimer = null; startFallback('no-start'); }, VOICE_START_TIMEOUT_MS);
       return true;
     } catch (_) {
@@ -8858,6 +8945,7 @@
     store.set('golf_voice_auto', voiceAuto ? '1' : '0');
     renderVoiceUI();
     if (voiceAuto) {
+      try { unlockAudioForSpeech(); } catch (_) {}
       scheduleVoiceAuto(60);
     } else {
       try { if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; } } catch (_) {}
@@ -10292,12 +10380,14 @@
   $('gridBtn').addEventListener('click', toggleGrid);
 
   // ===== 숫자키 탭 전환 단축키 — 스마트 안경·외장 컨트롤러 (방향키·Enter는 막지 않음) =====
-  const TAB_ORDER = ['green', 'wind', 'putt', 'score', 'practice'];
+  const TAB_ORDER = ['green', 'wind', 'putt', 'score', 'profile'];
   function activeTabName() {
     const t = document.querySelector('.tab.active');
     if (t) return t.dataset.tab;
     const pf = document.getElementById('tab-profile');
     if (pf && !pf.classList.contains('hidden')) return 'profile';
+    const pr = document.getElementById('tab-practice');
+    if (pr && !pr.classList.contains('hidden')) return 'practice'; // v15: 숨긴 라이 연습 패널(테스트용)
     return 'green';
   }
   function setTab(name) {
@@ -10780,7 +10870,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 14, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 15, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -12960,117 +13050,92 @@
     }
   }
 
-  // ---------- 🎓 첫 실행 4단계 인터랙티브 튜토리얼 모달 ----------
+  // ---------- 🎓 v15: 첫 실행 튜토리얼 — 1장짜리 핵심 요약 (큰 제목 · 한 줄 설명 · 핵심 4줄 · 큰 버튼 2개) ----------
   const TUTORIAL_SEEN_KEY = 'golf_tutorial_seen';
-  const TUTORIAL_TOTAL = 4;
-  let tutorialStep = 0;
   let tutorialReturnFocus = null;
   function tutorialIsOpen() { const m = $('tutorialModal'); return !!(m && !m.classList.contains('hidden')); }
   function tutorialSeen() { try { return store.get(TUTORIAL_SEEN_KEY) === '1'; } catch (_) { return false; } }
   function tutorialRender() {
-    const i = Math.max(0, Math.min(TUTORIAL_TOTAL - 1, tutorialStep));
-    const badge = $('tutorialStepBadge'); if (badge) badge.textContent = (i + 1) + ' / ' + TUTORIAL_TOTAL;
-    const tt = $('tutorialTitle'); if (tt) tt.textContent = t('tutorial_title');
-    const kk = $('tutorialKicker'); if (kk) kk.textContent = t('tutorial_kicker');
-    const st = $('tutorialStepTitle'); if (st) st.textContent = t('tutorial_s' + (i + 1) + '_title');
-    const sd = $('tutorialStepDesc'); if (sd) sd.textContent = t('tutorial_s' + (i + 1) + '_desc');
-    const vis = $('tutorialVisual');
-    if (vis) {
-      const vt = t('tutorial_s' + (i + 1) + '_vis');
-      try { vis.setAttribute('data-vis', vt); } catch (_) {}
-      vis.classList.remove('tut-vis-in');
-      void vis.offsetWidth;
-      vis.innerHTML = '<span class="tut-vis-badge">' + vt + '</span><span class="tut-vis-ping tv-ping-b" aria-hidden="true">✦</span><span class="tut-vis-ping tv-ping-c" aria-hidden="true">✦</span>';
-      try { vis.classList.add('tut-vis-in'); } catch (_) {}
-    }
-    const next = $('tutorialNextBtn'); if (next) next.textContent = (i >= TUTORIAL_TOTAL - 1) ? t('tutorial_done') : t('tutorial_next');
     try {
-      const dots = document.querySelectorAll('#tutorialDots i');
-      for (let d = 0; d < dots.length; d++) dots[d].classList.toggle('active', d === i);
+      const tt = $('tutorialTitle'); if (tt) tt.textContent = t('tutorial_title');
+      const ds = $('tutorialDesc'); if (ds) ds.textContent = t('tutorial_desc');
+      for (let ti = 1; ti <= 4; ti++) {
+        const li = $('tutorialItem' + ti); if (li) li.textContent = t('tutorial_i' + ti);
+      }
+      const sb = $('tutorialStartBtn'); if (sb) sb.textContent = t('tutorial_start');
+      const nb = $('tutorialNeverBtn'); if (nb) nb.textContent = t('tutorial_never');
     } catch (_) {}
-    try { const m = $('tutorialModal'); if (m) m.setAttribute('data-step', String(i + 1)); } catch (_) {}
   }
-  function openTutorial(step) {
+  function openTutorial() {
     const m = $('tutorialModal'); if (!m) return false;
-    tutorialStep = (step == null) ? 0 : Math.max(0, Math.min(TUTORIAL_TOTAL - 1, step | 0));
     try { tutorialReturnFocus = document.activeElement; } catch (_) { tutorialReturnFocus = null; }
     tutorialRender();
     m.classList.remove('hidden');
-    try { m.classList.remove('tut-in'); void m.offsetWidth; m.classList.add('tut-in'); } catch (_) {}
-    try { const nb = $('tutorialNextBtn'); if (nb && nb.focus) { try { nb.focus({ preventScroll: true }); } catch (_) { nb.focus(); } } } catch (_) {}
+    try { const sb = $('tutorialStartBtn'); if (sb && sb.focus) { try { sb.focus({ preventScroll: true }); } catch (_) { sb.focus(); } } } catch (_) {}
     return true;
   }
   function markTutorialSeen() { try { store.set(TUTORIAL_SEEN_KEY, '1'); } catch (_) {} }
   function closeTutorial(seen) {
     const m = $('tutorialModal'); if (!m || m.classList.contains('hidden')) return false;
     m.classList.add('hidden');
-    try { m.classList.remove('tut-in'); } catch (_) {}
     if (seen !== false) markTutorialSeen();
     try { if (tutorialReturnFocus && typeof tutorialReturnFocus.focus === 'function') tutorialReturnFocus.focus({ preventScroll: true }); } catch (_) {}
     tutorialReturnFocus = null;
     return true;
   }
-  function tutorialNext() {
-    if (tutorialStep >= TUTORIAL_TOTAL - 1) return closeTutorial(true);
-    tutorialStep += 1; tutorialRender(); return true;
-  }
-  function tutorialPrev() {
-    if (tutorialStep > 0) { tutorialStep -= 1; tutorialRender(); }
-    return tutorialStep;
-  }
   function maybeAutoOpenTutorial() {
     try {
       if (watchMode) return;
       if (tutorialSeen()) return;
-      openTutorial(0);
+      openTutorial();
     } catch (_) {}
   }
-  (function bindV14Tutorial() {
+  (function bindV15Tutorial() {
     try {
       const m = $('tutorialModal'); if (!m) return;
-      const nx = $('tutorialNextBtn'); if (nx) nx.addEventListener('click', () => { tutorialNext(); });
-      const sk = $('tutorialSkipBtn'); if (sk) sk.addEventListener('click', () => { closeTutorial(true); });
+      const sb = $('tutorialStartBtn'); if (sb) sb.addEventListener('click', () => { closeTutorial(true); });
       const nv = $('tutorialNeverBtn'); if (nv) nv.addEventListener('click', () => { closeTutorial(true); });
       const cl = $('tutorialCloseBtn'); if (cl) cl.addEventListener('click', () => { closeTutorial(true); });
       m.addEventListener('click', (e) => { if (e.target === m) closeTutorial(true); });
-      const dots = $('tutorialDots');
-      if (dots) dots.addEventListener('click', (e) => {
-        const d = e.target && e.target.closest ? e.target.closest('i') : null;
-        if (!d) return;
-        const idx = Array.prototype.indexOf.call(dots.children, d);
-        if (idx >= 0 && idx < TUTORIAL_TOTAL) { tutorialStep = idx; tutorialRender(); }
-      });
       document.addEventListener('click', (e) => {
         try {
           const b = e.target && e.target.closest ? e.target.closest('[data-tutorial-open]') : null;
           if (!b) return;
           if (e.preventDefault) e.preventDefault();
-          openTutorial(0);
+          openTutorial();
         } catch (_) {}
       });
-      // 키보드: Esc 닫기 · ←/→ 단계 이동 (튜토리얼이 열려 있을 때만)
       document.addEventListener('keydown', (e) => {
         try {
           if (!tutorialIsOpen()) return;
-          if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); closeTutorial(true); return; }
-          if (e.key === 'ArrowRight' || e.key === 'Right') { if (e.preventDefault) e.preventDefault(); tutorialNext(); return; }
-          if (e.key === 'ArrowLeft' || e.key === 'Left') { if (e.preventDefault) e.preventDefault(); tutorialPrev(); return; }
+          if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); closeTutorial(true); }
         } catch (_) {}
       });
     } catch (_) {}
   })();
 
-  // ===================== v14 steering: 🔊 음성 = 거리(앞·중앙·뒤) + 바람(풍향·풍속·보정 거리) + 추천 클럽 우선 · <audio> TTS 폴백 =====================
+  // ===================== v15: 🔊 음성 재생 실패 수정 — 단일 영구 Audio(voiceAudioEl) 언락 · no-referrer · 백업 TTS 호스트 =====================
   const VOICE_START_TIMEOUT_MS = 600;   // speak() 후 이 시간 안에 onstart 가 없으면 무음으로 보고 <audio> TTS 폴백
-  const VOICE_AUDIO_TTS_BASE = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob';
+  const VOICE_AUDIO_UNLOCK_SRC = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  const VOICE_AUDIO_TTS_HOSTS = [
+    'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob',
+    'https://clients5.google.com/translate_tts?ie=UTF-8&client=tw-ob',
+    'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob'
+  ];
   const VOICE_AUDIO_TTS_TL = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN', fr: 'fr' };
+  // MediaError.code → 짧은 원인 이름 (1 aborted · 2 network · 3 decode · 4 src not supported)
+  const VOICE_MEDIA_ERR = { 1: 'aborted', 2: 'network', 3: 'decode', 4: 'unsupported' };
   let voiceStartTimer = null;
   let voiceAudioEl = null;
+  let voiceAudioUnlocked = false;
+  let voiceAudioHostIdx = 0;
   let voiceAudioChunks = [];
   let voiceAudioPos = 0;
 
-  function voiceAudioTtsUrl(text, tl) {
-    return VOICE_AUDIO_TTS_BASE + '&tl=' + encodeURIComponent(tl || 'en') + '&q=' + encodeURIComponent(text);
+  function voiceAudioTtsUrl(text, tl, hostIdx) {
+    const hosts = VOICE_AUDIO_TTS_HOSTS;
+    const hi = (((hostIdx | 0) % hosts.length) + hosts.length) % hosts.length;
+    return hosts[hi] + '&tl=' + encodeURIComponent(tl || 'en') + '&q=' + encodeURIComponent(text);
   }
   function voiceSplitChunks(text, max) {
     const out = [];
@@ -13090,12 +13155,12 @@
     return out;
   }
   function stopVoiceAudio() {
+    // v15: 엘리먼트를 버리지 않는다 (계속 같은 voiceAudioEl — unlock 상태 유지)
     voiceAudioChunks = []; voiceAudioPos = 0;
     try {
       if (voiceAudioEl) {
         voiceAudioEl.onended = null; voiceAudioEl.onerror = null;
-        try { voiceAudioEl.pause(); } catch (_) {}
-        voiceAudioEl = null;
+        try { if (typeof voiceAudioEl.pause === 'function') voiceAudioEl.pause(); } catch (_) {}
       }
     } catch (_) {}
   }
@@ -13106,38 +13171,91 @@
     } catch (_) {}
     return null;
   }
-  // speechSynthesis 가 무반응(또는 미지원·오류)일 때 <audio> 로 실제 음성을 재생하는 폴백
+  // v15: 단일 영구 Audio 엘리먼트. Referer(github.io)가 붙으면 Google TTS 가 404(HTML)를 돌려주므로 no-referrer 로 요청한다.
+  function ensureVoiceAudioEl() {
+    if (voiceAudioEl) return voiceAudioEl;
+    const ACtor = voiceAudioCtor();
+    if (!ACtor) return null;
+    let a = null;
+    try { a = new ACtor(); } catch (_) { a = null; }
+    if (!a) { try { a = new ACtor(VOICE_AUDIO_UNLOCK_SRC); } catch (_) { return null; } }
+    try { a.referrerPolicy = 'no-referrer'; } catch (_) {}
+    try { if (typeof a.setAttribute === 'function') a.setAttribute('referrerpolicy', 'no-referrer'); } catch (_) {}
+    try { a.preload = 'auto'; } catch (_) {}
+    try { if (typeof a.setAttribute === 'function') { a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', ''); } } catch (_) {}
+    voiceAudioEl = a;
+    return a;
+  }
+  // 클릭 순간(동기)에 무음 WAV 로 재생해 이 <audio> 엘리먼트의 자동 재생 잠금을 풀어 둔다
+  function unlockVoiceAudioEl() {
+    const a = ensureVoiceAudioEl();
+    if (!a) return false;
+    try {
+      a.onended = null; a.onerror = null;
+      a.src = VOICE_AUDIO_UNLOCK_SRC;
+      const pr = (typeof a.play === 'function') ? a.play() : null;
+      if (pr && typeof pr.catch === 'function') pr.catch(() => {});
+      voiceAudioUnlocked = true;
+    } catch (_) {}
+    return true;
+  }
+  // speechSynthesis 가 무반응(또는 미지원·오류)일 때 <audio> 로 실제 음성을 재생하는 폴백.
+  // v15: 새 Audio 를 만들지 않고 이미 unlock 된 voiceAudioEl 의 src 만 바꿔 play() · 실패 시 백업 TTS 호스트로 1회 자동 재시도 · 그래도 실패하면 에러 코드 표시
   function voiceAudioFallbackPlay(text, seq) {
     try {
-      const ACtor = voiceAudioCtor();
-      if (!ACtor) return false;
+      const a = ensureVoiceAudioEl();
+      if (!a) return false;
       const tl = VOICE_AUDIO_TTS_TL[lang] || 'en';
       const chunks = voiceSplitChunks(text, 180);
       if (!chunks.length) return false;
       stopVoiceAudio();
-      voiceAudioChunks = chunks; voiceAudioPos = 0;
+      voiceAudioChunks = chunks; voiceAudioPos = 0; voiceAudioHostIdx = 0;
       voiceLastError = '';
+      const failStatus = (code) => {
+        voiceLastError = code || 'audio';
+        try { setVoiceStatus(t('voice_error_hint') + ' (' + (code || 'audio') + ')', 'err'); } catch (_) {}
+      };
       const playNext = () => {
         if (seq !== voiceSeq) return;
         if (voiceAudioPos >= voiceAudioChunks.length) {
+          voiceLastError = '';
           if (!voiceSpokenOnce) { voiceSpokenOnce = true; try { renderVoiceUI(); } catch (_) {} }
           return;
         }
         const chunk = voiceAudioChunks[voiceAudioPos++];
-        const failAudio = () => {
+        const tryHost = (hi) => {
           if (seq !== voiceSeq) return;
-          voiceLastError = 'audio';
-          try { setVoiceStatus(t('voice_error_hint') + ' (audio)', 'err'); } catch (_) {}
+          voiceAudioHostIdx = hi;
+          let done = false;
+          const onFail = (why) => {
+            if (done) return;
+            done = true;
+            if (seq !== voiceSeq) return;
+            if (hi + 1 < VOICE_AUDIO_TTS_HOSTS.length) {
+              voiceLastError = why || 'audio';
+              try { tryHost(hi + 1); } catch (_) {}
+              return;
+            }
+            failStatus(why || 'audio');
+          };
+          try {
+            a.onended = () => { try { playNext(); } catch (_) {} };
+            a.onerror = () => {
+              let code = 'audio';
+              try {
+                const ec = (a.error && a.error.code) ? a.error.code : 0;
+                code = 'audio:' + (VOICE_MEDIA_ERR[ec] || ec || 'error');
+              } catch (_) {}
+              onFail(code);
+            };
+            a.src = voiceAudioTtsUrl(chunk, tl, hi);
+            const pr = (typeof a.play === 'function') ? a.play() : null;
+            if (pr && typeof pr.catch === 'function') pr.catch((e) => { onFail((e && e.name) ? String(e.name) : 'audio'); });
+          } catch (e) {
+            onFail((e && e.name) ? String(e.name) : 'audio');
+          }
         };
-        try {
-          const a = new ACtor(voiceAudioTtsUrl(chunk, tl));
-          voiceAudioEl = a;
-          try { a.preload = 'auto'; } catch (_) {}
-          a.onended = () => { try { playNext(); } catch (_) {} };
-          a.onerror = failAudio;
-          const pr = (typeof a.play === 'function') ? a.play() : null;
-          if (pr && typeof pr.catch === 'function') pr.catch(failAudio);
-        } catch (_) { failAudio(); }
+        tryHost(0);
       };
       playNext();
       voiceSpokenOnce = true;
@@ -13148,10 +13266,20 @@
 
   try {
     window.__golfV14 = {
-      tutorial: { open: openTutorial, close: closeTutorial, next: tutorialNext, prev: tutorialPrev, step: function () { return tutorialStep; }, isOpen: tutorialIsOpen, seen: tutorialSeen, total: TUTORIAL_TOTAL, render: tutorialRender, key: TUTORIAL_SEEN_KEY },
+      tutorial: { open: openTutorial, close: closeTutorial, isOpen: tutorialIsOpen, seen: tutorialSeen, render: tutorialRender, key: TUTORIAL_SEEN_KEY },
       buddy: { uri: function () { return AIMX_BUDDY_URI; }, apply: applyBuddyArt },
       windHero: { update: updateWindHero },
       voice: { build: buildVoiceText, speak: speakCurrentTab, startTimeoutMs: VOICE_START_TIMEOUT_MS, audioUrl: voiceAudioTtsUrl, split: voiceSplitChunks, stopAudio: stopVoiceAudio, audioEl: function () { return voiceAudioEl; }, startTimer: function () { return !!voiceStartTimer; } }
+    };
+    window.__golfV15 = {
+      voice: {
+        audioEl: function () { return voiceAudioEl; }, unlocked: function () { return voiceAudioUnlocked; },
+        hosts: function () { return VOICE_AUDIO_TTS_HOSTS.slice(); }, hostIdx: function () { return voiceAudioHostIdx; },
+        unlock: unlockVoiceAudioEl, unlockSrc: VOICE_AUDIO_UNLOCK_SRC, stop: stopVoiceAudio,
+        error: function () { return voiceLastError; }, url: voiceAudioTtsUrl
+      },
+      tutorial: { open: openTutorial, close: closeTutorial, isOpen: tutorialIsOpen, seen: tutorialSeen, render: tutorialRender, key: TUTORIAL_SEEN_KEY },
+      tab: { open: activateTab, set: setTab, order: function () { return TAB_ORDER.slice(); }, active: activeTabName }
     };
   } catch (_) {}
 
@@ -13225,7 +13353,7 @@
     } catch (_) {}
   }
   autoStartGps();
-  // v14 초기화: AIMX 버디 그림(data URI) · 바람 히어로 · 첫 실행 4단계 튜토리얼
+  // v15 초기화: AIMX 버디 그림(data URI) · 바람 히어로 · 첫 실행 요약 튜토리얼
   try { applyBuddyArt(); } catch (_) {}
   try { updateWindHero(); } catch (_) {}
   try { maybeAutoOpenTutorial(); } catch (_) {}
