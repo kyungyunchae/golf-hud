@@ -1555,10 +1555,10 @@
     .lang-btn { min-height: 26px; min-width: 31px; padding: 0 4px; font-size: 10.5px; border-radius: 8px; }
     .topbar { padding: 0; gap: 4px; }
     .hole-nav { gap: 4px; }
-    .btn-icon { min-width: 34px; min-height: 34px; font-size: 14px; border-radius: 9px; }
+    .btn-icon { min-width: 32px; min-height: 32px; font-size: 14px; border-radius: 9px; }
     .hole-title { font-size: 15px; }
     .hole-par { font-size: 11px; }
-    .unit-toggle { min-height: 34px; padding: 0 8px; font-size: 11px; border-radius: 9px; }
+    .unit-toggle { min-height: 32px; padding: 0 8px; font-size: 11px; border-radius: 9px; }
     /* 코스 바: 현재 코스명 + Pro/동기화 / 찾기 + 골프장 선택을 2줄로 압축 */
     .course-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 6px; align-items: center; padding: 4px 8px; border-radius: 12px; }
     .course-bar > .course-head { grid-column: 1 / -1; grid-row: 1; flex-wrap: nowrap; align-items: center; gap: 6px; }
@@ -1570,47 +1570,50 @@
     .course-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .course-badge { font-size: 9px; padding: 1px 5px; white-space: nowrap; }
     .pro-pill, .sync-pill { min-height: 26px; padding: 0 6px; font-size: 10px; }
-    .find-btn { min-height: 30px; font-size: 10.5px; border-radius: 9px; padding: 0 6px; }
-    .course-select { min-height: 30px; font-size: 11px; border-radius: 9px; }
+    .find-btn { min-height: 28px; font-size: 10.5px; border-radius: 9px; padding: 0 6px; }
+    .course-select { min-height: 28px; font-size: 11px; border-radius: 9px; }
     .course-meta, .nearby-list:empty { display: none; }
     .tabs { gap: 3px; }
-    .tab { min-height: 30px; font-size: 11.5px; padding: 0 4px; border-radius: 8px; }
+    .tab { min-height: 28px; font-size: 11.5px; padding: 0 4px; border-radius: 8px; }
     .tab-voice { gap: 3px; }
     .voice-box { gap: 2px; }
     .voice-bar { gap: 3px; flex-wrap: nowrap; }
-    .voice-btn, .voice-toggle { min-height: 30px; padding: 0 6px; font-size: 10.5px; border-radius: 8px; flex: 1 1 auto; min-width: 0; }
+    .voice-btn, .voice-toggle { min-height: 28px; padding: 0 6px; font-size: 10.5px; border-radius: 8px; flex: 1 1 auto; min-width: 0; }
     .voice-status { font-size: 10px; line-height: 1.2; }
     .card { padding: 5px 7px; gap: 4px; border-radius: 12px; }
 
     /* ---- 플레이 탭: 홀 이동 + 그린 앞/중/뒤 거리 + 추천 클럽 + 🗺️ 지도 버튼 + 샷 기록 ---- */
-    .hud-main { min-height: 0 !important; gap: 4px !important; }
-    .dist-big { font-size: 38px; line-height: 1; }
-    .dist-unit { font-size: 15px; }
-    .plays-val { font-size: 19px; }
-    .fcb-row { padding-top: 1px; gap: 4px; }
-    .fcb-num { font-size: 16px; }
-    .fcb-label { font-size: 9px; }
+    .hud-main { min-height: 0 !important; gap: 2px !important; }
+    .dist-big { font-size: 32px; line-height: 1; }
+    .dist-unit { font-size: 13px; }
+    .hud-main .plays-label { font-size: 9px; }
+    .plays-val { font-size: 16px; }
+    .fcb-row { padding-top: 0; gap: 4px; }
+    .fcb-num { font-size: 15px; }
+    .fcb-label { font-size: 8.5px; }
     #tab-green .course-map { padding-top: 0; border-top: none; gap: 2px; }
     #tab-green .course-map-head, #tab-green .course-map-dist, #tab-green #map3dWrap, #tab-green #courseMapSvg, #tab-green #mapLegend,
     #mapExploreBtnTop, #mapViewOnlyTag { display: none !important; }
     #tab-green .map-explore-row { justify-content: flex-start; }
     #tab-green .map-explore-btn { min-height: 34px; font-size: 12px; padding: 0 12px; border-radius: 10px; }
     #clubEditBtn { display: none; }
-    #tab-green > div > .plays-label { font-size: 9.5px; }
-    #clubRec { font-size: 20px !important; }
-    .shot-tracker { padding: 4px 6px; gap: 3px; border-radius: 12px; }
+    #tab-green > div > .plays-label { font-size: 9px; }
+    #tab-green > div[style*="padding-top:12px"] { padding-top: 2px !important; }
+    #clubRec { font-size: 18px !important; }
+    #clubSub { font-size: 9.5px; }
+    .shot-tracker { padding: 3px 5px; gap: 2px; border-radius: 12px; }
     .shot-head { gap: 4px; }
-    .shot-title { font-size: 11.5px; }
-    .shot-live { font-size: 13px; }
+    .shot-title { font-size: 11px; }
+    .shot-live { font-size: 12px; }
     #shotHint { display: none; }
-    .shot-clubs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
-    .shot-club-chip { min-height: 26px; padding: 0 3px; font-size: 10px; border-radius: 7px; }
+    .shot-clubs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+    .shot-club-chip { min-height: 24px; padding: 0 3px; font-size: 9.5px; border-radius: 7px; }
     .shot-tracker .row-actions { gap: 4px; }
-    .shot-tracker .row-actions .btn-primary, .shot-tracker .row-actions .btn-secondary { min-height: 28px; font-size: 10.5px; padding: 0 6px; border-radius: 8px; }
-    .shot-hole-list { gap: 2px; }
-    .shot-hole-row { padding: 1px 4px; font-size: 10px; min-height: 0; }
-    .shot-total-row { font-size: 10px; }
-    .shot-stats-box summary { min-height: 26px; font-size: 10.5px; padding: 2px 4px; }
+    .shot-tracker .row-actions .btn-primary, .shot-tracker .row-actions .btn-secondary { min-height: 24px; font-size: 10px; padding: 0 6px; border-radius: 8px; }
+    .shot-hole-list { gap: 1px; }
+    .shot-hole-row { padding: 0 4px; font-size: 9.5px; line-height: 1.25; min-height: 0; }
+    .shot-total-row { font-size: 9.5px; line-height: 1.25; }
+    .shot-stats-box summary { min-height: 22px; font-size: 10px; padding: 1px 4px; }
     #gpsStatus { display: none; }
 
     /* ---- 바람 탭: 실시간 풍향/풍속 + 보정 거리 + 5km 비구름 한 줄 요약이 첫 화면 맨 위에 ---- */
