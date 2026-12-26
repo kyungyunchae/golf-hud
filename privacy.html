@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>개인정보처리방침 · AI Golf HUD (AI 안경 퍼터라이)</title>
+<meta name="description" content="AI Golf HUD (AI 안경 퍼터라이) 개인정보처리방침 — 위치(GPS)·카메라·음성·로컬 저장 데이터, 방 코드 동기화, JSON 백업, 선택적 클라우드 계정 안내 (한국어 / English)">
+<style>
+  :root { --bg:#000; --panel:#0d120f; --border:#1e2b22; --green:#00ff88; --cyan:#38bdf8; --text:#f5f7f5; --muted:#8fa396; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Segoe UI", sans-serif; line-height: 1.65; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 60px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px; }
+  .brand { font-size:20px; font-weight:900; color:var(--green); letter-spacing:-0.02em; }
+  .brand small { display:block; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:0; }
+  .langs { display:flex; gap:8px; flex-wrap:wrap; }
+  .langs a { color:var(--text); text-decoration:none; border:1px solid var(--border); background:#0a0f0c; border-radius:999px; padding:8px 14px; font-weight:800; font-size:13px; }
+  .langs a.primary { border-color:var(--cyan); color:var(--cyan); }
+  h2 { font-size:22px; margin:30px 0 10px; color:var(--green); letter-spacing:-0.01em; }
+  h3 { font-size:16px; margin:20px 0 6px; color:var(--text); }
+  p, li { font-size:15px; color:var(--text); }
+  p.lead { color:var(--muted); }
+  ul { padding-left: 20px; margin: 6px 0 10px; }
+  li { margin: 4px 0; }
+  a { color: var(--cyan); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 16px; margin:12px 0; }
+  .muted { color:var(--muted); font-size:13.5px; }
+  .badge { display:inline-block; font-size:12px; font-weight:800; color:#000; background:var(--green); border-radius:999px; padding:2px 10px; margin-right:6px; }
+  .badge.opt { background:var(--cyan); }
+  table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:14px; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#0a0f0c; color:var(--green); font-weight:800; }
+  code { background:#0a0f0c; border:1px solid var(--border); border-radius:6px; padding:1px 5px; font-size:13px; }
+  hr.sep { border:none; border-top:1px dashed var(--border); margin:42px 0 10px; }
+  footer { margin-top:34px; border-top:1px solid var(--border); padding-top:14px; color:var(--muted); font-size:13px; }
+  .toc { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13.5px; margin:6px 0 4px; }
+  .toc a { text-decoration:none; font-weight:700; }
+  @media (max-width: 520px) { h2 { font-size:20px; } p, li { font-size:14.5px; } th, td { padding:6px 8px; font-size:13px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">⛳ AI Golf HUD <small>AI 안경 퍼터라이 · 개인정보처리방침 / Privacy Policy · v11 · 시행일 2026-12-26</small></div>
+  <nav class="langs" aria-label="Language">
+    <a class="primary" href="#ko">한국어</a>
+    <a href="#en">English</a>
+    <a href="./">← 앱으로 / Open app</a>
+  </nav>
+</header>
+
+<!-- ============================================================ -->
+<!-- 한국어 -->
+<!-- ============================================================ -->
+<article id="ko" lang="ko">
+  <h2>AI Golf HUD 개인정보처리방침 (한국어)</h2>
+  <p class="lead">시행일: 2026년 12월 26일 · 버전 11 · 앱 이름: AI 안경 퍼터라이 (AI Golf HUD) · 패키지 ID: <code>com.erinstudio.golfhud</code></p>
+  <p>AI Golf HUD(이하 “앱”)는 골프장에서 그린 거리·바람 보정·퍼팅 라이·스코어카드·연속 샷 기록을 스마트 안경과 폰에서 보여 주는 골프 보조 앱입니다. 이 방침은 앱이 어떤 정보를 기기 안에서 쓰고, 어떤 경우에만 외부로 보내는지, 그리고 이용자가 그 데이터를 어떻게 지울 수 있는지 설명합니다.</p>
+  <div class="card">
+    <p style="margin:0"><span class="badge">기본 원칙</span> 앱은 계정 가입 없이도 모든 기본 기능을 쓸 수 있습니다. <strong>위치(GPS) 좌표와 음성·마이크 내용은 우리 쪽 서버로 저장·전송하지 않습니다.</strong> 앱 데이터는 기본적으로 이용자 기기 안에만 저장됩니다.</p>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <a href="#ko-1">1. 수집하는 정보와 쓰임</a>
+    <a href="#ko-2">2. 기기 안에만 저장되는 데이터</a>
+    <a href="#ko-3">3. 선택 기능: 실시간 동기화</a>
+    <a href="#ko-4">4. 선택 기능: JSON 백업</a>
+    <a href="#ko-5">5. 선택 기능: 클라우드 계정</a>
+    <a href="#ko-6">6. 제3자 서비스</a>
+    <a href="#ko-7">7. 권한과 거부 방법</a>
+    <a href="#ko-8">8. 보관·삭제 방법</a>
+    <a href="#ko-9">9. 아동</a>
+    <a href="#ko-10">10. 변경·문의</a>
+  </nav>
+
+  <h3 id="ko-1">1. 수집하는 정보와 쓰임</h3>
+  <table>
+    <thead><tr><th>항목</th><th>쓰임</th><th>전송 여부</th></tr></thead>
+    <tbody>
+      <tr><td>정확한 위치 (GPS)</td><td>현재 위치 기준 그린 앞·중앙·뒤 거리, 클럽 추천, 내장 코스 자동 인식, 반경 20km 주변 골프장 추천, 실시간 바람·비구름 레이더의 기준점</td><td>우리 서버로 <strong>전송·저장하지 않음</strong>. 다만 날씨·레이더·지도·주변 골프장 조회 때 그 좌표가 아래 제3자 서비스의 요청 주소에 포함됩니다.</td></tr>
+      <tr><td>카메라 (퍼팅 그리드 미리보기)</td><td>퍼팅 라이 화면에서 공 뒤쪽 그리드 정렬을 돕는 미리보기</td><td>기기 안에서만 처리. 촬영·저장·전송 없음</td></tr>
+      <tr><td>모션 센서 (방향·기울기)</td><td>퍼팅 라이 수평계, 수평 그리드 정렬</td><td>기기 안에서만 처리</td></tr>
+      <tr><td>음성 안내(TTS)</td><td>현재 탭 핵심 정보를 기기의 음성 합성으로 읽어 줌</td><td>텍스트만 기기 음성 엔진에 전달. 음성 내용을 우리가 수집하지 않음</td></tr>
+      <tr><td>음성 인식·마이크 (지원 기기·허용 시)</td><td>핸즈프리 음성 명령 기능이 켜진 경우에만</td><td>기기·운영체제 음성 인식 서비스가 처리. 우리 서버로 저장하지 않음</td></tr>
+      <tr><td>이메일 (선택: 클라우드 계정)</td><td>이용자가 직접 로그인·가입을 켠 경우에만 계정 식별</td><td>이용자가 설정한 클라우드(Supabase)로 전송</td></tr>
+      <tr><td>구매·라이선스 정보 (Pro)</td><td>유료 구독 검증</td><td>스토어(Google Play·App Store) 또는 Gumroad 가 판매·인증을 처리. 앱은 카드 정보를 보지 않습니다.</td></tr>
+    </tbody>
+  </table>
+  <p>위 표에 없는 목적(광고, 프로파일링, 제3자 판매)으로는 어떤 정보도 수집·이용하지 않습니다. 앱에는 광고 SDK·분석 SDK가 포함되지 않습니다.</p>
+
+  <h3 id="ko-2">2. 기기 안에만 저장되는 데이터</h3>
+  <ul>
+    <li>스코어카드(<code>golf_score_&lt;코스&gt;</code>), 퍼팅 메모·연습 기록, 샷 거리 기록(<code>golf_shot_stats</code>, <code>golf_hole_shots_*</code>)</li>
+    <li>설정: 홀 번호, 코스 선택, 거리 단위, 바람 값, 클럽 비거리, 그린 스피드, 퍼팅 라이 값, 언어, Pro 잠금 상태</li>
+    <li>동기화 설정(방 코드·켜짐 여부), 클라우드 로그인 토큰(켠 경우)</li>
+  </ul>
+  <p>이 값들은 기기의 로컬 저장소(WebView localStorage)에만 들어 있으며, 앱을 지우거나 기기 설정에서 앱 데이터를 지우면 함께 사라집니다. 이용자가 직접 켠 선택 기능(동기화·백업·클라우드)을 통하지 않고는 외부로 나가지 않습니다.</p>
+
+  <h3 id="ko-3">3. <span class="badge opt">선택</span> 실시간 동기화 (6자리 방 코드)</h3>
+  <p>폰과 안경의 스코어를 실시간으로 맞추기 위해, 이용자가 <strong>동기화를 켜고 6자리 방 코드를 입력한 경우에만</strong> 아래 데이터가 무료 공개 알림 릴레이 <strong>ntfy.sh</strong> 를 거쳐 같은 방 코드를 입력한 기기로 전달됩니다.</p>
+  <ul>
+    <li>전달 항목: 현재 홀, 선택한 코스, 거리 단위, 바람 값, 현재 코스의 스코어카드, 현재 홀의 샷 기록·클럽 통계, 무작위 기기 식별자</li>
+    <li>전달하지 않는 항목: GPS 좌표, 이름·전화번호·이메일, Pro 라이선스, 언어 설정</li>
+    <li>방 코드는 임의의 숫자 6자리이며, <strong>같은 코드를 아는 사람은 해당 방의 메시지를 볼 수 있는 공개 주제</strong>입니다(ntfy.sh 공개 릴레이 특성). 개인정보가 담기지 않도록 구성했지만, 남에게 알려 주지 않는 코드를 쓰고 라운드가 끝나면 <strong>동기화를 꺼 주세요</strong>.</li>
+    <li>같은 기기 안의 탭끼리는 인터넷을 거치지 않고 기기 내 BroadcastChannel 로만 주고받습니다.</li>
+    <li>메시지는 ntfy.sh 정책에 따라 일시 보관(기본 약 12시간) 후 삭제됩니다. 우리가 별도로 복사·보관하지 않습니다.</li>
+  </ul>
+
+  <h3 id="ko-4">4. <span class="badge opt">선택</span> JSON 백업 / 복원</h3>
+  <p>이용자가 <strong>“백업 파일 내려받기”</strong> 또는 <strong>“백업 JSON 복사”</strong>를 누른 경우에만 스코어·설정·샷 기록이 JSON 파일/클립보드로 만들어집니다. 파일은 이용자가 저장하거나 공유하기로 선택한 위치에만 남으며, 앱은 그 파일을 자동으로 어디로도 보내지 않습니다. 복원은 이용자가 고른 파일이나 붙여넣은 내용만 읽습니다. 백업에는 Pro 잠금 상태와 클라우드 로그인 토큰이 포함되지 않습니다.</p>
+
+  <h3 id="ko-5">5. <span class="badge opt">선택</span> 클라우드 계정 (Supabase)</h3>
+  <p>앱은 Supabase 기반 클라우드 백업을 켤 수 있는 자리를 제공합니다. 클라우드 주소(URL)와 공개 키(Anon Key)가 설정되어 있고 이용자가 직접 이메일과 비밀번호로 <strong>로그인 또는 가입</strong>한 경우에만 다음이 처리됩니다.</p>
+  <ul>
+    <li><strong>계정</strong>: 이메일과 비밀번호는 인증 처리 업체(Supabase)로 전송되며, 앱은 비밀번호를 저장하지 않고 로그인 토큰만 기기에 보관합니다.</li>
+    <li><strong>클라우드에 저장</strong>: 이용자가 버튼을 누를 때 백업 JSON과 같은 골프 데이터(스코어·설정·샷 기록)가 이용자 계정 행(<code>golf_profiles</code>)에 업서트됩니다. 행 수준 보안(RLS)으로 본인 계정만 읽고 쓸 수 있게 구성합니다.</li>
+    <li><strong>불러오기</strong>: 이용자가 버튼을 누를 때 본인 계정의 데이터를 내려받아 기기에 적용합니다.</li>
+    <li><strong>로그아웃</strong>: 기기의 토큰을 지우고 세션을 종료합니다.</li>
+    <li><strong>삭제 요청</strong>: 로그아웃 후 아래 연락처로 이메일을 보내면 클라우드에 저장된 행을 삭제합니다. 또는 이용자가 설정한 Supabase 프로젝트에서 직접 삭제할 수 있습니다.</li>
+  </ul>
+  <p>클라우드 기능을 켜지 않으면 어떤 계정 정보도 만들어지지 않으며, 앱은 로그인 없이 완전히 동작합니다.</p>
+
+  <h3 id="ko-6">6. 제3자 서비스</h3>
+  <table>
+    <thead><tr><th>서비스</th><th>받는 정보</th><th>목적</th></tr></thead>
+    <tbody>
+      <tr><td>OpenStreetMap · Overpass API</td><td>지도 타일 좌표, 주변 골프장 검색 시 현재 위치·반경</td><td>지도 표시, 골프장 검색</td></tr>
+      <tr><td>Open-Meteo</td><td>현재 좌표</td><td>실시간 바람·기온·강수 확률</td></tr>
+      <tr><td>RainViewer</td><td>현재 좌표·지도 타일 좌표</td><td>반경 5km 비구름 레이더</td></tr>
+      <tr><td>ntfy.sh</td><td>6자리 방 주제로 보내는 동기화 메시지(3항 참고)</td><td>폰↔안경 실시간 동기화 릴레이</td></tr>
+      <tr><td>Supabase (설정·로그인 시)</td><td>이메일·비밀번호·골프 데이터</td><td>클라우드 계정·백업 (5항 참고)</td></tr>
+      <tr><td>Gumroad (라이선스 키 사용 시)</td><td>라이선스 키</td><td>유료 구독 검증</td></tr>
+      <tr><td>Google Play · Apple App Store</td><td>스토어가 처리하는 구매 정보</td><td>앱 배포·구독 결제</td></tr>
+    </tbody>
+  </table>
+  <p>각 서비스는 자체 개인정보처리방침을 따릅니다. 위치 좌표는 위 조회 요청에 포함되어 해당 서비스의 서버(주로 미국·유럽 등 해외)로 전송될 수 있습니다. 한국·캐나다 밖으로 데이터가 전송될 수 있음을 알려 드립니다.</p>
+
+  <h3 id="ko-7">7. 권한과 거부 방법</h3>
+  <ul>
+    <li><strong>위치 (필수 아님)</strong>: 허용하면 거리·자동 코스 인식·주변 검색·날씨·레이더가 켜집니다. 거부해도 스코어카드·퍼팅 라이 연습·라이 연습은 쓸 수 있고, 수동 코스 선택으로 거리 계산이 가능합니다. 기기 설정에서 언제든 끌 수 있습니다.</li>
+    <li><strong>카메라</strong>: 퍼팅 그리드 미리보기를 켤 때만 요청합니다. 거부해도 나머지 기능은 그대로 동작합니다.</li>
+    <li><strong>마이크·음성 인식</strong>: 음성 기능을 쓸 때만 요청합니다. 음성 안내(TTS)는 마이크 권한 없이도 동작합니다.</li>
+    <li><strong>인터넷</strong>: 지도·날씨·레이더·동기화·클라우드에 필요합니다.</li>
+  </ul>
+
+  <h3 id="ko-8">8. 보관 기간과 삭제 방법</h3>
+  <ul>
+    <li><strong>기기 데이터</strong>: 이용자가 지울 때까지 기기에 남습니다. 앱 삭제, 또는 기기 설정 → 앱 → AI Golf HUD → 저장공간 → 데이터 삭제로 모두 지울 수 있습니다. 지우기 전에 “백업 파일 내려받기”로 보관해 둘 수 있습니다.</li>
+    <li><strong>동기화 메시지</strong>: ntfy.sh 에서 일시 보관 후 자동 삭제(약 12시간). 동기화를 끄면 더 이상 보내지 않습니다.</li>
+    <li><strong>백업 파일</strong>: 이용자가 저장한 위치에만 있으며 이용자가 직접 삭제합니다.</li>
+    <li><strong>클라우드 데이터</strong>: 로그아웃 후 삭제 요청(아래 연락처) 시 지체 없이 삭제합니다.</li>
+  </ul>
+
+  <h3 id="ko-9">9. 아동의 개인정보</h3>
+  <p>앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 고의로 수집하지 않습니다.</p>
+
+  <h3 id="ko-10">10. 방침 변경 · 문의</h3>
+  <p>기능이 바뀌면 이 페이지를 갱신하고 시행일을 올립니다. 중대한 변경은 앱 안에서 알립니다. 개인정보 관련 문의·삭제 요청은 <strong>kyungyunchae@gmail.com</strong> 으로 보내 주세요. 개발자: Erin Studio (개인 개발자, 브리티시컬럼비아주, 캐나다).</p>
+</article>
+
+<hr class="sep">
+
+<!-- ============================================================ -->
+<!-- English -->
+<!-- ============================================================ -->
+<article id="en" lang="en">
+  <h2>AI Golf HUD Privacy Policy (English)</h2>
+  <p class="lead">Effective date: December 26, 2026 · Version 11 · App: AI Golf HUD (AI 안경 퍼터라이) · Package ID: <code>com.erinstudio.golfhud</code></p>
+  <p>AI Golf HUD (the “App”) is a golf assistant that shows green distances, wind adjustment, putting reads, a scorecard and shot tracking on smart glasses and phones. This policy explains what the App uses on your device, when anything leaves your device, and how you can delete it.</p>
+  <div class="card">
+    <p style="margin:0"><span class="badge">Core principle</span> Every core feature works without an account. <strong>GPS coordinates and microphone/speech content are not stored or sent to our servers.</strong> App data is kept on your device by default.</p>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#en-1">1. Information &amp; use</a>
+    <a href="#en-2">2. Data stored on device</a>
+    <a href="#en-3">3. Optional live sync</a>
+    <a href="#en-4">4. Optional JSON backup</a>
+    <a href="#en-5">5. Optional cloud account</a>
+    <a href="#en-6">6. Third-party services</a>
+    <a href="#en-7">7. Permissions</a>
+    <a href="#en-8">8. Retention &amp; deletion</a>
+    <a href="#en-9">9. Children</a>
+    <a href="#en-10">10. Changes &amp; contact</a>
+  </nav>
+
+  <h3 id="en-1">1. Information we use and why</h3>
+  <table>
+    <thead><tr><th>Item</th><th>Purpose</th><th>Transmission</th></tr></thead>
+    <tbody>
+      <tr><td>Precise location (GPS)</td><td>Front/center/back green distances, club recommendation, automatic built-in course detection, nearby course suggestions within 20 km, anchor point for live wind and rain radar</td><td><strong>Not sent to or stored on our servers.</strong> When weather, radar, map tiles or nearby courses are requested, the coordinates are included in the request URL to the third-party services below.</td></tr>
+      <tr><td>Camera (putting grid preview)</td><td>Preview behind the ball to align the putting grid</td><td>Processed on device only. Not captured, stored or sent.</td></tr>
+      <tr><td>Motion sensors (orientation/tilt)</td><td>Putting level and horizontal grid alignment</td><td>Processed on device only</td></tr>
+      <tr><td>Voice guidance (TTS)</td><td>Reads the key data of the current tab with the device's speech engine</td><td>Only text is passed to the device engine. We do not collect what is spoken.</td></tr>
+      <tr><td>Speech recognition / microphone (if supported and allowed)</td><td>Only if hands-free voice commands are switched on</td><td>Handled by the device/OS speech service. Not stored on our servers.</td></tr>
+      <tr><td>Email (optional cloud account)</td><td>Account identity only if you sign in or sign up</td><td>Sent to the cloud provider you configured (Supabase)</td></tr>
+      <tr><td>Purchase / license info (Pro)</td><td>Paid subscription verification</td><td>Handled by the store (Google Play / App Store) or Gumroad. The App never sees card details.</td></tr>
+    </tbody>
+  </table>
+  <p>We do not collect or use information for any other purpose (no ads, no profiling, no selling to third parties). The App contains no advertising or analytics SDKs.</p>
+
+  <h3 id="en-2">2. Data stored only on your device</h3>
+  <ul>
+    <li>Scorecards (<code>golf_score_&lt;course&gt;</code>), putting notes and practice records, shot distance records (<code>golf_shot_stats</code>, <code>golf_hole_shots_*</code>)</li>
+    <li>Settings: hole number, selected course, distance unit, wind value, club distances, green speed, putting read values, language, Pro unlock state</li>
+    <li>Sync settings (room code, on/off), cloud login token (if enabled)</li>
+  </ul>
+  <p>These values live only in the device's local storage (WebView localStorage) and disappear when you uninstall the App or clear its app data. Nothing leaves the device except through optional features you switch on yourself (sync, backup, cloud).</p>
+
+  <h3 id="en-3">3. <span class="badge opt">Optional</span> Live sync (6-digit room code)</h3>
+  <p>To keep the phone and glasses score in step, <strong>only when you turn sync on and enter a 6-digit room code</strong>, the following data is relayed through the free public notification relay <strong>ntfy.sh</strong> to devices that entered the same room code.</p>
+  <ul>
+    <li>Sent: current hole, selected course, distance unit, wind value, scorecard for the current course, shot records and club stats for the current hole, a random device ID</li>
+    <li>Not sent: GPS coordinates, name/phone/email, Pro license, language setting</li>
+    <li>The room code is any 6 digits, and <strong>anyone who knows the same code can see that room's messages</strong> (a public topic on ntfy.sh). No personal information is included, but use a code you don't share and <strong>turn sync off</strong> after your round.</li>
+    <li>Tabs on the same device exchange messages through the on-device BroadcastChannel without touching the internet.</li>
+    <li>Messages are kept only temporarily by ntfy.sh (about 12 hours by default) and then deleted. We do not copy or keep them.</li>
+  </ul>
+
+  <h3 id="en-4">4. <span class="badge opt">Optional</span> JSON backup / restore</h3>
+  <p>Only when you press <strong>Download backup file</strong> or <strong>Copy backup JSON</strong>, your scores, settings and shot records are written to a JSON file or the clipboard. The file stays wherever you choose to save or share it; the App never uploads it automatically. Restore only reads the file you pick or the text you paste. Backups exclude your Pro unlock state and cloud login token.</p>
+
+  <h3 id="en-5">5. <span class="badge opt">Optional</span> Cloud account (Supabase)</h3>
+  <p>The App provides a slot for Supabase-based cloud backup. Only when a cloud URL and anon key are configured and you personally <strong>sign in or sign up</strong> with email and password:</p>
+  <ul>
+    <li><strong>Account</strong>: email and password go to the authentication provider (Supabase). The App never stores your password and keeps only a login token on the device.</li>
+    <li><strong>Save to cloud</strong>: when you press the button, the same golf data as the JSON backup (scores, settings, shot records) is upserted to your own row (<code>golf_profiles</code>). Row Level Security restricts each row to its owner.</li>
+    <li><strong>Load from cloud</strong>: when you press the button, your row is downloaded and applied to the device.</li>
+    <li><strong>Sign out</strong>: clears the token on the device and ends the session.</li>
+    <li><strong>Deletion request</strong>: sign out and email the contact below and we will delete your cloud row, or delete it directly in the Supabase project you configured.</li>
+  </ul>
+  <p>If cloud is not enabled, no account information is created and the App works fully without signing in.</p>
+
+  <h3 id="en-6">6. Third-party services</h3>
+  <table>
+    <thead><tr><th>Service</th><th>What it receives</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>OpenStreetMap · Overpass API</td><td>Map tile coordinates; current location and radius when searching nearby courses</td><td>Maps, course search</td></tr>
+      <tr><td>Open-Meteo</td><td>Current coordinates</td><td>Live wind, temperature, precipitation chance</td></tr>
+      <tr><td>RainViewer</td><td>Current coordinates and tile coordinates</td><td>5 km rain radar</td></tr>
+      <tr><td>ntfy.sh</td><td>Sync messages posted to the 6-digit room topic (see §3)</td><td>Phone↔glasses live sync relay</td></tr>
+      <tr><td>Supabase (if configured and signed in)</td><td>Email, password, golf data</td><td>Cloud account and backup (§5)</td></tr>
+      <tr><td>Gumroad (if a license key is used)</td><td>License key</td><td>Paid subscription verification</td></tr>
+      <tr><td>Google Play · Apple App Store</td><td>Purchase information handled by the store</td><td>Distribution and subscription billing</td></tr>
+    </tbody>
+  </table>
+  <p>Each service follows its own privacy policy. Location coordinates in these requests may be transferred to servers outside your country (mainly the US and EU). We inform you that data may be processed abroad.</p>
+
+  <h3 id="en-7">7. Permissions and how to refuse them</h3>
+  <ul>
+    <li><strong>Location (not required)</strong>: allowing it enables distances, automatic course detection, nearby search, weather and radar. If refused, the scorecard, putting line practice and practice mode still work, and you can pick a course manually for distances. You can turn it off anytime in device settings.</li>
+    <li><strong>Camera</strong>: requested only when you switch on the putting grid preview. If refused, everything else works.</li>
+    <li><strong>Microphone / speech recognition</strong>: requested only when a voice feature is used. Voice guidance (TTS) works without microphone permission.</li>
+    <li><strong>Internet</strong>: needed for maps, weather, radar, sync and cloud.</li>
+  </ul>
+
+  <h3 id="en-8">8. Retention and deletion</h3>
+  <ul>
+    <li><strong>On-device data</strong>: stays until you delete it — uninstall the App, or Settings → Apps → AI Golf HUD → Storage → Clear data. You can keep a copy first with Download backup file.</li>
+    <li><strong>Sync messages</strong>: kept temporarily by ntfy.sh and deleted automatically (about 12 hours). Turning sync off stops sending.</li>
+    <li><strong>Backup files</strong>: only where you saved them; you delete them yourself.</li>
+    <li><strong>Cloud data</strong>: deleted without undue delay after a deletion request to the contact below.</li>
+  </ul>
+
+  <h3 id="en-9">9. Children's privacy</h3>
+  <p>The App is not directed to children under 13 and does not knowingly collect personal information from children.</p>
+
+  <h3 id="en-10">10. Changes and contact</h3>
+  <p>When features change we update this page and the effective date. Significant changes are announced in the App. For privacy questions or deletion requests, email <strong>kyungyunchae@gmail.com</strong>. Developer: Erin Studio (individual developer, British Columbia, Canada).</p>
+</article>
+
+<footer>
+  <p>© 2026 Erin Studio · AI Golf HUD (AI 안경 퍼터라이) · <a href="./">앱 열기 / Open the app</a> · <a href="https://kyungyunchae.github.io/golf-hud/">kyungyunchae.github.io/golf-hud</a></p>
+  <p>이 페이지는 오프라인에서도 동작하며 쿠키·추적 스크립트를 사용하지 않습니다. / This page works offline and uses no cookies or tracking scripts.</p>
+</footer>
+
+</div>
+</body>
+</html>

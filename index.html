@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AI 안경 퍼터라이">
+<meta name="app-version" content="11">
 <meta name="description" content="AI 안경 퍼터라이 — 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23000000%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2725%27%20fill%3D%27none%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M25%2046V17%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M25%2017l16%208-16%208z%27%20fill%3D%27%2300ff88%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2746%27%20r%3D%274%27%20fill%3D%27%2300ff88%27%2F%3E%3C%2Fsvg%3E">
 <title>AI 안경 퍼터라이</title>
@@ -986,6 +987,61 @@
     outline-offset: 2px;
     box-shadow: 0 0 0 4px rgba(0, 255, 136, 0.35);
   }
+  /* ===== v11: ☁️ 동기화·로그인 (6자리 방 코드 실시간 동기화 · JSON 백업/복원 · Supabase 클라우드 슬롯) ===== */
+  .sync-pill {
+    min-height: 48px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: #07161d; color: var(--cyan);
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .sync-pill:active { filter: brightness(1.2); }
+  #syncCard { max-width: 600px; }
+  .sync-section { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .sync-code-box { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .sync-dbox {
+    height: 54px; display: flex; align-items: center; justify-content: center;
+    border-radius: 12px; border: 1px solid var(--border); background: #070b08;
+    color: var(--green); font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums;
+  }
+  .sync-dbox.filled { border-color: var(--green); }
+  .sync-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sync-key {
+    min-height: 52px; border-radius: 12px; border: 1px solid var(--border); background: #0d1711;
+    color: var(--text); font-family: inherit; font-size: 22px; font-weight: 900; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sync-key:active { filter: brightness(1.25); }
+  .sync-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sync-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sync-row .btn-primary, .sync-row .btn-secondary, .sync-row-3 .btn-primary, .sync-row-3 .btn-secondary {
+    min-height: 50px; padding: 0 8px; font-size: 14px; white-space: nowrap;
+  }
+  .sync-toggle {
+    min-height: 50px; width: 100%; border-radius: 14px; border: 1px solid var(--border);
+    background: #0a0f0c; color: var(--text); font-family: inherit; font-size: 15px; font-weight: 900; cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sync-toggle[aria-checked="true"], .sync-toggle.on { border-color: var(--green); background: var(--green); color: #000; }
+  .sync-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sync-actions .btn-secondary { min-height: 48px; flex: 1 1 150px; font-size: 14px; }
+  .sync-account {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 14px; font-weight: 800; color: var(--green);
+  }
+  .sync-account .btn-secondary { min-height: 44px; padding: 0 12px; font-size: 13px; }
+  .sync-paste { min-height: 84px; padding: 8px 12px; resize: vertical; font-size: 13px; }
+  .sync-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .sync-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; }
+  .sync-foot a { color: var(--cyan); font-weight: 800; }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .sync-pill { min-height: 44px; padding: 0 10px; font-size: 12.5px; }
+    .sync-dbox { height: 42px; font-size: 22px; }
+    .sync-key { min-height: 44px; font-size: 19px; }
+    .sync-toggle { min-height: 44px; font-size: 14px; }
+    .sync-row .btn-primary, .sync-row .btn-secondary, .sync-row-3 .btn-primary, .sync-row-3 .btn-secondary { min-height: 44px; font-size: 13px; }
+    .sync-section { gap: 6px; padding-top: 8px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1022,6 +1078,7 @@
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
         <div class="course-badge dim" id="courseBadge">GPS 자동</div>
         <button class="pro-pill" id="proBtn" type="button" data-pro-open="">🔓 Pro 잠금 해제</button>
+        <button class="sync-pill" id="syncBtn" type="button" data-sync-open="" data-i18n="sync_btn" data-i18n-aria="sync_btn_aria" aria-label="☁️ 동기화·로그인">☁️ 동기화·로그인</button>
       </div>
     </div>
     <button class="find-btn" id="findNearbyBtn" type="button" onclick="window.__golfAutoFind && window.__golfAutoFind()">📍 내 주변 골프장 자동 찾기</button>
@@ -1514,6 +1571,92 @@
     </div>
   </div>
 
+  <!-- v11: ☁️ 동기화·로그인 모달 (6자리 방 코드 실시간 동기화 · JSON 백업/복원 · Supabase 클라우드 슬롯) -->
+  <div class="modal hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+    <div class="modal-card" id="syncCard">
+      <div class="modal-head">
+        <div>
+          <div class="plays-label">SMART GOLF HUD · SYNC</div>
+          <div class="lock-title" id="syncTitle" data-i18n="sync_title">☁️ 동기화·로그인</div>
+        </div>
+        <button class="btn-icon" id="syncClose" type="button" data-i18n-aria="sync_close_aria" aria-label="닫기">✕</button>
+      </div>
+      <div class="status-line" data-i18n="sync_intro">폰과 안경에 같은 6자리 방 코드를 넣으면 점수·홀·바람이 실시간으로 맞춰져요.</div>
+
+      <div class="sync-section">
+        <div class="plays-label" data-i18n="sync_room_label">6자리 방 코드</div>
+        <div class="sync-code-box" id="syncCodeBox" role="group" data-i18n-aria="sync_code_aria" aria-label="6자리 방 코드">
+          <span class="sync-dbox" id="syncD0">·</span>
+          <span class="sync-dbox" id="syncD1">·</span>
+          <span class="sync-dbox" id="syncD2">·</span>
+          <span class="sync-dbox" id="syncD3">·</span>
+          <span class="sync-dbox" id="syncD4">·</span>
+          <span class="sync-dbox" id="syncD5">·</span>
+        </div>
+        <div class="sync-keypad" id="syncKeypad" role="group" data-i18n-aria="sync_keypad_aria" aria-label="숫자 키패드">
+          <button type="button" class="sync-key" data-key="1">1</button>
+          <button type="button" class="sync-key" data-key="2">2</button>
+          <button type="button" class="sync-key" data-key="3">3</button>
+          <button type="button" class="sync-key" data-key="4">4</button>
+          <button type="button" class="sync-key" data-key="5">5</button>
+          <button type="button" class="sync-key" data-key="6">6</button>
+          <button type="button" class="sync-key" data-key="7">7</button>
+          <button type="button" class="sync-key" data-key="8">8</button>
+          <button type="button" class="sync-key" data-key="9">9</button>
+          <button type="button" class="sync-key" data-key="del" data-i18n-aria="sync_key_del" aria-label="한 자리 지우기">⌫</button>
+          <button type="button" class="sync-key" data-key="0">0</button>
+          <button type="button" class="sync-key" data-key="clear" data-i18n-aria="sync_key_clear" aria-label="코드 지우기">C</button>
+        </div>
+        <div class="sync-row-3">
+          <button type="button" class="btn-secondary" id="syncNewCodeBtn" data-i18n="sync_new_code">🎲 새 코드</button>
+          <button type="button" class="btn-primary" id="syncConnectBtn" data-i18n="sync_connect">▶ 연결</button>
+          <button type="button" class="btn-secondary" id="syncDisconnectBtn" data-i18n="sync_disconnect">■ 끊기</button>
+        </div>
+        <button type="button" class="sync-toggle" id="syncToggleBtn" role="switch" aria-checked="false" data-i18n-aria="sync_toggle_aria" aria-label="실시간 동기화 켜기/끄기" data-i18n="sync_toggle_off">동기화 꺼짐</button>
+        <div class="status-line" id="syncStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="sync-section">
+        <div class="plays-label" data-i18n="backup_title">JSON 파일 백업/복원</div>
+        <div class="status-line" data-i18n="backup_desc">점수·홀·바람·클럽 설정을 파일로 저장하고 다른 기기에서 되돌려요.</div>
+        <div class="sync-actions">
+          <button type="button" class="btn-secondary" id="backupDownloadBtn" data-i18n="backup_download">💾 백업 파일 내려받기</button>
+          <button type="button" class="btn-secondary" id="backupCopyBtn" data-i18n="backup_copy">📋 백업 JSON 복사</button>
+          <button type="button" class="btn-secondary" id="backupRestoreBtn" data-i18n="backup_restore_file">📂 JSON 파일 복원</button>
+        </div>
+        <input type="file" id="syncRestoreFile" class="sync-file-input" accept=".json,application/json" data-i18n-aria="backup_restore_file" aria-label="JSON 파일 복원">
+        <label class="plays-label" for="syncPasteBox" data-i18n="backup_paste_label">백업 JSON 붙여넣기 (안경용)</label>
+        <textarea id="syncPasteBox" class="modal-input sync-paste" rows="3" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" class="btn-secondary" id="backupPasteRestoreBtn" data-i18n="backup_paste_restore">📥 붙여넣은 백업 복원</button>
+        <div class="status-line" id="backupStatus" aria-live="polite"></div>
+      </div>
+
+      <div class="sync-section">
+        <div class="plays-label" data-i18n="cloud_title">클라우드 계정 (Supabase)</div>
+        <div class="status-line" id="cloudStatus" aria-live="polite" data-i18n="cloud_not_configured">클라우드 서버가 아직 연결되지 않았어요.</div>
+        <div class="sync-account hidden" id="cloudAccount"><span id="cloudEmailLabel"></span><button type="button" class="btn-secondary" id="cloudLogoutBtn" data-i18n="cloud_logout">로그아웃</button></div>
+        <div id="cloudForms" class="pro-forms">
+          <input type="email" id="cloudEmail" class="modal-input" data-i18n-ph="cloud_email_ph" placeholder="이메일" autocomplete="email" autocapitalize="off" spellcheck="false" disabled>
+          <input type="password" id="cloudPassword" class="modal-input" data-i18n-ph="cloud_pw_ph" placeholder="비밀번호 (6자 이상)" autocomplete="current-password" disabled>
+          <div class="sync-row">
+            <button type="button" class="btn-primary" id="cloudLoginBtn" data-i18n="cloud_login" disabled>로그인</button>
+            <button type="button" class="btn-secondary" id="cloudSignupBtn" data-i18n="cloud_signup" disabled>가입</button>
+          </div>
+        </div>
+        <div class="sync-row">
+          <button type="button" class="btn-secondary" id="cloudSaveBtn" data-i18n="cloud_save" disabled>☁️ 클라우드에 저장</button>
+          <button type="button" class="btn-secondary" id="cloudLoadBtn" data-i18n="cloud_load" disabled>⬇️ 클라우드에서 불러오기</button>
+        </div>
+        <div class="status-line" id="cloudMsg" aria-live="polite"></div>
+      </div>
+
+      <div class="sync-foot">
+        <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
+        <span class="plays-label" id="syncVersionTag">AI Golf HUD · v11</span>
+      </div>
+    </div>
+  </div>
+
 <div class="grid-overlay hidden" id="gridOverlay" aria-hidden="true">
   <video id="camPreview" class="cam-preview hidden" playsinline muted autoplay></video>
   <div class="grid-lines"></div>
@@ -1566,8 +1709,8 @@
   // 저장소(로컬스토리지)가 막힌 브라우저·앱 웹뷰에서도 스크립트 전체가 멈추지 않도록 안전하게 감싼다.
   const store = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
-    set(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} },
-    remove(k) { try { window.localStorage.removeItem(k); } catch (_) {} }
+    set(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} try { onStoreWrite(k); } catch (_) {} },
+    remove(k) { try { window.localStorage.removeItem(k); } catch (_) {} try { onStoreWrite(k); } catch (_) {} }
   };
   function loadPro() {
     try {
@@ -1781,6 +1924,73 @@
   const LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   const I18N = {
     ko: {
+      sync_btn: "☁️ 동기화·로그인",
+      sync_btn_aria: "동기화·로그인 열기",
+      sync_title: "☁️ 동기화·로그인",
+      sync_close_aria: "닫기",
+      sync_intro: "폰과 안경에 같은 6자리 방 코드를 넣으면 점수·홀·바람이 실시간으로 맞춰져요. 가입 없이 바로 되고, 계정 백업은 아래 클라우드를 켜면 돼요.",
+      sync_room_label: "6자리 방 코드",
+      sync_code_aria: "6자리 방 코드",
+      sync_keypad_aria: "숫자 키패드",
+      sync_key_del: "한 자리 지우기",
+      sync_key_clear: "코드 지우기",
+      sync_new_code: "🎲 새 코드",
+      sync_connect: "▶ 연결",
+      sync_disconnect: "■ 끊기",
+      sync_toggle_off: "동기화 꺼짐",
+      sync_toggle_on: "동기화 켜짐",
+      sync_toggle_aria: "실시간 동기화 켜기/끄기",
+      sync_status_off: "동기화가 꺼져 있어요 · 코드를 넣고 연결을 눌러요.",
+      sync_status_need6: "6자리 방 코드를 모두 눌러 주세요 · {n}/6",
+      sync_status_connecting: "연결 중… · 방 {room}",
+      sync_status_connected: "🟢 연결됨 · 방 {room}",
+      sync_status_online: "🟢 동기화 중 · 방 {room} · 마지막 수신 {time}",
+      sync_status_offline: "⚠️ 연결이 끊겼어요 · 다시 연결하는 중…",
+      sync_status_unsupported: "이 브라우저는 실시간 연결을 지원하지 않아요 · JSON 백업을 써 주세요.",
+      sync_status_stopped: "동기화를 껐어요.",
+      sync_status_press_connect: "▶ 연결을 눌러 방 {room}(으)로 연결해요.",
+      backup_title: "JSON 파일 백업/복원",
+      backup_desc: "점수·홀·바람·클럽 설정을 파일로 저장하고 다른 기기에서 되돌려요. Pro 잠금과 로그인 정보는 백업에 들어가지 않아요.",
+      backup_download: "💾 백업 파일 내려받기",
+      backup_copy: "📋 백업 JSON 복사",
+      backup_restore_file: "📂 JSON 파일 복원",
+      backup_paste_label: "백업 JSON 붙여넣기 (안경용)",
+      backup_paste_restore: "📥 붙여넣은 백업 복원",
+      backup_done: "💾 백업 파일을 만들었어요 · {n}개 항목",
+      backup_copied: "📋 백업 JSON을 복사했어요 · {n}개 항목",
+      backup_copy_fail: "복사할 수 없어요 · 파일 내려받기를 써 주세요.",
+      backup_fail: "⚠️ 백업을 만들지 못했어요.",
+      backup_restored: "✅ {n}개 항목을 복원했어요.",
+      backup_invalid: "⚠️ 골프 HUD 백업 JSON이 아니에요.",
+      backup_empty: "복원할 항목이 없어요.",
+      backup_read_fail: "⚠️ 파일을 읽지 못했어요.",
+      backup_native_fallback: "💾 백업을 만들었어요 · {n}개 항목 · 아래 붙여넣기 칸의 JSON을 길게 눌러 복사해 보관하세요.",
+      cloud_title: "클라우드 계정 (Supabase)",
+      cloud_not_configured: "클라우드 서버가 아직 연결되지 않았어요. 앱의 SUPABASE_CONFIG에 URL과 Anon Key를 넣으면 이메일 로그인·클라우드 백업이 바로 켜져요. 지금은 방 코드 동기화와 JSON 백업을 쓰면 돼요.",
+      cloud_ready: "클라우드 서버가 연결됐어요 · 이메일로 로그인하거나 가입해 주세요.",
+      cloud_email_ph: "이메일",
+      cloud_pw_ph: "비밀번호 (6자 이상)",
+      cloud_login: "로그인",
+      cloud_signup: "가입",
+      cloud_logout: "로그아웃",
+      cloud_save: "☁️ 클라우드에 저장",
+      cloud_load: "⬇️ 클라우드에서 불러오기",
+      cloud_signed_in: "👤 {email} 로그인됨",
+      cloud_signed_out: "로그아웃했어요.",
+      cloud_login_needed: "먼저 이메일과 비밀번호로 로그인해 주세요.",
+      cloud_need_fields: "이메일과 비밀번호를 입력해 주세요 · 비밀번호는 6자 이상이에요.",
+      cloud_bad_credentials: "이메일 또는 비밀번호가 맞지 않아요.",
+      cloud_signup_check_mail: "가입 확인 메일을 보냈어요. 메일함에서 확인한 뒤 로그인해 주세요.",
+      cloud_signed_up: "가입하고 로그인했어요 · {email}",
+      cloud_saving: "☁️ 저장 중…",
+      cloud_saved: "☁️ 클라우드에 저장했어요 · {time}",
+      cloud_loading: "⬇️ 불러오는 중…",
+      cloud_loaded: "⬇️ 클라우드에서 {n}개 항목을 불러왔어요.",
+      cloud_not_found: "클라우드에 저장된 기록이 아직 없어요.",
+      cloud_offline: "⚠️ 클라우드에 연결하지 못했어요 · 잠시 후 다시 시도해 주세요.",
+      cloud_err: "⚠️ 오류: {msg}",
+      privacy_link: "개인정보처리방침",
+      sync_room_bad: "방 코드는 숫자 6자리예요.",
       brand: "AI 안경 퍼터라이",
       doc_title: "AI 안경 퍼터라이",
       app_name_aria: "앱 이름",
@@ -2252,6 +2462,73 @@
       pin_cleared: "{n}번 홀 수동 핀을 지우고 자동 그린 좌표로 되돌렸어요.",
     },
     en: {
+      sync_btn: "☁️ Sync & Sign in",
+      sync_btn_aria: "Open sync and sign in",
+      sync_title: "☁️ Sync & Sign in",
+      sync_close_aria: "Close",
+      sync_intro: "Enter the same 6-digit room code on your phone and glasses to keep score, hole and wind in sync live. No sign-up needed; turn on cloud below for an account.",
+      sync_room_label: "6-digit room code",
+      sync_code_aria: "6-digit room code",
+      sync_keypad_aria: "Number keypad",
+      sync_key_del: "Delete last digit",
+      sync_key_clear: "Clear code",
+      sync_new_code: "🎲 New code",
+      sync_connect: "▶ Connect",
+      sync_disconnect: "■ Disconnect",
+      sync_toggle_off: "Sync off",
+      sync_toggle_on: "Sync on",
+      sync_toggle_aria: "Turn live sync on or off",
+      sync_status_off: "Sync is off · enter a code and tap Connect.",
+      sync_status_need6: "Enter all 6 digits of the room code · {n}/6",
+      sync_status_connecting: "Connecting… · Room {room}",
+      sync_status_connected: "🟢 Connected · Room {room}",
+      sync_status_online: "🟢 Syncing · Room {room} · last received {time}",
+      sync_status_offline: "⚠️ Connection lost · reconnecting…",
+      sync_status_unsupported: "This browser can't do live sync · use JSON backup instead.",
+      sync_status_stopped: "Sync turned off.",
+      sync_status_press_connect: "Tap Connect to join room {room}.",
+      backup_title: "JSON file backup / restore",
+      backup_desc: "Save scores, hole, wind and club settings to a file and restore them on another device. Pro unlock and login details are not included in the backup.",
+      backup_download: "💾 Download backup file",
+      backup_copy: "📋 Copy backup JSON",
+      backup_restore_file: "📂 Restore from JSON file",
+      backup_paste_label: "Paste backup JSON (for glasses)",
+      backup_paste_restore: "📥 Restore pasted backup",
+      backup_done: "💾 Backup file created · {n} items",
+      backup_copied: "📋 Backup JSON copied · {n} items",
+      backup_copy_fail: "Couldn't copy · use Download backup file.",
+      backup_fail: "⚠️ Couldn't create the backup.",
+      backup_restored: "✅ Restored {n} items.",
+      backup_invalid: "⚠️ This isn't a Golf HUD backup JSON.",
+      backup_empty: "Nothing to restore.",
+      backup_read_fail: "⚠️ Couldn't read the file.",
+      backup_native_fallback: "💾 Backup created · {n} items · press and hold the JSON below to copy it.",
+      cloud_title: "Cloud account (Supabase)",
+      cloud_not_configured: "Cloud server is not connected yet. Put your URL and anon key into SUPABASE_CONFIG in the app to turn on email sign-in and cloud backup. For now, use room-code sync and JSON backup.",
+      cloud_ready: "Cloud server is connected · sign in or sign up with your email.",
+      cloud_email_ph: "Email",
+      cloud_pw_ph: "Password (6+ characters)",
+      cloud_login: "Sign in",
+      cloud_signup: "Sign up",
+      cloud_logout: "Sign out",
+      cloud_save: "☁️ Save to cloud",
+      cloud_load: "⬇️ Load from cloud",
+      cloud_signed_in: "👤 Signed in as {email}",
+      cloud_signed_out: "Signed out.",
+      cloud_login_needed: "Sign in with your email and password first.",
+      cloud_need_fields: "Enter your email and password · password needs 6+ characters.",
+      cloud_bad_credentials: "Email or password doesn't match.",
+      cloud_signup_check_mail: "Confirmation email sent. Check your inbox, then sign in.",
+      cloud_signed_up: "Signed up and signed in · {email}",
+      cloud_saving: "☁️ Saving…",
+      cloud_saved: "☁️ Saved to cloud · {time}",
+      cloud_loading: "⬇️ Loading…",
+      cloud_loaded: "⬇️ Loaded {n} items from the cloud.",
+      cloud_not_found: "No cloud record saved yet.",
+      cloud_offline: "⚠️ Couldn't reach the cloud · try again in a moment.",
+      cloud_err: "⚠️ Error: {msg}",
+      privacy_link: "Privacy Policy",
+      sync_room_bad: "Room code must be 6 digits.",
       brand: "AI Golf HUD",
       doc_title: "AI Golf HUD",
       app_name_aria: "App name",
@@ -2723,6 +3000,73 @@
       pin_cleared: "Cleared the manual pin for hole {n} and restored auto green coordinates.",
     },
     ja: {
+      sync_btn: "☁️ 同期・ログイン",
+      sync_btn_aria: "同期・ログインを開く",
+      sync_title: "☁️ 同期・ログイン",
+      sync_close_aria: "閉じる",
+      sync_intro: "スマホと眼鏡に同じ6桁のルームコードを入れると、スコア・ホール・風がリアルタイムでそろいます。登録は不要。アカウント保存は下のクラウドをオンにします。",
+      sync_room_label: "6桁ルームコード",
+      sync_code_aria: "6桁ルームコード",
+      sync_keypad_aria: "数字キーパッド",
+      sync_key_del: "1桁消す",
+      sync_key_clear: "コードを消す",
+      sync_new_code: "🎲 新しいコード",
+      sync_connect: "▶ 接続",
+      sync_disconnect: "■ 切断",
+      sync_toggle_off: "同期オフ",
+      sync_toggle_on: "同期オン",
+      sync_toggle_aria: "リアルタイム同期のオン・オフ",
+      sync_status_off: "同期はオフです · コードを入れて接続を押してください。",
+      sync_status_need6: "6桁のルームコードをすべて押してください · {n}/6",
+      sync_status_connecting: "接続中… · ルーム {room}",
+      sync_status_connected: "🟢 接続済み · ルーム {room}",
+      sync_status_online: "🟢 同期中 · ルーム {room} · 最終受信 {time}",
+      sync_status_offline: "⚠️ 接続が切れました · 再接続中…",
+      sync_status_unsupported: "このブラウザはリアルタイム接続に対応していません · JSONバックアップを使ってください。",
+      sync_status_stopped: "同期をオフにしました。",
+      sync_status_press_connect: "▶ 接続を押してルーム {room} に入ります。",
+      backup_title: "JSONファイルのバックアップ・復元",
+      backup_desc: "スコア・ホール・風・クラブ設定をファイルに保存し、別の端末で戻せます。Pro解除とログイン情報はバックアップに含まれません。",
+      backup_download: "💾 バックアップを保存",
+      backup_copy: "📋 バックアップJSONをコピー",
+      backup_restore_file: "📂 JSONファイルから復元",
+      backup_paste_label: "バックアップJSONを貼り付け（眼鏡用）",
+      backup_paste_restore: "📥 貼り付けたバックアップを復元",
+      backup_done: "💾 バックアップを作成しました · {n}項目",
+      backup_copied: "📋 バックアップJSONをコピーしました · {n}項目",
+      backup_copy_fail: "コピーできません · バックアップを保存を使ってください。",
+      backup_fail: "⚠️ バックアップを作成できませんでした。",
+      backup_restored: "✅ {n}項目を復元しました。",
+      backup_invalid: "⚠️ ゴルフHUDのバックアップJSONではありません。",
+      backup_empty: "復元する項目がありません。",
+      backup_read_fail: "⚠️ ファイルを読み込めませんでした。",
+      backup_native_fallback: "💾 バックアップを作成しました · {n}項目 · 下のJSONを長押ししてコピーしてください。",
+      cloud_title: "クラウドアカウント（Supabase）",
+      cloud_not_configured: "クラウドサーバーはまだ接続されていません。アプリのSUPABASE_CONFIGにURLとAnon Keyを入れると、メールログインとクラウド保存がすぐに有効になります。今はルームコード同期とJSONバックアップを使えます。",
+      cloud_ready: "クラウドサーバーに接続済み · メールでログインまたは登録してください。",
+      cloud_email_ph: "メールアドレス",
+      cloud_pw_ph: "パスワード（6文字以上）",
+      cloud_login: "ログイン",
+      cloud_signup: "登録",
+      cloud_logout: "ログアウト",
+      cloud_save: "☁️ クラウドに保存",
+      cloud_load: "⬇️ クラウドから読み込む",
+      cloud_signed_in: "👤 {email} でログイン中",
+      cloud_signed_out: "ログアウトしました。",
+      cloud_login_needed: "先にメールとパスワードでログインしてください。",
+      cloud_need_fields: "メールとパスワード（6文字以上）を入力してください。",
+      cloud_bad_credentials: "メールまたはパスワードが違います。",
+      cloud_signup_check_mail: "確認メールを送りました。受信箱で確認してからログインしてください。",
+      cloud_signed_up: "登録してログインしました · {email}",
+      cloud_saving: "☁️ 保存中…",
+      cloud_saved: "☁️ クラウドに保存しました · {time}",
+      cloud_loading: "⬇️ 読み込み中…",
+      cloud_loaded: "⬇️ クラウドから{n}項目を読み込みました。",
+      cloud_not_found: "クラウドに保存された記録はまだありません。",
+      cloud_offline: "⚠️ クラウドに接続できません · しばらくしてから再度お試しください。",
+      cloud_err: "⚠️ エラー：{msg}",
+      privacy_link: "プライバシーポリシー",
+      sync_room_bad: "ルームコードは6桁の数字です。",
       brand: "AIゴルフHUD",
       doc_title: "AIゴルフHUD",
       app_name_aria: "アプリ名",
@@ -3194,6 +3538,73 @@
       pin_cleared: "第{n}ホールの手動ピンを消して自動グリーン座標に戻しました。",
     },
     zh: {
+      sync_btn: "☁️ 同步·登录",
+      sync_btn_aria: "打开同步·登录",
+      sync_title: "☁️ 同步·登录",
+      sync_close_aria: "关闭",
+      sync_intro: "在手机和眼镜上输入相同的6位房间码，比分、球洞和风况就会实时同步。无需注册；账号备份请开启下方云服务。",
+      sync_room_label: "6位房间码",
+      sync_code_aria: "6位房间码",
+      sync_keypad_aria: "数字键盘",
+      sync_key_del: "删除一位",
+      sync_key_clear: "清除房间码",
+      sync_new_code: "🎲 新房间码",
+      sync_connect: "▶ 连接",
+      sync_disconnect: "■ 断开",
+      sync_toggle_off: "同步关闭",
+      sync_toggle_on: "同步开启",
+      sync_toggle_aria: "开启或关闭实时同步",
+      sync_status_off: "同步已关闭 · 输入房间码后点连接。",
+      sync_status_need6: "请按完6位房间码 · {n}/6",
+      sync_status_connecting: "连接中… · 房间 {room}",
+      sync_status_connected: "🟢 已连接 · 房间 {room}",
+      sync_status_online: "🟢 同步中 · 房间 {room} · 最近接收 {time}",
+      sync_status_offline: "⚠️ 连接已断开 · 正在重连…",
+      sync_status_unsupported: "此浏览器不支持实时连接 · 请使用 JSON 备份。",
+      sync_status_stopped: "已关闭同步。",
+      sync_status_press_connect: "点连接进入房间 {room}。",
+      backup_title: "JSON 文件备份/恢复",
+      backup_desc: "把比分、球洞、风况和球杆设置保存为文件，可在其他设备恢复。Pro 解锁和登录信息不包含在备份中。",
+      backup_download: "💾 下载备份文件",
+      backup_copy: "📋 复制备份 JSON",
+      backup_restore_file: "📂 从 JSON 文件恢复",
+      backup_paste_label: "粘贴备份 JSON（眼镜用）",
+      backup_paste_restore: "📥 恢复粘贴的备份",
+      backup_done: "💾 已生成备份文件 · {n} 项",
+      backup_copied: "📋 已复制备份 JSON · {n} 项",
+      backup_copy_fail: "无法复制 · 请使用下载备份文件。",
+      backup_fail: "⚠️ 无法生成备份。",
+      backup_restored: "✅ 已恢复 {n} 项。",
+      backup_invalid: "⚠️ 这不是高尔夫 HUD 的备份 JSON。",
+      backup_empty: "没有可恢复的项目。",
+      backup_read_fail: "⚠️ 无法读取文件。",
+      backup_native_fallback: "💾 已生成备份 · {n} 项 · 请长按下方 JSON 复制保存。",
+      cloud_title: "云账号（Supabase）",
+      cloud_not_configured: "云服务器尚未连接。在应用的 SUPABASE_CONFIG 中填入 URL 和 Anon Key，即可开启邮箱登录与云备份。现在可用房间码同步和 JSON 备份。",
+      cloud_ready: "云服务器已连接 · 请用邮箱登录或注册。",
+      cloud_email_ph: "邮箱",
+      cloud_pw_ph: "密码（6位以上）",
+      cloud_login: "登录",
+      cloud_signup: "注册",
+      cloud_logout: "退出登录",
+      cloud_save: "☁️ 保存到云端",
+      cloud_load: "⬇️ 从云端读取",
+      cloud_signed_in: "👤 已登录 {email}",
+      cloud_signed_out: "已退出登录。",
+      cloud_login_needed: "请先用邮箱和密码登录。",
+      cloud_need_fields: "请输入邮箱和密码 · 密码至少6位。",
+      cloud_bad_credentials: "邮箱或密码不正确。",
+      cloud_signup_check_mail: "已发送验证邮件，请在邮箱确认后登录。",
+      cloud_signed_up: "已注册并登录 · {email}",
+      cloud_saving: "☁️ 保存中…",
+      cloud_saved: "☁️ 已保存到云端 · {time}",
+      cloud_loading: "⬇️ 正在读取…",
+      cloud_loaded: "⬇️ 已从云端读取 {n} 项。",
+      cloud_not_found: "云端还没有保存记录。",
+      cloud_offline: "⚠️ 无法连接云端 · 请稍后再试。",
+      cloud_err: "⚠️ 错误：{msg}",
+      privacy_link: "隐私政策",
+      sync_room_bad: "房间码必须是6位数字。",
       brand: "AI 高尔夫 HUD",
       doc_title: "AI 高尔夫 HUD",
       app_name_aria: "应用名称",
@@ -3665,6 +4076,73 @@
       pin_cleared: "已清除第 {n} 洞手动旗杆，恢复自动果岭坐标。",
     },
     fr: {
+      sync_btn: "☁️ Synchro & connexion",
+      sync_btn_aria: "Ouvrir la synchro et la connexion",
+      sync_title: "☁️ Synchro & connexion",
+      sync_close_aria: "Fermer",
+      sync_intro: "Saisissez le même code de salle à 6 chiffres sur le téléphone et les lunettes pour synchroniser score, trou et vent en direct. Sans inscription ; activez le cloud ci-dessous pour un compte.",
+      sync_room_label: "Code de salle à 6 chiffres",
+      sync_code_aria: "Code de salle à 6 chiffres",
+      sync_keypad_aria: "Clavier numérique",
+      sync_key_del: "Effacer le dernier chiffre",
+      sync_key_clear: "Effacer le code",
+      sync_new_code: "🎲 Nouveau code",
+      sync_connect: "▶ Connecter",
+      sync_disconnect: "■ Déconnecter",
+      sync_toggle_off: "Synchro désactivée",
+      sync_toggle_on: "Synchro activée",
+      sync_toggle_aria: "Activer ou désactiver la synchro en direct",
+      sync_status_off: "Synchro désactivée · saisissez un code et appuyez sur Connecter.",
+      sync_status_need6: "Saisissez les 6 chiffres du code · {n}/6",
+      sync_status_connecting: "Connexion… · Salle {room}",
+      sync_status_connected: "🟢 Connecté · Salle {room}",
+      sync_status_online: "🟢 Synchro active · Salle {room} · dernier reçu {time}",
+      sync_status_offline: "⚠️ Connexion perdue · reconnexion…",
+      sync_status_unsupported: "Ce navigateur ne gère pas la synchro en direct · utilisez la sauvegarde JSON.",
+      sync_status_stopped: "Synchro désactivée.",
+      sync_status_press_connect: "Appuyez sur Connecter pour rejoindre la salle {room}.",
+      backup_title: "Sauvegarde / restauration JSON",
+      backup_desc: "Enregistrez scores, trou, vent et réglages des clubs dans un fichier et restaurez-les sur un autre appareil. Le déverrouillage Pro et les identifiants n'y figurent pas.",
+      backup_download: "💾 Télécharger la sauvegarde",
+      backup_copy: "📋 Copier le JSON de sauvegarde",
+      backup_restore_file: "📂 Restaurer depuis un fichier JSON",
+      backup_paste_label: "Coller le JSON de sauvegarde (lunettes)",
+      backup_paste_restore: "📥 Restaurer la sauvegarde collée",
+      backup_done: "💾 Fichier de sauvegarde créé · {n} éléments",
+      backup_copied: "📋 JSON de sauvegarde copié · {n} éléments",
+      backup_copy_fail: "Copie impossible · utilisez Télécharger la sauvegarde.",
+      backup_fail: "⚠️ Impossible de créer la sauvegarde.",
+      backup_restored: "✅ {n} éléments restaurés.",
+      backup_invalid: "⚠️ Ce n’est pas un JSON de sauvegarde Golf HUD.",
+      backup_empty: "Rien à restaurer.",
+      backup_read_fail: "⚠️ Impossible de lire le fichier.",
+      backup_native_fallback: "💾 Sauvegarde créée · {n} éléments · appuyez longuement sur le JSON ci-dessous pour le copier.",
+      cloud_title: "Compte cloud (Supabase)",
+      cloud_not_configured: "Le serveur cloud n’est pas encore connecté. Renseignez l’URL et la clé anon dans SUPABASE_CONFIG de l’app pour activer la connexion e-mail et la sauvegarde cloud. En attendant, utilisez la synchro par code et la sauvegarde JSON.",
+      cloud_ready: "Serveur cloud connecté · connectez-vous ou créez un compte avec votre e-mail.",
+      cloud_email_ph: "E-mail",
+      cloud_pw_ph: "Mot de passe (6 caractères min.)",
+      cloud_login: "Se connecter",
+      cloud_signup: "S’inscrire",
+      cloud_logout: "Se déconnecter",
+      cloud_save: "☁️ Enregistrer dans le cloud",
+      cloud_load: "⬇️ Charger depuis le cloud",
+      cloud_signed_in: "👤 Connecté : {email}",
+      cloud_signed_out: "Déconnecté.",
+      cloud_login_needed: "Connectez-vous d’abord avec votre e-mail et mot de passe.",
+      cloud_need_fields: "Saisissez e-mail et mot de passe · 6 caractères min.",
+      cloud_bad_credentials: "E-mail ou mot de passe incorrect.",
+      cloud_signup_check_mail: "E-mail de confirmation envoyé. Confirmez-le puis connectez-vous.",
+      cloud_signed_up: "Inscrit et connecté · {email}",
+      cloud_saving: "☁️ Enregistrement…",
+      cloud_saved: "☁️ Enregistré dans le cloud · {time}",
+      cloud_loading: "⬇️ Chargement…",
+      cloud_loaded: "⬇️ {n} éléments chargés depuis le cloud.",
+      cloud_not_found: "Aucun enregistrement cloud pour l’instant.",
+      cloud_offline: "⚠️ Cloud injoignable · réessayez dans un instant.",
+      cloud_err: "⚠️ Erreur : {msg}",
+      privacy_link: "Politique de confidentialité",
+      sync_room_bad: "Le code de salle doit comporter 6 chiffres.",
       brand: "AI Golf HUD",
       doc_title: "AI Golf HUD",
       app_name_aria: "Nom de l’application",
@@ -4255,6 +4733,8 @@
     try { renderShotClubChips(); } catch (_) {}
     try { updateShotTrackerUI(); } catch (_) {}
     try { refreshRadarUI(); } catch (_) {}
+    try { syncRenderState(); } catch (_) {}
+    try { syncRenderCloud(); } catch (_) {}
   }
 
 
@@ -7471,6 +7951,10 @@
       if (e.key === 'Escape') closeProModal();
       return;
     }
+    if ($('syncModal') && !$('syncModal').classList.contains('hidden')) {
+      if (e.key === 'Escape') closeSyncModal();
+      return;
+    }
     const tgt = e.target;
     const tag = tgt && tgt.tagName ? tgt.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -7510,6 +7994,715 @@
     $('gumroadStatus').textContent = '';
   });
 
+  // ===== v11: ☁️ 동기화·로그인 — 6자리 방 코드 실시간 동기화 · JSON 백업/복원 · Supabase 클라우드 슬롯 =====
+  // 무료 공개 릴레이(ntfy.sh) SSE/WebSocket + 같은 기기 탭용 BroadcastChannel 로 폰↔안경 상태를 맞춘다.
+  // 유료 서버 없이 동작하고, 아래 SUPABASE_CONFIG 에 URL·Anon Key 만 넣으면 이메일 로그인·클라우드 백업이 켜진다.
+  const SUPABASE_CONFIG = {
+    url: '',       // 예: 'https://abcdefgh.supabase.co'  ← 여기에 넣으면 클라우드 로그인·백업이 바로 켜져요
+    anonKey: ''    // Supabase 프로젝트 설정의 anon public key
+  };
+  const SUPABASE_TABLE = 'golf_profiles';
+  const SYNC_KEY_ON = 'golf_sync_on';
+  const SYNC_KEY_ROOM = 'golf_sync_room';
+  const SYNC_KEY_DEVICE = 'golf_sync_device';
+  const CLOUD_KEY_SESSION = 'golf_cloud_session';
+  const SYNC_NTFY_BASE = 'https://ntfy.sh';
+  const SYNC_TOPIC_PREFIX = 'erinstudio-golfhud-r';
+  const SYNC_MIN_INTERVAL_MS = 6000;   // ntfy.sh 요청 한도(실질 1건/5초)를 넘지 않게 발행 간격을 지킨다
+  const SYNC_DEBOUNCE_MS = 700;
+  const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats'];
+  const BACKUP_DENY = [PRO_KEY, CLOUD_KEY_SESSION, SYNC_KEY_ON, SYNC_KEY_ROOM, SYNC_KEY_DEVICE];
+
+  function isSyncedKey(k) {
+    if (!k) return false;
+    if (SYNC_KEYS_PLAIN.indexOf(k) >= 0) return true;
+    return /^golf_score_[\w-]+$/.test(k) || /^golf_hole_shots_[\w-]+$/.test(k) || /^golf_shot_pending_[\w-]+$/.test(k);
+  }
+  function isBackupKey(k) {
+    if (!k || k.indexOf('golf_') !== 0) return false;
+    if (BACKUP_DENY.indexOf(k) >= 0) return false;
+    return true;
+  }
+  // 백업·열거에 쓰는 알려진 키 목록 (로컬스토리지 열거(length/key)가 안 되는 웹뷰·테스트에서도 동작)
+  function knownGolfKeys() {
+    const out = [];
+    const add = (k) => { if (out.indexOf(k) < 0) out.push(k); };
+    ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_lang', 'golf_wind_speed', 'golf_wind_dir', 'golf_aim_dist',
+      'golf_aim_slope', 'golf_aim_elev', 'golf_green_speed', 'golf_voice_auto', 'golf_putt_note', 'golf_practice_best',
+      'golf_shot_stats'].forEach(add);
+    DEFAULT_CLUBS.forEach((c) => add(clubKey(c.id)));
+    for (let h = 1; h <= 18; h++) add(holeKey(h));
+    ['redwoods', 'burnaby', 'canal', 'ridge', 'live', 'none', 'manual', 'auto'].forEach((id) => {
+      add('golf_score_' + id);
+      for (let h = 1; h <= 18; h++) {
+        add('golf_pin_ov_' + id + '_' + h);
+        add('golf_hole_shots_' + id + '_' + h);
+        add('golf_shot_pending_' + id + '_' + h);
+      }
+    });
+    return out;
+  }
+  function listGolfKeys() {
+    const seen = [];
+    const add = (k) => { if (k && isBackupKey(k) && seen.indexOf(k) < 0 && store.get(k) !== null) seen.push(k); };
+    try {
+      const ls = window.localStorage;
+      if (ls && typeof ls.length === 'number' && typeof ls.key === 'function') {
+        for (let i = 0; i < ls.length; i++) add(ls.key(i));
+      }
+    } catch (_) {}
+    knownGolfKeys().forEach(add);
+    return seen;
+  }
+
+  // ---------- 상태 변수 ----------
+  let syncRoomInput = '';
+  let syncActive = false;
+  let syncConnected = false;
+  let syncEs = null, syncWs = null, syncBc = null;
+  let syncRoom = '';
+  let syncDeviceId = '';
+  let syncLastRemoteAt = 0;
+  let syncLastRecvTime = '';
+  let syncLastPublished = '';
+  let syncLastPublishAt = 0;
+  let syncPubTimer = null;
+  let syncPubImmediate = false;
+  let syncDirty = false;
+  let syncApplying = false;
+  let syncModalReturnFocus = null;
+
+  function getSyncDeviceId() {
+    if (syncDeviceId) return syncDeviceId;
+    let id = store.get(SYNC_KEY_DEVICE);
+    if (!id) {
+      id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      store.set(SYNC_KEY_DEVICE, id);
+    }
+    syncDeviceId = id;
+    return id;
+  }
+  function syncTopic(room) { return SYNC_TOPIC_PREFIX + '-' + room; }
+  function syncTimeLabel(d) {
+    try {
+      const dt = d || new Date();
+      return String(dt.getHours()).padStart(2, '0') + ':' + String(dt.getMinutes()).padStart(2, '0');
+    } catch (_) { return ''; }
+  }
+  function syncSetStatus(msg) { const el = $('syncStatus'); if (el) el.textContent = msg || ''; }
+  function syncSetBackupStatus(msg) { const el = $('backupStatus'); if (el) el.textContent = msg || ''; }
+  function syncRenderCode() {
+    for (let i = 0; i < 6; i++) {
+      const el = $('syncD' + i);
+      if (!el) continue;
+      const ch = syncRoomInput[i];
+      el.textContent = ch ? ch : '·';
+      el.classList.toggle('filled', !!ch);
+    }
+  }
+  function syncRenderToggle() {
+    const b = $('syncToggleBtn');
+    if (!b) return;
+    b.setAttribute('aria-checked', syncActive ? 'true' : 'false');
+    b.classList.toggle('on', syncActive);
+    b.textContent = syncActive ? t('sync_toggle_on') : t('sync_toggle_off');
+  }
+  function syncRenderButtons() {
+    const cb = $('syncConnectBtn');
+    if (cb) cb.disabled = syncRoomInput.length !== 6;
+    const db = $('syncDisconnectBtn');
+    if (db) db.disabled = !syncActive;
+  }
+  function syncRenderState() {
+    syncRenderCode();
+    syncRenderToggle();
+    syncRenderButtons();
+    if (syncActive) {
+      if (syncRoomInput.length === 6 && syncRoomInput !== syncRoom) { syncSetStatus(t('sync_status_press_connect', { room: syncRoomInput })); return; }
+      if (syncConnected) {
+        syncSetStatus(syncLastRecvTime ? t('sync_status_online', { room: syncRoom, time: syncLastRecvTime }) : t('sync_status_connected', { room: syncRoom }));
+      } else {
+        syncSetStatus(t('sync_status_connecting', { room: syncRoom || syncRoomInput }));
+      }
+      return;
+    }
+    if (syncRoomInput.length > 0 && syncRoomInput.length < 6) syncSetStatus(t('sync_status_need6', { n: syncRoomInput.length }));
+    else syncSetStatus(t('sync_status_off'));
+  }
+
+  // ---------- 전송(ntfy.sh 공개 릴레이 + BroadcastChannel) ----------
+  function syncTransportSupported() {
+    try {
+      if (typeof EventSource !== 'undefined') return true;
+      if (typeof WebSocket !== 'undefined') return true;
+      if (typeof BroadcastChannel !== 'undefined') return true;
+      return false;
+    } catch (_) { return false; }
+  }
+  function syncCloseTransports() {
+    try { if (syncEs && syncEs.close) syncEs.close(); } catch (_) {}
+    try { if (syncWs && syncWs.close) syncWs.close(); } catch (_) {}
+    try { if (syncBc && syncBc.close) syncBc.close(); } catch (_) {}
+    syncEs = null; syncWs = null; syncBc = null;
+  }
+  function syncPostPayload(payload) {
+    if (syncBc) { try { syncBc.postMessage(payload); } catch (_) {} }
+    if (typeof fetch === 'function') {
+      try {
+        const p = fetch(SYNC_NTFY_BASE + '/' + syncTopic(syncRoom), { method: 'POST', body: payload });
+        if (p && typeof p.then === 'function') p.then(function () {}, function () {});
+      } catch (_) {}
+    }
+  }
+  function syncOpenTransports(room) {
+    syncCloseTransports();
+    const topic = syncTopic(room);
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        syncBc = new BroadcastChannel('golf-hud-sync-' + room);
+        syncBc.onmessage = (ev) => { try { syncHandleRaw(typeof ev.data === 'string' ? ev.data : JSON.stringify(ev.data)); } catch (_) {} };
+      } catch (_) { syncBc = null; }
+    }
+    if (typeof EventSource !== 'undefined') {
+      try {
+        syncEs = new EventSource(SYNC_NTFY_BASE + '/' + topic + '/sse');
+        syncEs.onopen = () => { syncConnected = true; syncRenderState(); };
+        syncEs.onmessage = (ev) => {
+          try {
+            const env = JSON.parse(ev && ev.data ? ev.data : '{}');
+            if (env && typeof env.message === 'string') syncHandleRaw(env.message);
+          } catch (_) {}
+        };
+        syncEs.onerror = () => { syncConnected = false; syncRenderState(); };
+        return;
+      } catch (_) { syncEs = null; }
+    }
+    if (typeof WebSocket !== 'undefined') {
+      try {
+        syncWs = new WebSocket('wss://ntfy.sh/' + topic + '/ws');
+        syncWs.onopen = () => { syncConnected = true; syncRenderState(); };
+        syncWs.onmessage = (ev) => {
+          try {
+            const env = JSON.parse(ev && ev.data ? ev.data : '{}');
+            if (env && typeof env.message === 'string') syncHandleRaw(env.message);
+          } catch (_) {}
+        };
+        syncWs.onerror = () => { syncConnected = false; syncRenderState(); };
+        syncWs.onclose = () => { syncConnected = false; syncRenderState(); };
+      } catch (_) { syncWs = null; }
+    }
+  }
+
+  // ---------- 상태 주고받기 ----------
+  function syncBuildState() {
+    const cid = scoreCourseId();
+    const keys = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats',
+      'golf_score_' + cid, shotHoleKey(hole), shotPendingKey(hole)];
+    const data = {};
+    keys.forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
+    return data;
+  }
+  function syncSend(kind) {
+    if (!syncRoom) return '';
+    const k = kind || 'state';
+    const msg = { app: 'golf-hud', kind: k, v: 11, room: syncRoom, from: getSyncDeviceId(), at: Date.now() };
+    if (k === 'state') msg.data = syncBuildState();
+    const payload = JSON.stringify(msg);
+    syncPostPayload(payload);
+    return payload;
+  }
+  function syncPublishNow() {
+    if (!syncActive || !syncRoom || syncApplying) return;
+    const now = Date.now();
+    if (!syncPubImmediate && syncLastPublishAt && now - syncLastPublishAt < SYNC_MIN_INTERVAL_MS) {
+      if (!syncPubTimer) syncPubTimer = setTimeout(() => { syncPubTimer = null; syncPublishNow(); }, SYNC_MIN_INTERVAL_MS - (now - syncLastPublishAt));
+      return;
+    }
+    syncPubImmediate = false;
+    syncDirty = false;
+    syncPubTimer = null;
+    syncLastPublishAt = now;
+    const payload = syncSend('state');
+    syncLastPublished = payload;
+  }
+  function syncSchedulePublish(immediate) {
+    if (!syncActive || !syncRoom || syncApplying) return;
+    syncDirty = true;
+    if (immediate) syncPubImmediate = true;
+    if (syncPubTimer) return;
+    if (immediate) { syncPublishNow(); return; }
+    const since = Date.now() - syncLastPublishAt;
+    const delay = Math.max(SYNC_DEBOUNCE_MS, SYNC_MIN_INTERVAL_MS - since);
+    syncPubTimer = setTimeout(() => { syncPubTimer = null; syncPublishNow(); }, delay);
+  }
+  // store.set/remove 훅: 동기화 대상 키가 바뀌면 조용히 발행 예약
+  function onStoreWrite(k) {
+    if (syncApplying) return;
+    if (!syncActive || !syncRoom) return;
+    if (!isSyncedKey(k)) return;
+    try { syncSchedulePublish(false); } catch (_) {}
+  }
+  function syncHandleRaw(raw) {
+    if (!raw) return;
+    let msg = null;
+    try { msg = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch (_) { return; }
+    if (!msg || msg.app !== 'golf-hud') return;
+    if (String(msg.room) !== String(syncRoom)) return;
+    if (!msg.from || msg.from === getSyncDeviceId()) return;
+    if (msg.kind === 'hello') {
+      // 다른 기기가 방에 들어오면 내 최신 상태를 보내 준다
+      syncConnected = true;
+      syncRenderState();
+      if (Date.now() - syncLastPublishAt > 1500) syncSchedulePublish(true);
+      return;
+    }
+    if (msg.kind !== 'state') return;
+    const at = Number(msg.at) || 0;
+    if (at && at <= syncLastRemoteAt) return;
+    if (at) syncLastRemoteAt = at;
+    const data = msg.data && typeof msg.data === 'object' ? msg.data : {};
+    let n = 0;
+    syncApplying = true;
+    try {
+      for (const k of Object.keys(data)) {
+        if (!isSyncedKey(k)) continue;
+        const v = data[k];
+        if (v === null || v === undefined) store.remove(k); else store.set(k, String(v));
+        n++;
+      }
+    } finally { syncApplying = false; }
+    syncConnected = true;
+    syncLastRecvTime = syncTimeLabel(new Date(at || Date.now()));
+    if (n) { try { applySyncedState(); } catch (_) {} }
+    syncRenderState();
+  }
+  // 원격 상태를 화면 변수·UI 에 반영
+  function applySyncedState() {
+    const h = Number(store.get('golf_hole'));
+    if (h >= 1 && h <= 18) hole = Math.round(h);
+    const cs = store.get('golf_course_sel');
+    if (cs && COURSE_ORDER.indexOf(cs) >= 0) {
+      courseSel = cs;
+      try { const selEl = $('courseSelect'); if (selEl && selEl.value !== courseSel) selEl.value = courseSel; } catch (_) {}
+    }
+    const u = store.get('golf_unit');
+    if (u === 'm' || u === 'yd') unit = u;
+    const ws = Number(store.get('golf_wind_speed'));
+    if (isFinite(ws)) windSpeed = Math.max(0, Math.min(20, ws));
+    const wd = store.get('golf_wind_dir');
+    if (wd === 'head' || wd === 'tail' || wd === 'left' || wd === 'right') windDir = wd;
+    scoreLoadedKey = null;
+    try { ensureScoresLoaded(); } catch (_) {}
+    try { renderCourseUI(); } catch (_) {}
+    try { updateDistances(); } catch (_) {}
+    try { updateWindUI(); } catch (_) {}
+    try { renderScore(); } catch (_) {}
+    try { updateShotTrackerUI(); } catch (_) {}
+  }
+
+  // ---------- 방 코드 입력 · 연결 ----------
+  function syncKeyPress(key) {
+    const k = String(key == null ? '' : key);
+    if (k === 'del') syncRoomInput = syncRoomInput.slice(0, -1);
+    else if (k === 'clear') syncRoomInput = '';
+    else if (/^[0-9]$/.test(k)) { if (syncRoomInput.length < 6) syncRoomInput += k; }
+    else return;
+    syncRenderState();
+  }
+  function syncNewCode() {
+    let s = '';
+    for (let i = 0; i < 6; i++) s += String(Math.floor(Math.random() * 10));
+    syncRoomInput = s;
+    syncRenderState();
+    return s;
+  }
+  function syncStart(room) {
+    const r = String(room == null ? syncRoomInput : room).replace(/[^0-9]/g, '').slice(0, 6);
+    if (r.length !== 6) {
+      syncRoomInput = r;
+      syncRenderState();
+      if (r.length) syncSetStatus(t('sync_status_need6', { n: r.length }));
+      return false;
+    }
+    syncRoomInput = r;
+    syncRoom = r;
+    store.set(SYNC_KEY_ROOM, r);
+    store.set(SYNC_KEY_ON, '1');
+    if (!syncTransportSupported()) {
+      syncActive = false;
+      syncConnected = false;
+      store.set(SYNC_KEY_ON, '0');
+      syncRenderState();
+      syncSetStatus(t('sync_status_unsupported'));
+      return false;
+    }
+    syncActive = true;
+    syncConnected = false;
+    syncLastRemoteAt = 0;
+    syncLastRecvTime = '';
+    syncLastPublished = '';
+    syncLastPublishAt = 0;
+    syncPubImmediate = false;
+    if (syncPubTimer) { clearTimeout(syncPubTimer); syncPubTimer = null; }
+    getSyncDeviceId();
+    syncOpenTransports(r);
+    syncRenderState();
+    syncSend('hello');
+    return true;
+  }
+  function syncStop(silent) {
+    syncActive = false;
+    syncConnected = false;
+    syncRoom = '';
+    syncLastRecvTime = '';
+    syncPubImmediate = false;
+    if (syncPubTimer) { clearTimeout(syncPubTimer); syncPubTimer = null; }
+    syncCloseTransports();
+    store.set(SYNC_KEY_ON, '0');
+    syncRenderState();
+    if (!silent) syncSetStatus(t('sync_status_stopped'));
+  }
+  function syncToggle() {
+    if (syncActive) { syncStop(false); return false; }
+    let r = syncRoomInput;
+    if (!r) r = syncNewCode();
+    if (r.length !== 6) { syncRenderState(); syncSetStatus(t('sync_status_need6', { n: r.length })); return false; }
+    return syncStart(r);
+  }
+  function openSyncModal() {
+    const m = $('syncModal');
+    if (!m) return;
+    if (!syncRoomInput) {
+      const saved = store.get(SYNC_KEY_ROOM) || '';
+      if (/^[0-9]{6}$/.test(saved)) syncRoomInput = saved;
+    }
+    syncSetBackupStatus('');
+    cloudMsg('');
+    syncRenderCloud();
+    syncRenderState();
+    const ae = document.activeElement;
+    syncModalReturnFocus = ae && ae !== document.body && typeof ae.focus === 'function' ? ae : null;
+    m.classList.remove('hidden');
+    m.style.zIndex = '9999';
+    try { m.scrollTop = 0; } catch (_) {}
+    try { $('syncClose').focus(); } catch (_) {}
+  }
+  function closeSyncModal() {
+    const m = $('syncModal');
+    if (m) m.classList.add('hidden');
+    const back = syncModalReturnFocus;
+    syncModalReturnFocus = null;
+    const target = (back && back.isConnected && back.offsetParent !== null) ? back : $('syncBtn');
+    if (target) { try { target.focus(); } catch (_) {} }
+  }
+
+  // ---------- JSON 백업 / 복원 ----------
+  function exportBackupObject() {
+    const data = {};
+    listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
+    return { app: 'golf-hud', appName: 'AI Golf HUD', version: 11, exportedAt: new Date().toISOString(), data: data };
+  }
+  function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
+  function syncDownloadBackup() {
+    try {
+      const obj = exportBackupObject();
+      const text = JSON.stringify(obj, null, 2);
+      const n = Object.keys(obj.data).length;
+      const d = new Date();
+      const pad = (x) => String(x).padStart(2, '0');
+      const name = 'golf-hud-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+      // 네이티브 앱(안드로이드 WebView)은 Blob 다운로드가 막혀 있어 공유 시트(파일 저장)나 붙여넣기 복사로 안내한다
+      let isNative = false;
+      try { isNative = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()); } catch (_) { isNative = false; }
+      if (isNative) {
+        try {
+          if (navigator && typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && typeof File !== 'undefined') {
+            const file = new File([text], name, { type: 'application/json' });
+            if (navigator.canShare({ files: [file] })) {
+              try { navigator.share({ files: [file], title: name, text: name }).then(function () {}, function () {}); } catch (_) {}
+              syncSetBackupStatus(t('backup_done', { n: n }));
+              return text;
+            }
+          }
+        } catch (_) {}
+        try { const box = $('syncPasteBox'); if (box) box.value = text; } catch (_) {}
+        syncSetBackupStatus(t('backup_native_fallback', { n: n }));
+        return text;
+      }
+      let ok = false;
+      try {
+        if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function' && document.body && typeof document.body.appendChild === 'function') {
+          const blob = new Blob([text], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = name;
+          document.body.appendChild(a);
+          a.click();
+          if (a.parentNode && a.parentNode.removeChild) a.parentNode.removeChild(a);
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (_) {} }, 1500);
+          ok = true;
+        }
+      } catch (_) { ok = false; }
+      if (ok) { syncSetBackupStatus(t('backup_done', { n: n })); return text; }
+      // 다운로드가 안 되는 웹뷰·안경 브라우저에서는 붙여넣기 칸에라도 담아 둔다
+      try { const box = $('syncPasteBox'); if (box) box.value = text; } catch (_) {}
+      syncSetBackupStatus(t('backup_fail'));
+      return null;
+    } catch (_) { syncSetBackupStatus(t('backup_fail')); return null; }
+  }
+  function syncCopyBackup() {
+    const obj = exportBackupObject();
+    const text = JSON.stringify(obj);
+    const n = Object.keys(obj.data).length;
+    try {
+      if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        const p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { syncSetBackupStatus(t('backup_copied', { n: n })); }, function () { syncSetBackupStatus(t('backup_copy_fail')); });
+          return true;
+        }
+      }
+    } catch (_) {}
+    syncSetBackupStatus(t('backup_copy_fail'));
+    return false;
+  }
+  function normalizeBackup(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+    if (obj.app && obj.app !== 'golf-hud') return null;
+    let data = (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) ? obj.data : null;
+    if (!data) {
+      const flat = {};
+      for (const k of Object.keys(obj)) if (k.indexOf('golf_') === 0 && typeof obj[k] === 'string') flat[k] = obj[k];
+      if (Object.keys(flat).length) data = flat;
+    }
+    if (!data) return null;
+    const clean = {};
+    for (const k of Object.keys(data)) {
+      if (!isBackupKey(k)) continue;
+      const v = data[k];
+      if (typeof v === 'string') clean[k] = v;
+      else if (v !== null && v !== undefined && typeof v !== 'object') clean[k] = String(v);
+    }
+    return clean;
+  }
+  function importBackupObject(obj) {
+    const clean = normalizeBackup(obj);
+    if (!clean) { syncSetBackupStatus(t('backup_invalid')); return { ok: false, count: 0 }; }
+    const keys = Object.keys(clean);
+    if (!keys.length) { syncSetBackupStatus(t('backup_empty')); return { ok: false, count: 0 }; }
+    syncApplying = true;
+    try { keys.forEach((k) => store.set(k, clean[k])); } finally { syncApplying = false; }
+    try { applySyncedState(); } catch (_) {}
+    try { if (clean.golf_lang) setLang(clean.golf_lang); } catch (_) {}
+    syncSetBackupStatus(t('backup_restored', { n: keys.length }));
+    if (syncActive && syncRoom) { try { syncSchedulePublish(false); } catch (_) {} }
+    return { ok: true, count: keys.length };
+  }
+  function importBackupText(text) {
+    const raw = text == null ? '' : String(text);
+    if (!raw.trim()) { syncSetBackupStatus(t('backup_empty')); return { ok: false, count: 0 }; }
+    let obj = null;
+    try { obj = JSON.parse(raw); } catch (_) { syncSetBackupStatus(t('backup_invalid')); return { ok: false, count: 0 }; }
+    return importBackupObject(obj);
+  }
+
+  // ---------- Supabase 클라우드 계정 슬롯 ----------
+  function supabaseReady() { return !!(SUPABASE_CONFIG && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey); }
+  function supabaseBase() { return String(SUPABASE_CONFIG.url || '').replace(/\/+$/, ''); }
+  let syncSession = null;
+  (function () {
+    try {
+      const s = JSON.parse(store.get(CLOUD_KEY_SESSION) || 'null');
+      if (s && s.access_token && s.user && s.user.id) syncSession = s;
+    } catch (_) {}
+  })();
+  function saveCloudSession(s) {
+    syncSession = s || null;
+    if (s) store.set(CLOUD_KEY_SESSION, JSON.stringify(s)); else store.remove(CLOUD_KEY_SESSION);
+  }
+  function cloudMsg(msg) { const el = $('cloudMsg'); if (el) el.textContent = msg || ''; }
+  function cloudErrText(r) {
+    if (!r || !r.res) return t('cloud_offline');
+    const d = r.data || {};
+    const m = d.error_description || d.msg || d.message || d.error_description || d.error || (r.res.status ? ('HTTP ' + r.res.status) : '');
+    return t('cloud_err', { msg: String(m || '') });
+  }
+  function syncRenderCloud() {
+    const ready = supabaseReady();
+    const signed = !!syncSession;
+    const status = $('cloudStatus');
+    if (status) status.textContent = ready ? t('cloud_ready') : t('cloud_not_configured');
+    const emailIn = $('cloudEmail'), pwIn = $('cloudPassword');
+    const loginBtn = $('cloudLoginBtn'), signupBtn = $('cloudSignupBtn');
+    if (emailIn) emailIn.disabled = !ready || signed;
+    if (pwIn) pwIn.disabled = !ready || signed;
+    if (loginBtn) loginBtn.disabled = !ready || signed;
+    if (signupBtn) signupBtn.disabled = !ready || signed;
+    const saveBtn = $('cloudSaveBtn'), loadBtn = $('cloudLoadBtn'), outBtn = $('cloudLogoutBtn');
+    if (saveBtn) saveBtn.disabled = !ready || !signed;
+    if (loadBtn) loadBtn.disabled = !ready || !signed;
+    if (outBtn) outBtn.disabled = !ready || !signed;
+    const acc = $('cloudAccount'), lbl = $('cloudEmailLabel'), forms = $('cloudForms');
+    if (acc) acc.classList.toggle('hidden', !signed);
+    if (forms) forms.classList.toggle('hidden', signed);
+    if (lbl) lbl.textContent = signed ? t('cloud_signed_in', { email: (syncSession.user && syncSession.user.email) || '' }) : '';
+  }
+  async function cloudAuthPost(path, body) {
+    const res = await fetch(supabaseBase() + path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_CONFIG.anonKey }, body: JSON.stringify(body) });
+    let data = null;
+    try { data = await res.json(); } catch (_) { data = null; }
+    return { res: res, data: data };
+  }
+  function sessionFromAuth(d) {
+    if (!d || !d.access_token || !d.user || !d.user.id) return null;
+    return { access_token: d.access_token, refresh_token: d.refresh_token || '', expires_at: d.expires_at || 0, user: { id: d.user.id, email: d.user.email || '' } };
+  }
+  async function cloudSignIn(mode) {
+    if (!supabaseReady()) { syncRenderCloud(); return false; }
+    if (syncSession) { syncRenderCloud(); return true; }
+    const emailEl = $('cloudEmail'), pwEl = $('cloudPassword');
+    const email = (emailEl && emailEl.value ? emailEl.value : '').trim();
+    const pw = (pwEl && pwEl.value ? pwEl.value : '');
+    if (!email || pw.length < 6) { cloudMsg(t('cloud_need_fields')); return false; }
+    cloudMsg('');
+    try {
+      if (mode === 'signup') {
+        const r = await cloudAuthPost('/auth/v1/signup', { email: email, password: pw });
+        if (r.res && r.res.ok) {
+          const s = sessionFromAuth(r.data);
+          if (s) { saveCloudSession(s); syncRenderCloud(); cloudMsg(t('cloud_signed_up', { email: s.user.email })); return true; }
+          cloudMsg(t('cloud_signup_check_mail'));
+          return true;
+        }
+        cloudMsg(cloudErrText(r));
+        return false;
+      }
+      const r = await cloudAuthPost('/auth/v1/token?grant_type=password', { email: email, password: pw });
+      if (r.res && r.res.ok) {
+        const s = sessionFromAuth(r.data);
+        if (s) { saveCloudSession(s); syncRenderCloud(); cloudMsg(''); return true; }
+        cloudMsg(cloudErrText(r));
+        return false;
+      }
+      const code = r.data && (r.data.error_code || r.data.error || r.data.msg) ? String(r.data.error_code || r.data.error || r.data.msg) : '';
+      if (/invalid|credential|grant|password/i.test(code)) cloudMsg(t('cloud_bad_credentials'));
+      else cloudMsg(cloudErrText(r));
+      return false;
+    } catch (_) { cloudMsg(t('cloud_offline')); return false; }
+  }
+  async function cloudSignOut() {
+    const s = syncSession;
+    try {
+      if (s && supabaseReady()) {
+        await fetch(supabaseBase() + '/auth/v1/logout', { method: 'POST', headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': 'Bearer ' + s.access_token } });
+      }
+    } catch (_) {}
+    saveCloudSession(null);
+    syncRenderCloud();
+    cloudMsg(t('cloud_signed_out'));
+    return true;
+  }
+  async function cloudSave() {
+    if (!supabaseReady()) { syncRenderCloud(); return false; }
+    if (!syncSession) { cloudMsg(t('cloud_login_needed')); return false; }
+    cloudMsg(t('cloud_saving'));
+    try {
+      const obj = exportBackupObject();
+      const res = await fetch(supabaseBase() + '/rest/v1/' + SUPABASE_TABLE + '?on_conflict=id', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json', 'apikey': SUPABASE_CONFIG.anonKey,
+          'Authorization': 'Bearer ' + syncSession.access_token, 'Prefer': 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({ id: syncSession.user.id, data: obj.data, updated_at: new Date().toISOString() })
+      });
+      if (res && res.ok) { cloudMsg(t('cloud_saved', { time: syncTimeLabel() })); return true; }
+      cloudMsg(t('cloud_err', { msg: res && res.status ? ('HTTP ' + res.status) : '' }));
+      return false;
+    } catch (_) { cloudMsg(t('cloud_offline')); return false; }
+  }
+  async function cloudLoad() {
+    if (!supabaseReady()) { syncRenderCloud(); return false; }
+    if (!syncSession) { cloudMsg(t('cloud_login_needed')); return false; }
+    cloudMsg(t('cloud_loading'));
+    try {
+      const url = supabaseBase() + '/rest/v1/' + SUPABASE_TABLE + '?id=eq.' + encodeURIComponent(syncSession.user.id) + '&select=data,updated_at';
+      const res = await fetch(url, { headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': 'Bearer ' + syncSession.access_token } });
+      if (!res || !res.ok) { cloudMsg(t('cloud_err', { msg: res && res.status ? ('HTTP ' + res.status) : '' })); return false; }
+      const rows = await res.json();
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (!row || !row.data) { cloudMsg(t('cloud_not_found')); return false; }
+      const r = importBackupObject({ app: 'golf-hud', data: row.data });
+      if (r.ok) { cloudMsg(t('cloud_loaded', { n: r.count })); return true; }
+      cloudMsg(t('cloud_not_found'));
+      return false;
+    } catch (_) { cloudMsg(t('cloud_offline')); return false; }
+  }
+
+  // 테스트·네이티브 셸용 훅
+  try {
+    window.__golfSync = {
+      state: function () {
+        return { active: syncActive, connected: syncConnected, room: syncRoom, input: syncRoomInput, lastRemoteAt: syncLastRemoteAt, lastRecvTime: syncLastRecvTime, published: syncLastPublished, dirty: syncDirty };
+      },
+      start: syncStart, stop: syncStop, toggle: syncToggle, key: syncKeyPress, newCode: syncNewCode,
+      exportBackup: exportBackupObject, exportText: exportBackupText, download: syncDownloadBackup, copy: syncCopyBackup,
+      importText: importBackupText, importObj: importBackupObject, handleRaw: syncHandleRaw, send: syncSend,
+      publishNow: syncPublishNow, config: SUPABASE_CONFIG,
+      cloud: { signIn: cloudSignIn, signOut: cloudSignOut, save: cloudSave, load: cloudLoad, ready: supabaseReady }
+    };
+  } catch (_) {}
+
+  // ---------- 이벤트 ----------
+  document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest('[data-sync-open]') : null;
+    if (el) openSyncModal();
+  });
+  $('syncClose').addEventListener('click', closeSyncModal);
+  $('syncModal').addEventListener('click', (e) => { if (e.target === $('syncModal')) closeSyncModal(); });
+  $('syncKeypad').addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('.sync-key') : null;
+    if (!b) return;
+    const k = b.getAttribute('data-key');
+    if (k != null) syncKeyPress(k);
+  });
+  $('syncNewCodeBtn').addEventListener('click', () => {
+    syncNewCode();
+    syncSetStatus(syncActive ? t('sync_status_press_connect', { room: syncRoomInput }) : t('sync_status_off'));
+  });
+  $('syncConnectBtn').addEventListener('click', () => { syncStart(syncRoomInput); });
+  $('syncDisconnectBtn').addEventListener('click', () => { syncStop(false); });
+  $('syncToggleBtn').addEventListener('click', () => { syncToggle(); });
+  $('backupDownloadBtn').addEventListener('click', () => { syncDownloadBackup(); });
+  $('backupCopyBtn').addEventListener('click', () => { syncCopyBackup(); });
+  $('backupRestoreBtn').addEventListener('click', () => {
+    const f = $('syncRestoreFile');
+    if (f && typeof f.click === 'function') f.click();
+  });
+  $('backupPasteRestoreBtn').addEventListener('click', () => {
+    const box = $('syncPasteBox');
+    importBackupText(box ? box.value : '');
+  });
+  $('syncRestoreFile').addEventListener('change', (e) => {
+    try {
+      const f = e.target && e.target.files && e.target.files[0];
+      if (!f) return;
+      if (typeof FileReader === 'undefined') { syncSetBackupStatus(t('backup_read_fail')); return; }
+      const reader = new FileReader();
+      reader.onload = () => { importBackupText(String(reader.result || '')); };
+      reader.onerror = () => { syncSetBackupStatus(t('backup_read_fail')); };
+      reader.readAsText(f);
+    } catch (_) { syncSetBackupStatus(t('backup_read_fail')); }
+  });
+  $('cloudLoginBtn').addEventListener('click', () => { cloudSignIn('login'); });
+  $('cloudSignupBtn').addEventListener('click', () => { cloudSignIn('signup'); });
+  $('cloudLogoutBtn').addEventListener('click', () => { cloudSignOut(); });
+  $('cloudSaveBtn').addEventListener('click', () => { cloudSave(); });
+  $('cloudLoadBtn').addEventListener('click', () => { cloudLoad(); });
+  $('cloudEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cloudSignIn('login'); } });
+  $('cloudPassword').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); cloudSignIn('login'); } });
+
   // 초기 렌더
   const langBar0 = $('langBar');
   if (langBar0) {
@@ -7539,6 +8732,17 @@
   renderShotClubChips();
   updateShotTrackerUI();
   refreshRadarUI();
+
+  // v11: 저장된 방 코드 복원 · 동기화 자동 연결(켜 둔 상태였으면) · 클라우드 상태 표시
+  try {
+    const savedRoom = store.get(SYNC_KEY_ROOM) || '';
+    if (/^[0-9]{6}$/.test(savedRoom)) syncRoomInput = savedRoom;
+    syncRenderState();
+    syncRenderCloud();
+    if (store.get(SYNC_KEY_ON) === '1' && /^[0-9]{6}$/.test(syncRoomInput)) {
+      try { syncStart(syncRoomInput); } catch (_) {}
+    }
+  } catch (_) {}
 
   // ===== 앱 열자마자 GPS 자동 시작 =====
   // navigator.geolocation 이 있으면 페이지 로드 시 자동으로 1회 시작한다.
