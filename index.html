@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="11">
+<meta name="app-version" content="12">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>AIMX Golf — SMART GOLF HUD</title>
@@ -1178,6 +1178,260 @@
     .round-del-btn { min-height: 32px; font-size: 11px; }
   }
 
+  /* ===================== v12: 하단 탭바 · 스와이프 · 3D 위성지도 · 입체 퍼팅 · 18Birdies 통계/프로필 ===================== */
+  /* --- 하단 고정 탭바 (폰·데스크톱) / 안경 컴팩트(≤759×640)는 기존 상단 탭 유지 --- */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+    max-width: 640px; margin: 0 auto;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(9, 11, 14, 0.94);
+    border: 1px solid var(--border); border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .bnav-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 56px; min-width: 0; padding: 3px 2px; border: none; border-radius: 14px;
+    background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    cursor: pointer; touch-action: manipulation; white-space: nowrap;
+  }
+  .bnav-btn .bnav-ico { font-size: 19px; line-height: 1; }
+  .bnav-btn:active { filter: brightness(1.2); }
+  .bnav-btn.active {
+    color: #0c1204;
+    background: linear-gradient(135deg, #b4f000 0%, #84cc16 100%);
+    box-shadow: 0 6px 16px rgba(180, 240, 0, 0.34);
+  }
+  .wrap { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .tabs { display: none; }
+  .slide-shell { touch-action: pan-y; }
+  .goto-practice { width: 100%; text-align: center; }
+  @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+    .bottom-nav { max-width: 780px; }
+    #tab-profile { grid-area: card; }
+  }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .bottom-nav { display: none !important; }
+    .tabs { display: grid; }
+    .wrap { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 260px) {
+    .bottom-nav { display: none !important; }
+    .tabs { display: grid; }
+    .wrap { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  }
+
+  /* --- 3D 위성 지도 (MapLibre GL JS + Esri World Imagery) --- */
+  .course-map-head-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .map3d-toggle {
+    min-height: 38px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--green); background: rgba(163, 230, 53, 0.12); color: var(--green);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .map3d-toggle.on { background: linear-gradient(135deg, #b4f000, #84cc16); color: #0c1204; border-color: transparent; }
+  .map3d-toggle:active { filter: brightness(1.15); }
+  .map3d-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .map3d-wrap.hidden { display: none !important; }
+  .map3d-stage {
+    position: relative; width: 100%; height: 330px; border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(163, 230, 53, 0.34); background: #0a0c09;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .map3d { position: absolute; inset: 0; }
+  .map3d-badge {
+    position: absolute; top: 8px; left: 8px; z-index: 5; pointer-events: none;
+    background: rgba(6, 8, 6, 0.78); border: 1px solid rgba(163, 230, 53, 0.5); color: #a3e635;
+    border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; letter-spacing: 0.01em;
+  }
+  .map3d-bearing {
+    position: absolute; top: 8px; right: 8px; z-index: 5; pointer-events: none;
+    background: rgba(6, 8, 6, 0.78); border: 1px solid rgba(163, 230, 53, 0.35); color: #e4f9b8;
+    border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .map3d-layerbtn {
+    position: absolute; right: 8px; bottom: 26px; z-index: 6;
+    min-height: 36px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid rgba(163, 230, 53, 0.55); background: rgba(6, 8, 6, 0.82); color: #e4f9b8;
+    font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; touch-action: manipulation;
+  }
+  .map3d-layerbtn:active { filter: brightness(1.2); }
+  .map3d-mk { pointer-events: none; }
+  .map3d-me {
+    width: 16px; height: 16px; border-radius: 50%; background: #a3e635; border: 2px solid #f5f7f0;
+    box-shadow: 0 0 0 5px rgba(163, 230, 53, 0.28), 0 0 14px rgba(163, 230, 53, 0.6);
+  }
+  .map3d-pin { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8)); }
+  .map3d-tee { background: rgba(6, 8, 6, 0.8); border: 1px solid #a3e635; color: #a3e635; border-radius: 6px; padding: 1px 5px; font-size: 9px; font-weight: 900; letter-spacing: 0.04em; }
+  .map3d-shot-lbl { background: rgba(6, 8, 6, 0.84); border: 1px solid #a3e635; color: #e4f9b8; border-radius: 8px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .map3d-shot-lbl.live { border-color: #ffb800; color: #ffe2a3; border-style: dashed; }
+  .map3d-landing-lbl { background: rgba(6, 8, 6, 0.84); border: 1px solid rgba(163, 230, 53, 0.65); color: #a3e635; border-radius: 8px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .map3d-ring-lbl { background: rgba(6, 8, 6, 0.72); border: 1px solid rgba(190, 242, 100, 0.4); color: #bef264; border-radius: 7px; padding: 0 5px; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+  .map3d-compass-lbl { background: rgba(6, 8, 6, 0.8); border: 1px solid #7dd3fc; color: #7dd3fc; border-radius: 8px; padding: 1px 6px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .map3d-status { font-size: 12px; font-weight: 800; color: var(--cyan); text-align: center; line-height: 1.4; }
+  .map3d-status.hidden { display: none; }
+  .aim-compass-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .compass-btn {
+    min-height: 42px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--cyan); background: #10140a; color: var(--cyan);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+  }
+  .compass-btn.on { background: linear-gradient(135deg, #b4f000, #84cc16); border-color: transparent; color: #0c1204; }
+  .compass-btn:active { filter: brightness(1.15); }
+  .aim-compass-status { font-size: 13px; font-weight: 900; color: var(--green); line-height: 1.3; min-width: 0; }
+  .aim-compass-status.left, .aim-compass-status.right { color: var(--amber); }
+  .aim-compass-status.off { color: var(--muted); font-weight: 700; }
+  .map3d-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 12px; font-size: 11px; color: var(--muted); line-height: 1.4; text-align: center; }
+  .map3d-legend .lg-lime { color: #a3e635; font-weight: 800; }
+  .map3d-legend .lg-ice { color: #7dd3fc; font-weight: 800; }
+  .map3d-legend .lg-amber { color: #ffb800; font-weight: 800; }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .map3d-stage { height: 240px; }
+    .map3d-legend { display: none; }
+  }
+
+  /* --- 입체 퍼팅 그린 --- */
+  .putt3d-svg .putt3d-cap-note { font-size: 10px; }
+  @keyframes puttDashFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -36; } }
+  @keyframes puttWave { 0%, 100% { opacity: var(--o1, 0.5); } 50% { opacity: var(--o2, 0.95); } }
+  @keyframes puttSweep { 0% { opacity: 0.15; } 50% { opacity: 0.55; } 100% { opacity: 0.15; } }
+  #puttTrail { stroke-dasharray: 11 7; animation: puttDashFlow 1.1s linear infinite; }
+  #puttLightSweepRect { animation: puttSweep 5.5s ease-in-out infinite; }
+  .putt-heat-cell { animation: puttWave 2.8s ease-in-out infinite; }
+  .putt3d-cap { font-size: 11.5px; color: var(--muted); line-height: 1.45; text-align: center; }
+  @media (prefers-reduced-motion: reduce) {
+    #puttTrail, .putt-heat-cell, #puttLightSweepRect { animation: none; }
+  }
+
+  /* --- v12: FIR / GIR 원탭 토글 --- */
+  .shot-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat-toggle {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+    min-height: 58px; padding: 7px 11px; border-radius: 13px; border: 1px solid var(--border);
+    background: #16191e; color: var(--text); font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation;
+  }
+  .stat-toggle .st-lbl { font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.2; }
+  .stat-toggle .st-val { font-size: 18px; font-weight: 900; color: var(--muted); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stat-toggle.on { border-color: var(--green); background: rgba(180, 240, 0, 0.14); }
+  .stat-toggle.on .st-val { color: var(--green); }
+  .stat-toggle.off { border-color: rgba(255, 77, 77, 0.5); background: rgba(255, 77, 77, 0.08); }
+  .stat-toggle.off .st-val { color: var(--red); }
+  .stat-toggle.disabled, .stat-toggle:disabled { opacity: 0.4; cursor: default; }
+  .stat-toggle:active { filter: brightness(1.18); }
+  .stat-toggle-hint { font-size: 11.5px; color: var(--muted); line-height: 1.4; text-align: center; }
+  .score-cell .sc-marks { font-size: 8.5px; font-weight: 900; color: var(--green); line-height: 1; min-height: 9px; }
+  .round-stat-line { font-size: 12.5px; font-weight: 800; color: var(--cyan); }
+
+  /* --- v12: 통계 대시보드 (18Birdies 스타일) --- */
+  .stats-dash { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 2px; }
+  .stats-head { display: flex; flex-direction: column; gap: 2px; }
+  .stats-card, .stats-goal-card, .stats-mini, .stats-bar-card, .stats-handicap-card, .stats-par-row {
+    border: 1px solid var(--border); border-radius: 16px; background: #14171c;
+  }
+  .stats-goal-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .stats-goal-top { display: flex; align-items: center; gap: 10px; }
+  .stats-goal-ico { font-size: 26px; line-height: 1; flex: 0 0 auto; }
+  .stats-goal-title { font-size: 17px; font-weight: 900; color: var(--text); line-height: 1.25; }
+  .goal-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .goal-chip { min-height: 44px; font-size: 13.5px; font-weight: 800; }
+  .stats-card { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .stats-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .stats-trend-tag { font-size: 11px; font-weight: 800; color: var(--cyan); }
+  .stats-avg-row { display: flex; align-items: baseline; gap: 10px; }
+  .stats-big { font-size: 40px; font-weight: 900; color: var(--text); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .stats-delta { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .stats-delta.better { color: var(--green); }
+  .stats-delta.worse { color: var(--amber); }
+  .stats-chart-wrap { width: 100%; }
+  .stats-chart { width: 100%; height: auto; display: block; }
+  .stats-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stats-mini { padding: 11px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .stats-mini-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .stats-mini-val { font-size: 30px; font-weight: 900; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stats-par-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 10px 6px; }
+  .stats-par-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .stats-par-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .stats-par-val { font-size: 26px; font-weight: 900; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stats-bar-card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+  .stats-bar-col { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .stats-bar-head { display: flex; flex-direction: column; gap: 1px; }
+  .stats-bar-name { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .stats-bar-val { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .stats-bar { height: 10px; border-radius: 999px; background: #0c0f12; border: 1px solid var(--border); overflow: hidden; }
+  .stats-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #84cc16, #b4f000); transition: width 0.4s ease; }
+  .stats-bar-fill.gir { background: linear-gradient(90deg, #7dd3fc, #a3e635); }
+  .stats-handicap-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+  .stats-handicap-val { font-size: 34px; font-weight: 900; color: var(--cyan); line-height: 1; font-variant-numeric: tabular-nums; }
+
+  /* --- v12: 내 프로필 탭 (18Birdies 스타일) --- */
+  .profile-card { display: flex; flex-direction: column; gap: 12px; }
+  .profile-head { display: flex; align-items: center; gap: 14px; }
+  .profile-avatar {
+    width: 68px; height: 68px; border-radius: 50%; flex: 0 0 auto;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(150deg, #b4f000 0%, #4d7c0f 100%);
+    color: #0c1204; font-size: 30px; font-weight: 900;
+    border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: 0 8px 22px rgba(163, 230, 53, 0.25);
+  }
+  .profile-id { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .profile-name { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .profile-tagline { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .profile-home-line { font-size: 13px; font-weight: 800; color: var(--cyan); }
+  .profile-name-row { display: flex; gap: 8px; }
+  .profile-name-row .modal-input { flex: 1 1 auto; min-height: 48px; }
+  .profile-name-row .btn-secondary { flex: 0 0 auto; min-height: 48px; padding: 0 14px; font-size: 14px; }
+  .profile-home-box { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .profile-home-ico { font-size: 22px; line-height: 1; }
+  .profile-home-title { font-size: 16px; font-weight: 900; }
+  .home-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .home-chip { min-height: 44px; font-size: 13px; font-weight: 800; }
+  .profile-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .profile-stat { border: 1px solid var(--border); border-radius: 14px; background: #14171c; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .profile-stat-label { font-size: 11px; font-weight: 800; color: var(--muted); line-height: 1.2; }
+  .profile-stat-val { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .profile-stat-val.lime { color: var(--green); }
+  .profile-stat-val.cyan { color: var(--cyan); }
+  .profile-feed { display: flex; flex-direction: column; gap: 10px; }
+  .profile-feed-empty { text-align: center; line-height: 1.5; }
+  .feed-card { border: 1px solid var(--border); border-radius: 16px; background: #14171c; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .feed-head { display: flex; align-items: center; gap: 9px; }
+  .feed-avatar { width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #b4f000, #4d7c0f); color: #0c1204; font-size: 15px; font-weight: 900; }
+  .feed-who { min-width: 0; display: flex; flex-direction: column; }
+  .feed-name { font-size: 14px; font-weight: 900; line-height: 1.2; }
+  .feed-date { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .feed-body { border: 1px solid var(--border); border-radius: 14px; background: #0f1216; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .feed-course { font-size: 16px; font-weight: 900; line-height: 1.25; }
+  .feed-meta { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .feed-score-row { display: flex; align-items: baseline; gap: 8px; }
+  .feed-score { font-size: 34px; font-weight: 900; color: var(--green); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .feed-topar { font-size: 14px; font-weight: 900; color: var(--cyan); }
+  .feed-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+  .feed-pill { font-size: 11.5px; font-weight: 800; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; background: #14171c; font-variant-numeric: tabular-nums; }
+  .profile-actions { display: flex; flex-direction: column; gap: 8px; }
+  .profile-sync-btn { min-height: 52px; border-radius: 15px; border: 1px solid var(--cyan); background: #10140a; color: var(--cyan); font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
+  .profile-sync-btn:active { filter: brightness(1.18); }
+  .profile-sync-desc { text-align: center; }
+  body.watch-mode #firToggle, body.watch-mode #girToggle, body.watch-mode #profileNameInput,
+  body.watch-mode #profileNameSaveBtn, body.watch-mode #homeCourseChips, body.watch-mode #goalChips,
+  body.watch-mode #profileGoalChips { opacity: 0.35; pointer-events: none; }
+
+  @media (max-width: 430px) {
+    .stats-big { font-size: 36px; }
+    .stats-mini-val { font-size: 26px; }
+    .stats-par-val { font-size: 22px; }
+    .bnav-btn { font-size: 10.5px; }
+    .map3d-stage { height: 300px; }
+    .profile-name { font-size: 21px; }
+  }
+  @media (min-height: 641px) {
+    .stats-card, .stats-goal-card, .stats-mini, .stats-bar-card, .stats-handicap-card, .stats-par-row,
+    .profile-stat, .feed-card, .stat-toggle, .stat-toggle { border-color: var(--border); }
+    .stats-goal-card, .stats-card, .stats-bar-card, .stats-handicap-card { background: linear-gradient(165deg, rgba(26, 30, 36, 0.9) 0%, rgba(17, 19, 23, 0.96) 100%); }
+  }
+
 </style>
 </head>
 <body>
@@ -1296,11 +1550,35 @@
     <div class="course-map" id="courseMap">
       <div class="course-map-head">
         <span class="course-map-title" data-i18n="map_title">🗺 실측 코스 레이아웃</span>
-        <span class="course-map-tag" id="mapTag">코스 대기</span>
+        <span class="course-map-head-actions">
+          <button type="button" class="map3d-toggle" id="map3dToggle" data-i18n-aria="map3d_toggle_aria" aria-label="3D 위성 지도 켜기/끄기">🛰 3D 위성</button>
+          <span class="course-map-tag" id="mapTag">코스 대기</span>
+        </span>
       </div>
       <div class="course-map-dist" id="mapDistBox">
         <span class="course-map-dist-main" id="mapDistText">그린 중앙까지 --</span>
         <span class="course-map-dist-sub" id="mapDistSub">GPS를 켜면 내 위치 기준</span>
+      </div>
+      <!-- v12: 3D 위성 항공사진 지도 (MapLibre GL JS + Esri World Imagery 무료 위성 타일 · 실패 시 아래 SVG로 자동 폴백) -->
+      <div class="map3d-wrap hidden" id="map3dWrap">
+        <div class="map3d-stage">
+          <div class="map3d" id="map3d" role="img" data-i18n-aria="map3d_aria" aria-label="3D 위성 항공사진 골프장 지도와 조준선"></div>
+          <span class="map3d-badge" id="map3dBadge">3D 위성</span>
+          <span class="map3d-bearing" id="map3dBearingTag">방위 --°</span>
+          <button type="button" class="map3d-layerbtn" id="map3dLayerBtn" data-i18n-aria="map3d_layer_aria" aria-label="위성/지도 전환">🛰 위성</button>
+        </div>
+        <div class="aim-compass-row">
+          <button type="button" class="compass-btn" id="compassBtn">🧭 나침반 켜기</button>
+          <span class="aim-compass-status off" id="aimCompassStatus" aria-live="polite">나침반 꺼짐 — 켜면 현재 조준 방향과 핀 편차를 보여줘요</span>
+        </div>
+        <div class="map3d-legend" id="map3dLegend">
+          <span><span class="lg-lime">━</span> <span data-i18n="map3d_legend_target">네온 라임 = 핀 조준선</span></span>
+          <span><span class="lg-lime">◌</span> <span data-i18n="map3d_legend_rings">50/100/150 거리 링</span></span>
+          <span><span class="lg-lime">●</span> <span data-i18n="map3d_legend_landing">추천 클럽 착지 원</span></span>
+          <span><span class="lg-ice">┅</span> <span data-i18n="map3d_legend_compass">🧭 내 조준 방향</span></span>
+          <span><span class="lg-amber">━</span> <span data-i18n="map3d_legend_shots">샷 궤적</span></span>
+        </div>
+        <div class="map3d-status hidden" id="map3dStatus" aria-live="polite"></div>
       </div>
       <svg class="course-map-svg" id="courseMapSvg" viewBox="0 0 320 200" role="img" data-i18n-aria="map_aria" aria-label="티박스에서 그린까지 실제 홀 코스 레이아웃">
         <rect x="0" y="0" width="320" height="200" rx="14" fill="#0a0c09" stroke="#23282f"/>
@@ -1463,30 +1741,76 @@
       <div class="aim-sentence" id="aimInstruction">평지 · 3m(3걸음) 세기로</div>
       <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지 · 스팀프10</div>
       <div class="aim-accuracy" id="aimAccuracy" data-i18n="aim_accuracy">1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵</div>
-      <svg class="aim-svg" viewBox="0 0 320 210" role="img" data-i18n-aria="aim_svg_aria" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
-        <rect x="0" y="0" width="320" height="210" rx="14" fill="#0b0d10" stroke="#23282f"/>
+      <svg class="aim-svg putt3d-svg" id="putt3dSvg" viewBox="0 0 320 210" role="img" data-i18n-aria="aim_svg_aria" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
+        <defs>
+          <linearGradient id="puttSkyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0c1a10"/><stop offset="0.45" stop-color="#12301a"/><stop offset="1" stop-color="#07120b"/>
+          </linearGradient>
+          <linearGradient id="puttGrassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3f8f2e"/><stop offset="0.55" stop-color="#2c6f22"/><stop offset="1" stop-color="#173f15"/>
+          </linearGradient>
+          <linearGradient id="puttLightSweep" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#eaffb0" stop-opacity="0"/><stop offset="0.5" stop-color="#eaffb0" stop-opacity="0.26"/><stop offset="1" stop-color="#eaffb0" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id="puttGrassTex" width="8" height="8" patternUnits="userSpaceOnUse">
+            <path d="M1 7 L2 3 M4 8 L5 4 M6.5 6 L7.5 2" stroke="#c8ff8a" stroke-opacity="0.18" stroke-width="0.8" stroke-linecap="round"/>
+            <path d="M2.6 4 L3.2 1.6 M5.8 3 L6.4 0.8" stroke="#08320c" stroke-opacity="0.25" stroke-width="0.7" stroke-linecap="round"/>
+          </pattern>
+          <radialGradient id="puttVignette" cx="50%" cy="42%" r="76%">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/>
+          </radialGradient>
+          <filter id="puttGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <linearGradient id="puttTrailGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#d9ff7a"/><stop offset="0.6" stop-color="#a3e635"/><stop offset="1" stop-color="#65a30d"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="320" height="210" rx="14" fill="url(#puttSkyGrad)" stroke="#23282f"/>
+        <!-- 입체 잔디 그린 평면: 원근감 있는 사다리꼴 + 잔디 결 텍스처 + 빛 스윕 -->
+        <g id="puttGrass3d">
+          <polygon points="14,198 306,198 264,28 56,28" fill="url(#puttGrassGrad)"/>
+          <polygon points="14,198 306,198 264,28 56,28" fill="url(#puttGrassTex)"/>
+          <polygon id="puttLightSweepRect" points="14,198 306,198 264,28 56,28" fill="url(#puttLightSweep)" opacity="0.35"/>
+          <line x1="14" y1="198" x2="306" y2="198" stroke="#04120a" stroke-opacity="0.65" stroke-width="3"/>
+          <line x1="56" y1="28" x2="264" y2="28" stroke="#d9ff9a" stroke-opacity="0.25" stroke-width="1.5"/>
+          <path d="M56 28 L40 62 L280 62 L264 28 Z" fill="#ffffff" fill-opacity="0.05"/>
+        </g>
+        <!-- 경사 방향으로 빛/물결이 흐르는 히트맵 그리드 (JS가 셀을 그림) -->
+        <g id="puttHeatGrid" aria-hidden="true"></g>
         <!-- 현재 홀의 실제 그린 폴리곤 윤곽 (은은한 네온그린) -->
         <g id="aimGreenLayer">
           <polygon id="aimGreenGlow" points="" fill="none" stroke="#b4f000" stroke-opacity="0.16" stroke-width="8" stroke-linejoin="round"/>
           <polygon id="aimGreenPoly" points="" fill="rgba(180, 240, 0,0.09)" stroke="#b4f000" stroke-opacity="0.6" stroke-width="1.8" stroke-linejoin="round"/>
         </g>
-        <text id="aimGreenNote" x="308" y="198" text-anchor="end" fill="#9aa398" font-size="11" font-weight="700"></text>
-        <line x1="160" y1="22" x2="160" y2="186" stroke="#23282f" stroke-dasharray="3 5"/>
-        <path id="aimCurve" d="M160 172 Q160 113 160 54" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
-        <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#b4f000" stroke-width="2" stroke-dasharray="3 5"/>
+        <text id="aimGreenNote" x="308" y="198" text-anchor="end" fill="#cfe8b0" fill-opacity="0.9" font-size="11" font-weight="700"></text>
+        <line x1="160" y1="22" x2="160" y2="186" stroke="#0a1a0a" stroke-opacity="0.6" stroke-dasharray="3 5"/>
+        <!-- 퍼팅 궤적: 내 공 → 브레이크 꼭짓점(에이밍 포인트) → 홀컵 -->
+        <path id="aimCurve" d="M160 172 Q160 113 160 54" fill="none" stroke="#ffb800" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.42"/>
+        <path id="puttTrail" d="M160 172 Q160 113 160 54" fill="none" stroke="url(#puttTrailGrad)" stroke-width="4.2" stroke-linecap="round" filter="url(#puttGlow)"/>
+        <circle id="puttApexDot" cx="160" cy="113" r="3.4" fill="#f5f7f0" stroke="#a3e635" stroke-width="1.8"/>
+        <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#b4f000" stroke-width="1.8" stroke-dasharray="3 5" opacity="0.85"/>
         <g id="aimTargetX" transform="translate(160,54)">
           <line x1="-7" y1="-7" x2="7" y2="7" stroke="#bef264" stroke-width="3.5" stroke-linecap="round"/>
           <line x1="-7" y1="7" x2="7" y2="-7" stroke="#bef264" stroke-width="3.5" stroke-linecap="round"/>
         </g>
-        <circle cx="160" cy="54" r="10" fill="#000" stroke="#f5f7f0" stroke-width="2.5"/>
+        <circle id="aimHoleOuter" cx="160" cy="54" r="12" fill="#050705" stroke="#f5f7f0" stroke-width="2.5"/>
+        <circle cx="160" cy="54" r="6.5" fill="#000"/>
         <path d="M160 54 V28" stroke="#f5f7f0" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M160 28 l14 5 -14 5z" fill="#ffb800"/>
+        <ellipse id="aimBallShadow" cx="162" cy="177" rx="9" ry="3.4" fill="#000" fill-opacity="0.5"/>
         <circle cx="160" cy="172" r="7" fill="#f5f7f0"/>
-        <text x="12" y="22" fill="#9aa398" font-size="12" data-i18n="svg_hole_top">홀컵 (위)</text>
-        <text x="12" y="198" fill="#9aa398" font-size="12" data-i18n="svg_ball_bottom">내 공 (아래)</text>
+        <circle id="puttBallRolling" r="5.5" fill="#ffffff" filter="url(#puttGlow)" opacity="0.95">
+          <animateMotion id="puttBallMotion" dur="2.4s" repeatCount="indefinite" path="M160 172 Q160 113 160 54" rotate="auto"/>
+        </circle>
+        <text x="12" y="22" fill="#cfe8b0" fill-opacity="0.85" font-size="12" data-i18n="svg_hole_top">홀컵 (위)</text>
+        <text x="12" y="198" fill="#cfe8b0" fill-opacity="0.85" font-size="12" data-i18n="svg_ball_bottom">내 공 (아래)</text>
         <text id="aimTargetLabel" x="176" y="44" fill="#bef264" font-size="12" font-weight="700" data-i18n="aim_target_x">겨냥 X</text>
         <text id="aimSideLabel" x="308" y="22" fill="#b4f000" font-size="12" font-weight="700" text-anchor="end"></text>
+        <rect x="0" y="0" width="320" height="210" rx="14" fill="url(#puttVignette)" pointer-events="none"/>
       </svg>
+      <div class="putt3d-cap" id="putt3dCap" data-i18n="putt3d_cap">🌿 경사 히트맵: 밝은 셀 = 내리막(공이 흐르는 쪽) · 물결 = 경사 흐름 · 네온 라임 = 브레이크 궤적</div>
+
     </div>
 
     <!-- 그린 스피드 (Stimp) 1-탭 선택: 느림 8 · 보통 10 · 빠름 12 -->
@@ -1516,6 +1840,7 @@
         <button type="button" class="btn-icon" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값">▶</button>
       </div>
     </div>
+    <button type="button" class="btn-secondary goto-practice" id="puttPracticeBtn" data-goto-tab="practice" data-i18n="goto_practice">🎯 라이 연습 (무료)</button>
     <div class="status-line" id="aimKeyHint" data-i18n="aim_key_hint">방향키로 버튼 이동 · Enter로 선택 · 1~5 탭</div>
 
     <div class="row-actions">
@@ -1651,6 +1976,18 @@
         </div>
       </div>
     </div>
+      <!-- v12: FIR / GIR 원탭 토글 (라운드 저장에 함께 저장) -->
+      <div class="shot-toggles" role="group" data-i18n-aria="stat_toggles_hint" aria-label="탭 한 번 = 성공(✓), 다시 탭 = 실패(✗) · 라운드 저장에 함께 기록돼요">
+        <button type="button" class="stat-toggle" id="firToggle" aria-pressed="false" data-i18n-aria="fir_aria" aria-label="페어웨이 안착 토글">
+          <span class="st-lbl" data-i18n="fir_label">🎯 페어웨이 안착 (FIR)</span>
+          <span class="st-val" id="firVal">— 미기록</span>
+        </button>
+        <button type="button" class="stat-toggle" id="girToggle" aria-pressed="false" data-i18n-aria="gir_aria" aria-label="그린 적중 토글">
+          <span class="st-lbl" data-i18n="gir_label">🟢 그린 적중 (GIR)</span>
+          <span class="st-val" id="girVal">— 미기록</span>
+        </button>
+      </div>
+      <div class="stat-toggle-hint" id="statToggleHint" data-i18n="stat_toggles_hint">탭 한 번 = 성공(✓), 다시 탭 = 실패(✗) · 라운드 저장에 함께 기록돼요</div>
 
     <div class="score-hint" id="scoreHint" data-i18n="score_grid_hint">수정할 홀을 누르세요</div>
     <div class="score-grid" id="scoreGrid" role="list" data-i18n-aria="score_grid_aria" aria-label="18홀 스코어 요약"></div>
@@ -1663,6 +2000,63 @@
       <div class="status-line" id="roundHistoryStatus" aria-live="polite"></div>
       <div class="round-history-list hidden" id="roundHistoryList"></div>
     </div>
+    <!-- v12: 18Birdies 스타일 코스·라운드 통계 대시보드 (누적 라운드 기록 기반) -->
+    <div class="stats-dash" id="statsDash">
+      <div class="stats-head">
+        <div class="lock-title" style="font-size:19px;" data-i18n="stats_title">📊 코스·라운드 통계</div>
+        <div class="status-line" id="statsSub"></div>
+      </div>
+      <div class="stats-goal-card" id="statsGoalCard">
+        <div class="stats-goal-top">
+          <span class="stats-goal-ico" aria-hidden="true">🎯</span>
+          <div style="min-width:0;">
+            <div class="stats-goal-title" id="statsGoalTitle">목표 타수 · Break 100</div>
+            <div class="status-line" id="statsGoalSub"></div>
+          </div>
+        </div>
+        <div class="goal-chips" id="goalChips" role="group" data-i18n-aria="stats_goal_aria" aria-label="목표 타수 선택">
+          <button type="button" class="chip goal-chip" data-goal="100">Break 100</button>
+          <button type="button" class="chip goal-chip" data-goal="90">Break 90</button>
+          <button type="button" class="chip goal-chip" data-goal="80">Break 80</button>
+        </div>
+      </div>
+      <div class="stats-card">
+        <div class="stats-card-head"><span data-i18n="stats_avg_score">평균 타수 (Avg. Score)</span><span class="stats-trend-tag" id="statsTrendTag"></span></div>
+        <div class="stats-avg-row"><span class="stats-big" id="statsAvg">--</span><span class="stats-delta" id="statsAvgDelta"></span></div>
+        <div class="stats-chart-wrap">
+          <svg class="stats-chart" id="statsChart" viewBox="0 0 300 120" role="img" data-i18n-aria="stats_chart_aria" aria-label="평균 타수 추이 차트"></svg>
+        </div>
+      </div>
+      <div class="stats-two">
+        <div class="stats-mini"><div class="stats-mini-label" data-i18n="stats_par_or_better">Par or Better</div><div class="stats-mini-val" id="statsParOrBetter">--</div></div>
+        <div class="stats-mini"><div class="stats-mini-label" data-i18n="stats_double_or_worse">Double or Worse</div><div class="stats-mini-val" id="statsDoubleWorse">--</div></div>
+      </div>
+      <div class="stats-par-row">
+        <div class="stats-par-cell"><div class="stats-par-label" data-i18n="stats_par3">Par 3</div><div class="stats-par-val" id="statsPar3">--</div></div>
+        <div class="stats-par-cell"><div class="stats-par-label" data-i18n="stats_par4">Par 4</div><div class="stats-par-val" id="statsPar4">--</div></div>
+        <div class="stats-par-cell"><div class="stats-par-label" data-i18n="stats_par5">Par 5</div><div class="stats-par-val" id="statsPar5">--</div></div>
+      </div>
+      <div class="stats-bar-card">
+        <div class="stats-bar-col">
+          <div class="stats-bar-head"><span class="stats-bar-name" data-i18n="stats_fw_hit">Fairways Hit (FIR)</span><span class="stats-bar-val" id="statsFwPct">--</span></div>
+          <div class="stats-bar"><div class="stats-bar-fill" id="statsFwFill" style="width:0%"></div></div>
+          <div class="status-line" id="statsFwSub"></div>
+        </div>
+        <div class="stats-bar-col">
+          <div class="stats-bar-head"><span class="stats-bar-name" data-i18n="stats_gir_hit">Greens in Regulation (GIR)</span><span class="stats-bar-val" id="statsGirPct">--</span></div>
+          <div class="stats-bar"><div class="stats-bar-fill gir" id="statsGirFill" style="width:0%"></div></div>
+          <div class="status-line" id="statsGirSub"></div>
+        </div>
+      </div>
+      <div class="stats-handicap-card">
+        <div style="min-width:0;">
+          <div class="plays-label" data-i18n="stats_handicap">자동 핸디캡 추정</div>
+          <div class="status-line" id="statsHandicapNote"></div>
+        </div>
+        <div class="stats-handicap-val" id="statsHandicap">--</div>
+      </div>
+    </div>
+
     <div class="row-actions">
       <button type="button" class="btn-primary" id="scoreShareBtn" data-i18n="score_share">📤 친구에게 공유하기</button>
       <button type="button" class="btn-secondary" id="scoreResetBtn" data-i18n="score_reset">↺ 이 코스 기록 지우기</button>
@@ -1670,8 +2064,79 @@
     <div class="status-line" id="scoreStatus" aria-live="polite"></div>
   </section>
 
+  <!-- v12: 내 프로필 탭 (18Birdies 스타일 · 이름/홈 코스/목표 타수 · 라운드 피드 · 클라우드 동기화 진입) -->
+  <section class="card hidden" id="tab-profile">
+    <div class="profile-card">
+      <div class="profile-head">
+        <div class="profile-avatar" id="profileAvatar" role="img" data-i18n-aria="profile_avatar_aria" aria-label="프로필 아바타"><span id="profileAvatarText">골</span></div>
+        <div class="profile-id">
+          <div class="profile-name" id="profileNameText">골퍼</div>
+          <div class="profile-tagline" id="profileTagline" data-i18n="profile_tagline">오늘의 골프 한마디</div>
+          <div class="profile-home-line" id="profileHomeCourse">홈 코스: 설정 안 함</div>
+        </div>
+      </div>
+
+      <div class="profile-name-row">
+        <input type="text" id="profileNameInput" class="modal-input" maxlength="24" autocomplete="off" spellcheck="false" data-i18n-ph="profile_name_ph" data-i18n-aria="profile_name_aria" placeholder="이름을 입력하세요" aria-label="프로필 이름">
+        <button type="button" class="btn-secondary" id="profileNameSaveBtn" data-i18n="profile_save">저장</button>
+      </div>
+      <div class="status-line" id="profileNameStatus" aria-live="polite"></div>
+
+      <div class="profile-home-box">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="profile-home-ico" aria-hidden="true">🏠</span>
+          <div style="min-width:0;">
+            <div class="profile-home-title" data-i18n="profile_home_title">홈 코스 설정</div>
+            <div class="status-line" data-i18n="profile_home_desc">가장 자주 치는 코스를 홈 코스로 정하면 프로필과 통계가 맞춰져요</div>
+          </div>
+        </div>
+        <div class="home-chips" id="homeCourseChips" role="group" data-i18n-aria="profile_home_aria" aria-label="홈 코스 선택"></div>
+      </div>
+
+      <div class="profile-home-box">
+        <div class="profile-home-title" data-i18n="profile_goal_label">목표 타수</div>
+        <div class="goal-chips" id="profileGoalChips" role="group" data-i18n-aria="stats_goal_aria" aria-label="목표 타수 선택">
+          <button type="button" class="chip goal-chip" data-goal="100">Break 100</button>
+          <button type="button" class="chip goal-chip" data-goal="90">Break 90</button>
+          <button type="button" class="chip goal-chip" data-goal="80">Break 80</button>
+        </div>
+      </div>
+
+      <div class="profile-home-box">
+        <div class="profile-home-title" data-i18n="profile_stats_title">📊 나의 기록</div>
+        <div class="profile-stats-grid">
+          <div class="profile-stat"><span class="profile-stat-label" data-i18n="profile_rounds_played">플레이한 라운드</span><span class="profile-stat-val lime" id="profileRoundsPlayed">0</span><span class="status-line" id="profileCoursesVisited">방문 코스 0곳</span></div>
+          <div class="profile-stat"><span class="profile-stat-label" data-i18n="profile_handicap_short">핸디캡 추정</span><span class="profile-stat-val cyan" id="profileHandicap">--</span><span class="status-line" data-i18n="stats_handicap">자동 핸디캡 추정</span></div>
+          <div class="profile-stat"><span class="profile-stat-label" data-i18n="profile_avg_short">평균 타수</span><span class="profile-stat-val" id="profileAvgScore">--</span><span class="status-line" data-i18n="stats_avg_score">평균 타수 (Avg. Score)</span></div>
+        </div>
+      </div>
+
+      <div class="profile-home-box">
+        <div class="profile-home-title" data-i18n="profile_feed_title">라운드 피드</div>
+        <div class="profile-feed" id="profileFeed"></div>
+        <button type="button" class="btn-secondary" id="profileStatsBtn" data-goto-tab="score" data-i18n="profile_stats_btn">📊 통계 대시보드 보기</button>
+      </div>
+
+      <div class="profile-actions">
+        <button type="button" class="profile-sync-btn" id="profileSyncBtn" data-sync-open="" data-i18n="profile_sync_btn">☁️ 클라우드·동기화</button>
+        <div class="status-line profile-sync-desc" data-i18n="profile_sync_desc">폰↔안경 6자리 방 코드 실시간 동기화 · JSON 백업 · 클라우드 계정</div>
+        <button type="button" class="btn-secondary goto-practice" id="profilePracticeBtn" data-goto-tab="practice" data-i18n="profile_practice_btn">🎯 라이 연습 (무료)</button>
+      </div>
+    </div>
+  </section>
+
   <div class="attr" data-i18n="footer_attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR · 그린 좌표 © OpenStreetMap contributors (ODbL) · 방향키/Tab 이동, Enter 선택</div>
 </div>
+
+
+  <!-- v12: 하단 고정 탭바 (폰·데스크톱) — 안경 컴팩트(≤759×640)에서는 숨기고 기존 상단 탭을 유지 -->
+  <nav class="bottom-nav" id="bottomNav" role="tablist" data-i18n-aria="nav_aria" aria-label="화면 전환">
+    <button type="button" class="bnav-btn active" data-btab="green" role="tab" aria-selected="true"><span class="bnav-ico" aria-hidden="true">⛳</span><span class="bnav-lbl" data-i18n="nav_play">플레이</span></button>
+    <button type="button" class="bnav-btn" data-btab="wind" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🌬️</span><span class="bnav-lbl" data-i18n="nav_wind">바람</span></button>
+    <button type="button" class="bnav-btn" data-btab="putt" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🥅</span><span class="bnav-lbl" data-i18n="nav_putt">퍼팅</span></button>
+    <button type="button" class="bnav-btn" data-btab="score" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">📊</span><span class="bnav-lbl" data-i18n="nav_stats">스코어·통계</span></button>
+    <button type="button" class="bnav-btn" data-btab="profile" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">👤</span><span class="bnav-lbl" data-i18n="nav_profile">내 프로필</span></button>
+  </nav>
 
   <!-- Pro 잠금 해제 모달 -->
   <div class="modal hidden" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
@@ -1812,7 +2277,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v11</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v12</span>
       </div>
     </div>
   </div>
@@ -2084,6 +2549,118 @@
   const LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   const I18N = {
     ko: {
+      nav_aria: "화면 전환",
+      nav_play: "플레이",
+      nav_wind: "바람",
+      nav_putt: "퍼팅",
+      nav_stats: "스코어·통계",
+      nav_profile: "내 프로필",
+      goto_practice: "🎯 라이 연습 (무료)",
+      profile_practice_btn: "🎯 라이 연습 (무료)",
+      swipe_hint: "좌우로 밀어 화면 전환",
+      map3d_toggle_sat: "🛰 3D 위성",
+      map3d_toggle_svg: "🗺 2D 지도",
+      map3d_toggle_aria: "3D 위성 지도 켜기/끄기",
+      map3d_aria: "3D 위성 항공사진 골프장 지도와 조준선",
+      map3d_sat: "🛰 위성",
+      map3d_vector: "🗺 지도",
+      map3d_layer_aria: "위성/지도 전환",
+      map3d_badge_sat: "3D 위성",
+      map3d_badge_vec: "3D 지도",
+      map3d_loading: "🛰 3D 위성 지도 불러오는 중…",
+      map3d_fallback_tile: "🛰 위성 타일을 불러오지 못해 2D 지도로 표시해요",
+      map3d_fallback_lib: "🛰 3D 지도를 불러오지 못해 2D 지도로 표시해요",
+      map3d_fallback_init: "🛰 3D 지도를 시작하지 못해 2D 지도로 표시해요",
+      map3d_legend_target: "네온 라임 = 핀 조준선",
+      map3d_legend_rings: "50/100/150 거리 링",
+      map3d_legend_landing: "추천 클럽 착지 원",
+      map3d_legend_compass: "🧭 내 조준 방향",
+      map3d_legend_shots: "샷 궤적",
+      map3d_compass_btn_off: "🧭 나침반 켜기",
+      map3d_compass_btn_on: "🧭 나침반 끄기",
+      map3d_compass_on_msg: "🧭 나침반 연결됨 · 폰을 핀 쪽으로 향해 보세요",
+      map3d_compass_off: "나침반 꺼짐 — 켜면 현재 조준 방향과 핀 편차를 보여줘요",
+      map3d_compass_wait: "🧭 나침반 신호를 기다리는 중…",
+      map3d_compass_denied: "나침반 권한이 거부됐어요 (브라우저 설정에서 허용해 주세요)",
+      map3d_compass_unsupported: "이 기기에서는 나침반 센서를 쓸 수 없어요",
+      map3d_aiming_exact: "🎯 정확히 조준 중",
+      map3d_aim_left_n: "← 좌 {n}°",
+      map3d_aim_right_n: "우 {n}° →",
+      map3d_pin_bearing: "핀 방위 {deg}°",
+      map3d_bearing_tag: "방위 {deg}°",
+      map3d_heading_tag: "🧭 {deg}°",
+      putt3d_cap: "🌿 경사 히트맵: 밝은 셀 = 내리막(공이 흐르는 쪽) · 물결 = 경사 흐름 · 네온 라임 = 브레이크 궤적",
+      putt3d_apex: "브레이크 꼭짓점",
+      putt3d_flat: "평지",
+      putt3d_uphill: "오르막",
+      putt3d_downhill: "내리막",
+      fir_label: "🎯 페어웨이 안착 (FIR)",
+      fir_aria: "페어웨이 안착 토글",
+      gir_label: "🟢 그린 적중 (GIR)",
+      gir_aria: "그린 적중 토글",
+      stat_hit: "✓ 성공",
+      stat_miss: "✗ 실패",
+      stat_unset: "— 미기록",
+      fir_na: "— (Par 3)",
+      stat_toggles_hint: "탭 한 번 = 성공(✓), 다시 탭 = 실패(✗) · 라운드 저장에 함께 기록돼요",
+      stats_title: "📊 코스·라운드 통계",
+      stats_goal_aria: "목표 타수 선택",
+      stats_goal_title: "목표 타수 · Break {n}",
+      stats_goal_none: "라운드를 저장하면 목표까지의 거리를 보여줘요",
+      stats_goal_reached: "🎉 평균 {avg}타 — 이미 Break {n} 달성! (목표보다 {gap}타 좋아요)",
+      stats_goal_gap: "평균 {avg}타 · 목표까지 {gap}타 남았어요",
+      stats_sub: "라운드 {n}개 · 코스 {c}곳 기록",
+      stats_sub_empty: "라운드를 저장하면 통계가 쌓여요",
+      stats_avg_score: "평균 타수 (Avg. Score)",
+      stats_chart_aria: "평균 타수 추이 차트",
+      stats_chart_empty: "라운드를 저장하면 평균 타수 추이가 그려져요",
+      stats_delta_better: "▼ {n}타 좋아짐",
+      stats_delta_worse: "▲ {n}타",
+      stats_delta_even: "— 지난 라운드와 같음",
+      stats_first_round: "첫 라운드 기록",
+      stats_trend_tag: "최근 {n}라운드",
+      profile_save: "저장",
+      stats_par_or_better: "Par or Better",
+      stats_double_or_worse: "Double or Worse",
+      stats_par3: "Par 3",
+      stats_par4: "Par 4",
+      stats_par5: "Par 5",
+      stats_fw_hit: "Fairways Hit (FIR)",
+      stats_gir_hit: "Greens in Regulation (GIR)",
+      stats_recorded_n: "{hit}/{n}홀 기록",
+      stats_no_record: "스코어 탭에서 FIR/GIR 버튼을 눌러 기록해 보세요",
+      stats_handicap: "자동 핸디캡 추정",
+      stats_handicap_note: "라운드 {n}개 기준 추정 · 참고용",
+      stats_handicap_empty: "라운드를 저장하면 핸디캡을 추정해요",
+      profile_title: "👤 내 프로필",
+      profile_avatar_aria: "프로필 아바타",
+      profile_default_name: "골퍼",
+      profile_name_label: "이름",
+      profile_name_ph: "이름을 입력하세요",
+      profile_name_aria: "프로필 이름",
+      profile_tagline: "오늘의 골프 한마디",
+      profile_home_title: "홈 코스 설정",
+      profile_home_desc: "가장 자주 치는 코스를 홈 코스로 정하면 프로필과 통계가 맞춰져요",
+      profile_home_aria: "홈 코스 선택",
+      profile_home_none: "설정 안 함",
+      profile_home_set_note: "홈 코스: {name}",
+      profile_goal_label: "목표 타수",
+      profile_stats_title: "📊 나의 기록",
+      profile_rounds_played: "플레이한 라운드",
+      profile_at_courses: "방문 코스 {n}곳",
+      profile_handicap_short: "핸디캡 추정",
+      profile_avg_short: "평균 타수",
+      profile_feed_title: "라운드 피드",
+      profile_feed_empty: "저장한 라운드가 아직 없어요. 스코어 탭에서 ‘💾 라운드 저장’을 누르면 여기에 쌓여요.",
+      profile_feed_meta: "{n}홀 · Par {par}",
+      profile_stats_btn: "📊 통계 대시보드 보기",
+      profile_sync_btn: "☁️ 클라우드·동기화",
+      profile_sync_desc: "폰↔안경 6자리 방 코드 실시간 동기화 · JSON 백업 · 클라우드 계정",
+      profile_name_saved: "이름을 저장했어요",
+      feed_putts: "퍼트 {n}",
+      feed_fir: "FIR {v}",
+      feed_gir: "GIR {v}",
+      round_stats_line: "FIR {fir} · GIR {gir}",
       sync_btn: "☁️ 동기화·로그인",
       sync_btn_aria: "동기화·로그인 열기",
       sync_title: "☁️ 동기화·로그인",
@@ -2647,6 +3224,118 @@
       pin_cleared: "{n}번 홀 수동 핀을 지우고 자동 그린 좌표로 되돌렸어요.",
     },
     en: {
+      nav_aria: "Screen navigation",
+      nav_play: "Play",
+      nav_wind: "Wind",
+      nav_putt: "Putt",
+      nav_stats: "Score·Stats",
+      nav_profile: "Profile",
+      goto_practice: "🎯 Green reading practice (free)",
+      profile_practice_btn: "🎯 Green reading practice (free)",
+      swipe_hint: "Swipe left or right to switch screens",
+      map3d_toggle_sat: "🛰 3D Satellite",
+      map3d_toggle_svg: "🗺 2D Map",
+      map3d_toggle_aria: "Turn the 3D satellite map on or off",
+      map3d_aria: "3D satellite golf hole map with aim line",
+      map3d_sat: "🛰 Satellite",
+      map3d_vector: "🗺 Map",
+      map3d_layer_aria: "Switch satellite or map view",
+      map3d_badge_sat: "3D Satellite",
+      map3d_badge_vec: "3D Map",
+      map3d_loading: "🛰 Loading the 3D satellite map…",
+      map3d_fallback_tile: "🛰 Satellite tiles could not load — showing the 2D map",
+      map3d_fallback_lib: "🛰 Could not load the 3D map — showing the 2D map",
+      map3d_fallback_init: "🛰 Could not start the 3D map — showing the 2D map",
+      map3d_legend_target: "Neon lime = aim line to pin",
+      map3d_legend_rings: "50/100/150 distance rings",
+      map3d_legend_landing: "Recommended club landing zone",
+      map3d_legend_compass: "🧭 My aim direction",
+      map3d_legend_shots: "Shot trail",
+      map3d_compass_btn_off: "🧭 Turn on compass",
+      map3d_compass_btn_on: "🧭 Turn off compass",
+      map3d_compass_on_msg: "🧭 Compass connected · point your phone at the pin",
+      map3d_compass_off: "Compass off — turn it on to see your aim line and angle to the pin",
+      map3d_compass_wait: "🧭 Waiting for a compass signal…",
+      map3d_compass_denied: "Compass permission was denied (allow it in browser settings)",
+      map3d_compass_unsupported: "No compass sensor is available on this device",
+      map3d_aiming_exact: "🎯 Aiming right at the pin",
+      map3d_aim_left_n: "← Left {n}°",
+      map3d_aim_right_n: "Right {n}° →",
+      map3d_pin_bearing: "Pin bearing {deg}°",
+      map3d_bearing_tag: "Bearing {deg}°",
+      map3d_heading_tag: "🧭 {deg}°",
+      putt3d_cap: "🌿 Slope heatmap: brighter cells = downhill (where the ball flows) · waves follow the slope · neon lime = break line",
+      putt3d_apex: "Break apex",
+      putt3d_flat: "Flat",
+      putt3d_uphill: "Uphill",
+      putt3d_downhill: "Downhill",
+      fir_label: "🎯 Fairway hit (FIR)",
+      fir_aria: "Toggle fairway hit",
+      gir_label: "🟢 Green in regulation (GIR)",
+      gir_aria: "Toggle green in regulation",
+      stat_hit: "✓ Hit",
+      stat_miss: "✗ Miss",
+      stat_unset: "— Not set",
+      fir_na: "— (Par 3)",
+      stat_toggles_hint: "One tap = hit (✓), tap again = miss (✗) · saved with your round",
+      stats_title: "📊 Course & Round Stats",
+      stats_goal_aria: "Choose scoring goal",
+      stats_goal_title: "Scoring Goal · Break {n}",
+      stats_goal_none: "Save a round to see your progress to the goal",
+      stats_goal_reached: "🎉 Averaging {avg} — already breaking {n}! ({gap} better than the goal)",
+      stats_goal_gap: "Averaging {avg} · {gap} strokes to the goal",
+      stats_sub: "{n} rounds · {c} courses recorded",
+      stats_sub_empty: "Save rounds to build your stats",
+      stats_avg_score: "Avg. Score",
+      stats_chart_aria: "Average score trend chart",
+      stats_chart_empty: "Save a round to see your average score trend",
+      stats_delta_better: "▼ {n} better",
+      stats_delta_worse: "▲ {n}",
+      stats_delta_even: "— Same as last round",
+      stats_first_round: "First recorded round",
+      stats_trend_tag: "Last {n} rounds",
+      profile_save: "Save",
+      stats_par_or_better: "Par or Better",
+      stats_double_or_worse: "Double or Worse",
+      stats_par3: "Par 3",
+      stats_par4: "Par 4",
+      stats_par5: "Par 5",
+      stats_fw_hit: "Fairways Hit (FIR)",
+      stats_gir_hit: "Greens in Regulation (GIR)",
+      stats_recorded_n: "{hit}/{n} holes recorded",
+      stats_no_record: "Tap the FIR/GIR buttons on the score tab to record",
+      stats_handicap: "Auto Handicap Estimate",
+      stats_handicap_note: "Estimated from {n} rounds · for reference",
+      stats_handicap_empty: "Save a round to estimate your handicap",
+      profile_title: "👤 My Profile",
+      profile_avatar_aria: "Profile avatar",
+      profile_default_name: "Golfer",
+      profile_name_label: "Display name",
+      profile_name_ph: "Enter your name",
+      profile_name_aria: "Profile name",
+      profile_tagline: "Say Something…",
+      profile_home_title: "Choose Your Home Course",
+      profile_home_desc: "Pick the course you play most to personalize your profile and stats",
+      profile_home_aria: "Choose home course",
+      profile_home_none: "Not set",
+      profile_home_set_note: "Home course: {name}",
+      profile_goal_label: "Scoring Goal",
+      profile_stats_title: "📊 My stats",
+      profile_rounds_played: "Rounds Played",
+      profile_at_courses: "At {n} courses",
+      profile_handicap_short: "Handicap",
+      profile_avg_short: "Avg. Score",
+      profile_feed_title: "Round feed",
+      profile_feed_empty: "No saved rounds yet. Tap ‘💾 Save round’ on the score tab and they will show up here.",
+      profile_feed_meta: "{n} Holes · Par {par}",
+      profile_stats_btn: "📊 View stats dashboard",
+      profile_sync_btn: "☁️ Cloud & Sync",
+      profile_sync_desc: "Live phone↔glasses sync with a 6-digit room code · JSON backup · cloud account",
+      profile_name_saved: "Name saved",
+      feed_putts: "Putts {n}",
+      feed_fir: "FIR {v}",
+      feed_gir: "GIR {v}",
+      round_stats_line: "FIR {fir} · GIR {gir}",
       sync_btn: "☁️ Sync & Sign in",
       sync_btn_aria: "Open sync and sign in",
       sync_title: "☁️ Sync & Sign in",
@@ -3210,6 +3899,118 @@
       pin_cleared: "Cleared the manual pin for hole {n} and restored auto green coordinates.",
     },
     ja: {
+      nav_aria: "画面切り替え",
+      nav_play: "プレー",
+      nav_wind: "風",
+      nav_putt: "パット",
+      nav_stats: "スコア・統計",
+      nav_profile: "プロフィール",
+      goto_practice: "🎯 ライ練習（無料）",
+      profile_practice_btn: "🎯 ライ練習（無料）",
+      swipe_hint: "左右にスワイプして画面を切り替え",
+      map3d_toggle_sat: "🛰 3D衛星",
+      map3d_toggle_svg: "🗺 2Dマップ",
+      map3d_toggle_aria: "3D衛星マップのオン・オフ",
+      map3d_aria: "3D衛星写真のゴルフコース地図と照準線",
+      map3d_sat: "🛰 衛星",
+      map3d_vector: "🗺 地図",
+      map3d_layer_aria: "衛星・地図の切り替え",
+      map3d_badge_sat: "3D衛星",
+      map3d_badge_vec: "3D地図",
+      map3d_loading: "🛰 3D衛星マップを読み込み中…",
+      map3d_fallback_tile: "🛰 衛星タイルを読み込めないため2Dマップで表示します",
+      map3d_fallback_lib: "🛰 3Dマップを読み込めないため2Dマップで表示します",
+      map3d_fallback_init: "🛰 3Dマップを開始できないため2Dマップで表示します",
+      map3d_legend_target: "ネオンライム = ピンへの照準線",
+      map3d_legend_rings: "50/100/150 距離リング",
+      map3d_legend_landing: "おすすめクラブの着弾ゾーン",
+      map3d_legend_compass: "🧭 自分の照準方向",
+      map3d_legend_shots: "ショット軌跡",
+      map3d_compass_btn_off: "🧭 コンパスをオン",
+      map3d_compass_btn_on: "🧭 コンパスをオフ",
+      map3d_compass_on_msg: "🧭 コンパス接続 · スマホをピンに向けてください",
+      map3d_compass_off: "コンパスオフ — オンにすると照準方向とピンとの角度差を表示します",
+      map3d_compass_wait: "🧭 コンパスの信号を待っています…",
+      map3d_compass_denied: "コンパスの権限が拒否されました（ブラウザ設定で許可してください）",
+      map3d_compass_unsupported: "この端末ではコンパスセンサーを利用できません",
+      map3d_aiming_exact: "🎯 ピンに正確に照準中",
+      map3d_aim_left_n: "← 左 {n}°",
+      map3d_aim_right_n: "右 {n}° →",
+      map3d_pin_bearing: "ピン方位 {deg}°",
+      map3d_bearing_tag: "方位 {deg}°",
+      map3d_heading_tag: "🧭 {deg}°",
+      putt3d_cap: "🌿 傾斜ヒートマップ：明るいセル＝下り（ボールが流れる方向）・波＝傾斜の流れ・ネオンライム＝ブレイクの軌跡",
+      putt3d_apex: "ブレイクの頂点",
+      putt3d_flat: "平坦",
+      putt3d_uphill: "上り",
+      putt3d_downhill: "下り",
+      fir_label: "🎯 フェアウェイキープ (FIR)",
+      fir_aria: "フェアウェイキープの切り替え",
+      gir_label: "🟢 グリーンオン (GIR)",
+      gir_aria: "グリーンオンの切り替え",
+      stat_hit: "✓ 成功",
+      stat_miss: "✗ 失敗",
+      stat_unset: "— 未記録",
+      fir_na: "— (Par 3)",
+      stat_toggles_hint: "1回タップ＝成功(✓)、もう一度＝失敗(✗) · ラウンド保存に記録されます",
+      stats_title: "📊 コース・ラウンド統計",
+      stats_goal_aria: "目標スコアを選択",
+      stats_goal_title: "目標スコア · Break {n}",
+      stats_goal_none: "ラウンドを保存すると目標までの距離を表示します",
+      stats_goal_reached: "🎉 平均 {avg} — すでに Break {n} 達成！（目標より {gap} 良い）",
+      stats_goal_gap: "平均 {avg} · 目標まであと {gap} 打",
+      stats_sub: "ラウンド {n}回 · コース {c}か所",
+      stats_sub_empty: "ラウンドを保存すると統計が貯まります",
+      stats_avg_score: "平均スコア (Avg. Score)",
+      stats_chart_aria: "平均スコアの推移チャート",
+      stats_chart_empty: "ラウンドを保存すると平均スコアの推移が表示されます",
+      stats_delta_better: "▼ {n} 打改善",
+      stats_delta_worse: "▲ {n} 打",
+      stats_delta_even: "— 前回と同じ",
+      stats_first_round: "初回のラウンド",
+      stats_trend_tag: "直近 {n} ラウンド",
+      profile_save: "保存",
+      stats_par_or_better: "Par or Better",
+      stats_double_or_worse: "Double or Worse",
+      stats_par3: "Par 3",
+      stats_par4: "Par 4",
+      stats_par5: "Par 5",
+      stats_fw_hit: "Fairways Hit (FIR)",
+      stats_gir_hit: "Greens in Regulation (GIR)",
+      stats_recorded_n: "{hit}/{n} ホール記録",
+      stats_no_record: "スコアタブでFIR/GIRボタンを押して記録してください",
+      stats_handicap: "自動ハンディキャップ推定",
+      stats_handicap_note: "{n} ラウンドからの推定 · 参考値",
+      stats_handicap_empty: "ラウンドを保存するとハンディを推定します",
+      profile_title: "👤 マイプロフィール",
+      profile_avatar_aria: "プロフィールアバター",
+      profile_default_name: "ゴルファー",
+      profile_name_label: "名前",
+      profile_name_ph: "名前を入力",
+      profile_name_aria: "プロフィール名",
+      profile_tagline: "ひとことどうぞ…",
+      profile_home_title: "ホームコース設定",
+      profile_home_desc: "よく回るコースをホームコースにすると、プロフィールと統計が合わせられます",
+      profile_home_aria: "ホームコースを選択",
+      profile_home_none: "未設定",
+      profile_home_set_note: "ホームコース：{name}",
+      profile_goal_label: "目標スコア",
+      profile_stats_title: "📊 マイ記録",
+      profile_rounds_played: "プレーしたラウンド",
+      profile_at_courses: "{n} コースでプレー",
+      profile_handicap_short: "ハンディ",
+      profile_avg_short: "平均スコア",
+      profile_feed_title: "ラウンドフィード",
+      profile_feed_empty: "保存したラウンドはまだありません。スコアタブの「💾 ラウンド保存」でここに並びます。",
+      profile_feed_meta: "{n}ホール · Par {par}",
+      profile_stats_btn: "📊 統計ダッシュボードを見る",
+      profile_sync_btn: "☁️ クラウド・同期",
+      profile_sync_desc: "スマホ↔眼鏡を6桁ルームコードでリアルタイム同期 · JSONバックアップ · クラウド",
+      profile_name_saved: "名前を保存しました",
+      feed_putts: "パット {n}",
+      feed_fir: "FIR {v}",
+      feed_gir: "GIR {v}",
+      round_stats_line: "FIR {fir} · GIR {gir}",
       sync_btn: "☁️ 同期・ログイン",
       sync_btn_aria: "同期・ログインを開く",
       sync_title: "☁️ 同期・ログイン",
@@ -3773,6 +4574,118 @@
       pin_cleared: "第{n}ホールの手動ピンを消して自動グリーン座標に戻しました。",
     },
     zh: {
+      nav_aria: "切换画面",
+      nav_play: "打球",
+      nav_wind: "风",
+      nav_putt: "推杆",
+      nav_stats: "比分·统计",
+      nav_profile: "我的资料",
+      goto_practice: "🎯 读线练习（免费）",
+      profile_practice_btn: "🎯 读线练习（免费）",
+      swipe_hint: "左右滑动切换画面",
+      map3d_toggle_sat: "🛰 3D卫星",
+      map3d_toggle_svg: "🗺 2D地图",
+      map3d_toggle_aria: "开启或关闭3D卫星地图",
+      map3d_aria: "3D卫星航拍球场地图与瞄准线",
+      map3d_sat: "🛰 卫星",
+      map3d_vector: "🗺 地图",
+      map3d_layer_aria: "切换卫星/地图",
+      map3d_badge_sat: "3D卫星",
+      map3d_badge_vec: "3D地图",
+      map3d_loading: "🛰 正在加载3D卫星地图…",
+      map3d_fallback_tile: "🛰 卫星瓦片加载失败，已显示2D地图",
+      map3d_fallback_lib: "🛰 无法加载3D地图，已显示2D地图",
+      map3d_fallback_init: "🛰 无法启动3D地图，已显示2D地图",
+      map3d_legend_target: "霓虹柠檬绿 = 到旗杆的瞄准线",
+      map3d_legend_rings: "50/100/150 距离圈",
+      map3d_legend_landing: "推荐球杆落点区",
+      map3d_legend_compass: "🧭 我的瞄准方向",
+      map3d_legend_shots: "击球轨迹",
+      map3d_compass_btn_off: "🧭 开启指南针",
+      map3d_compass_btn_on: "🧭 关闭指南针",
+      map3d_compass_on_msg: "🧭 指南针已连接 · 请将手机朝向旗杆",
+      map3d_compass_off: "指南针已关闭 — 开启后显示当前瞄准方向与旗杆偏差",
+      map3d_compass_wait: "🧭 正在等待指南针信号…",
+      map3d_compass_denied: "指南针权限被拒绝（请在浏览器设置中允许）",
+      map3d_compass_unsupported: "此设备无法使用指南针传感器",
+      map3d_aiming_exact: "🎯 正瞄准旗杆",
+      map3d_aim_left_n: "← 左 {n}°",
+      map3d_aim_right_n: "右 {n}° →",
+      map3d_pin_bearing: "旗杆方位 {deg}°",
+      map3d_bearing_tag: "方位 {deg}°",
+      map3d_heading_tag: "🧭 {deg}°",
+      putt3d_cap: "🌿 坡度热力图：越亮越下坡（球流向）· 波纹沿坡向流动 · 霓虹柠檬绿 = 拐弯轨迹",
+      putt3d_apex: "拐点",
+      putt3d_flat: "平坡",
+      putt3d_uphill: "上坡",
+      putt3d_downhill: "下坡",
+      fir_label: "🎯 球道命中 (FIR)",
+      fir_aria: "切换球道命中",
+      gir_label: "🟢 标准杆上果岭 (GIR)",
+      gir_aria: "切换标准杆上果岭",
+      stat_hit: "✓ 命中",
+      stat_miss: "✗ 未中",
+      stat_unset: "— 未记录",
+      fir_na: "— (Par 3)",
+      stat_toggles_hint: "点一次=命中(✓)，再点=未中(✗) · 随轮次一起保存",
+      stats_title: "📊 球场·轮次统计",
+      stats_goal_aria: "选择目标杆数",
+      stats_goal_title: "目标杆数 · Break {n}",
+      stats_goal_none: "保存轮次后显示距离目标的差距",
+      stats_goal_reached: "🎉 平均 {avg} — 已达成 Break {n}！（比目标好 {gap} 杆）",
+      stats_goal_gap: "平均 {avg} · 距离目标还有 {gap} 杆",
+      stats_sub: "{n} 轮 · {c} 个球场记录",
+      stats_sub_empty: "保存轮次即可积累统计",
+      stats_avg_score: "平均杆数 (Avg. Score)",
+      stats_chart_aria: "平均杆数趋势图",
+      stats_chart_empty: "保存轮次后显示平均杆数趋势",
+      stats_delta_better: "▼ 进步 {n} 杆",
+      stats_delta_worse: "▲ {n} 杆",
+      stats_delta_even: "— 与上一轮相同",
+      stats_first_round: "首轮记录",
+      stats_trend_tag: "最近 {n} 轮",
+      profile_save: "保存",
+      stats_par_or_better: "Par or Better",
+      stats_double_or_worse: "Double or Worse",
+      stats_par3: "Par 3",
+      stats_par4: "Par 4",
+      stats_par5: "Par 5",
+      stats_fw_hit: "Fairways Hit (FIR)",
+      stats_gir_hit: "Greens in Regulation (GIR)",
+      stats_recorded_n: "{hit}/{n} 洞记录",
+      stats_no_record: "在比分页点击 FIR/GIR 按钮记录",
+      stats_handicap: "自动差点估算",
+      stats_handicap_note: "基于 {n} 轮估算 · 仅供参考",
+      stats_handicap_empty: "保存轮次后估算差点",
+      profile_title: "👤 我的资料",
+      profile_avatar_aria: "头像",
+      profile_default_name: "球手",
+      profile_name_label: "昵称",
+      profile_name_ph: "请输入名字",
+      profile_name_aria: "个人昵称",
+      profile_tagline: "说点什么…",
+      profile_home_title: "选择主场球场",
+      profile_home_desc: "选择你最常去的球场，让资料和统计更贴合你",
+      profile_home_aria: "选择主场球场",
+      profile_home_none: "未设置",
+      profile_home_set_note: "主场球场：{name}",
+      profile_goal_label: "目标杆数",
+      profile_stats_title: "📊 我的记录",
+      profile_rounds_played: "已打轮次",
+      profile_at_courses: "去过 {n} 个球场",
+      profile_handicap_short: "差点估算",
+      profile_avg_short: "平均杆数",
+      profile_feed_title: "轮次动态",
+      profile_feed_empty: "还没有保存的轮次。在比分页点击“💾 保存轮次”后会显示在这里。",
+      profile_feed_meta: "{n} 洞 · Par {par}",
+      profile_stats_btn: "📊 查看统计面板",
+      profile_sync_btn: "☁️ 云·同步",
+      profile_sync_desc: "手机↔眼镜 6位房间码实时同步 · JSON 备份 · 云账号",
+      profile_name_saved: "名字已保存",
+      feed_putts: "推杆 {n}",
+      feed_fir: "FIR {v}",
+      feed_gir: "GIR {v}",
+      round_stats_line: "FIR {fir} · GIR {gir}",
       sync_btn: "☁️ 同步·登录",
       sync_btn_aria: "打开同步·登录",
       sync_title: "☁️ 同步·登录",
@@ -4336,6 +5249,118 @@
       pin_cleared: "已清除第 {n} 洞手动旗杆，恢复自动果岭坐标。",
     },
     fr: {
+      nav_aria: "Navigation d'écran",
+      nav_play: "Jouer",
+      nav_wind: "Vent",
+      nav_putt: "Putt",
+      nav_stats: "Score·Stats",
+      nav_profile: "Profil",
+      goto_practice: "🎯 Entraînement de lecture (gratuit)",
+      profile_practice_btn: "🎯 Entraînement de lecture (gratuit)",
+      swipe_hint: "Balayez à gauche ou à droite pour changer d'écran",
+      map3d_toggle_sat: "🛰 Satellite 3D",
+      map3d_toggle_svg: "🗺 Carte 2D",
+      map3d_toggle_aria: "Activer ou désactiver la carte satellite 3D",
+      map3d_aria: "Carte satellite 3D du trou avec ligne de visée",
+      map3d_sat: "🛰 Satellite",
+      map3d_vector: "🗺 Carte",
+      map3d_layer_aria: "Basculer satellite ou carte",
+      map3d_badge_sat: "Satellite 3D",
+      map3d_badge_vec: "Carte 3D",
+      map3d_loading: "🛰 Chargement de la carte satellite 3D…",
+      map3d_fallback_tile: "🛰 Tuiles satellite indisponibles — affichage de la carte 2D",
+      map3d_fallback_lib: "🛰 Impossible de charger la carte 3D — affichage de la carte 2D",
+      map3d_fallback_init: "🛰 Impossible de démarrer la carte 3D — affichage de la carte 2D",
+      map3d_legend_target: "Citron néon = ligne de visée vers le drapeau",
+      map3d_legend_rings: "Anneaux 50/100/150",
+      map3d_legend_landing: "Zone d'atterrissage du club conseillé",
+      map3d_legend_compass: "🧭 Ma direction de visée",
+      map3d_legend_shots: "Trace des coups",
+      map3d_compass_btn_off: "🧭 Activer la boussole",
+      map3d_compass_btn_on: "🧭 Désactiver la boussole",
+      map3d_compass_on_msg: "🧭 Boussole connectée · orientez le téléphone vers le drapeau",
+      map3d_compass_off: "Boussole désactivée — activez-la pour voir votre visée et l'écart avec le drapeau",
+      map3d_compass_wait: "🧭 En attente du signal de la boussole…",
+      map3d_compass_denied: "Autorisation de boussole refusée (à autoriser dans le navigateur)",
+      map3d_compass_unsupported: "Aucun capteur de boussole disponible sur cet appareil",
+      map3d_aiming_exact: "🎯 Visée alignée sur le drapeau",
+      map3d_aim_left_n: "← Gauche {n}°",
+      map3d_aim_right_n: "Droite {n}° →",
+      map3d_pin_bearing: "Azimut du drapeau {deg}°",
+      map3d_bearing_tag: "Azimut {deg}°",
+      map3d_heading_tag: "🧭 {deg}°",
+      putt3d_cap: "🌿 Carte de pente : cellules plus claires = descente (sens de la balle) · vagues = pente · citron néon = trajectoire de break",
+      putt3d_apex: "Point de break",
+      putt3d_flat: "Plat",
+      putt3d_uphill: "Montée",
+      putt3d_downhill: "Descente",
+      fir_label: "🎯 Fairway touché (FIR)",
+      fir_aria: "Basculer fairway touché",
+      gir_label: "🟢 Green en régulation (GIR)",
+      gir_aria: "Basculer green en régulation",
+      stat_hit: "✓ Réussi",
+      stat_miss: "✗ Manqué",
+      stat_unset: "— Non défini",
+      fir_na: "— (Par 3)",
+      stat_toggles_hint: "Un appui = réussi (✓), encore = manqué (✗) · enregistré avec la partie",
+      stats_title: "📊 Stats parcours & parties",
+      stats_goal_aria: "Choisir l'objectif de score",
+      stats_goal_title: "Objectif · Break {n}",
+      stats_goal_none: "Enregistrez une partie pour voir votre écart à l'objectif",
+      stats_goal_reached: "🎉 Moyenne {avg} — objectif {n} déjà atteint ! ({gap} de mieux)",
+      stats_goal_gap: "Moyenne {avg} · encore {gap} coups pour l'objectif",
+      stats_sub: "{n} parties · {c} parcours enregistrés",
+      stats_sub_empty: "Enregistrez des parties pour cumuler vos stats",
+      stats_avg_score: "Score moyen (Avg. Score)",
+      stats_chart_aria: "Graphique de tendance du score moyen",
+      stats_chart_empty: "Enregistrez une partie pour voir la tendance de votre score",
+      stats_delta_better: "▼ {n} de mieux",
+      stats_delta_worse: "▲ {n}",
+      stats_delta_even: "— Identique à la partie précédente",
+      stats_first_round: "Première partie enregistrée",
+      stats_trend_tag: "{n} dernières parties",
+      profile_save: "Enregistrer",
+      stats_par_or_better: "Par or Better",
+      stats_double_or_worse: "Double or Worse",
+      stats_par3: "Par 3",
+      stats_par4: "Par 4",
+      stats_par5: "Par 5",
+      stats_fw_hit: "Fairways Hit (FIR)",
+      stats_gir_hit: "Greens in Regulation (GIR)",
+      stats_recorded_n: "{hit}/{n} trous enregistrés",
+      stats_no_record: "Appuyez sur FIR/GIR dans l'onglet score",
+      stats_handicap: "Estimation auto du handicap",
+      stats_handicap_note: "Estimé sur {n} parties · indicatif",
+      stats_handicap_empty: "Enregistrez une partie pour estimer votre handicap",
+      profile_title: "👤 Mon profil",
+      profile_avatar_aria: "Avatar de profil",
+      profile_default_name: "Golfeur",
+      profile_name_label: "Nom",
+      profile_name_ph: "Entrez votre nom",
+      profile_name_aria: "Nom du profil",
+      profile_tagline: "Dites quelque chose…",
+      profile_home_title: "Choisir votre parcours principal",
+      profile_home_desc: "Choisissez le parcours que vous jouez le plus pour personnaliser votre profil",
+      profile_home_aria: "Choisir le parcours principal",
+      profile_home_none: "Non défini",
+      profile_home_set_note: "Parcours principal : {name}",
+      profile_goal_label: "Objectif de score",
+      profile_stats_title: "📊 Mes stats",
+      profile_rounds_played: "Parties jouées",
+      profile_at_courses: "{n} parcours visités",
+      profile_handicap_short: "Handicap",
+      profile_avg_short: "Score moyen",
+      profile_feed_title: "Fil des parties",
+      profile_feed_empty: "Aucune partie enregistrée. Appuyez sur « 💾 Enregistrer la partie » dans l'onglet score.",
+      profile_feed_meta: "{n} trous · Par {par}",
+      profile_stats_btn: "📊 Voir le tableau de bord",
+      profile_sync_btn: "☁️ Cloud & synchro",
+      profile_sync_desc: "Synchro téléphone↔lunettes par code à 6 chiffres · sauvegarde JSON · cloud",
+      profile_name_saved: "Nom enregistré",
+      feed_putts: "Putts {n}",
+      feed_fir: "FIR {v}",
+      feed_gir: "GIR {v}",
+      round_stats_line: "FIR {fir} · GIR {gir}",
       sync_btn: "☁️ Synchro & connexion",
       sync_btn_aria: "Ouvrir la synchro et la connexion",
       sync_title: "☁️ Synchro & connexion",
@@ -5021,6 +6046,13 @@
     try { syncRenderState(); } catch (_) {}
     try { syncRenderCloud(); } catch (_) {}
     try { if (roundListOpen) renderRoundHistory(); } catch (_) {}
+    try { renderStatsDash(); } catch (_) {}
+    try { renderProfile(); } catch (_) {}
+    try { renderStatToggles(hole, (function () { const hh = currentHoleObj(); return hh && hh.par ? hh.par : null; })()); } catch (_) {}
+    try { updateMap3DToggleLabel(); } catch (_) {}
+    try { updateCompassUI(); } catch (_) {}
+    try { renderPuttGreen3D(); } catch (_) {}
+    try { if (map3dReady) applyMap3DScene(computeMap3dScene()); } catch (_) {}
     try { if (watchMode) { const wb = $('watchBannerTitle'); if (wb) wb.textContent = t('watch_banner_title'); watchSetStatus(watchStatusKind); } } catch (_) {}
   }
 
@@ -5216,6 +6248,7 @@
 
   // 그린 거리 탭 — 실제 홀 데이터(tee·c·g)를 플레이 방향 위쪽으로 회전·정렬한 코스 레이아웃 SVG
   function renderCourseMap() {
+    try { updateMap3D(); } catch (_) {}
     const svg = $('courseMapSvg');
     if (!svg) return;
     const layout = $('mapLayout'), manual = $('mapManual');
@@ -6180,6 +7213,7 @@
     $('aimSideLabel').textContent = a.aimDir === 'straight' ? t('aim_side_straight') : (a.aimDir === 'left' ? t('aim_side_left') : t('aim_side_right'));
     updateGreenSpeedUI();
     renderAimGreen();
+    try { renderPuttGreen3D(a); } catch (_) {}
   }
   function syncAimRow() {
     [0, 1, 2].forEach((i) => $('aimRow' + i).classList.toggle('selected', i === aimRow));
@@ -6428,10 +7462,13 @@
     const e = scoreData[n];
     const s = (e && e.s != null && isFinite(e.s)) ? Number(e.s) : (par || 4);
     const p = (e && e.p != null && isFinite(e.p)) ? Number(e.p) : 2;
+    const rawE = scoreData[n];
+    const fir = (rawE && rawE.fir === true) ? true : ((rawE && rawE.fir === false) ? false : null);
+    const gir = (rawE && rawE.gir === true) ? true : ((rawE && rawE.gir === false) ? false : null);
     return {
       s: Math.max(SCORE_MIN, Math.min(SCORE_MAX, Math.round(s))),
       p: Math.max(0, Math.min(SCORE_PUTTS_MAX, Math.round(p))),
-      par
+      par, fir, gir
     };
   }
   function scoreBadgeKey(diff) {
@@ -6503,6 +7540,7 @@
       qb.disabled = !quickUsable;
       qb.classList.toggle('active', quickUsable && recorded && (e.s - e.par) === qd);
     }
+    try { renderStatToggles(sel, unnum ? null : e.par); } catch (_) {}
     const grid = $('scoreGrid');
     const gridHadFocus = !!(document.activeElement && grid.contains && grid.contains(document.activeElement));
     grid.innerHTML = '';
@@ -6517,6 +7555,9 @@
       const sn = document.createElement('span'); sn.className = 'sc-score'; sn.textContent = String(en.s);
       const pn = document.createElement('span'); pn.className = 'sc-putts'; pn.textContent = 'P' + en.p;
       b.appendChild(hn); b.appendChild(sn); b.appendChild(pn);
+      const mk = document.createElement('span'); mk.className = 'sc-marks';
+      mk.textContent = (en.fir === true ? 'F' : '') + (en.gir === true ? 'G' : '');
+      b.appendChild(mk);
       b.setAttribute('aria-label', t('score_cell_aria', { n, s: en.s, label: cellKey === 'none' ? '' : t('score_badge_' + cellKey) }));
       grid.appendChild(b);
     }
@@ -6527,6 +7568,7 @@
         if (curCell && typeof curCell.focus === 'function') curCell.focus({ preventScroll: true });
       } catch (_) {}
     }
+    try { renderStatsDash(); } catch (_) {}
     const rb = $('scoreResetBtn');
     if (rb && Date.now() > scoreResetArmedUntil) rb.textContent = t('score_reset');
   }
@@ -6538,7 +7580,7 @@
     let s = e.s, p = e.p;
     if (kind === 's') s = Math.max(SCORE_MIN, Math.min(SCORE_MAX, s + dir));
     else p = Math.max(0, Math.min(SCORE_PUTTS_MAX, p + dir));
-    scoreData[n] = { s, p };
+    writeScoreEntry(n, { s: s, p: p });
     saveScores();
     setScoreStatus('');
     renderScore();
@@ -6624,7 +7666,7 @@
     if (par == null) return;
     const e = scoreEntry(n);
     const s = Math.max(SCORE_MIN, Math.min(SCORE_MAX, par + diff));
-    scoreData[n] = { s, p: e.p };
+    writeScoreEntry(n, { s: s, p: e.p });
     saveScores();
     setScoreStatus('');
     renderScore();
@@ -7647,18 +8689,21 @@
   // Tabs — 잠긴 탭(6~18번 홀)도 누르면 그 탭으로 그대로 전환되어 잠금 안내(큰 '🔓 Pro 잠금 해제' 버튼)를 보여 준다.
   // 그린 탭으로 되돌리거나 다른 탭으로 튕기는 코드는 두지 않는다.
   function activateTab(target) {
-    if (['green', 'wind', 'putt', 'practice', 'score'].indexOf(target) < 0) target = 'green';
+    if (['green', 'wind', 'putt', 'practice', 'score', 'profile'].indexOf(target) < 0) target = 'green';
     document.querySelectorAll('.tab').forEach((b) => {
       const on = b.dataset.tab === target;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    ['green', 'wind', 'putt', 'practice', 'score'].forEach((tname) => {
+    ['green', 'wind', 'putt', 'practice', 'score', 'profile'].forEach((tname) => {
       const el = document.getElementById('tab-' + tname);
       if (el) el.classList.toggle('hidden', tname !== target);
     });
+    try { updateBottomNav(target); } catch (_) {}
     if (target === 'practice') ensurePracticeStarted(); // 라이 연습은 누구나 무료 — 바로 시작
-    if (target === 'score') renderScore();
+    if (target === 'score') { renderScore(); try { renderStatsDash(); } catch (_) {} }
+    if (target === 'profile') { try { renderProfile(); } catch (_) {} }
+    if (target === 'green') { try { updateMap3D(); } catch (_) {} }
     if (target === 'wind') { try { if (currentPos) maybeFetchRadar(currentPos); else refreshRadarUI(); } catch (_) {} }
     if (target !== 'putt' && gridOn) toggleGrid(); // 그린 라이 탭을 벗어나면 수평 그리드 자동 OFF
     try { renderLiveWindStatus(); } catch (_) {}
@@ -8214,11 +9259,15 @@
   const TAB_ORDER = ['green', 'wind', 'putt', 'score', 'practice'];
   function activeTabName() {
     const t = document.querySelector('.tab.active');
-    return t ? t.dataset.tab : 'green';
+    if (t) return t.dataset.tab;
+    const pf = document.getElementById('tab-profile');
+    if (pf && !pf.classList.contains('hidden')) return 'profile';
+    return 'green';
   }
   function setTab(name) {
     const btn = document.querySelector(`.tab[data-tab="${name}"]`);
-    if (btn) btn.click();
+    if (btn) { btn.click(); return; }
+    if (name === 'profile') activateTab('profile');
   }
   document.addEventListener('keydown', (e) => {
     if (!$('proModal').classList.contains('hidden')) {
@@ -8284,7 +9333,7 @@
   const SYNC_TOPIC_PREFIX = 'aimx-golfhud-r';
   const SYNC_MIN_INTERVAL_MS = 6000;   // ntfy.sh 요청 한도(실질 1건/5초)를 넘지 않게 발행 간격을 지킨다
   const SYNC_DEBOUNCE_MS = 700;
-  const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats'];
+  const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats', 'golf_profile_name', 'golf_home_course', 'golf_score_goal'];
   const BACKUP_DENY = [PRO_KEY, CLOUD_KEY_SESSION, SYNC_KEY_ON, SYNC_KEY_ROOM, SYNC_KEY_DEVICE];
 
   function isSyncedKey(k) {
@@ -8303,7 +9352,8 @@
     const add = (k) => { if (out.indexOf(k) < 0) out.push(k); };
     ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_lang', 'golf_wind_speed', 'golf_wind_dir', 'golf_aim_dist',
       'golf_aim_slope', 'golf_aim_elev', 'golf_green_speed', 'golf_voice_auto', 'golf_putt_note', 'golf_practice_best',
-      'golf_shot_stats', 'golf_round_history'].forEach(add);
+      'golf_shot_stats', 'golf_round_history', 'golf_profile_name', 'golf_home_course', 'golf_score_goal',
+      'golf_map3d_mode', 'golf_map3d_on'].forEach(add);
     DEFAULT_CLUBS.forEach((c) => add(clubKey(c.id)));
     for (let h = 1; h <= 18; h++) add(holeKey(h));
     ['redwoods', 'burnaby', 'canal', 'ridge', 'live', 'none', 'manual', 'auto'].forEach((id) => {
@@ -8581,6 +9631,10 @@
     try { updateWindUI(); } catch (_) {}
     try { renderScore(); } catch (_) {}
     try { updateShotTrackerUI(); } catch (_) {}
+    try { renderStatsDash(); } catch (_) {}
+    try { renderProfile(); } catch (_) {}
+    try { updateCompassUI(); } catch (_) {}
+    try { updateMap3D(); } catch (_) {}
   }
 
   // ---------- 방 코드 입력 · 연결 ----------
@@ -8684,7 +9738,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 11, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 12, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -9227,7 +10281,10 @@
     const holes = nums.map((n) => {
       const e = scoreEntry(n);
       const raw = scoreData[n];
-      return { n: n, s: e.s, p: e.p, par: e.par, rec: !!(raw && raw.s != null) };
+      const hr = { n: n, s: e.s, p: e.p, par: e.par, rec: !!(raw && raw.s != null) };
+      if (e.fir === true || e.fir === false) hr.fir = e.fir;
+      if (e.gir === true || e.gir === false) hr.gir = e.gir;
+      return hr;
     });
     const entry = {
       id: 'r' + Date.now() + Math.floor(Math.random() * 1000),
@@ -9235,6 +10292,11 @@
       courseId: info.id, course: info.name,
       total: tot.total, par: tot.parTotal, diff: tot.diff, putts: tot.putts, holes: holes
     };
+    try {
+      const sm = roundSummaryOf(entry);
+      entry.firHits = sm.fir.hits; entry.firTotal = sm.fir.total; entry.firPct = sm.fir.pct;
+      entry.girHits = sm.gir.hits; entry.girTotal = sm.gir.total; entry.girPct = sm.gir.pct;
+    } catch (_) {}
     const arr = loadRoundHistory();
     arr.unshift(entry);
     saveRoundHistory(arr);
@@ -9242,6 +10304,8 @@
     roundListOpen = true;
     roundDeleteArmId = '';
     renderRoundHistory();
+    try { renderStatsDash(); } catch (_) {}
+    try { renderProfile(); } catch (_) {}
     const st = $('roundHistoryStatus');
     if (st) st.textContent = t('round_saved', { total: entry.total, par: roundToParTxt(entry.diff) });
     return entry;
@@ -9261,6 +10325,8 @@
       empty.className = 'status-line';
       empty.textContent = t('round_empty');
       list.appendChild(empty);
+      try { renderStatsDash(); } catch (_) {}
+      try { renderProfile(); } catch (_) {}
       return;
     }
     arr.forEach((r) => {
@@ -9290,6 +10356,15 @@
         line.className = 'status-line';
         line.textContent = t('round_total_line', { total: r.total, par: roundToParTxt(r.diff), putts: r.putts != null ? r.putts : 0 });
         det.appendChild(line);
+        try {
+          const smr = roundSummaryOf(r);
+          if (smr.fir.pct != null || smr.gir.pct != null) {
+            const sl = document.createElement('div');
+            sl.className = 'round-stat-line';
+            sl.textContent = t('round_stats_line', { fir: smr.fir.pct == null ? '--' : smr.fir.pct + '%', gir: smr.gir.pct == null ? '--' : smr.gir.pct + '%' });
+            det.appendChild(sl);
+          }
+        } catch (_) {}
         const chips = document.createElement('div');
         chips.className = 'round-holes';
         (Array.isArray(r.holes) ? r.holes : []).forEach((h) => {
@@ -9310,6 +10385,8 @@
       }
       list.appendChild(box);
     });
+    try { renderStatsDash(); } catch (_) {}
+    try { renderProfile(); } catch (_) {}
   }
 
   // ---------- 훅 확장 (테스트·네이티브 셸) ----------
@@ -9363,6 +10440,1035 @@
     }
   });
 
+
+  // ===================== v12: 18Birdies 통계·프로필 · FIR/GIR · 3D 위성지도 · 입체 퍼팅 · 하단 탭바/스와이프 =====================
+  const PROFILE_NAME_KEY = 'golf_profile_name';
+  const HOME_COURSE_KEY = 'golf_home_course';
+  const SCORE_GOAL_KEY = 'golf_score_goal';
+  const MAP3D_MODE_KEY = 'golf_map3d_mode';
+  const MAP3D_ON_KEY = 'golf_map3d_on';
+  const GOAL_OPTIONS = [100, 90, 80];
+
+  // ---------- 프로필 · 홈 코스 · 목표 타수 ----------
+  function profileStoredName() { return String(store.get(PROFILE_NAME_KEY) || '').trim(); }
+  function profileName() { return profileStoredName() || t('profile_default_name'); }
+  function homeCourseId() { const v = String(store.get(HOME_COURSE_KEY) || ''); return courseById(v) ? v : ''; }
+  function scoreGoal() { const v = Number(store.get(SCORE_GOAL_KEY) || 100); return GOAL_OPTIONS.indexOf(v) >= 0 ? v : 100; }
+  function setScoreGoal(n) {
+    n = Number(n);
+    if (GOAL_OPTIONS.indexOf(n) < 0) return false;
+    store.set(SCORE_GOAL_KEY, String(n));
+    try { renderStatsDash(); } catch (_) {}
+    try { renderProfile(); } catch (_) {}
+    return true;
+  }
+  function setHomeCourse(id) {
+    id = String(id == null ? '' : id);
+    if (id && !courseById(id)) return false;
+    store.set(HOME_COURSE_KEY, id);
+    try { renderProfile(); } catch (_) {}
+    try { renderStatsDash(); } catch (_) {}
+    return true;
+  }
+  function setProfileName(name) {
+    const v = String(name == null ? '' : name).trim().slice(0, 24);
+    if (v) store.set(PROFILE_NAME_KEY, v); else store.remove(PROFILE_NAME_KEY);
+    try { renderProfile(); } catch (_) {}
+    return v;
+  }
+
+  function writeScoreEntry(n, patch) {
+    const cur = scoreData[n] || {};
+    const next = { s: patch.s, p: patch.p };
+    if (cur.fir === true || cur.fir === false) next.fir = cur.fir;
+    if (cur.gir === true || cur.gir === false) next.gir = cur.gir;
+    scoreData[n] = next;
+    return next;
+  }
+
+  // ---------- FIR / GIR 원탭 토글 ----------
+  function renderStatToggles(n, par) {
+    const fb = $('firToggle'), gb = $('girToggle');
+    if (!fb && !gb) return;
+    const e = (typeof scoreEntry === 'function') ? scoreEntry(n) : { fir: null, gir: null };
+    const firUsable = par != null && par >= 4 && !watchMode;
+    const girUsable = par != null && !watchMode;
+    if (fb) {
+      fb.disabled = !firUsable;
+      fb.classList.toggle('disabled', !firUsable);
+      fb.classList.toggle('on', firUsable && e.fir === true);
+      fb.classList.toggle('off', firUsable && e.fir === false);
+      fb.setAttribute('aria-pressed', e.fir === true ? 'true' : 'false');
+      const v = $('firVal');
+      if (v) v.textContent = !firUsable ? (par != null && par < 4 ? t('fir_na') : t('stat_unset')) : (e.fir === true ? t('stat_hit') : (e.fir === false ? t('stat_miss') : t('stat_unset')));
+    }
+    if (gb) {
+      gb.disabled = !girUsable;
+      gb.classList.toggle('disabled', !girUsable);
+      gb.classList.toggle('on', girUsable && e.gir === true);
+      gb.classList.toggle('off', girUsable && e.gir === false);
+      gb.setAttribute('aria-pressed', e.gir === true ? 'true' : 'false');
+      const v = $('girVal');
+      if (v) v.textContent = !girUsable ? t('stat_unset') : (e.gir === true ? t('stat_hit') : (e.gir === false ? t('stat_miss') : t('stat_unset')));
+    }
+  }
+  function toggleStat(kind) {
+    if (watchMode) return null;
+    if (kind !== 'fir' && kind !== 'gir') return null;
+    ensureScoresLoaded();
+    const cur = currentCourse;
+    if (cur && cur.unnumbered) return null;
+    const n = hole;
+    const par = holeParByNum(n);
+    if (par == null) return null;
+    if (kind === 'fir' && par < 4) return null;
+    const e = scoreEntry(n);
+    const curVal = kind === 'fir' ? e.fir : e.gir;
+    const next = curVal === true ? false : true; // 첫 탭 = 성공(✓), 다시 탭 = 실패(✗)
+    const prev = scoreData[n] || {};
+    const nextEntry = { s: e.s, p: e.p };
+    const nextFir = kind === 'fir' ? next : (prev.fir === true ? true : (prev.fir === false ? false : undefined));
+    const nextGir = kind === 'gir' ? next : (prev.gir === true ? true : (prev.gir === false ? false : undefined));
+    if (nextFir !== undefined) nextEntry.fir = nextFir;
+    if (nextGir !== undefined) nextEntry.gir = nextGir;
+    scoreData[n] = nextEntry;
+    saveScores();
+    setScoreStatus('');
+    renderScore();
+    return next;
+  }
+
+  // ---------- 라운드 통계 계산 (누적 기록 기반 · 18Birdies 스타일) ----------
+  function roundRecordedHoles(r) {
+    const hs = Array.isArray(r && r.holes) ? r.holes : [];
+    return hs.filter((h) => h && h.s != null && isFinite(Number(h.s)) && h.rec !== false);
+  }
+  function roundSummaryOf(r) {
+    const hs = roundRecordedHoles(r);
+    let firHits = 0, firTotal = 0, girHits = 0, girTotal = 0;
+    for (const h of hs) {
+      const par = (h.par != null && isFinite(Number(h.par))) ? Number(h.par) : 4;
+      if (typeof h.fir === 'boolean' && par >= 4) { firTotal++; if (h.fir) firHits++; }
+      if (typeof h.gir === 'boolean') { girTotal++; if (h.gir) girHits++; }
+    }
+    return {
+      fir: { hits: firHits, total: firTotal, pct: firTotal ? Math.round(100 * firHits / firTotal) : null },
+      gir: { hits: girHits, total: girTotal, pct: girTotal ? Math.round(100 * girHits / girTotal) : null }
+    };
+  }
+  // 자동 핸디캡 추정: 라운드별 18홀 환산 오버파의 '잘 친 절반' 평균 × 0.96 (0~54)
+  function handicapEstimate(rounds) {
+    const diffs = [];
+    for (const r of (Array.isArray(rounds) ? rounds : [])) {
+      if (!r || typeof r !== 'object') continue;
+      const tot = Number(r.total), par = Number(r.par);
+      if (!isFinite(tot) || !isFinite(par) || !par) continue;
+      const hn = (Array.isArray(r.holes) && r.holes.length) ? r.holes.length : 18;
+      const d = (tot - par) * (18 / hn);
+      if (isFinite(d)) diffs.push(d);
+    }
+    if (!diffs.length) return null;
+    diffs.sort((a, b) => a - b);
+    const useN = Math.max(1, Math.ceil(diffs.length / 2));
+    const slice = diffs.slice(0, useN);
+    const avg = slice.reduce((a, b) => a + b, 0) / slice.length;
+    return Math.max(0, Math.min(54, Math.round(avg * 0.96 * 10) / 10));
+  }
+  function computeRoundStats(arr) {
+    const list = Array.isArray(arr) ? arr.filter((r) => r && typeof r === 'object') : [];
+    const out = {
+      rounds: list.length, courses: 0, avg: null, best: null, trend: [],
+      parOrBetter: 0, doubleOrWorse: 0, birdies: 0, pars: 0, bogeys: 0,
+      parAvg: { 3: null, 4: null, 5: null }, parCount: { 3: 0, 4: 0, 5: 0 },
+      fir: { hits: 0, total: 0, pct: null }, gir: { hits: 0, total: 0, pct: null },
+      handicap: null, goal: scoreGoal(), reached: false, gap: null, recordedHoles: 0
+    };
+    const cset = {};
+    const totals = [];
+    const chron = [];
+    const psum = { 3: 0, 4: 0, 5: 0 };
+    for (const r of list) {
+      if (r.courseId) cset[String(r.courseId)] = 1;
+      if (r.total != null && isFinite(Number(r.total))) {
+        totals.push(Number(r.total));
+        chron.push({ date: r.date || '', total: Number(r.total), diff: Number(r.diff) || 0 });
+      }
+      for (const h of roundRecordedHoles(r)) {
+        const par = (h.par != null && isFinite(Number(h.par))) ? Number(h.par) : 4;
+        const s = Number(h.s);
+        out.recordedHoles++;
+        const d = s - par;
+        if (d <= 0) out.parOrBetter++;
+        if (d >= 2) out.doubleOrWorse++;
+        if (d <= -1) out.birdies++;
+        else if (d === 0) out.pars++;
+        else if (d === 1) out.bogeys++;
+        if (par === 3 || par === 4 || par === 5) { out.parCount[par]++; psum[par] += s; }
+        if (typeof h.fir === 'boolean' && par >= 4) { out.fir.total++; if (h.fir) out.fir.hits++; }
+        if (typeof h.gir === 'boolean') { out.gir.total++; if (h.gir) out.gir.hits++; }
+      }
+    }
+    out.courses = Object.keys(cset).length;
+    if (totals.length) {
+      out.avg = Math.round((totals.reduce((a, b) => a + b, 0) / totals.length) * 10) / 10;
+      out.best = Math.min.apply(null, totals);
+    }
+    out.trend = chron.slice(0, 10).reverse(); // 최신 기록이 arr 앞 → 오래된 것 → 최신 순
+    for (const p of [3, 4, 5]) {
+      if (out.parCount[p] > 0) out.parAvg[p] = Math.round((psum[p] / out.parCount[p]) * 10) / 10;
+    }
+    if (out.fir.total > 0) out.fir.pct = Math.round((out.fir.hits / out.fir.total) * 100);
+    if (out.gir.total > 0) out.gir.pct = Math.round((out.gir.hits / out.gir.total) * 100);
+    out.handicap = handicapEstimate(list);
+    out.goal = scoreGoal();
+    if (out.avg != null) { out.reached = out.avg <= out.goal; out.gap = Math.round((out.avg - out.goal) * 10) / 10; }
+    return out;
+  }
+
+  function renderStatsChart(trend, st) {
+    const svg = $('statsChart');
+    if (!svg) return;
+    svg.innerHTML = '';
+    const W = 300, H = 120, padL = 32, padR = 16, padT = 18, padB = 24;
+    const add = (tag, attrs, cls) => {
+      const el = svgEl(tag);
+      if (cls) el.setAttribute('class', cls);
+      for (const k in attrs) el.setAttribute(k, attrs[k]);
+      svg.appendChild(el);
+      return el;
+    };
+    add('line', { x1: padL, y1: H - padB, x2: W - padR, y2: H - padB, stroke: '#23282f', 'stroke-width': 1 }, 'stats-chart-axis');
+    add('line', { x1: padL, y1: padT - 6, x2: padL, y2: H - padB, stroke: '#23282f', 'stroke-width': 1 }, 'stats-chart-axis');
+    if (!trend || !trend.length) {
+      const tx = add('text', { x: W / 2, y: H / 2, 'text-anchor': 'middle', fill: '#9aa398', 'font-size': 11, 'font-weight': 700 }, 'stats-chart-empty');
+      tx.textContent = t('stats_chart_empty');
+      return;
+    }
+    const vals = trend.map((p) => p.total);
+    let min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (max === min) { max = min + 2; min = min - 2; }
+    const span = Math.max(1, max - min);
+    const yOf = (v) => padT + (1 - (v - min) / span) * (H - padT - padB);
+    const xOf = (i) => (trend.length === 1 ? (padL + (W - padL - padR) / 2) : padL + i * ((W - padL - padR) / (trend.length - 1)));
+    const yTop = add('text', { x: 4, y: padT + 4, fill: '#9aa398', 'font-size': 9, 'font-weight': 700 }, 'stats-chart-ylabel');
+    yTop.textContent = String(Math.round(max));
+    const yBot = add('text', { x: 4, y: H - padB + 3, fill: '#9aa398', 'font-size': 9, 'font-weight': 700 }, 'stats-chart-ylabel');
+    yBot.textContent = String(Math.round(min));
+    const pts = trend.map((p, i) => xOf(i).toFixed(1) + ',' + yOf(p.total).toFixed(1)).join(' ');
+    add('polyline', { points: pts, fill: 'none', stroke: '#a3e635', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, 'stats-chart-line');
+    trend.forEach((p, i) => {
+      const last = i === trend.length - 1;
+      add('circle', { cx: xOf(i).toFixed(1), cy: yOf(p.total).toFixed(1), r: last ? 5 : 3, fill: last ? '#a3e635' : '#0c1204', stroke: '#a3e635', 'stroke-width': 2 }, last ? 'stats-chart-dot stats-chart-last' : 'stats-chart-dot');
+      if (last || i === 0) {
+        const lb = add('text', { x: xOf(i).toFixed(1), y: (yOf(p.total) - 9).toFixed(1), 'text-anchor': 'middle', fill: last ? '#a3e635' : '#9aa398', 'font-size': 9.5, 'font-weight': 800 }, 'stats-chart-label');
+        lb.textContent = String(p.total);
+      }
+    });
+    const mmdd = (d) => String(d || '').slice(5);
+    if (mmdd(trend[0].date)) {
+      const x0 = add('text', { x: padL, y: H - 7, fill: '#9aa398', 'font-size': 8.5, 'font-weight': 700 }, 'stats-chart-xlabel');
+      x0.textContent = mmdd(trend[0].date);
+    }
+    if (trend.length > 1 && mmdd(trend[trend.length - 1].date)) {
+      const x1 = add('text', { x: W - padR, y: H - 7, 'text-anchor': 'end', fill: '#9aa398', 'font-size': 8.5, 'font-weight': 700 }, 'stats-chart-xlabel');
+      x1.textContent = mmdd(trend[trend.length - 1].date);
+    }
+  }
+
+  function renderStatsDash() {
+    const box = $('statsDash');
+    if (!box) return;
+    const st = computeRoundStats(loadRoundHistory());
+    const sub = $('statsSub'); if (sub) sub.textContent = st.rounds ? t('stats_sub', { n: st.rounds, c: st.courses }) : t('stats_sub_empty');
+    const gt = $('statsGoalTitle'); if (gt) gt.textContent = t('stats_goal_title', { n: st.goal });
+    const gs = $('statsGoalSub');
+    if (gs) {
+      if (st.avg == null) gs.textContent = t('stats_goal_none');
+      else if (st.reached) gs.textContent = t('stats_goal_reached', { avg: st.avg, n: st.goal, gap: Math.abs(st.gap) });
+      else gs.textContent = t('stats_goal_gap', { avg: st.avg, gap: st.gap });
+    }
+    document.querySelectorAll('#goalChips .goal-chip, #profileGoalChips .goal-chip').forEach((b) => {
+      const on = Number(b.getAttribute('data-goal')) === st.goal;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const avgEl = $('statsAvg'); if (avgEl) avgEl.textContent = st.avg == null ? '--' : String(st.avg);
+    const deltaEl = $('statsAvgDelta');
+    if (deltaEl) {
+      const tr = st.trend;
+      if (tr.length >= 2) {
+        const d = Math.round((tr[tr.length - 1].total - tr[tr.length - 2].total) * 10) / 10;
+        deltaEl.textContent = d === 0 ? t('stats_delta_even') : (d < 0 ? t('stats_delta_better', { n: Math.abs(d) }) : t('stats_delta_worse', { n: d }));
+        deltaEl.className = 'stats-delta ' + (d < 0 ? 'better' : (d > 0 ? 'worse' : ''));
+      } else {
+        deltaEl.textContent = tr.length ? t('stats_first_round') : '';
+        deltaEl.className = 'stats-delta';
+      }
+    }
+    const tag = $('statsTrendTag'); if (tag) tag.textContent = st.trend.length >= 2 ? t('stats_trend_tag', { n: st.trend.length }) : '';
+    renderStatsChart(st.trend, st);
+    const po = $('statsParOrBetter'); if (po) po.textContent = String(st.parOrBetter);
+    const dw = $('statsDoubleWorse'); if (dw) dw.textContent = String(st.doubleOrWorse);
+    [3, 4, 5].forEach((p) => {
+      const el = $('statsPar' + p);
+      if (el) el.textContent = st.parAvg[p] == null ? '--' : Number(st.parAvg[p]).toFixed(1);
+    });
+    const fw = $('statsFwPct'); if (fw) fw.textContent = st.fir.pct == null ? '--' : (st.fir.pct + '%');
+    const ff = $('statsFwFill'); if (ff) ff.style.width = (st.fir.pct == null ? 0 : Math.max(3, st.fir.pct)) + '%';
+    const fs = $('statsFwSub'); if (fs) fs.textContent = st.fir.total ? t('stats_recorded_n', { hit: st.fir.hits, n: st.fir.total }) : t('stats_no_record');
+    const gp = $('statsGirPct'); if (gp) gp.textContent = st.gir.pct == null ? '--' : (st.gir.pct + '%');
+    const gf = $('statsGirFill'); if (gf) gf.style.width = (st.gir.pct == null ? 0 : Math.max(3, st.gir.pct)) + '%';
+    const gsb = $('statsGirSub'); if (gsb) gsb.textContent = st.gir.total ? t('stats_recorded_n', { hit: st.gir.hits, n: st.gir.total }) : t('stats_no_record');
+    const hc = $('statsHandicap'); if (hc) hc.textContent = st.handicap == null ? '--' : Number(st.handicap).toFixed(1);
+    const hn = $('statsHandicapNote'); if (hn) hn.textContent = st.handicap == null ? t('stats_handicap_empty') : t('stats_handicap_note', { n: st.rounds });
+  }
+
+  // ---------- 내 프로필 탭 (18Birdies 스타일) ----------
+  function renderProfileFeed(st) {
+    const feed = $('profileFeed');
+    if (!feed) return;
+    feed.innerHTML = '';
+    const arr = loadRoundHistory();
+    if (!arr.length) {
+      const d = document.createElement('div');
+      d.className = 'status-line profile-feed-empty';
+      d.textContent = t('profile_feed_empty');
+      feed.appendChild(d);
+      return;
+    }
+    const initial = profileName().slice(0, 1).toUpperCase();
+    arr.slice(0, 4).forEach((r) => {
+      const card = document.createElement('div');
+      card.className = 'feed-card';
+      card.setAttribute('data-round-id', String(r.id));
+      const head = document.createElement('div'); head.className = 'feed-head';
+      const av = document.createElement('span'); av.className = 'feed-avatar'; av.textContent = initial;
+      const who = document.createElement('div'); who.className = 'feed-who';
+      const nmEl = document.createElement('div'); nmEl.className = 'feed-name'; nmEl.textContent = profileName();
+      const dt = document.createElement('div'); dt.className = 'feed-date'; dt.textContent = '📍 ' + (r.course || '') + ' · ' + (r.date || '');
+      who.appendChild(nmEl); who.appendChild(dt);
+      head.appendChild(av); head.appendChild(who);
+      card.appendChild(head);
+      const body = document.createElement('div'); body.className = 'feed-body';
+      const cn = document.createElement('div'); cn.className = 'feed-course'; cn.textContent = r.course || '';
+      const meta = document.createElement('div'); meta.className = 'feed-meta';
+      meta.textContent = t('profile_feed_meta', { n: (Array.isArray(r.holes) ? r.holes.length : 18), par: r.par != null ? r.par : 72 });
+      const scoreRow = document.createElement('div'); scoreRow.className = 'feed-score-row';
+      const sc = document.createElement('span'); sc.className = 'feed-score'; sc.textContent = String(r.total != null ? r.total : '--');
+      const tp = document.createElement('span'); tp.className = 'feed-topar'; tp.textContent = roundToParTxt(r.diff);
+      scoreRow.appendChild(sc); scoreRow.appendChild(tp);
+      body.appendChild(cn); body.appendChild(meta); body.appendChild(scoreRow);
+      const sm = roundSummaryOf(r);
+      const pills = document.createElement('div'); pills.className = 'feed-pills';
+      const pill = (txt) => { const s = document.createElement('span'); s.className = 'feed-pill'; s.textContent = txt; pills.appendChild(s); };
+      pill(t('feed_putts', { n: r.putts != null ? r.putts : 0 }));
+      pill(t('feed_fir', { v: sm.fir.pct == null ? '--' : sm.fir.pct + '%' }));
+      pill(t('feed_gir', { v: sm.gir.pct == null ? '--' : sm.gir.pct + '%' }));
+      body.appendChild(pills);
+      card.appendChild(body);
+      feed.appendChild(card);
+    });
+  }
+  function renderProfile() {
+    const tab = $('tab-profile');
+    if (!tab) return;
+    const st = computeRoundStats(loadRoundHistory());
+    const nameIn = $('profileNameInput');
+    if (nameIn) {
+      const stored = profileStoredName();
+      if (document.activeElement !== nameIn) nameIn.value = stored;
+    }
+    const nt = $('profileNameText'); if (nt) nt.textContent = profileName();
+    const av = $('profileAvatarText'); if (av) av.textContent = profileName().slice(0, 1).toUpperCase();
+    const tl = $('profileTagline'); if (tl) tl.textContent = t('profile_tagline');
+    const hcId = homeCourseId();
+    const hc = $('profileHomeCourse');
+    if (hc) hc.textContent = hcId ? t('profile_home_set_note', { name: courseLabel(hcId) }) : t('profile_home_none');
+    const chips = $('homeCourseChips');
+    if (chips) {
+      chips.innerHTML = '';
+      const mk = (id, label) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip home-chip' + ((hcId || '') === id ? ' active' : '');
+        b.setAttribute('data-home-course', id);
+        b.setAttribute('aria-pressed', (hcId || '') === id ? 'true' : 'false');
+        b.textContent = label;
+        chips.appendChild(b);
+      };
+      COURSES.forEach((c) => mk(c.id, courseLabel(c.id)));
+      mk('', t('profile_home_none'));
+    }
+    document.querySelectorAll('#profileGoalChips .goal-chip').forEach((b) => {
+      const on = Number(b.getAttribute('data-goal')) === scoreGoal();
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const rp = $('profileRoundsPlayed'); if (rp) rp.textContent = String(st.rounds);
+    const cv = $('profileCoursesVisited'); if (cv) cv.textContent = t('profile_at_courses', { n: st.courses });
+    const ph = $('profileHandicap'); if (ph) ph.textContent = st.handicap == null ? '--' : Number(st.handicap).toFixed(1);
+    const pa = $('profileAvgScore'); if (pa) pa.textContent = st.avg == null ? '--' : String(st.avg);
+    renderProfileFeed(st);
+  }
+
+  // ---------- 하단 고정 탭바 · 가로 스와이프 ----------
+  const BOTTOM_TABS = ['green', 'wind', 'putt', 'score', 'profile'];
+  function bottomTabFor(target) {
+    if (target === 'practice') return 'putt';
+    return BOTTOM_TABS.indexOf(target) >= 0 ? target : 'green';
+  }
+  function updateBottomNav(active) {
+    const cur = bottomTabFor(active || activeTabName());
+    document.querySelectorAll('.bnav-btn').forEach((b) => {
+      const on = b.getAttribute('data-btab') === cur;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function anyModalOpen() {
+    return ['proModal', 'syncModal'].some((id) => { const el = $(id); return el && !el.classList.contains('hidden'); });
+  }
+  const SWIPE_ORDER = ['green', 'wind', 'putt', 'score', 'profile'];
+  function swipeStep(dir) {
+    const cur = activeTabName();
+    const i = SWIPE_ORDER.indexOf(bottomTabFor(cur));
+    const ni = Math.max(0, Math.min(SWIPE_ORDER.length - 1, i + (dir < 0 ? -1 : 1)));
+    const next = SWIPE_ORDER[ni];
+    if (next === bottomTabFor(cur)) return false;
+    setTab(next);
+    return true;
+  }
+  let swipeStart = null;
+  function swipeIgnoreTarget(el) {
+    try {
+      if (!el || !el.closest) return false;
+      if (el.closest('.maplibregl-map')) return true;
+      if (el.closest('[data-swipe-ignore]')) return true;
+      const tag = el.tagName ? String(el.tagName).toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    } catch (_) {}
+    return false;
+  }
+  function onSwipeStart(x, y, target) { swipeStart = { x: Number(x), y: Number(y), t: Date.now(), ignore: anyModalOpen() || swipeIgnoreTarget(target) }; }
+  function onSwipeEnd(x, y) {
+    const s = swipeStart; swipeStart = null;
+    if (!s || s.ignore) return null;
+    const dx = Number(x) - s.x, dy = Number(y) - s.y;
+    if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.5) return null;
+    const dir = dx < 0 ? 1 : -1;
+    return swipeStep(dir) ? dir : 0;
+  }
+  try {
+    document.addEventListener('touchstart', (e) => {
+      try {
+        if (!e.touches || e.touches.length !== 1) return;
+        if (anyModalOpen()) return;
+        onSwipeStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+      } catch (_) {}
+    }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      try {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        onSwipeEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+      } catch (_) {}
+    }, { passive: true });
+    document.addEventListener('touchcancel', () => { swipeStart = null; }, { passive: true });
+  } catch (_) {}
+  let ptrSwipeStart = null;
+  try {
+    document.addEventListener('pointerdown', (e) => {
+      try {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        if (anyModalOpen() || swipeIgnoreTarget(e.target)) return;
+        ptrSwipeStart = { x: e.clientX, y: e.clientY };
+      } catch (_) {}
+    });
+    document.addEventListener('pointerup', (e) => {
+      try {
+        if (!ptrSwipeStart || e.pointerType !== 'mouse') return;
+        const s = ptrSwipeStart; ptrSwipeStart = null;
+        const dx = e.clientX - s.x, dy = e.clientY - s.y;
+        if (Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        swipeStep(dx < 0 ? 1 : -1);
+      } catch (_) {}
+    });
+  } catch (_) {}
+
+  // ---------- 입체 퍼팅 그린: 경사 히트맵 그리드 + 물결 + 브레이크 궤적 ----------
+  function puttHeatColor(v) {
+    // v: -1(오르막/찬색) .. 0(평지) .. +1(내리막/따뜻한 라임)
+    const t0 = Math.max(-1, Math.min(1, v));
+    const mix = (a, b, k) => Math.round(a + (b - a) * k);
+    if (t0 >= 0) {
+      // #2e7d32 → #a3e635 → #fde047
+      const r = mix(0x2e, 0xa3, t0), g = mix(0x7d, 0xe6, t0), b = mix(0x32, 0x35, t0);
+      return `rgb(${r},${g},${b})`;
+    }
+    const k = -t0;
+    // #2e7d32 → #1d4ed8 (찬 파랑)
+    const r = mix(0x2e, 0x1d, k), g = mix(0x7d, 0x4e, k), b = mix(0x32, 0xd8, k);
+    return `rgb(${r},${g},${b})`;
+  }
+  function renderPuttGreen3D(a) {
+    const grid = $('puttHeatGrid');
+    if (!grid) return;
+    const aim = a || computeAim();
+    grid.innerHTML = '';
+    const cols = 9, rows = 9;
+    // 선택한 경사(에이밍 가이드)를 우선 사용하고, 없으면 수평계 센서 경사를 쓴다
+    const lr = (aim.slope !== 0 ? Number(aim.slope) : (Number(lrSlope) || 0));   // + = 우 경사(오른쪽으로 꺾임) → 내리막이 오른쪽
+    const ud = (aim.elev === 'uphill' ? 1.5 : (aim.elev === 'downhill' ? -1.5 : (Number(udSlope) || 0)));   // + = 오르막(홀컵 쪽이 높다)
+    const mag = Math.min(1, Math.sqrt(lr * lr + ud * ud) / 3);
+    const lenLR = Math.hypot(lr, ud) || 1;
+    const nx0 = lr / lenLR, ny0 = ud / lenLR; // 경사 벡터(화면: +x 오른쪽, +y 아래)
+    const yTop = 30, yBot = 196, halfTop = 104, halfBot = 146, cx = 160;
+    for (let j = 0; j < rows; j++) {
+      const t0 = j / rows, t1 = (j + 1) / rows;
+      const y0 = yTop + (yBot - yTop) * t0, y1 = yTop + (yBot - yTop) * t1;
+      const h0 = halfTop + (halfBot - halfTop) * t0, h1 = halfTop + (halfBot - halfTop) * t1;
+      const yMid = (y0 + y1) / 2, halfMid = (h0 + h1) / 2;
+      for (let i = 0; i < cols; i++) {
+        const fx0 = i / cols, fx1 = (i + 1) / cols;
+        const x00 = cx - h0 + 2 * h0 * fx0, x01 = cx - h0 + 2 * h0 * fx1;
+        const x10 = cx - h1 + 2 * h1 * fx0, x11 = cx - h1 + 2 * h1 * fx1;
+        const nx = ((cx - halfMid + 2 * halfMid * ((fx0 + fx1) / 2)) - cx) / halfMid; // -1..1
+        const ny = (yMid - (yTop + yBot) / 2) / ((yBot - yTop) / 2);                   // -1..1 (아래=+)
+        let v;
+        if (mag < 0.05) {
+          v = ((i + j) % 2 === 0) ? 0.08 : -0.06; // 평지: 은은한 체크 무늬
+        } else {
+          v = (nx * nx0 + ny * ny0) * mag * 1.35; // 경사 벡터 방향(내리막 쪽)이 +값 → 밝은 셀
+        }
+        const ptsAttr = `${x00.toFixed(1)},${y0.toFixed(1)} ${x01.toFixed(1)},${y0.toFixed(1)} ${x11.toFixed(1)},${y1.toFixed(1)} ${x10.toFixed(1)},${y1.toFixed(1)}`;
+        // 사각형 대신 사다리꼴(polygon)로 원근감 유지
+        const poly = svgEl('polygon');
+        poly.setAttribute('points', ptsAttr);
+        poly.setAttribute('fill', puttHeatColor(v));
+        poly.setAttribute('fill-opacity', (0.20 + 0.30 * Math.abs(v)).toFixed(2));
+        poly.setAttribute('stroke', '#06170a');
+        poly.setAttribute('stroke-opacity', '0.35');
+        poly.setAttribute('stroke-width', '0.5');
+        poly.setAttribute('class', 'putt-heat-cell');
+        const o1 = (0.28 + 0.30 * Math.abs(v)).toFixed(2);
+        const o2 = (0.55 + 0.42 * Math.abs(v)).toFixed(2);
+        const delay = (((i + j) * 0.18) + (mag < 0.05 ? 0 : (1 - (v + 1) / 2) * 0.9)).toFixed(2);
+        poly.setAttribute('style', `--o1:${o1};--o2:${o2};animation-delay:-${delay}s`);
+        grid.appendChild(poly);
+      }
+    }
+    // 퍼팅 궤적: 내 공(160,172) → 브레이크 꼭짓점 → 홀컵(160,54)
+    const cupX = 160, cupY = 54, ballX = 160, ballY = 172;
+    const off = Math.min(120, aim.cups * 13) * (aim.aimDir === 'left' ? -1 : (aim.aimDir === 'right' ? 1 : 0));
+    const tx = cupX + off;
+    const c1x = ballX + (tx - ballX) * 0.72, c1y = ballY - (ballY - cupY) * 0.42;
+    const c2x = tx, c2y = cupY + (ballY - cupY) * 0.30;
+    const d = `M ${ballX} ${ballY} C ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${cupX} ${cupY}`;
+    const trail = $('puttTrail'); if (trail) trail.setAttribute('d', d);
+    const motion = $('puttBallMotion'); if (motion) motion.setAttribute('path', d);
+    // 브레이크 꼭짓점(에이밍 포인트 근처, 곡선의 72% 지점)에 점 표시
+    const bt = 0.72, mt = 1 - bt;
+    const ax = mt * mt * mt * ballX + 3 * mt * mt * bt * c1x + 3 * mt * bt * bt * c2x + bt * bt * bt * cupX;
+    const ay = mt * mt * mt * ballY + 3 * mt * mt * bt * c1y + 3 * mt * bt * bt * c2y + bt * bt * bt * cupY;
+    const apex = $('puttApexDot');
+    if (apex) { apex.setAttribute('cx', ax.toFixed(1)); apex.setAttribute('cy', ay.toFixed(1)); }
+    const ang = $('aimSideLabel');
+    if (ang) ang.textContent = aim.aimDir === 'straight' ? t('aim_side_straight') : (aim.aimDir === 'left' ? t('aim_side_left') : t('aim_side_right'));
+  }
+
+  // ---------- 3D 위성 지도 (MapLibre GL JS + Esri World Imagery · 실패 시 SVG 폴백) ----------
+  const MAP3D_JS_URL = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
+  const MAP3D_CSS_URL = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
+  const MAP3D_SAT_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  const MAP3D_VEC_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const MAP3D_PITCH = 55;
+  const MAP3D_RING_DISTS = [50, 100, 150];
+  const MAP3D_EARTH_R = 6371000;
+  let map3d = null, map3dLib = null, map3dLibPromise = null, map3dLibFailed = false;
+  let map3dReady = false, map3dTileErrors = 0, map3dMode = 'sat', map3dUserOff = false, map3dFailed = false;
+  let map3dFailedReason = '';
+  let map3dMarkers = [];
+  let map3dLastKey = '';
+  let map3dMarkerSig = '';
+  let compassHeading = null, compassOn = false;
+  let compassMsg = '';
+
+  function isCompactView() { try { return !!(window.matchMedia && window.matchMedia('(max-width: 759px) and (max-height: 640px)').matches); } catch (_) { return false; } }
+  function isTinyView() { try { return !!(window.matchMedia && window.matchMedia('(max-width: 260px)').matches); } catch (_) { return false; } }
+  function map3dPreferred() {
+    const saved = store.get(MAP3D_ON_KEY);
+    if (saved === '1') return true;
+    if (saved === '0') return false;
+    return !isCompactView() && !isTinyView();
+  }
+  function refreshMap3dModeFromStore() { const m = store.get(MAP3D_MODE_KEY); map3dMode = (m === 'vec') ? 'vec' : 'sat'; }
+  function canLoadMapLibre() {
+    try { return typeof document !== 'undefined' && !!document.head && typeof window !== 'undefined' && typeof document.createElement === 'function'; } catch (_) { return false; }
+  }
+  function map3dAvailable() { return !!map3dLib && !map3dFailed; }
+
+  // 대권 항법: 위경도에서 방위각 bearingDeg 로 distM 이동한 지점 [lon, lat]
+  function destPoint(lat, lon, bearingDeg, distM) {
+    const br = bearingDeg * Math.PI / 180, d = distM / MAP3D_EARTH_R;
+    const p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+    const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(br));
+    const l2 = l1 + Math.atan2(Math.sin(br) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+    return [l2 * 180 / Math.PI, p2 * 180 / Math.PI];
+  }
+  function circleRing(lat, lon, radiusM, steps) {
+    const n = Math.max(8, steps || 48);
+    const pts = [];
+    for (let i = 0; i <= n; i++) pts.push(destPoint(lat, lon, (360 * i / n) % 360, radiusM));
+    return pts;
+  }
+  function map3dRingMeters(u) { return MAP3D_RING_DISTS.map((d) => (u === 'yd' ? d * 0.9144 : d)); }
+
+  function computeMap3dScene() {
+    const cur = currentCourse;
+    const h = currentHoleObj();
+    if (!cur || !h || !h.c) return null;
+    const pin = { lat: h.c[0], lon: h.c[1] };
+    const tee = h.tee ? { lat: h.tee[0], lon: h.tee[1] } : null;
+    const me = currentPos ? { lat: currentPos.lat, lon: currentPos.lon } : null;
+    const from = me || tee || pin;
+    let bearing = (tee && pin) ? holeBearingDeg(h) : null;
+    if (bearing == null) bearing = bearingBetween(from.lat, from.lon, pin.lat, pin.lon) || 0;
+    const distToPin = haversine(from.lat, from.lon, pin.lat, pin.lon);
+    let club = null, landing = null;
+    if (isPro()) {
+      const rec = recommendClub(distToPin * windFactor());
+      const cl = clubs().find((c) => c.name === rec.name);
+      if (cl) {
+        club = { id: cl.id, name: cl.name, dist: cl.dist };
+        const frac = distToPin > 0 ? Math.min(1, cl.dist / distToPin) : 0;
+        landing = {
+          lat: from.lat + (pin.lat - from.lat) * frac,
+          lon: from.lon + (pin.lon - from.lon) * frac,
+          radiusM: Math.max(6, cl.dist * 0.09)
+        };
+      }
+    }
+    const ringM = map3dRingMeters(unit);
+    const rings = MAP3D_RING_DISTS.map((d, i) => ({ dist: d, meters: ringM[i], unit: unit }));
+    return { pin, tee, me, from, bearing, distToPin, club, landing, rings, h, cur, hole: h.n };
+  }
+  function emptyFC() { return { type: 'FeatureCollection', features: [] }; }
+  function buildMap3dOverlayFC(scene, heading) {
+    const out = {
+      'aim-line': emptyFC(), 'compass-line': emptyFC(), rings: emptyFC(),
+      'landing-fill': emptyFC(), 'landing-line': emptyFC(), shots: emptyFC(), 'shot-pending': emptyFC(), labels: []
+    };
+    if (!scene) return out;
+    const from = scene.from, pin = scene.pin;
+    out['aim-line'].features.push({ type: 'Feature', properties: { layer: 'aim-line' }, geometry: { type: 'LineString', coordinates: [[from.lon, from.lat], [pin.lon, pin.lat]] } });
+    if (heading != null && isFinite(Number(heading))) {
+      const hd = ((Number(heading) % 360) + 360) % 360;
+      const len = Math.max(30, Math.min(scene.distToPin * 1.08, 420));
+      const end = destPoint(from.lat, from.lon, hd, len);
+      out['compass-line'].features.push({ type: 'Feature', properties: { layer: 'compass-line', heading: hd }, geometry: { type: 'LineString', coordinates: [[from.lon, from.lat], end] } });
+      out.labels.push({ kind: 'compass', lon: end[0], lat: end[1], text: t('map3d_heading_tag', { deg: Math.round(hd) }), cls: 'map3d-compass-lbl' });
+    }
+    for (const r of scene.rings) {
+      out.rings.features.push({ type: 'Feature', properties: { layer: 'rings', dist: r.dist, unit: r.unit }, geometry: { type: 'LineString', coordinates: circleRing(pin.lat, pin.lon, r.meters, 72) } });
+      const lp = destPoint(pin.lat, pin.lon, (scene.bearing + 90) % 360, r.meters);
+      out.labels.push({ kind: 'ring', lon: lp[0], lat: lp[1], text: r.dist + r.unit, cls: 'map3d-ring-lbl' });
+    }
+    if (scene.landing) {
+      const ring = circleRing(scene.landing.lat, scene.landing.lon, scene.landing.radiusM, 48);
+      out['landing-fill'].features.push({ type: 'Feature', properties: { layer: 'landing-fill' }, geometry: { type: 'Polygon', coordinates: [ring] } });
+      out['landing-line'].features.push({ type: 'Feature', properties: { layer: 'landing-line' }, geometry: { type: 'LineString', coordinates: ring } });
+      out.labels.push({ kind: 'landing', lon: scene.landing.lon, lat: scene.landing.lat, text: '⛳ ' + scene.club.name + ' ' + fmt(scene.club.dist) + unit, cls: 'map3d-landing-lbl' });
+    }
+    for (let i = 0; i < holeShots.length; i++) {
+      const s = holeShots[i];
+      const dir = shotDirText(s.side, s.d);
+      const label = shotClubCode(s.club) + ' ' + fmt(s.d) + unit + (dir ? ' · ' + dir : '');
+      out.shots.features.push({ type: 'Feature', properties: { layer: 'shots', shot: i, label: label }, geometry: { type: 'LineString', coordinates: [[s.f[1], s.f[0]], [s.t[1], s.t[0]]] } });
+      out.labels.push({ kind: 'shot', lon: (s.f[1] + s.t[1]) / 2, lat: (s.f[0] + s.t[0]) / 2, text: label, cls: 'map3d-shot-lbl' });
+    }
+    if (shotPending) {
+      const a = [shotPending.f[1], shotPending.f[0]];
+      if (currentPos) {
+        const d = haversine(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon);
+        if (d >= SHOT_MIN_M) {
+          const sec = shotDirection(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon, d);
+          const dir = sec ? shotDirText(sec.side, d) : '';
+          const label = shotClubCode(shotPending.club) + ' ' + fmt(d) + unit + (dir ? ' · ' + dir : '') + ' …';
+          out['shot-pending'].features.push({ type: 'Feature', properties: { layer: 'shot-pending', label: label }, geometry: { type: 'LineString', coordinates: [a, [currentPos.lon, currentPos.lat]] } });
+          out.labels.push({ kind: 'shot-pending', lon: (a[0] + currentPos.lon) / 2, lat: (a[1] + currentPos.lat) / 2, text: label, cls: 'map3d-shot-lbl live' });
+        }
+      }
+    }
+    return out;
+  }
+  function map3dStyle() {
+    const satVis = map3dMode === 'vec' ? 'none' : 'visible';
+    const vecVis = map3dMode === 'vec' ? 'visible' : 'none';
+    return {
+      version: 8,
+      sources: {
+        sat: { type: 'raster', tiles: [MAP3D_SAT_TILES], tileSize: 256, maxzoom: 19, attribution: 'Imagery © Esri' },
+        osm: { type: 'raster', tiles: [MAP3D_VEC_TILES], tileSize: 256, maxzoom: 19, attribution: '© OpenStreetMap contributors' }
+      },
+      layers: [
+        { id: 'base-sat', type: 'raster', source: 'sat', layout: { visibility: satVis }, paint: { 'raster-contrast': 0.08, 'raster-saturation': -0.12 } },
+        { id: 'base-osm', type: 'raster', source: 'osm', layout: { visibility: vecVis }, paint: { 'raster-brightness-max': 0.86, 'raster-saturation': -0.2 } }
+      ]
+    };
+  }
+  function loadMapLibre() {
+    if (map3dLib) return Promise.resolve(map3dLib);
+    if (map3dLibPromise) return map3dLibPromise;
+    if (map3dLibFailed || !canLoadMapLibre()) { map3dLibFailed = true; return Promise.reject(new Error('no-dom')); }
+    map3dLibPromise = new Promise((resolve, reject) => {
+      try {
+        if (!document.getElementById('maplibreCss')) {
+          const link = document.createElement('link');
+          link.setAttribute('id', 'maplibreCss'); link.setAttribute('rel', 'stylesheet'); link.setAttribute('href', MAP3D_CSS_URL);
+          (document.head || document.documentElement).appendChild(link);
+        }
+        if (typeof window.maplibregl !== 'undefined') { map3dLib = window.maplibregl; resolve(map3dLib); return; }
+        const sc = document.createElement('script');
+        sc.src = MAP3D_JS_URL; sc.async = true;
+        sc.onload = () => {
+          try {
+            if (typeof window.maplibregl !== 'undefined') { map3dLib = window.maplibregl; resolve(map3dLib); }
+            else { map3dLibFailed = true; reject(new Error('no-lib')); }
+          } catch (e) { map3dLibFailed = true; reject(e); }
+        };
+        sc.onerror = () => { map3dLibFailed = true; reject(new Error('load-error')); };
+        (document.head || document.documentElement).appendChild(sc);
+        setTimeout(() => { if (!map3dLib) { map3dLibFailed = true; reject(new Error('timeout')); } }, 9000);
+      } catch (e) { map3dLibFailed = true; reject(e); }
+    }).then((lib) => {
+      try { updateMap3D(); } catch (_) {}
+      return lib;
+    }).catch((e) => {
+      map3dLibFailed = true;
+      try { updateMap3D(); } catch (_) {}
+      throw e;
+    });
+    return map3dLibPromise;
+  }
+  function setMap3dStatus(msg) {
+    const el = $('map3dStatus');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.remove('hidden'); }
+    else { el.textContent = ''; el.classList.add('hidden'); }
+  }
+  function fallbackToSvg(reason) {
+    if (map3dFailed) return;
+    map3dFailed = true;
+    map3dFailedReason = String(reason || '');
+    try { setMap3dStatus(t('map3d_fallback_' + (reason === 'tile' ? 'tile' : (reason === 'lib' ? 'lib' : 'init')))); } catch (_) {}
+    try { updateMap3D(); } catch (_) {}
+  }
+  function addMap3dLayers() {
+    if (!map3d) return;
+    const addSrc = (id) => { if (!map3d.getSource(id)) map3d.addSource(id, { type: 'geojson', data: emptyFC() }); };
+    ['aim-line', 'compass-line', 'rings', 'landing-fill', 'landing-line', 'shots', 'shot-pending'].forEach(addSrc);
+    const addLine = (id, src, paint, layout) => {
+      if (map3d.getLayer(id)) return;
+      map3d.addLayer({ id: id, type: 'line', source: src, layout: layout || { 'line-cap': 'round', 'line-join': 'round' }, paint: paint });
+    };
+    if (!map3d.getLayer('landing-fill-layer')) map3d.addLayer({ id: 'landing-fill-layer', type: 'fill', source: 'landing-fill', paint: { 'fill-color': '#a3e635', 'fill-opacity': 0.16 } });
+    if (!map3d.getLayer('landing-line-layer')) map3d.addLayer({ id: 'landing-line-layer', type: 'line', source: 'landing-line', paint: { 'line-color': '#a3e635', 'line-width': 2.2, 'line-opacity': 0.95 } });
+    addLine('rings-line', 'rings', { 'line-color': '#bef264', 'line-width': 1.6, 'line-opacity': 0.88, 'line-dasharray': [2, 2] });
+    addLine('aim-line-layer', 'aim-line', { 'line-color': '#a3e635', 'line-width': 4, 'line-opacity': 0.95, 'line-blur': 0.5 }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('compass-line-layer', 'compass-line', { 'line-color': '#7dd3fc', 'line-width': 3.2, 'line-opacity': 0.95, 'line-dasharray': [1.4, 1.4] }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('shots-line', 'shots', { 'line-color': '#ffb800', 'line-width': 3, 'line-opacity': 0.95 }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('shot-pending-line', 'shot-pending', { 'line-color': '#ffb800', 'line-width': 2.4, 'line-opacity': 0.9, 'line-dasharray': [2, 2] }, { 'line-cap': 'round', 'line-join': 'round' });
+  }
+  function initMap3D(scene) {
+    const box = $('map3d');
+    if (!box || !map3dLib) return false;
+    try {
+      map3d = new map3dLib.Map({
+        container: box, style: map3dStyle(),
+        center: [scene.pin.lon, scene.pin.lat], zoom: 16, pitch: MAP3D_PITCH, bearing: scene.bearing || 0,
+        attributionControl: true, antialias: true, fadeDuration: 0
+      });
+    } catch (e) { fallbackToSvg('init'); return false; }
+    try { map3d.on('load', () => { map3dReady = true; map3dTileErrors = 0; try { addMap3dLayers(); } catch (_) {} try { applyMap3DScene(computeMap3dScene() || scene); } catch (_) {} try { setMap3dStatus(''); } catch (_) {} }); } catch (_) {}
+    try {
+      map3d.on('error', (ev) => {
+        try {
+          const msg = (ev && ev.error) ? String(ev.error.message || ev.error) : '';
+          const src = ev ? String(ev.sourceId || '') : '';
+          if (src === 'sat' || src === 'osm' || /tile|image|fetch|network/i.test(msg)) {
+            map3dTileErrors++;
+            if ((!map3dReady && map3dTileErrors >= 3) || map3dTileErrors >= 9) fallbackToSvg('tile');
+          }
+        } catch (_) {}
+      });
+    } catch (_) {}
+    setTimeout(() => { if (!map3dReady && !map3dFailed && map3d) fallbackToSvg('tile'); }, 12000);
+    return true;
+  }
+  function clearMap3dMarkers() {
+    map3dMarkers.forEach((m) => { try { m.remove(); } catch (_) {} });
+    map3dMarkers = [];
+    map3dMarkerSig = '';
+  }
+  function addMap3dMarker(lon, lat, cls, text, anchor) {
+    try {
+      const el = document.createElement('div');
+      el.className = 'map3d-mk ' + cls;
+      if (text != null) el.textContent = text;
+      const m = new map3dLib.Marker({ element: el, anchor: anchor || 'center' }).setLngLat([lon, lat]).addTo(map3d);
+      map3dMarkers.push(m);
+      return m;
+    } catch (_) { return null; }
+  }
+  function renderMap3dMarkers(scene, fc) {
+    if (!map3d || !map3dReady) return;
+    const sig = JSON.stringify(fc.labels.map((l) => l.text)) + '|' + (scene.me ? 'm' : 't');
+    if (sig === map3dMarkerSig) return;
+    map3dMarkerSig = sig;
+    clearMap3dMarkers();
+    map3dMarkerSig = sig;
+    if (scene.tee) addMap3dMarker(scene.tee.lon, scene.tee.lat, 'map3d-tee', 'TEE', 'center');
+    addMap3dMarker(scene.pin.lon, scene.pin.lat, 'map3d-pin', '⛳', 'bottom');
+    if (scene.me) addMap3dMarker(scene.me.lon, scene.me.lat, 'map3d-me', '', 'center');
+    fc.labels.forEach((l) => { addMap3dMarker(l.lon, l.lat, l.cls || 'map3d-shot-lbl', l.text, 'center'); });
+  }
+  function fitMap3dToScene(scene) {
+    if (!map3d || !map3dReady) return;
+    const key = [scene.hole, scene.cur.id, map3dMode, scene.me ? (Math.round(scene.me.lat * 1500) + ',' + Math.round(scene.me.lon * 1500)) : 't'].join('|');
+    if (key === map3dLastKey) return;
+    map3dLastKey = key;
+    try {
+      const b = new map3dLib.LngLatBounds();
+      b.extend([scene.pin.lon, scene.pin.lat]);
+      if (scene.tee) b.extend([scene.tee.lon, scene.tee.lat]);
+      if (scene.me) b.extend([scene.me.lon, scene.me.lat]);
+      map3d.fitBounds(b, { padding: { top: 96, bottom: 64, left: 38, right: 38 }, pitch: MAP3D_PITCH, bearing: scene.bearing || 0, maxZoom: 18.2, duration: 0 });
+    } catch (_) {
+      try { map3d.jumpTo({ center: [scene.pin.lon, scene.pin.lat], zoom: 16.2, pitch: MAP3D_PITCH, bearing: scene.bearing || 0 }); } catch (_) {}
+    }
+  }
+  function updateMap3dBearingTag(scene) {
+    const el = $('map3dBearingTag');
+    if (!el) return;
+    if (compassOn && compassHeading != null) el.textContent = t('map3d_heading_tag', { deg: Math.round(compassHeading) });
+    else el.textContent = t('map3d_bearing_tag', { deg: Math.round((scene && scene.bearing) || 0) });
+    const badge = $('map3dBadge');
+    if (badge) badge.textContent = map3dMode === 'vec' ? t('map3d_badge_vec') : t('map3d_badge_sat');
+    const lb = $('map3dLayerBtn');
+    if (lb) lb.textContent = map3dMode === 'vec' ? t('map3d_vector') : t('map3d_sat');
+  }
+  function applyMap3DScene(scene) {
+    if (!map3d || !map3dReady || !scene) return;
+    const fc = buildMap3dOverlayFC(scene, (compassOn && compassHeading != null) ? compassHeading : null);
+    ['aim-line', 'compass-line', 'rings', 'landing-fill', 'landing-line', 'shots', 'shot-pending'].forEach((id) => {
+      try { const src = map3d.getSource(id); if (src && src.setData) src.setData(fc[id]); } catch (_) {}
+    });
+    fitMap3dToScene(scene);
+    renderMap3dMarkers(scene, fc);
+    updateMap3dBearingTag(scene);
+  }
+  function updateMap3DToggleLabel() {
+    const btn = $('map3dToggle');
+    if (!btn) return;
+    const on = !!(map3dPreferred() && !map3dFailed && !map3dUserOff && canLoadMapLibre());
+    btn.textContent = on ? t('map3d_toggle_svg') : t('map3d_toggle_sat');
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function updateMap3D() {
+    const wrap = $('map3dWrap'), svg = $('courseMapSvg');
+    if (!wrap) return;
+    updateMap3DToggleLabel();
+    const locked = holeLockedNow();
+    const want3d = map3dPreferred() && !map3dFailed && !map3dUserOff && !locked && !!currentCourse && !!currentHoleObj() && canLoadMapLibre();
+    if (!want3d) {
+      wrap.classList.add('hidden');
+      if (svg) svg.classList.remove('hidden');
+      if (!map3d && map3dFailed) return;
+      if (map3dFailed) { try { setMap3dStatus(t('map3d_fallback_' + (map3dFailedReason === 'tile' ? 'tile' : (map3dFailedReason === 'lib' ? 'lib' : 'init')))); } catch (_) {} }
+      else setMap3dStatus('');
+      return;
+    }
+    const scene = computeMap3dScene();
+    if (!scene) { wrap.classList.add('hidden'); if (svg) svg.classList.remove('hidden'); return; }
+    if (!map3dLib) {
+      if (map3dLibFailed) { fallbackToSvg('lib'); return; }
+      wrap.classList.remove('hidden');
+      if (svg) svg.classList.add('hidden');
+      setMap3dStatus(t('map3d_loading'));
+      loadMapLibre().catch(() => {});
+      return;
+    }
+    wrap.classList.remove('hidden');
+    if (svg) svg.classList.add('hidden');
+    if (!map3d) { initMap3D(scene); return; }
+    try { map3d.resize(); } catch (_) {}
+    applyMap3DScene(scene);
+  }
+  function toggleMap3D() {
+    const showing = !!(map3dPreferred() && !map3dFailed && !map3dUserOff);
+    if (showing) {
+      map3dUserOff = true; store.set(MAP3D_ON_KEY, '0');
+    } else {
+      map3dUserOff = false; map3dFailed = false; map3dFailedReason = ''; map3dLibFailed = false; map3dLibPromise = null;
+      if (map3d && !map3dReady) { try { map3d.remove(); } catch (_) {} map3d = null; }
+      store.set(MAP3D_ON_KEY, '1');
+    }
+    updateMap3D();
+    return !showing;
+  }
+  function toggleMap3dLayer() {
+    map3dMode = map3dMode === 'sat' ? 'vec' : 'sat';
+    store.set(MAP3D_MODE_KEY, map3dMode);
+    if (map3d && map3dReady) {
+      try {
+        map3d.setLayoutProperty('base-sat', 'visibility', map3dMode === 'vec' ? 'none' : 'visible');
+        map3d.setLayoutProperty('base-osm', 'visibility', map3dMode === 'vec' ? 'visible' : 'none');
+      } catch (_) {}
+    }
+    map3dLastKey = '';
+    const sc = computeMap3dScene();
+    if (sc) { updateMap3dBearingTag(sc); fitMap3dToScene(sc); }
+    return map3dMode;
+  }
+
+  // ---------- 폰 나침반 (DeviceOrientationEvent) → 현재 조준 방향선 & 핀과의 각도 편차 ----------
+  function normalizeHeading(h) { h = Number(h); if (!isFinite(h)) return null; return ((h % 360) + 360) % 360; }
+  function headingFromOrientation(e) {
+    if (!e) return null;
+    if (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) return normalizeHeading(e.webkitCompassHeading);
+    if (e.alpha != null && isFinite(Number(e.alpha))) return normalizeHeading(360 - Number(e.alpha));
+    return null;
+  }
+  function aimDeviation(heading, pinBearing) {
+    if (heading == null || pinBearing == null || !isFinite(Number(heading)) || !isFinite(Number(pinBearing))) return null;
+    const d = ((Number(pinBearing) - Number(heading) + 540) % 360) - 180; // + = 핀이 오른쪽
+    const deg = Math.round(Math.abs(d));
+    return { deg: d, absDeg: deg, side: deg <= 3 ? 'exact' : (d > 0 ? 'right' : 'left') };
+  }
+  function aimDeviationText(dev) {
+    if (!dev) return t('map3d_compass_off');
+    if (dev.side === 'exact') return t('map3d_aiming_exact');
+    return dev.side === 'right' ? t('map3d_aim_right_n', { n: dev.absDeg }) : t('map3d_aim_left_n', { n: dev.absDeg });
+  }
+  function onDeviceOrientation(e) {
+    const h = headingFromOrientation(e);
+    if (h == null) return;
+    compassHeading = h;
+    try { updateCompassUI(); } catch (_) {}
+    try { if (map3dReady) applyMap3DScene(computeMap3dScene()); } catch (_) {}
+  }
+  function compassAttach() {
+    try {
+      if (typeof window.addEventListener !== 'function') return false;
+      const hasDOE = (typeof DeviceOrientationEvent !== 'undefined') || (typeof window !== 'undefined' && ('DeviceOrientationEvent' in window));
+      if (!hasDOE) return false;
+      window.addEventListener('deviceorientationabsolute', onDeviceOrientation, true);
+      window.addEventListener('deviceorientation', onDeviceOrientation, true);
+      return true;
+    } catch (_) { return false; }
+  }
+  function enableCompass() {
+    if (compassOn) { compassOn = false; compassMsg = ''; compassHeading = null; updateCompassUI(); return false; }
+    compassMsg = '';
+    try {
+      const DOE = (typeof DeviceOrientationEvent !== 'undefined') ? DeviceOrientationEvent : (window.DeviceOrientationEvent);
+      if (DOE && typeof DOE.requestPermission === 'function') {
+        return DOE.requestPermission().then((res) => {
+          if (res === 'granted') { compassOn = compassAttach(); compassMsg = compassOn ? t('map3d_compass_on_msg') : t('map3d_compass_unsupported'); }
+          else { compassOn = false; compassMsg = t('map3d_compass_denied'); }
+          updateCompassUI();
+          return compassOn;
+        }).catch(() => { compassOn = false; compassMsg = t('map3d_compass_denied'); updateCompassUI(); return false; });
+      }
+      compassOn = compassAttach();
+      compassMsg = compassOn ? t('map3d_compass_on_msg') : t('map3d_compass_unsupported');
+      updateCompassUI();
+      return compassOn;
+    } catch (_) { compassOn = false; compassMsg = t('map3d_compass_unsupported'); updateCompassUI(); return false; }
+  }
+  function updateCompassUI() {
+    const st = $('aimCompassStatus'), btn = $('compassBtn');
+    if (btn) {
+      btn.textContent = compassOn ? t('map3d_compass_btn_on') : t('map3d_compass_btn_off');
+      btn.classList.toggle('on', compassOn);
+    }
+    if (!st) return;
+    const scene = computeMap3dScene();
+    const pinB = scene ? (scene.me ? bearingBetween(scene.me.lat, scene.me.lon, scene.pin.lat, scene.pin.lon) : scene.bearing) : null;
+    if (!compassOn || compassHeading == null) {
+      st.textContent = compassOn ? (compassMsg || t('map3d_compass_wait')) : (compassMsg || t('map3d_compass_off'));
+      st.className = 'aim-compass-status off';
+      return;
+    }
+    const dev = aimDeviation(compassHeading, pinB);
+    st.textContent = aimDeviationText(dev) + (pinB != null ? ' · ' + t('map3d_pin_bearing', { deg: Math.round(pinB) }) : '');
+    st.className = 'aim-compass-status ' + (dev ? (dev.side === 'exact' ? 'exact' : dev.side) : 'off');
+  }
+  function setCompassHeadingForTest(h) { compassHeading = normalizeHeading(h); updateCompassUI(); if (map3dReady) { try { applyMap3DScene(computeMap3dScene()); } catch (_) {} } return compassHeading; }
+
+  // ---------- v12 이벤트 바인딩 ----------
+  (function bindV12() {
+    document.querySelectorAll('.bnav-btn').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        try { e.preventDefault(); } catch (_) {}
+        activateTab(b.getAttribute('data-btab'));
+      });
+    });
+    document.querySelectorAll('[data-goto-tab]').forEach((b) => {
+      b.addEventListener('click', (e) => {
+        try { e.preventDefault(); } catch (_) {}
+        activateTab(b.getAttribute('data-goto-tab'));
+      });
+    });
+    const ft = $('firToggle'); if (ft) ft.addEventListener('click', () => { try { toggleStat('fir'); } catch (_) {} });
+    const gt = $('girToggle'); if (gt) gt.addEventListener('click', () => { try { toggleStat('gir'); } catch (_) {} });
+    const gc = $('goalChips');
+    if (gc) gc.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('.goal-chip') : null; if (b) setScoreGoal(b.getAttribute('data-goal')); });
+    const pgc = $('profileGoalChips');
+    if (pgc) pgc.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('.goal-chip') : null; if (b) setScoreGoal(b.getAttribute('data-goal')); });
+    const hcc = $('homeCourseChips');
+    if (hcc) hcc.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('.home-chip') : null; if (b) setHomeCourse(b.getAttribute('data-home-course')); });
+    const nameSave = () => {
+      if (watchMode) return;
+      const inp = $('profileNameInput');
+      if (!inp) return;
+      const v = setProfileName(inp.value);
+      const s = $('profileNameStatus');
+      if (s) s.textContent = t('profile_name_saved') + (v ? ' · ' + v : '');
+    };
+    const psb = $('profileNameSaveBtn'); if (psb) psb.addEventListener('click', nameSave);
+    const pni = $('profileNameInput');
+    if (pni) {
+      pni.addEventListener('change', nameSave);
+      pni.addEventListener('keydown', (e) => { if (e.key === 'Enter') { try { e.preventDefault(); } catch (_) {} nameSave(); } });
+    }
+    const psync = $('profileSyncBtn'); if (psync) psync.addEventListener('click', () => { try { openSyncModal(); } catch (_) {} });
+    const cbtn = $('compassBtn'); if (cbtn) cbtn.addEventListener('click', () => { try { const r = enableCompass(); if (r && typeof r.catch === 'function') r.catch(() => {}); } catch (_) {} });
+    const m3t = $('map3dToggle'); if (m3t) m3t.addEventListener('click', () => { try { toggleMap3D(); } catch (_) {} });
+    const m3l = $('map3dLayerBtn'); if (m3l) m3l.addEventListener('click', () => { try { toggleMap3dLayer(); } catch (_) {} });
+    refreshMap3dModeFromStore();
+  })();
+
+  // ---------- 테스트·네이티브 셸 훅 ----------
+  try {
+    window.__golfV12 = {
+      stats: { compute: computeRoundStats, handicap: handicapEstimate, roundSummary: roundSummaryOf, render: renderStatsDash, chart: renderStatsChart },
+      profile: { render: renderProfile, name: profileName, setName: setProfileName, home: homeCourseId, setHome: setHomeCourse, goal: scoreGoal, setGoal: setScoreGoal },
+      statsToggle: toggleStat,
+      map3d: {
+        scene: computeMap3dScene, overlay: buildMap3dOverlayFC, destPoint: destPoint, circleRing: circleRing,
+        style: map3dStyle, update: updateMap3D, toggle: toggleMap3D, toggleLayer: toggleMap3dLayer,
+        available: map3dAvailable, preferred: map3dPreferred, ready: function () { return map3dReady; },
+        failed: function () { return map3dFailed; }, mode: function () { return map3dMode; },
+        pitch: MAP3D_PITCH, ringDists: MAP3D_RING_DISTS, ringMeters: map3dRingMeters, load: loadMapLibre, init: initMap3D,
+        apply: applyMap3DScene, fail: fallbackToSvg, layerCount: function () { return map3dMarkers.length; }
+      },
+      compass: { fromEvent: headingFromOrientation, deviation: aimDeviation, text: aimDeviationText, setHeading: setCompassHeadingForTest, update: updateCompassUI, enable: enableCompass, on: function () { return compassOn; }, state: function () { return { on: compassOn, heading: compassHeading }; } },
+      swipe: { step: swipeStep, start: onSwipeStart, end: onSwipeEnd, order: SWIPE_ORDER },
+      putt3d: { render: renderPuttGreen3D, color: puttHeatColor },
+      bottomTabFor: bottomTabFor, updateBottomNav: updateBottomNav, activeTab: activeTabName
+    };
+  } catch (_) {}
   // 초기 렌더
   const langBar0 = $('langBar');
   if (langBar0) {
@@ -9392,6 +11498,14 @@
   renderShotClubChips();
   updateShotTrackerUI();
   refreshRadarUI();
+
+  // v12 초기화: 통계·프로필·나침반·입체 퍼팅·3D 위성지도·하단 탭바
+  try { updateBottomNav(activeTabName()); } catch (_) {}
+  try { renderStatsDash(); } catch (_) {}
+  try { renderProfile(); } catch (_) {}
+  try { updateCompassUI(); } catch (_) {}
+  try { renderPuttGreen3D(); } catch (_) {}
+  try { updateMap3D(); } catch (_) {}
 
   // v11: 저장된 방 코드 복원 · 동기화 자동 연결(켜 둔 상태였으면) · 클라우드 상태 표시
   try {
