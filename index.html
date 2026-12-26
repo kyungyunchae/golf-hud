@@ -898,6 +898,11 @@
     .status-line { font-size: 13.5px; line-height: 1.5; }
     .attr { color: #587568; }
   }
+  @media (min-height: 641px) and (max-width: 430px) {
+    .brand-bar { font-size: 16px; gap: 6px; }
+    .brand-ico { font-size: 17px; }
+    .lang-btn { min-width: 34px; padding: 0 6px; font-size: 12px; }
+  }
   @media (min-height: 641px) and (min-width: 760px) and (min-aspect-ratio: 1/1) {
     .wrap { max-width: 1320px; padding: 24px 28px calc(24px + env(safe-area-inset-bottom)); column-gap: 24px; row-gap: 16px; }
     .col-left { gap: 14px; }
@@ -969,7 +974,7 @@
   <div class="voice-box" id="voiceBox">
     <div class="voice-bar" id="voiceBar" role="group" data-i18n-aria="voice_bar_aria" aria-label="음성 캐디">
       <button type="button" class="voice-btn" id="voiceBtn" data-i18n="voice_btn" data-i18n-aria="voice_btn_aria" aria-label="음성 안내">🔊 음성 안내</button>
-      <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
+      <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" data-i18n-aria="voice_auto_label" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
     </div>
     <div class="status-line voice-status hidden" id="voiceStatus" aria-live="polite"></div>
   </div>
@@ -1941,6 +1946,7 @@
       voice_btn: "🔊 음성 안내",
       voice_btn_aria: "현재 화면의 핵심 정보를 음성으로 듣기",
       voice_auto_on: "자동 읽기 켜짐",
+      voice_auto_label: "자동 읽기 토글",
       voice_auto_off: "자동 읽기 꺼짐",
       voice_unsupported: "이 기기에서는 음성 안내를 지원하지 않아요. 화면으로 확인해 주세요.",
       voice_locked: "{n}번 홀은 Pro 전용이에요. 잠금을 해제하면 음성 안내를 들을 수 있어요.",
@@ -2375,6 +2381,7 @@
       voice_btn: "🔊 Voice guide",
       voice_btn_aria: "Hear the key info for this screen",
       voice_auto_on: "Auto read ON",
+      voice_auto_label: "Auto read toggle",
       voice_auto_off: "Auto read OFF",
       voice_unsupported: "Voice guidance isn't supported on this device. Please check the screen.",
       voice_locked: "Hole {n} is Pro only. Unlock Pro to hear the voice guide.",
@@ -2809,6 +2816,7 @@
       voice_btn: "🔊 音声ガイド",
       voice_btn_aria: "この画面の要点を音声で聞く",
       voice_auto_on: "自動読み上げ オン",
+      voice_auto_label: "自動読み上げの切り替え",
       voice_auto_off: "自動読み上げ オフ",
       voice_unsupported: "この端末は音声ガイドに対応していません。画面で確認してください。",
       voice_locked: "{n}番ホールは Pro 専用です。解除すると音声ガイドを聞けます。",
@@ -3243,6 +3251,7 @@
       voice_btn: "🔊 语音播报",
       voice_btn_aria: "用语音收听当前画面的关键信息",
       voice_auto_on: "自动朗读 开启",
+      voice_auto_label: "自动朗读开关",
       voice_auto_off: "自动朗读 关闭",
       voice_unsupported: "此设备不支持语音播报，请查看屏幕。",
       voice_locked: "{n} 洞为 Pro 专属。解锁后即可收听语音播报。",
@@ -3677,6 +3686,7 @@
       voice_btn: "🔊 Guide vocal",
       voice_btn_aria: "Écouter les infos clés de cet écran",
       voice_auto_on: "Lecture auto ACTIVÉE",
+      voice_auto_label: "Activer/désactiver la lecture auto",
       voice_auto_off: "Lecture auto DÉSACTIVÉE",
       voice_unsupported: "La guidance vocale n'est pas prise en charge sur cet appareil. Consultez l'écran.",
       voice_locked: "Le trou {n} est réservé à Pro. Débloquez Pro pour écouter le guide vocal.",
