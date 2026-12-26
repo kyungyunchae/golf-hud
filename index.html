@@ -794,6 +794,75 @@
   #tab-green.pro-locked > .shot-tracker { display: flex !important; }
 
 
+  /* ===== v10: 🏌️ 가민 연속 샷 궤적 · 🌦️ 비/눈 확률 · 🌧️ 5km 비구름 레이더 ===== */
+  .wx-strip {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+    border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px;
+    background: rgba(56, 189, 248, 0.06); font-size: 13px; font-weight: 800; color: var(--text);
+  }
+  .wx-strip .wx-main { color: var(--text); font-variant-numeric: tabular-nums; }
+  .wx-strip .wx-soon { color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .wx-box {
+    display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border);
+    border-radius: 14px; padding: 10px 12px; background: #0a0f0c;
+  }
+  .wx-box .wx-main { font-size: 15px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+  .wx-box .wx-soon { font-size: 13px; font-weight: 800; color: var(--cyan); font-variant-numeric: tabular-nums; }
+  .wx-hours { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wx-amt { font-size: 12px; }
+  .radar-box {
+    display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border);
+    border-radius: 16px; padding: 10px 12px; background: #0a0f0c;
+  }
+  .radar-box > summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-size: 13px; font-weight: 800; color: var(--cyan); list-style: none;
+  }
+  .radar-box > summary::-webkit-details-marker { display: none; }
+  .radar-box > summary::before { content: '▸ '; margin-right: 4px; }
+  .radar-box[open] > summary::before { content: '▾ '; }
+  .radar-view {
+    position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto;
+    border-radius: 14px; overflow: hidden; background: #06110c; border: 1px solid var(--border);
+  }
+  .radar-tiles { position: absolute; inset: 0; }
+  .radar-tile { position: absolute; display: block; pointer-events: none; -webkit-user-select: none; user-select: none; }
+  .radar-tile.radar-base { opacity: 0.92; }
+  .radar-tile.radar-rain { opacity: 0.72; }
+  .radar-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .radar-status.ok { color: var(--green); font-weight: 700; }
+  .radar-status.err { color: var(--amber); font-weight: 700; }
+  .radar-note { font-size: 11px; }
+  .shot-hint { font-size: 12px; }
+  .shot-hole-list { display: flex; flex-direction: column; gap: 4px; }
+  .shot-hole-row {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px;
+    background: rgba(56, 189, 248, 0.07); border: 1px solid var(--border); font-size: 13px; font-weight: 700;
+  }
+  .shot-hole-num {
+    min-width: 18px; height: 18px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(0, 255, 136, 0.16); color: var(--green); font-size: 11px; font-weight: 900;
+  }
+  .shot-hole-main { flex: 1 1 auto; color: var(--text); font-variant-numeric: tabular-nums; }
+  .shot-hole-dir { color: var(--cyan); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .shot-total-row { font-size: 12.5px; font-weight: 800; color: var(--muted); padding: 2px 4px; }
+  .shot-club-chip.pending { border-color: var(--green); background: rgba(0, 255, 136, 0.2); color: var(--green); }
+  /* 그린 탭 날씨 스트립은 Pro 잠금 홀에서도 계속 보이도록 예외 (데이터 없을 때는 .hidden 유지) */
+  #tab-green.pro-locked > .wx-strip:not(.hidden) { display: flex !important; }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .wx-strip { padding: 6px 10px; font-size: 12px; border-radius: 12px; }
+    .wx-box { padding: 8px 10px; border-radius: 12px; }
+    .radar-box { padding: 8px 10px; border-radius: 14px; }
+    .radar-view { max-width: 220px; }
+    .shot-hint { font-size: 11.5px; }
+    .shot-hole-row { font-size: 12px; padding: 5px 8px; }
+  }
+  @media (min-height: 641px) {
+    .wx-box { border-radius: 16px; background: linear-gradient(180deg, rgba(18, 54, 39, 0.82), rgba(8, 29, 21, 0.94)); }
+    .radar-box { border-radius: 18px; background: linear-gradient(180deg, rgba(18, 54, 39, 0.82), rgba(8, 29, 21, 0.94)); }
+    .shot-hole-row { border-radius: 12px; }
+  }
+
   /* ===== v9: 일반 폰·데스크톱 뷰(min-height: 641px) — 다크 에메랄드/딥그린 프리미엄 카드 톤 (18Birdies 스타일) ===== */
   @media (min-height: 641px) {
     :root {
@@ -985,6 +1054,11 @@
 
   <!-- 그린 거리 탭 -->
   <section class="card" id="tab-green">
+    <!-- v10: 🌦️ 현재 기온 · 비/눈 확률 · 2시간 내 강수 예고 (그린 탭 상단) -->
+    <div class="wx-strip hidden" id="wxStrip" aria-live="polite">
+      <span class="wx-main" id="wxMain"></span>
+      <span class="wx-soon" id="wxSoon"></span>
+    </div>
     <div class="lock-box" id="holeLock">
       <div class="lock-title" id="holeLockTitle">🔒 4번 홀은 Pro 전용이에요</div>
       <div class="status-line" data-i18n="lock_green_desc">무료: 1~5번 홀 그린 거리·바람 보정, 1~3번 홀 퍼팅 라이. 라이 연습·스코어카드는 무료.</div>
@@ -1039,6 +1113,7 @@
           <text id="mapCenterLbl" fill="#ffb800" font-size="9" font-weight="800">C</text>
           <circle id="mapBackDot" r="2.6" fill="#f5f7f5"/>
           <text id="mapBackLbl" fill="#f5f7f5" font-size="9" font-weight="800">B</text>
+          <g id="mapShots"></g>
           <g id="mapTee">
             <circle cx="0" cy="0" r="3" fill="#00ff88"/>
             <rect x="-18" y="-26" width="36" height="17" rx="6" fill="#000" stroke="#00ff88" stroke-width="1.5"/>
@@ -1082,21 +1157,20 @@
 
     <button type="button" class="suggest-btn hidden" id="suggestBtn" data-i18n="suggest_hole">GPS 추천 홀</button>
 
-    <!-- v9: 📏 직전 샷 비거리 측정 & 클럽별 평균 누적 (18Birdies 스타일) -->
+    <!-- v10: 🏌️ 가민 스타일 원탭 연속 샷 기록 — 클럽을 누르면 시작, 다음 클럽(또는 홀아웃)을 누르면 직전 샷 거리·방향 기록 + 새 샷 시작 -->
     <div class="shot-tracker" id="shotTracker">
       <div class="shot-head">
-        <span class="shot-title" data-i18n="shot_title">📍 샷 비거리 측정</span>
+        <span class="shot-title" data-i18n="shot_title">🏌️ 연속 샷 기록 · 궤적</span>
         <span class="shot-live" id="shotLive" aria-live="polite">현재 샷: --</span>
       </div>
+      <div class="status-line shot-hint" id="shotHint" data-i18n="shot_hint">티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.</div>
+      <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_group_aria" aria-label="클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작"></div>
       <div class="row-actions">
-        <button type="button" class="btn-primary" id="shotStartBtn" data-i18n="shot_start">📍 샷 시작</button>
-        <button type="button" class="btn-secondary" id="shotSaveBtn" disabled data-i18n="shot_save">🏁 샷 저장</button>
+        <button type="button" class="btn-secondary" id="shotFinishBtn" data-i18n="shot_finish_btn">🏁 홀아웃 / 샷 마감</button>
+        <button type="button" class="btn-secondary" id="shotResetBtn" data-i18n="shot_reset">↺ 이 홀 샷 기록 초기화</button>
       </div>
       <div class="status-line shot-status" id="shotStatus" aria-live="polite"></div>
-      <div class="shot-save-panel hidden" id="shotSavePanel">
-        <div class="plays-label" data-i18n="shot_club_label">어느 클럽으로 쳤나요?</div>
-        <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_label" aria-label="어느 클럽으로 쳤나요?"></div>
-      </div>
+      <div class="shot-hole-list" id="shotHoleList"></div>
       <details class="shot-stats-box" id="shotStatsBox">
         <summary id="shotStatsSummary" data-i18n="shot_stats_summary">📊 내 클럽 평균 비거리</summary>
         <div class="shot-stats-list" id="shotStatsList"></div>
@@ -1128,6 +1202,13 @@
       <div class="status-line live-wind-status hidden" id="liveWindStatus" aria-live="polite"></div>
       <div class="status-line live-wind-detail hidden" id="liveWindDetail"></div>
     </div>
+    <!-- v10: 🌦️ 현재 기온 · 비/눈 확률 · 2시간 내 강수 예고 -->
+    <div class="wx-box hidden" id="wxBox" aria-live="polite">
+      <div class="wx-main" id="wxWindMain"></div>
+      <div class="wx-soon" id="wxWindSoon"></div>
+      <div class="wx-hours" id="wxHours"></div>
+      <div class="status-line wx-amt" id="wxWindAmt"></div>
+    </div>
     <div class="speed-row">
       <div>
         <div class="plays-label" data-i18n="wind_speed_label">풍속 설정</div>
@@ -1150,6 +1231,20 @@
     <div class="status-line" id="windSummary">
       맞바람 3 m/s: 비거리 약 +4% 더 길게 공략하세요.
     </div>
+
+    <!-- v10: 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일 · 현재 골프장 좌표 중심) -->
+    <details class="radar-box" id="radarBox" open>
+      <summary id="radarSummary" data-i18n="radar_title">🌧️ 5km 비구름 레이더</summary>
+      <div class="radar-view" id="radarView" role="img" data-i18n-aria="radar_aria" aria-label="현재 위치 반경 5km 비구름 레이더 지도">
+        <div class="radar-tiles" id="radarTiles"></div>
+        <svg class="radar-overlay" viewBox="0 0 100 100" aria-hidden="true">
+          <circle id="radarCircle" cx="50" cy="50" r="39" fill="none" stroke="#00ff88" stroke-width="0.6" stroke-dasharray="2 1.6" stroke-opacity="0.9"/>
+          <circle cx="50" cy="50" r="1.5" fill="#00ff88"/>
+        </svg>
+      </div>
+      <div class="status-line radar-status hidden" id="radarStatus" aria-live="polite"></div>
+      <div class="status-line radar-note" id="radarNote" data-i18n="radar_attrib">반경 5km · 지도 © OpenStreetMap · 레이더 RainViewer</div>
+    </details>
   </section>
 
   <!-- 퍼팅 라이 탭 -->
@@ -1944,6 +2039,42 @@
       score_nine_aria: "전반 · 후반 · 총합",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "수정할 홀을 누르세요",
+      shot_hint: "티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.",
+      shot_club_group_aria: "클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작",
+      shot_finish_btn: "🏁 홀아웃 / 샷 마감",
+      shot_started_club: "{n}번 샷 시작 · {club} (현재 위치를 시작점으로 저장)",
+      shot_recorded_next: "✅ {n}번 {club} {d} · {dir} → 다음 샷: {next} 시작점 저장",
+      shot_recorded_end: "🏁 홀아웃 · {n}번 {club} {d} · {dir}",
+      shot_finished: "🏁 홀아웃 · 이번 홀 {n}샷 기록을 마쳤어요",
+      shot_finished_short: "🏁 홀아웃 · 이번 홀 {n}샷 · 마지막 샷은 너무 짧아 기록하지 않았어요",
+      shot_finish_none: "아직 기록 중인 샷이 없어요. 클럽을 눌러 첫 샷을 시작하세요.",
+      shot_reset: "↺ 이 홀 샷 기록 초기화",
+      shot_reset_confirm: "한 번 더 누르면 지워요",
+      shot_reset_done: "↺ 이 홀의 샷 기록을 지웠어요",
+      shot_live_active: "현재 샷: {club} {d} · {dir}",
+      shot_live_club: "현재 샷: {club} {d}",
+      shot_live_pending: "현재 샷: {club} (GPS 대기)",
+      shot_dir_center: "중앙",
+      shot_dir_left: "좌 {d}",
+      shot_dir_right: "우 {d}",
+      shot_total: "이번 홀 합계 {n}샷 · {d}",
+      map_legend_shots: "샷 궤적: ● 시작 → ▶ 도착 · DR 238yd",
+      wx_prob_any: "비/눈 확률 {p}%",
+      wx_prob_rain: "비 올 확률 {p}%",
+      wx_prob_snow: "눈 올 확률 {p}%",
+      wx_word_rain: "비",
+      wx_word_snow: "눈",
+      wx_soon_clear: "⏱ 2시간 내 비/눈 예보 없음",
+      wx_soon: "⏱ 2시간 내 {kind} {p}% · {mm}mm",
+      wx_hour_item: "{h}시 {p}%",
+      wx_amt: "지금 강수 {rain}mm · 적설 {snow}cm",
+      radar_title: "🌧️ 5km 비구름 레이더",
+      radar_attrib: "반경 5km · 지도 © OpenStreetMap · 레이더 RainViewer",
+      radar_need_gps: "GPS 위치가 잡히면 현재 골프장 반경 5km 비구름 레이더를 보여 드려요.",
+      radar_loading: "레이더 최신 프레임을 불러오는 중이에요…",
+      radar_updated: "최신 레이더 프레임 · {time} 기준",
+      radar_failed: "레이더를 불러오지 못했어요 · 잠시 후 다시 시도할게요",
+      radar_aria: "현재 위치 반경 5km 비구름 레이더 지도",
       voice_bar_aria: "음성 캐디",
       voice_btn: "🔊 음성 안내",
       voice_btn_aria: "현재 화면의 핵심 정보를 음성으로 듣기",
@@ -1971,14 +2102,14 @@
       live_wind_manual: "✋ 수동 조정 중 · 현재 {s} m/s · {dir}",
       live_wind_failed: "⚠️ 실시간 바람을 불러오지 못했어요 · 수동 값 유지",
       live_wind_detail: "관측 풍향 {deg}° · 기온 {temp}°C · Open-Meteo (10분 갱신)",
-      shot_title: "📍 샷 비거리 측정",
+      shot_title: "🏌️ 연속 샷 기록 · 궤적",
       shot_live: "현재 샷: {d}",
       shot_start: "📍 샷 시작",
       shot_restart: "🔄 샷 다시 시작",
       shot_save: "🏁 샷 저장",
       shot_need_gps: "GPS 신호가 잡힌 뒤 샷을 시작할 수 있어요.",
       shot_started: "샷 시작 지점을 저장했어요. 걸어간 뒤 '샷 저장'을 누르세요.",
-      shot_too_short: "이동 거리가 너무 짧아요. 조금 더 걸어간 뒤 저장하세요.",
+      shot_too_short: "이동 거리가 너무 짧아요. 조금 더 걸어간 뒤 다음 클럽이나 홀아웃을 누르세요.",
       shot_club_label: "어느 클럽으로 쳤나요?",
       shot_saved: "✅ {club} {d} 기록 · 평균 {avg} ({count}회)",
       shot_stats_summary: "📊 내 클럽 평균 비거리",
@@ -2379,6 +2510,42 @@
       score_nine_aria: "Out · In · Total",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "Tap a hole to edit its score",
+      shot_hint: "Tap a club at the tee to start shot 1! At your ball, tap the next club to log the previous shot's distance and direction and start the next shot.",
+      shot_club_group_aria: "Choose a club · one tap starts a shot with it",
+      shot_finish_btn: "🏁 Hole out / finish",
+      shot_started_club: "Shot {n} start · {club} (current spot saved as start)",
+      shot_recorded_next: "✅ Shot {n} {club} {d} · {dir} → next shot: {next} start saved",
+      shot_recorded_end: "🏁 Holed out · shot {n} {club} {d} · {dir}",
+      shot_finished: "🏁 Holed out · {n} shots recorded for this hole",
+      shot_finished_short: "🏁 Holed out · {n} shots this hole · last shot too short to record",
+      shot_finish_none: "No shot in progress. Tap a club to start your first shot.",
+      shot_reset: "↺ Reset hole shots",
+      shot_reset_confirm: "Tap again to clear",
+      shot_reset_done: "↺ Cleared this hole's shot record",
+      shot_live_active: "Current shot: {club} {d} · {dir}",
+      shot_live_club: "Current shot: {club} {d}",
+      shot_live_pending: "Current shot: {club} (waiting for GPS)",
+      shot_dir_center: "Center",
+      shot_dir_left: "L {d}",
+      shot_dir_right: "R {d}",
+      shot_total: "Hole total {n} shots · {d}",
+      map_legend_shots: "Shot trail: ● start → ▶ end · DR 238yd",
+      wx_prob_any: "Rain/snow chance {p}%",
+      wx_prob_rain: "Rain chance {p}%",
+      wx_prob_snow: "Snow chance {p}%",
+      wx_word_rain: "rain",
+      wx_word_snow: "snow",
+      wx_soon_clear: "⏱ No rain/snow expected within 2 hours",
+      wx_soon: "⏱ Within 2h: {kind} {p}% · {mm}mm",
+      wx_hour_item: "{h}h {p}%",
+      wx_amt: "Now rain {rain}mm · snow {snow}cm",
+      radar_title: "🌧️ 5km rain radar",
+      radar_attrib: "5km radius · Map © OpenStreetMap · Radar RainViewer",
+      radar_need_gps: "Once GPS finds you, the 5km rain radar around this course shows here.",
+      radar_loading: "Loading the latest radar frame…",
+      radar_updated: "Latest radar frame · {time}",
+      radar_failed: "Couldn't load the radar · will retry shortly",
+      radar_aria: "5km rain radar map around current location",
       voice_bar_aria: "Voice caddy",
       voice_btn: "🔊 Voice guide",
       voice_btn_aria: "Hear the key info for this screen",
@@ -2406,14 +2573,14 @@
       live_wind_manual: "✋ Manual adjust · now {s} m/s · {dir}",
       live_wind_failed: "⚠️ Couldn't load live wind · keeping manual values",
       live_wind_detail: "Observed {deg}° · {temp}°C · Open-Meteo (10 min refresh)",
-      shot_title: "📍 Shot distance",
+      shot_title: "🏌️ Shot tracker · trail",
       shot_live: "Current shot: {d}",
       shot_start: "📍 Start shot",
       shot_restart: "🔄 Restart shot",
       shot_save: "🏁 Save shot",
       shot_need_gps: "Wait for a GPS signal, then start your shot.",
       shot_started: "Shot start saved. Walk ahead and tap 'Save shot'.",
-      shot_too_short: "Distance is too short. Walk a bit more before saving.",
+      shot_too_short: "Distance is too short. Walk a bit more, then tap the next club or Hole out.",
       shot_club_label: "Which club did you hit?",
       shot_saved: "✅ {club} {d} saved · avg {avg} ({count})",
       shot_stats_summary: "📊 My club averages",
@@ -2814,6 +2981,42 @@
       score_nine_aria: "前半・後半・合計",
       share_nine: "OUT {out}（{outPar}）・IN {inn}（{inPar}）・TOTAL {total}（{toPar}）",
       score_grid_hint: "編集するホールを押してください",
+      shot_hint: "ティーでクラブを押すと1打目スタート！ボールの位置で次のクラブを押すと直前のショットの距離・方向が記録され、新しいショットが始まります。",
+      shot_club_group_aria: "クラブ選択 · 1回押すとそのクラブでショット開始",
+      shot_finish_btn: "🏁 ホールアウト / ショット終了",
+      shot_started_club: "{n}打目スタート · {club}（現在地を開始点として保存）",
+      shot_recorded_next: "✅ {n}打目 {club} {d} · {dir} → 次のショット: {next} 開始点を保存",
+      shot_recorded_end: "🏁 ホールアウト · {n}打目 {club} {d} · {dir}",
+      shot_finished: "🏁 ホールアウト · このホール {n}打を記録しました",
+      shot_finished_short: "🏁 ホールアウト · このホール {n}打 · 最後のショットは短すぎて記録しませんでした",
+      shot_finish_none: "記録中のショットはありません。クラブを押して最初のショットを始めてください。",
+      shot_reset: "↺ このホールのショット記録をリセット",
+      shot_reset_confirm: "もう一度押すと消去します",
+      shot_reset_done: "↺ このホールのショット記録を消去しました",
+      shot_live_active: "現在のショット: {club} {d} · {dir}",
+      shot_live_club: "現在のショット: {club} {d}",
+      shot_live_pending: "現在のショット: {club}（GPS待ち）",
+      shot_dir_center: "中央",
+      shot_dir_left: "左 {d}",
+      shot_dir_right: "右 {d}",
+      shot_total: "このホール合計 {n}打 · {d}",
+      map_legend_shots: "ショット軌跡: ● 開始 → ▶ 到着 · DR 238yd",
+      wx_prob_any: "雨/雪の確率 {p}%",
+      wx_prob_rain: "雨の確率 {p}%",
+      wx_prob_snow: "雪の確率 {p}%",
+      wx_word_rain: "雨",
+      wx_word_snow: "雪",
+      wx_soon_clear: "⏱ 2時間以内の雨/雪予報なし",
+      wx_soon: "⏱ 2時間以内 {kind} {p}% · {mm}mm",
+      wx_hour_item: "{h}時 {p}%",
+      wx_amt: "現在の降水 {rain}mm · 降雪 {snow}cm",
+      radar_title: "🌧️ 5km 雨雲レーダー",
+      radar_attrib: "半径5km · 地図 © OpenStreetMap · レーダー RainViewer",
+      radar_need_gps: "GPSが取得できたら現在のゴルフ場半径5kmの雨雲レーダーを表示します。",
+      radar_loading: "最新のレーダーフレームを読み込み中…",
+      radar_updated: "最新レーダーフレーム · {time} 時点",
+      radar_failed: "レーダーを取得できませんでした · しばらくして再試行します",
+      radar_aria: "現在地半径5kmの雨雲レーダー地図",
       voice_bar_aria: "音声キャディ",
       voice_btn: "🔊 音声ガイド",
       voice_btn_aria: "この画面の要点を音声で聞く",
@@ -2841,14 +3044,14 @@
       live_wind_manual: "✋ 手動調整中 · 現在 {s} m/s · {dir}",
       live_wind_failed: "⚠️ リアルタイム風を取得できません · 手動値を使用",
       live_wind_detail: "観測風向 {deg}° · 気温 {temp}°C · Open-Meteo（10分更新）",
-      shot_title: "📍 ショット距離計測",
+      shot_title: "🏌️ 連続ショット記録 · 軌跡",
       shot_live: "現在のショット: {d}",
       shot_start: "📍 ショット開始",
       shot_restart: "🔄 ショットやり直し",
       shot_save: "🏁 ショット保存",
       shot_need_gps: "GPS が取れてからショットを開始できます。",
       shot_started: "ショット開始地点を保存しました。歩いてから「ショット保存」を押してください。",
-      shot_too_short: "移動距離が短すぎます。もう少し歩いてから保存してください。",
+      shot_too_short: "移動距離が短すぎます。もう少し歩いてから次のクラブかホールアウトを押してください。",
       shot_club_label: "どのクラブで打ちましたか？",
       shot_saved: "✅ {club} {d} 記録 · 平均 {avg}（{count}回）",
       shot_stats_summary: "📊 マイクラブ平均飛距離",
@@ -3249,6 +3452,42 @@
       score_nine_aria: "前九 · 后九 · 总计",
       share_nine: "前九 {out} ({outPar}) · 后九 {inn} ({inPar}) · 总计 {total} ({toPar})",
       score_grid_hint: "点击要修改的球洞",
+      shot_hint: "在发球台点击球杆即开始第1杆！走到球位后点击下一支球杆，会记录上一杆的距离与方向，并自动开始下一杆。",
+      shot_club_group_aria: "选择球杆 · 点一下即用该杆开始击球",
+      shot_finish_btn: "🏁 收杆 / 结束本洞",
+      shot_started_club: "第{n}杆开始 · {club}（已把当前位置保存为起点）",
+      shot_recorded_next: "✅ 第{n}杆 {club} {d} · {dir} → 下一杆：{next} 起点已保存",
+      shot_recorded_end: "🏁 收杆 · 第{n}杆 {club} {d} · {dir}",
+      shot_finished: "🏁 收杆 · 本洞共记录 {n} 杆",
+      shot_finished_short: "🏁 收杆 · 本洞 {n} 杆 · 最后一杆距离太短，未记录",
+      shot_finish_none: "目前没有进行中的击球。点击球杆开始第一杆。",
+      shot_reset: "↺ 清除本洞击球记录",
+      shot_reset_confirm: "再点一次即可清除",
+      shot_reset_done: "↺ 已清除本洞击球记录",
+      shot_live_active: "当前一杆: {club} {d} · {dir}",
+      shot_live_club: "当前一杆: {club} {d}",
+      shot_live_pending: "当前一杆: {club}（等待 GPS）",
+      shot_dir_center: "居中",
+      shot_dir_left: "左 {d}",
+      shot_dir_right: "右 {d}",
+      shot_total: "本洞合计 {n} 杆 · {d}",
+      map_legend_shots: "击球轨迹：● 起点 → ▶ 落点 · DR 238yd",
+      wx_prob_any: "雨/雪概率 {p}%",
+      wx_prob_rain: "降雨概率 {p}%",
+      wx_prob_snow: "降雪概率 {p}%",
+      wx_word_rain: "雨",
+      wx_word_snow: "雪",
+      wx_soon_clear: "⏱ 2小时内无雨雪预报",
+      wx_soon: "⏱ 2小时内 {kind} {p}% · {mm}mm",
+      wx_hour_item: "{h}时 {p}%",
+      wx_amt: "当前降水 {rain}mm · 降雪 {snow}cm",
+      radar_title: "🌧️ 5km 雨云雷达",
+      radar_attrib: "半径5km · 地图 © OpenStreetMap · 雷达 RainViewer",
+      radar_need_gps: "获取 GPS 位置后，会显示当前球场半径 5km 的雨云雷达。",
+      radar_loading: "正在加载最新雷达帧…",
+      radar_updated: "最新雷达帧 · {time}",
+      radar_failed: "无法获取雷达 · 稍后重试",
+      radar_aria: "当前定位半径5km雨云雷达地图",
       voice_bar_aria: "语音球童",
       voice_btn: "🔊 语音播报",
       voice_btn_aria: "用语音收听当前画面的关键信息",
@@ -3276,14 +3515,14 @@
       live_wind_manual: "✋ 手动调整中 · 当前 {s} m/s · {dir}",
       live_wind_failed: "⚠️ 无法获取实时风况 · 保留手动值",
       live_wind_detail: "观测风向 {deg}° · 气温 {temp}°C · Open-Meteo（每10分钟更新）",
-      shot_title: "📍 击球距离测量",
+      shot_title: "🏌️ 连续击球记录 · 轨迹",
       shot_live: "当前一杆: {d}",
       shot_start: "📍 开始击球",
       shot_restart: "🔄 重新开始",
       shot_save: "🏁 保存击球",
       shot_need_gps: "获得 GPS 信号后才能开始击球。",
       shot_started: "已保存击球起点。走一段后点击“保存击球”。",
-      shot_too_short: "移动距离太短，请再走一段后保存。",
+      shot_too_short: "移动距离太短，请再走一段后点击下一支球杆或收杆。",
       shot_club_label: "用的是哪支球杆？",
       shot_saved: "✅ {club} {d} 已记录 · 平均 {avg}（{count}次）",
       shot_stats_summary: "📊 我的球杆平均距离",
@@ -3684,6 +3923,42 @@
       score_nine_aria: "Aller · Retour · Total",
       share_nine: "ALLER {out} ({outPar}) · RETOUR {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "Touchez un trou pour modifier son score",
+      shot_hint: "Touchez un club au départ pour lancer le coup 1 ! À votre balle, touchez le club suivant : la distance et la direction du coup précédent sont enregistrées et le nouveau coup démarre.",
+      shot_club_group_aria: "Choisir un club · un toucher lance un coup avec ce club",
+      shot_finish_btn: "🏁 Sortie de trou / terminer",
+      shot_started_club: "Coup {n} départ · {club} (position actuelle enregistrée comme départ)",
+      shot_recorded_next: "✅ Coup {n} {club} {d} · {dir} → coup suivant : départ {next} enregistré",
+      shot_recorded_end: "🏁 Sortie du trou · coup {n} {club} {d} · {dir}",
+      shot_finished: "🏁 Sortie du trou · {n} coups enregistrés sur ce trou",
+      shot_finished_short: "🏁 Sortie du trou · {n} coups · dernier coup trop court pour être enregistré",
+      shot_finish_none: "Aucun coup en cours. Touchez un club pour commencer.",
+      shot_reset: "↺ Réinitialiser les coups du trou",
+      shot_reset_confirm: "Touchez encore pour effacer",
+      shot_reset_done: "↺ Coups de ce trou effacés",
+      shot_live_active: "Coup en cours : {club} {d} · {dir}",
+      shot_live_club: "Coup en cours : {club} {d}",
+      shot_live_pending: "Coup en cours : {club} (GPS en attente)",
+      shot_dir_center: "Centre",
+      shot_dir_left: "G {d}",
+      shot_dir_right: "D {d}",
+      shot_total: "Total du trou {n} coups · {d}",
+      map_legend_shots: "Trace des coups : ● départ → ▶ arrivée · DR 238yd",
+      wx_prob_any: "Risque pluie/neige {p}%",
+      wx_prob_rain: "Risque de pluie {p}%",
+      wx_prob_snow: "Risque de neige {p}%",
+      wx_word_rain: "pluie",
+      wx_word_snow: "neige",
+      wx_soon_clear: "⏱ Pas de pluie/neige prévue sous 2 h",
+      wx_soon: "⏱ Sous 2 h : {kind} {p}% · {mm}mm",
+      wx_hour_item: "{h}h {p}%",
+      wx_amt: "Pluie {rain}mm · neige {snow}cm",
+      radar_title: "🌧️ Radar pluie 5km",
+      radar_attrib: "Rayon 5km · Carte © OpenStreetMap · Radar RainViewer",
+      radar_need_gps: "Dès que le GPS vous localise, le radar pluie 5km autour du parcours s'affiche ici.",
+      radar_loading: "Chargement de la dernière image radar…",
+      radar_updated: "Dernière image radar · {time}",
+      radar_failed: "Radar indisponible · nouvel essai bientôt",
+      radar_aria: "Carte radar pluie 5km autour de la position actuelle",
       voice_bar_aria: "Caddie vocal",
       voice_btn: "🔊 Guide vocal",
       voice_btn_aria: "Écouter les infos clés de cet écran",
@@ -3711,14 +3986,14 @@
       live_wind_manual: "✋ Réglage manuel · actuel {s} m/s · {dir}",
       live_wind_failed: "⚠️ Vent en direct indisponible · valeurs manuelles conservées",
       live_wind_detail: "Direction observée {deg}° · {temp}°C · Open-Meteo (maj 10 min)",
-      shot_title: "📍 Distance du coup",
+      shot_title: "🏌️ Suivi des coups · trace",
       shot_live: "Coup en cours : {d}",
       shot_start: "📍 Début du coup",
       shot_restart: "🔄 Recommencer le coup",
       shot_save: "🏁 Enregistrer le coup",
       shot_need_gps: "Attendez le signal GPS pour commencer le coup.",
       shot_started: "Départ enregistré. Avancez puis touchez « Enregistrer le coup ».",
-      shot_too_short: "Distance trop courte. Avancez encore un peu avant d'enregistrer.",
+      shot_too_short: "Distance trop courte. Avancez encore un peu puis touchez le club suivant ou Sortie de trou.",
       shot_club_label: "Quel club avez-vous joué ?",
       shot_saved: "✅ {club} {d} enregistré · moyenne {avg} ({count})",
       shot_stats_summary: "📊 Moyennes de mes clubs",
@@ -3977,7 +4252,9 @@
     try { renderScore(); } catch (_) {}
     try { renderVoiceUI(); } catch (_) {}
     try { renderLiveWindStatus(); } catch (_) {}
+    try { renderShotClubChips(); } catch (_) {}
     try { updateShotTrackerUI(); } catch (_) {}
+    try { refreshRadarUI(); } catch (_) {}
   }
 
 
@@ -4228,15 +4505,29 @@
       minY = Math.min(minY, frame.tee.y); maxY = Math.max(maxY, frame.tee.y);
     }
     // 내 위치가 너무 멀리 있으면 지도 안쪽으로 제한해 표시
+    const teeR = frame.tee ? Math.hypot(frame.tee.x, frame.tee.y) : 0;
+    const maxR = Math.max(teeR * 1.2, 80);
     let me = meLocal;
     if (me) {
-      const teeR = frame.tee ? Math.hypot(frame.tee.x, frame.tee.y) : 0;
-      const maxR = Math.max(teeR * 1.2, 80);
       const r = Math.hypot(me.x, me.y);
       if (r > maxR) { const k = maxR / r; me = { x: me.x * k, y: me.y * k }; }
       minX = Math.min(minX, me.x); maxX = Math.max(maxX, me.x);
       minY = Math.min(minY, me.y); maxY = Math.max(maxY, me.y);
     }
+    // v10: 이번 홀 샷 궤적(시작점·도착점)도 지도 범위에 포함
+    const shotClamp = (lat, lon) => {
+      const p = frame.toLocal(lat, lon);
+      const r = Math.hypot(p.x, p.y);
+      if (r > maxR) { const k = maxR / r; return { x: p.x * k, y: p.y * k }; }
+      return p;
+    };
+    if (shotKeyLoaded === null) { try { ensureHoleShotsLoaded(); } catch (_) {} }
+    const shotPts = [];
+    for (const s of holeShots) {
+      shotPts.push(shotClamp(s.f[0], s.f[1])); shotPts.push(shotClamp(s.t[0], s.t[1]));
+    }
+    if (shotPending) shotPts.push(shotClamp(shotPending.f[0], shotPending.f[1]));
+    for (const p of shotPts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y); }
     const padX = 18, padT = 14, padB = 12;
     const availW = 320 - padX * 2, availH = 200 - padT - padB;
     // 긴 홀에서도 그린 윤곽이 또렷하게 보이도록 그린만 중심 기준으로 확대(최대 3.6배)
@@ -4313,6 +4604,9 @@
       distT.textContent = t('map_dist_wait');
       distS.textContent = t('map_sub_gps_calc');
     }
+    // v10: 샷 궤적 — 시작점 ● → 도착점 ▶ 실선 + 라벨(DR 238yd · 우 24yd)
+    try { drawShotTrail(frame, toSvg, shotClamp); } catch (_) {}
+    if (legend && (holeShots.length || shotPending)) legend.textContent = t('map_legend_default') + ' · ' + t('map_legend_shots');
     svg.setAttribute('aria-label', t('map_aria_layout', { tag: tag.textContent, dist: distT.textContent }));
   }
 
@@ -4427,6 +4721,8 @@
     const near = !!(s && s.dist <= AUTO_HOLE_NEAR_M);
     suggestedHole = near ? s.n : null;
     if (!near) return;
+    // v10: 샷 기록 중(진행 중 샷이 있을 때)에는 GPS 추천으로 홀을 자동 변경하지 않는다 — 기록·궤적이 다른 홀로 튀지 않게
+    try { if (shotPending) return; } catch (_) {}
     // v8: 스코어 탭에서 점수를 입력하는 동안에는 홀을 자동으로 바꾸지 않는다 (사용자가 고른 홀 우선)
     const tabNow = document.querySelector('.tab.active');
     if (tabNow && tabNow.dataset && tabNow.dataset.tab === 'score') return;
@@ -5756,7 +6052,7 @@
   let windManualHole = null;
 
   function openMeteoWindUrl(pos) {
-    return `${OPEN_METEO_URL}?latitude=${Number(pos.lat).toFixed(4)}&longitude=${Number(pos.lon).toFixed(4)}&current=wind_speed_10m,wind_direction_10m,temperature_2m&wind_speed_unit=ms`;
+    return `${OPEN_METEO_URL}?latitude=${Number(pos.lat).toFixed(4)}&longitude=${Number(pos.lon).toFixed(4)}&current=temperature_2m,wind_speed_10m,wind_direction_10m,precipitation_probability,weather_code,rain,snowfall&hourly=precipitation_probability,precipitation,weather_code&forecast_hours=3&timezone=auto&wind_speed_unit=ms`;
   }
   function bearingBetween(lat1, lon1, lat2, lon2) {
     const toRad = (d) => d * Math.PI / 180;
@@ -5812,6 +6108,7 @@
       det.textContent = detail;
       det.className = 'status-line live-wind-detail' + (detail ? '' : ' hidden');
     }
+    try { renderWeather(); } catch (_) {}
   }
   function applyLiveWindToHole() {
     if (!liveWindFresh()) { renderLiveWindStatus(); return; }
@@ -5866,7 +6163,22 @@
         const tp = Number(cur.temperature_2m);
         if (!isFinite(sp) || !isFinite(dg)) throw new Error('bad wind data');
         if (seq !== liveWindSeq) return;
-        liveWind = { speed: Math.max(0, sp), deg: ((dg % 360) + 360) % 360, temp: isFinite(tp) ? tp : null, at: Date.now(), lat: pos.lat, lon: pos.lon };
+        const numOrNull = (v) => { if (v === null || v === undefined || v === '') return null; const n = Number(v); return isFinite(n) ? n : null; };
+        const hourly = (data && data.hourly) || {};
+        const hTimes = Array.isArray(hourly.time) ? hourly.time : [];
+        const hProb = Array.isArray(hourly.precipitation_probability) ? hourly.precipitation_probability : [];
+        const hPrec = Array.isArray(hourly.precipitation) ? hourly.precipitation : [];
+        const hCode = Array.isArray(hourly.weather_code) ? hourly.weather_code : [];
+        const wxHours = [];
+        for (let i = 0; i < hTimes.length; i++) {
+          wxHours.push({ time: String(hTimes[i] || ''), prob: numOrNull(hProb[i]), prec: numOrNull(hPrec[i]), code: numOrNull(hCode[i]) });
+        }
+        liveWind = {
+          speed: Math.max(0, sp), deg: ((dg % 360) + 360) % 360, temp: isFinite(tp) ? tp : null,
+          prob: numOrNull(cur.precipitation_probability), code: numOrNull(cur.weather_code),
+          rain: numOrNull(cur.rain), snow: numOrNull(cur.snowfall),
+          hours: wxHours, at: Date.now(), lat: pos.lat, lon: pos.lon
+        };
         liveWindPos = { lat: pos.lat, lon: pos.lon };
         liveWindFailedAt = 0;
         windManualTouched = false;
@@ -5882,13 +6194,279 @@
     })();
   }
 
-  // ---------- 📏 샷 비거리 측정 & 클럽별 누적 평균 (golf_shot_stats) ----------
+  // ---------- 🌦️ 날씨 · 비/눈 확률 · 2시간 내 강수 예고 (Open-Meteo 응답에서 파생) ----------
+  function wxIcon(code) {
+    const c = Number(code);
+    if (code == null || !isFinite(c)) return '🌡️';
+    if (c === 0) return '☀️';
+    if (c === 1 || c === 2) return '🌤️';
+    if (c === 3) return '☁️';
+    if (c === 45 || c === 48) return '🌫️';
+    if (c >= 51 && c <= 57) return '🌦️';
+    if (c >= 61 && c <= 67) return '🌧️';
+    if (c >= 71 && c <= 77) return '🌨️';
+    if (c >= 80 && c <= 82) return '🌦️';
+    if (c === 85 || c === 86) return '🌨️';
+    if (c >= 95) return '⛈️';
+    return '🌡️';
+  }
+  function wxSnowCode(code) {
+    const c = Number(code);
+    return c === 71 || c === 73 || c === 75 || c === 77 || c === 85 || c === 86;
+  }
+  function wxRainCode(code) {
+    const c = Number(code);
+    return (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
+  }
+  // 지금 이 지역 강수 형태: 'snow' | 'rain' | 'any'(비/눈)
+  function wxKind(w) {
+    if (!w) return 'any';
+    if (wxSnowCode(w.code)) return 'snow';
+    if (wxRainCode(w.code)) return 'rain';
+    if (w.rain != null && w.rain > 0) return 'rain';
+    if (w.snow != null && w.snow > 0) return 'snow';
+    if (w.temp != null && w.temp <= 0.5) return 'snow';
+    return 'any';
+  }
+  function wxProbText(w) {
+    if (!w || w.prob == null) return '';
+    const p = Math.round(w.prob);
+    const k = wxKind(w);
+    if (k === 'snow') return t('wx_prob_snow', { p });
+    if (k === 'rain') return t('wx_prob_rain', { p });
+    return t('wx_prob_any', { p });
+  }
+  function wxTempText(w) {
+    if (!w || w.temp == null) return '--°C';
+    return (Math.round(w.temp * 10) / 10).toFixed(1) + '°C';
+  }
+  function wxMainText(w) {
+    const parts = [wxIcon(w.code) + ' ' + wxTempText(w)];
+    const pt = wxProbText(w);
+    if (pt) parts.push(pt);
+    return parts.join(' · ');
+  }
+  // 다음 1~2시간(현재 시각 다음 2개 시간대) 강수 예고
+  function wxSoonInfo(w) {
+    const hs = (w && Array.isArray(w.hours)) ? w.hours : [];
+    if (!hs.length) return null;
+    const up = hs.length > 2 ? hs.slice(1, 3) : hs.slice(0);
+    let p = null, mm = 0, snow = false;
+    for (const h of up) {
+      if (h.prob != null) p = (p == null) ? h.prob : Math.max(p, h.prob);
+      if (h.prec != null) mm += h.prec;
+      if (wxSnowCode(h.code)) snow = true;
+    }
+    if (p == null && !mm) return null;
+    return { p: p == null ? 0 : Math.round(p), mm: Math.round(mm * 10) / 10, snow };
+  }
+  function wxSoonText(w) {
+    const info = wxSoonInfo(w);
+    if (!info) return '';
+    if (info.p <= 0 && info.mm <= 0) return t('wx_soon_clear');
+    return t('wx_soon', { kind: info.snow ? t('wx_word_snow') : t('wx_word_rain'), p: info.p, mm: info.mm.toFixed(1) });
+  }
+  function wxHoursText(w) {
+    const hs = (w && Array.isArray(w.hours)) ? w.hours : [];
+    const items = [];
+    for (const h of hs) {
+      const hm = /T(\d{2})/.exec(h.time || '');
+      if (!hm) continue;
+      items.push(t('wx_hour_item', { h: hm[1], p: h.prob == null ? '--' : Math.round(h.prob) }));
+    }
+    return items.join(' · ');
+  }
+  function wxAmtText(w) {
+    if (!w || (w.rain == null && w.snow == null)) return '';
+    const rain = w.rain == null ? 0 : w.rain;
+    const snow = w.snow == null ? 0 : w.snow;
+    return t('wx_amt', { rain: (Math.round(rain * 10) / 10).toFixed(1), snow: (Math.round(snow * 10) / 10).toFixed(1) });
+  }
+  function setWxText(id, txt) {
+    const el = $(id);
+    if (el) el.textContent = txt || '';
+  }
+  function renderWeather() {
+    const w = liveWindFresh() ? liveWind : null;
+    const strip = $('wxStrip'), box = $('wxBox');
+    if (!w) {
+      if (strip) strip.classList.add('hidden');
+      if (box) box.classList.add('hidden');
+      setWxText('wxMain', ''); setWxText('wxSoon', '');
+      setWxText('wxWindMain', ''); setWxText('wxWindSoon', ''); setWxText('wxHours', ''); setWxText('wxWindAmt', '');
+      return;
+    }
+    const main = wxMainText(w), soon = wxSoonText(w), hours = wxHoursText(w), amt = wxAmtText(w);
+    if (strip) {
+      setWxText('wxMain', main);
+      setWxText('wxSoon', soon);
+      strip.classList.toggle('hidden', !main);
+      const se = $('wxSoon'); if (se) se.classList.toggle('hidden', !soon);
+    }
+    if (box) {
+      setWxText('wxWindMain', main);
+      setWxText('wxWindSoon', soon);
+      setWxText('wxHours', hours);
+      setWxText('wxWindAmt', amt);
+      box.classList.toggle('hidden', !main);
+      const a = $('wxWindSoon'); if (a) a.classList.toggle('hidden', !soon);
+      const b = $('wxHours'); if (b) b.classList.toggle('hidden', !hours);
+      const c = $('wxWindAmt'); if (c) c.classList.toggle('hidden', !amt);
+    }
+  }
+
+  // ---------- 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일) ----------
+  const RAINVIEWER_API = 'https://api.rainviewer.com/public/weather-maps.json';
+  const RADAR_RANGE_M = 5000;
+  const RADAR_GRID = 4;              // 4×4 타일 — 반경 5km 원이 들어가는 최소 폭
+  const RADAR_TILE_PX = 256;
+  const RADAR_CACHE_MS = 5 * 60 * 1000;
+  const RADAR_REFETCH_M = 500;
+  const EARTH_M_PER_TILE_Z0 = 40075016.686;
+  let radarInfo = null;              // { host, path, frameTime, at, lat, lon }
+  let radarPos = null;
+  let radarFetching = false;
+  let radarSeq = 0;
+  let radarFailedAt = 0;
+
+  function radarTileSpanM(z, lat) {
+    return EARTH_M_PER_TILE_Z0 * Math.cos(lat * Math.PI / 180) / Math.pow(2, z);
+  }
+  // 4×4 타일 폭이 지름(10km) 이상이 되는 가장 큰 줌 레벨
+  function radarZoom(lat) {
+    let z = 15;
+    while (z > 4 && RADAR_GRID * radarTileSpanM(z, lat) < RADAR_RANGE_M * 2) z--;
+    return z;
+  }
+  function radarWorldPx(lat, lon, z) {
+    const n = Math.pow(2, z) * RADAR_TILE_PX;
+    const latRad = lat * Math.PI / 180;
+    const wx = (lon + 180) / 360 * n;
+    const wy = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
+    return { wx: wx, wy: wy };
+  }
+  function radarFresh() {
+    return !!(radarInfo && (Date.now() - radarInfo.at) <= RADAR_CACHE_MS);
+  }
+  function setRadarStatus(msg, kind) {
+    const el = $('radarStatus');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'status-line radar-status' + (kind ? ' ' + kind : '') + (msg ? '' : ' hidden');
+  }
+  function fmtClockHM(unixSec) {
+    try {
+      const d = new Date(unixSec * 1000);
+      const hh = String(d.getHours()), mm = String(d.getMinutes());
+      return (hh.length < 2 ? '0' + hh : hh) + ':' + (mm.length < 2 ? '0' + mm : mm);
+    } catch (_) { return '--:--'; }
+  }
+  function renderRadarTiles() {
+    const box = $('radarTiles');
+    if (!box || !radarInfo) return;
+    box.innerHTML = '';
+    const lat = radarInfo.lat, lon = radarInfo.lon;
+    const z = radarZoom(lat);
+    const wp = radarWorldPx(lat, lon, z);
+    const tx0 = Math.floor(wp.wx / RADAR_TILE_PX), ty0 = Math.floor(wp.wy / RADAR_TILE_PX);
+    const span = RADAR_GRID * RADAR_TILE_PX;
+    const size = 100 / RADAR_GRID;
+    const half = Math.floor(RADAR_GRID / 2);
+    const tiles = [];
+    for (let dy = -half; dy < RADAR_GRID - half; dy++) {
+      for (let dx = -half; dx < RADAR_GRID - half; dx++) tiles.push([tx0 + dx, ty0 + dy]);
+    }
+    const place = (img, tx, ty) => {
+      img.style.left = (((tx * RADAR_TILE_PX - wp.wx) / span) * 100 + 50).toFixed(2) + '%';
+      img.style.top = (((ty * RADAR_TILE_PX - wp.wy) / span) * 100 + 50).toFixed(2) + '%';
+      img.style.width = size.toFixed(2) + '%';
+      img.style.height = size.toFixed(2) + '%';
+    };
+    for (const txy of tiles) {
+      const img = document.createElement('img');
+      img.className = 'radar-tile radar-base';
+      img.alt = '';
+      img.setAttribute('draggable', 'false');
+      img.setAttribute('src', `https://tile.openstreetmap.org/${z}/${txy[0]}/${txy[1]}.png`);
+      place(img, txy[0], txy[1]);
+      box.appendChild(img);
+    }
+    for (const txy of tiles) {
+      const img = document.createElement('img');
+      img.className = 'radar-tile radar-rain';
+      img.alt = '';
+      img.setAttribute('draggable', 'false');
+      img.setAttribute('src', `${radarInfo.host}${radarInfo.path}/${RADAR_TILE_PX}/${z}/${txy[0]}/${txy[1]}/2/1_1.png`);
+      place(img, txy[0], txy[1]);
+      box.appendChild(img);
+    }
+    const rPct = (RADAR_RANGE_M / (RADAR_GRID * radarTileSpanM(z, lat))) * 100;
+    const circ = $('radarCircle');
+    if (circ) circ.setAttribute('r', Math.min(48, rPct).toFixed(2));
+    const view = $('radarView');
+    if (view) view.setAttribute('data-zoom', String(z));
+  }
+  function refreshRadarUI() {
+    if (radarFresh() && radarInfo) {
+      setRadarStatus(t('radar_updated', { time: fmtClockHM(radarInfo.frameTime) }), 'ok');
+      return;
+    }
+    if (!currentPos) { setRadarStatus(t('radar_need_gps'), ''); return; }
+    if (radarFailedAt && (Date.now() - radarFailedAt) < 120000) { setRadarStatus(t('radar_failed'), 'err'); return; }
+    setRadarStatus(t('radar_loading'), '');
+  }
+  function maybeFetchRadar(pos) {
+    if (!pos || typeof fetch !== 'function') { try { refreshRadarUI(); } catch (_) {} return; }
+    const now = Date.now();
+    const far = !radarPos || haversine(pos.lat, pos.lon, radarPos.lat, radarPos.lon) > RADAR_REFETCH_M;
+    if (radarFetching) return;
+    if (radarInfo && (now - radarInfo.at) < RADAR_CACHE_MS && !far) { refreshRadarUI(); return; }
+    if (radarFailedAt && (now - radarFailedAt) < 60000) { refreshRadarUI(); return; }
+    radarFetching = true;
+    const seq = ++radarSeq;
+    setRadarStatus(t('radar_loading'), '');
+    (async () => {
+      let timer = null;
+      try {
+        const ac = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        if (ac) timer = setTimeout(() => { try { ac.abort(); } catch (_) {} }, 8000);
+        const res = await fetch(RAINVIEWER_API, { signal: ac ? ac.signal : undefined });
+        if (!res || !res.ok) throw new Error('HTTP ' + (res && res.status));
+        const data = await res.json();
+        const past = (data && data.radar && Array.isArray(data.radar.past)) ? data.radar.past : [];
+        const nowcast = (data && data.radar && Array.isArray(data.radar.nowcast)) ? data.radar.nowcast : [];
+        const frame = past.length ? past[past.length - 1] : (nowcast.length ? nowcast[0] : null);
+        const host = (data && data.host) ? String(data.host) : 'https://tilecache.rainviewer.com';
+        if (!frame || !frame.path) throw new Error('no radar frame');
+        if (seq !== radarSeq) return;
+        radarInfo = { host: host.replace(/\/+$/, ''), path: String(frame.path), frameTime: Number(frame.time) || Math.floor(Date.now() / 1000), at: Date.now(), lat: pos.lat, lon: pos.lon };
+        radarPos = { lat: pos.lat, lon: pos.lon };
+        radarFailedAt = 0;
+        renderRadarTiles();
+        setRadarStatus(t('radar_updated', { time: fmtClockHM(radarInfo.frameTime) }), 'ok');
+      } catch (_) {
+        if (seq === radarSeq) { radarFailedAt = Date.now(); radarFetching = false; setRadarStatus(t('radar_failed'), 'err'); }
+        return;
+      } finally {
+        if (timer) { try { clearTimeout(timer); } catch (_) {} }
+      }
+      if (seq === radarSeq) radarFetching = false;
+    })();
+  }
+
+  // ---------- 🏌️ 가민 스타일 원탭 연속 샷 기록 · 궤적 (golf_shot_stats · golf_hole_shots_<courseId>_<hole>) ----------
   const SHOT_STATS_KEY = 'golf_shot_stats';
   const SHOT_CLUB_IDS = ['driver', 'wood3', 'utility', 'iron5', 'iron6', 'iron7', 'iron8', 'iron9', 'pw', 'wedge52', 'wedge56'];
-  let shotStart = null;        // { lat, lon, at }
-  let shotLastDist = null;     // meters
-  let shotSaveOpen = false;
+  const SHOT_CLUB_CODES = { driver: 'DR', wood3: '3W', utility: 'UT', iron5: '5I', iron6: '6I', iron7: '7I', iron8: '8I', iron9: '9I', pw: 'PW', wedge52: '52°', wedge56: '56°' };
+  const SHOT_MIN_M = 3;              // 3m 미만은 너무 짧아 기록하지 않음
+  const SHOT_CENTER_TOL = 0.02;      // 거리의 2%(최소 3m) 이내 편차는 '중앙'
   let shotStats = loadShotStats();
+  let holeShots = [];                // 완료된 샷 [{ club, f:[lat,lon], t:[lat,lon], d, side, rel, bearing, ts }]
+  let shotPending = null;            // 진행 중인 샷 시작점 { club, f:[lat,lon], ts }
+  let shotKeyLoaded = null;          // 현재 holeShots 가 어느 코스·홀 것인지
+  let shotResetArmedUntil = 0;
+  let shotResetTimer = null;
+
   function loadShotStats() {
     try {
       const j = JSON.parse(store.get(SHOT_STATS_KEY) || '{}');
@@ -5902,23 +6480,133 @@
     el.textContent = msg || '';
     el.className = 'status-line shot-status' + (kind ? ' ' + kind : '');
   }
-  function shotDistanceNow() {
-    if (!shotStart || !currentPos) return null;
-    return haversine(shotStart.lat, shotStart.lon, currentPos.lat, currentPos.lon);
+  function shotClubCode(id) { return SHOT_CLUB_CODES[id] || String(id || '').slice(0, 2).toUpperCase(); }
+  function shotHoleKey(h) { return 'golf_hole_shots_' + scoreCourseId() + '_' + h; }
+  function shotPendingKey(h) { return 'golf_shot_pending_' + scoreCourseId() + '_' + h; }
+
+  function ensureHoleShotsLoaded() {
+    const k = shotHoleKey(hole);
+    if (k === shotKeyLoaded) return;
+    shotKeyLoaded = k;
+    try {
+      const j = JSON.parse(store.get(k) || '[]');
+      holeShots = Array.isArray(j) ? j.filter((s) => s && s.club && Array.isArray(s.f) && Array.isArray(s.t)) : [];
+    } catch (_) { holeShots = []; }
+    try {
+      const p = JSON.parse(store.get(shotPendingKey(hole)) || 'null');
+      shotPending = (p && p.club && Array.isArray(p.f) && isFinite(p.f[0]) && isFinite(p.f[1])) ? p : null;
+    } catch (_) { shotPending = null; }
+    shotResetArmedUntil = 0;
+  }
+  function saveHoleShots() {
+    try { store.set(shotHoleKey(hole), JSON.stringify(holeShots)); } catch (_) {}
+  }
+  function saveShotPending() {
+    try {
+      if (shotPending) store.set(shotPendingKey(hole), JSON.stringify(shotPending));
+      else store.remove(shotPendingKey(hole));
+    } catch (_) {}
+  }
+  // 기준 방향: 이 샷 시작점 → 그린 중앙 (티샷이면 티→그린 방위각과 같다)
+  function shotRefBearing(fLat, fLon) {
+    const h = currentHoleObj();
+    if (h && h.c) {
+      const b = bearingBetween(fLat, fLon, h.c[0], h.c[1]);
+      if (b != null) return b;
+      return holeBearingDeg(h);
+    }
+    return null;
+  }
+  // 샷 방향: 기준선 대비 좌(-)·우(+) 편차(m)와 상대 각도(도)
+  function shotDirection(fLat, fLon, tLat, tLon, d) {
+    const ref = shotRefBearing(fLat, fLon);
+    if (ref == null) return null;
+    const b = bearingBetween(fLat, fLon, tLat, tLon);
+    if (b == null) return null;
+    const rel = ((b - ref + 540) % 360) - 180;
+    const side = d * Math.sin(rel * Math.PI / 180);
+    return { bearing: b, ref: ref, rel: rel, side: side };
+  }
+  function shotDirText(side, d) {
+    if (side == null || !isFinite(side)) return '';
+    const ad = Math.abs(side);
+    const tol = Math.max(SHOT_MIN_M, (d || 0) * SHOT_CENTER_TOL);
+    if (ad <= tol) return t('shot_dir_center');
+    return side > 0 ? t('shot_dir_right', { d: fmt(ad) + unit }) : t('shot_dir_left', { d: fmt(ad) + unit });
+  }
+  function accumulateShotStat(clubId, d) {
+    const st = (shotStats[clubId] && typeof shotStats[clubId] === 'object') ? shotStats[clubId] : { sum: 0, count: 0, best: 0 };
+    st.sum = Number(st.sum || 0) + d;
+    st.count = Number(st.count || 0) + 1;
+    st.best = Math.max(Number(st.best || 0), d);
+    st.last = d;
+    st.updatedAt = Date.now();
+    shotStats[clubId] = st;
+    store.set(SHOT_STATS_KEY, JSON.stringify(shotStats));
+    return st;
+  }
+  function buildShotRecord(clubId, f, t) {
+    const d = haversine(f[0], f[1], t[0], t[1]);
+    const dir = shotDirection(f[0], f[1], t[0], t[1], d);
+    const rec = { club: clubId, f: [f[0], f[1]], t: [t[0], t[1]], d: d, ts: Date.now() };
+    if (dir) { rec.side = dir.side; rec.rel = dir.rel; rec.bearing = dir.bearing; rec.holeRef = dir.ref; }
+    return rec;
+  }
+  // 진행 중인 샷을 현재 GPS 위치에서 완료 → 홀 샷 목록 + 클럽 통계 누적
+  function completePendingShot() {
+    if (!shotPending || !currentPos) return null;
+    const d = haversine(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon);
+    if (d == null || d < SHOT_MIN_M) return null;
+    const rec = buildShotRecord(shotPending.club, shotPending.f, [currentPos.lat, currentPos.lon]);
+    holeShots.push(rec);
+    saveHoleShots();
+    const st = accumulateShotStat(shotPending.club, rec.d);
+    return { rec: rec, st: st };
   }
   function renderShotClubChips() {
     const box = $('shotClubChips');
     if (!box) return;
+    try { ensureHoleShotsLoaded(); } catch (_) {}
     box.innerHTML = '';
     for (const id of SHOT_CLUB_IDS) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip shot-club-chip';
+      if (shotPending && shotPending.club === id) b.classList.add('pending');
       b.setAttribute('data-club', id);
       b.textContent = t('club_' + id);
       b.setAttribute('aria-label', t('shot_club_aria', { club: t('club_' + id) }));
       box.appendChild(b);
     }
+  }
+  function renderShotHoleList() {
+    const box = $('shotHoleList');
+    if (!box) return;
+    box.innerHTML = '';
+    if (!holeShots.length) return;
+    let sum = 0;
+    for (let i = 0; i < holeShots.length; i++) {
+      const s = holeShots[i];
+      sum += Number(s.d) || 0;
+      const row = document.createElement('div');
+      row.className = 'shot-hole-row';
+      row.setAttribute('data-shot', String(i));
+      const num = document.createElement('span');
+      num.className = 'shot-hole-num';
+      num.textContent = String(i + 1);
+      const main = document.createElement('span');
+      main.className = 'shot-hole-main';
+      main.textContent = t('club_' + s.club) + ' ' + fmt(s.d) + unit;
+      const dir = document.createElement('span');
+      dir.className = 'shot-hole-dir';
+      dir.textContent = shotDirText(s.side, s.d);
+      row.appendChild(num); row.appendChild(main); row.appendChild(dir);
+      box.appendChild(row);
+    }
+    const tot = document.createElement('div');
+    tot.className = 'shot-total-row';
+    tot.textContent = t('shot_total', { n: holeShots.length, d: fmt(sum) + unit });
+    box.appendChild(tot);
   }
   function renderShotStats() {
     const box = $('shotStatsList');
@@ -5951,63 +6639,215 @@
     }
   }
   function updateShotTrackerUI() {
+    try { ensureHoleShotsLoaded(); } catch (_) {}
     const live = $('shotLive');
     if (live) {
-      const d = shotDistanceNow();
-      shotLastDist = d;
-      live.textContent = t('shot_live', { d: d == null ? '--' : (fmt(d) + unit) });
+      if (shotPending && currentPos) {
+        const d = haversine(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon);
+        const dir = shotDirection(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon, d);
+        const dt = (dir && d >= SHOT_MIN_M) ? shotDirText(dir.side, d) : '';
+        const clubName = t('club_' + shotPending.club);
+        live.textContent = dt
+          ? t('shot_live_active', { club: clubName, d: fmt(d) + unit, dir: dt })
+          : t('shot_live_club', { club: clubName, d: fmt(d) + unit });
+      } else if (shotPending) {
+        live.textContent = t('shot_live_pending', { club: t('club_' + shotPending.club) });
+      } else {
+        live.textContent = t('shot_live', { d: '--' });
+      }
     }
-    const sb = $('shotStartBtn'), sv = $('shotSaveBtn');
-    if (sb) sb.textContent = shotStart ? t('shot_restart') : t('shot_start');
-    if (sv) sv.disabled = !shotStart;
-    const panel = $('shotSavePanel');
-    if (panel) panel.classList.toggle('hidden', !(shotSaveOpen && shotStart));
+    try {
+      document.querySelectorAll('#shotClubChips .shot-club-chip').forEach((b) => {
+        b.classList.toggle('pending', !!shotPending && b.getAttribute('data-club') === shotPending.club);
+      });
+    } catch (_) {}
+    const rb = $('shotResetBtn');
+    if (rb && Date.now() > shotResetArmedUntil) rb.textContent = t('shot_reset');
+    renderShotHoleList();
     renderShotStats();
   }
-  function startShot() {
-    if (!currentPos) { setShotStatus(t('shot_need_gps'), 'err'); return; }
-    shotStart = { lat: currentPos.lat, lon: currentPos.lon, at: Date.now() };
-    shotLastDist = 0;
-    shotSaveOpen = false;
-    setShotStatus(t('shot_started'), 'ok');
-    updateShotTrackerUI();
+  function refreshShotUI() {
+    try { updateShotTrackerUI(); } catch (_) {}
+    try { renderCourseMap(); } catch (_) {}
   }
-  function openShotSave() {
-    if (!shotStart) return;
+  // 클럽 원탭: 첫 탭 = 이 클럽으로 샷 시작 / 진행 중이면 직전 샷 완료 후 이 클럽으로 다음 샷 시작
+  function onShotClubTap(clubId) {
+    if (SHOT_CLUB_IDS.indexOf(clubId) < 0) return;
+    ensureHoleShotsLoaded();
     if (!currentPos) { setShotStatus(t('shot_need_gps'), 'err'); return; }
-    const d = shotDistanceNow();
-    if (d == null || d < 3) { setShotStatus(t('shot_too_short'), 'err'); updateShotTrackerUI(); return; }
-    shotLastDist = d;
-    shotSaveOpen = true;
-    renderShotClubChips();
-    updateShotTrackerUI();
-  }
-  function saveShotForClub(clubId) {
-    if (!shotStart || shotLastDist == null || SHOT_CLUB_IDS.indexOf(clubId) < 0) return;
-    const d = shotLastDist;
-    const st = (shotStats[clubId] && typeof shotStats[clubId] === 'object') ? shotStats[clubId] : { sum: 0, count: 0, best: 0 };
-    st.sum = Number(st.sum || 0) + d;
-    st.count = Number(st.count || 0) + 1;
-    st.best = Math.max(Number(st.best || 0), d);
-    st.last = d;
-    st.updatedAt = Date.now();
-    shotStats[clubId] = st;
-    store.set(SHOT_STATS_KEY, JSON.stringify(shotStats));
-    shotStart = null;
-    shotSaveOpen = false;
-    shotLastDist = null;
-    setShotStatus(t('shot_saved', { club: t('club_' + clubId), d: fmt(d) + unit, avg: fmt(st.sum / st.count) + unit, count: st.count }), 'ok');
+    if (!shotPending) {
+      shotPending = { club: clubId, f: [currentPos.lat, currentPos.lon], ts: Date.now() };
+      saveShotPending();
+      setShotStatus(t('shot_started_club', { n: holeShots.length + 1, club: t('club_' + clubId) }), 'ok');
+      refreshShotUI();
+      return;
+    }
+    const res = completePendingShot();
+    if (!res) { setShotStatus(t('shot_too_short'), 'err'); refreshShotUI(); return; }
+    const rec = res.rec;
+    shotPending = { club: clubId, f: [currentPos.lat, currentPos.lon], ts: Date.now() };
+    saveShotPending();
+    setShotStatus(t('shot_recorded_next', {
+      n: holeShots.length, club: t('club_' + rec.club), d: fmt(rec.d) + unit,
+      dir: shotDirText(rec.side, rec.d), next: t('club_' + clubId)
+    }), 'ok');
     const box = $('shotStatsBox');
     if (box) box.open = true;
-    updateShotTrackerUI();
+    refreshShotUI();
   }
-  if ($('shotStartBtn')) $('shotStartBtn').addEventListener('click', startShot);
-  if ($('shotSaveBtn')) $('shotSaveBtn').addEventListener('click', openShotSave);
+  // 🏁 홀아웃 / 샷 마감: 진행 중인 마지막 샷을 현재 위치에서 기록하고 마감
+  function onShotFinish() {
+    ensureHoleShotsLoaded();
+    if (!shotPending) {
+      if (!holeShots.length) { setShotStatus(t('shot_finish_none'), 'err'); return; }
+      setShotStatus(t('shot_finished', { n: holeShots.length }), 'ok');
+      refreshShotUI();
+      return;
+    }
+    if (!currentPos) { setShotStatus(t('shot_need_gps'), 'err'); return; }
+    const res = completePendingShot();
+    shotPending = null;
+    saveShotPending();
+    if (res) {
+      const rec = res.rec;
+      setShotStatus(t('shot_recorded_end', { n: holeShots.length, club: t('club_' + rec.club), d: fmt(rec.d) + unit, dir: shotDirText(rec.side, rec.d) }), 'ok');
+      const box = $('shotStatsBox');
+      if (box) box.open = true;
+    } else {
+      setShotStatus(t('shot_finished_short', { n: holeShots.length }), 'ok');
+    }
+    refreshShotUI();
+  }
+  function onShotReset() {
+    ensureHoleShotsLoaded();
+    const rb = $('shotResetBtn');
+    if (Date.now() > shotResetArmedUntil) {
+      shotResetArmedUntil = Date.now() + 3000;
+      if (rb) rb.textContent = t('shot_reset_confirm');
+      if (shotResetTimer) { try { clearTimeout(shotResetTimer); } catch (_) {} }
+      shotResetTimer = setTimeout(() => {
+        shotResetArmedUntil = 0;
+        shotResetTimer = null;
+        const b2 = $('shotResetBtn');
+        if (b2) b2.textContent = t('shot_reset');
+      }, 3000);
+      return;
+    }
+    shotResetArmedUntil = 0;
+    if (shotResetTimer) { try { clearTimeout(shotResetTimer); } catch (_) {} shotResetTimer = null; }
+    holeShots = [];
+    shotPending = null;
+    saveHoleShots();
+    saveShotPending();
+    if (rb) rb.textContent = t('shot_reset');
+    setShotStatus(t('shot_reset_done'), 'ok');
+    refreshShotUI();
+  }
   if ($('shotClubChips')) $('shotClubChips').addEventListener('click', (e) => {
     const b = e.target && e.target.closest ? e.target.closest('.shot-club-chip') : null;
     if (!b || b.disabled) return;
-    saveShotForClub(b.getAttribute('data-club'));
+    onShotClubTap(b.getAttribute('data-club'));
   });
+  if ($('shotFinishBtn')) $('shotFinishBtn').addEventListener('click', onShotFinish);
+  if ($('shotResetBtn')) $('shotResetBtn').addEventListener('click', onShotReset);
+
+  // ---------- 🗺️ 코스 레이아웃 SVG 위 샷 궤적 (● 시작 → ▶ 도착 + 라벨) ----------
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag) {
+    try {
+      if (document.createElementNS) return document.createElementNS(SVG_NS, tag);
+    } catch (_) {}
+    return document.createElement(tag);
+  }
+  function drawShotTrail(frame, toSvg, clampFn) {
+    const layer = $('mapShots');
+    if (!layer) return;
+    layer.innerHTML = '';
+    const drawSeg = (a, b, cls, dash, labelTxt, opt) => {
+      const o = opt || {};
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 1) return;
+      const ux = dx / len, uy = dy / len;
+      const px = -uy, py = ux;
+      const ln = svgEl('line');
+      ln.setAttribute('x1', a.x.toFixed(1)); ln.setAttribute('y1', a.y.toFixed(1));
+      ln.setAttribute('x2', b.x.toFixed(1)); ln.setAttribute('y2', b.y.toFixed(1));
+      ln.setAttribute('stroke', o.stroke || '#00ff88');
+      ln.setAttribute('stroke-width', o.w || '2.4');
+      ln.setAttribute('stroke-linecap', 'round');
+      if (dash) ln.setAttribute('stroke-dasharray', dash);
+      ln.setAttribute('class', cls);
+      if (o.shot != null) ln.setAttribute('data-shot', String(o.shot));
+      layer.appendChild(ln);
+      const ar = svgEl('polygon');
+      const bx = b.x - ux * 7, by = b.y - uy * 7;
+      ar.setAttribute('points', `${b.x.toFixed(1)},${b.y.toFixed(1)} ${(bx + px * 3.4).toFixed(1)},${(by + py * 3.4).toFixed(1)} ${(bx - px * 3.4).toFixed(1)},${(by - py * 3.4).toFixed(1)}`);
+      ar.setAttribute('fill', o.stroke || '#00ff88');
+      ar.setAttribute('class', cls + '-arrow');
+      if (o.shot != null) ar.setAttribute('data-shot', String(o.shot));
+      layer.appendChild(ar);
+      const dot = svgEl('circle');
+      dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', a.y.toFixed(1));
+      dot.setAttribute('r', '2.6');
+      dot.setAttribute('fill', o.dot || '#38bdf8');
+      dot.setAttribute('class', cls + '-dot');
+      if (o.shot != null) dot.setAttribute('data-shot', String(o.shot));
+      layer.appendChild(dot);
+      if (labelTxt) {
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        const off = o.labelOff == null ? 9 : o.labelOff;
+        const txt = svgEl('text');
+        txt.setAttribute('x', (mx + px * off).toFixed(1));
+        txt.setAttribute('y', (my + py * off + 3).toFixed(1));
+        txt.setAttribute('text-anchor', 'middle');
+        txt.setAttribute('font-size', '9.5');
+        txt.setAttribute('font-weight', '800');
+        txt.setAttribute('fill', o.labelFill || '#c8ffe4');
+        txt.setAttribute('stroke', '#040a06');
+        txt.setAttribute('stroke-width', '3');
+        txt.setAttribute('paint-order', 'stroke');
+        txt.setAttribute('stroke-linejoin', 'round');
+        txt.setAttribute('class', cls + '-label');
+        if (o.shot != null) txt.setAttribute('data-shot', String(o.shot));
+        txt.textContent = labelTxt;
+        layer.appendChild(txt);
+      }
+    };
+    for (let i = 0; i < holeShots.length; i++) {
+      const s = holeShots[i];
+      const a = toSvg(clampFn(s.f[0], s.f[1]));
+      const b = toSvg(clampFn(s.t[0], s.t[1]));
+      const dir = shotDirText(s.side, s.d);
+      const label = shotClubCode(s.club) + ' ' + fmt(s.d) + unit + (dir ? ' · ' + dir : '');
+      drawSeg(a, b, 'shot-line', null, label, { shot: i, stroke: i % 2 === 0 ? '#00ff88' : '#38bdf8' });
+    }
+    if (shotPending) {
+      const a = toSvg(clampFn(shotPending.f[0], shotPending.f[1]));
+      if (currentPos) {
+        const d = haversine(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon);
+        const live = toSvg(clampFn(currentPos.lat, currentPos.lon));
+        if (d >= SHOT_MIN_M) {
+          const sec = shotDirection(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon, d);
+          const dir = sec ? shotDirText(sec.side, d) : '';
+          const label = shotClubCode(shotPending.club) + ' ' + fmt(d) + unit + (dir ? ' · ' + dir : '') + ' …';
+          drawSeg(a, live, 'shot-live-line', '4 3', label, { shot: 'live', stroke: '#ffb800', labelFill: '#ffe2a3' });
+        } else {
+          const dot = svgEl('circle');
+          dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', a.y.toFixed(1));
+          dot.setAttribute('r', '3.2'); dot.setAttribute('fill', '#ffb800');
+          dot.setAttribute('class', 'shot-pending-dot');
+          layer.appendChild(dot);
+        }
+      } else {
+        const dot = svgEl('circle');
+        dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', a.y.toFixed(1));
+        dot.setAttribute('r', '3.2'); dot.setAttribute('fill', '#ffb800');
+        dot.setAttribute('class', 'shot-pending-dot');
+        layer.appendChild(dot);
+      }
+    }
+  }
 
   // ===== 상태 갱신 (GPS 위치 변동 / 코스 선택 시) =====
   function gpsCourseLabel() {
@@ -6047,6 +6887,7 @@
     });
     if (target === 'practice') ensurePracticeStarted(); // 라이 연습은 누구나 무료 — 바로 시작
     if (target === 'score') renderScore();
+    if (target === 'wind') { try { if (currentPos) maybeFetchRadar(currentPos); else refreshRadarUI(); } catch (_) {} }
     if (target !== 'putt' && gridOn) toggleGrid(); // 그린 라이 탭을 벗어나면 수평 그리드 자동 OFF
     try { renderLiveWindStatus(); } catch (_) {}
     try { scheduleVoiceAuto(350); } catch (_) {}
@@ -6223,6 +7064,7 @@
     flushGpsWaiters(currentPos);
     try { updateShotTrackerUI(); } catch (_) {}
     try { maybeFetchLiveWind(currentPos); } catch (_) {}
+    try { maybeFetchRadar(currentPos); } catch (_) {}
   }
 
   $('gpsBtn').addEventListener('click', () => {
@@ -6675,7 +7517,10 @@
   renderScore();
   renderVoiceUI();
   renderLiveWindStatus();
+  renderWeather();
+  renderShotClubChips();
   updateShotTrackerUI();
+  refreshRadarUI();
 
   // ===== 앱 열자마자 GPS 자동 시작 =====
   // navigator.geolocation 이 있으면 페이지 로드 시 자동으로 1회 시작한다.
