@@ -98,6 +98,7 @@
   <h3 id="ko-2">2. 기기 안에만 저장되는 데이터</h3>
   <ul>
     <li>스코어카드(<code>golf_score_&lt;코스&gt;</code>), 퍼팅 메모·연습 기록, 샷 거리 기록(<code>golf_shot_stats</code>, <code>golf_hole_shots_*</code>)</li>
+    <li>라운드 기록장(<code>golf_round_history</code>): 이용자가 “라운드 저장”을 누를 때 기기에 저장되는 날짜·골프장·총 타수·파 대비·홀별 점수</li>
     <li>설정: 홀 번호, 코스 선택, 거리 단위, 바람 값, 클럽 비거리, 그린 스피드, 퍼팅 라이 값, 언어, Pro 잠금 상태</li>
     <li>동기화 설정(방 코드·켜짐 여부), 클라우드 로그인 토큰(켠 경우)</li>
   </ul>
@@ -110,6 +111,7 @@
     <li>전달하지 않는 항목: GPS 좌표, 이름·전화번호·이메일, Pro 라이선스, 언어 설정</li>
     <li>방 코드는 임의의 숫자 6자리이며, <strong>같은 코드를 아는 사람은 해당 방의 메시지를 볼 수 있는 공개 주제</strong>입니다(ntfy.sh 공개 릴레이 특성). 개인정보가 담기지 않도록 구성했지만, 남에게 알려 주지 않는 코드를 쓰고 라운드가 끝나면 <strong>동기화를 꺼 주세요</strong>.</li>
     <li>같은 기기 안의 탭끼리는 인터넷을 거치지 않고 기기 내 BroadcastChannel 로만 주고받습니다.</li>
+    <li><strong>관전 링크 공유</strong>: 스코어 탭의 “친구에게 공유하기” 또는 동기화 창의 “친구에게 공유(관전 링크)”를 누르면, 기기의 공유 시트(카카오톡·문자·연락처 등)로 스코어 요약과 <code>https://kyungyunchae.github.io/golf-hud/?watch=방코드</code> 링크가 전달됩니다. 공유 문구는 우리 서버를 거치지 않고 기기의 공유 시트가 처리합니다. 링크를 받은 사람은 브라우저에서 열어 <strong>읽기 전용 관전 화면</strong>으로 그 방의 현재 홀·스코어카드·샷 기록을 실시간으로 볼 수 있으므로, 공개해도 되는 상대에게만 링크를 보내 주세요. 관전 화면은 같은 방의 동기화 메시지를 받기만 하며 어떤 데이터도 수정하거나 보내지 않습니다.</li>
     <li>메시지는 ntfy.sh 정책에 따라 일시 보관(기본 약 12시간) 후 삭제됩니다. 우리가 별도로 복사·보관하지 않습니다.</li>
   </ul>
 
@@ -155,6 +157,7 @@
     <li><strong>기기 데이터</strong>: 이용자가 지울 때까지 기기에 남습니다. 앱 삭제, 또는 기기 설정 → 앱 → AIMX Golf → 저장공간 → 데이터 삭제로 모두 지울 수 있습니다. 지우기 전에 “백업 파일 내려받기”로 보관해 둘 수 있습니다.</li>
     <li><strong>동기화 메시지</strong>: ntfy.sh 에서 일시 보관 후 자동 삭제(약 12시간). 동기화를 끄면 더 이상 보내지 않습니다.</li>
     <li><strong>백업 파일</strong>: 이용자가 저장한 위치에만 있으며 이용자가 직접 삭제합니다.</li>
+    <li><strong>관전 링크</strong>: 링크를 따로 만료하는 기능은 없으며, 동기화를 끄거나 “새 코드”로 방 코드를 바꾸면 이전 링크로는 더 이상 새 데이터가 보이지 않습니다.</li>
     <li><strong>클라우드 데이터</strong>: 로그아웃 후 삭제 요청(아래 연락처) 시 지체 없이 삭제합니다.</li>
   </ul>
 
@@ -209,6 +212,7 @@
   <h3 id="en-2">2. Data stored only on your device</h3>
   <ul>
     <li>Scorecards (<code>golf_score_&lt;course&gt;</code>), putting notes and practice records, shot distance records (<code>golf_shot_stats</code>, <code>golf_hole_shots_*</code>)</li>
+    <li>Round history (<code>golf_round_history</code>): date, course, total strokes, to-par and hole-by-hole scores saved on the device when you press “Save round”</li>
     <li>Settings: hole number, selected course, distance unit, wind value, club distances, green speed, putting read values, language, Pro unlock state</li>
     <li>Sync settings (room code, on/off), cloud login token (if enabled)</li>
   </ul>
@@ -221,6 +225,7 @@
     <li>Not sent: GPS coordinates, name/phone/email, Pro license, language setting</li>
     <li>The room code is any 6 digits, and <strong>anyone who knows the same code can see that room's messages</strong> (a public topic on ntfy.sh). No personal information is included, but use a code you don't share and <strong>turn sync off</strong> after your round.</li>
     <li>Tabs on the same device exchange messages through the on-device BroadcastChannel without touching the internet.</li>
+    <li><strong>Sharing a spectator link</strong>: pressing “Share with friends” in the score tab or “Share with friends (watch link)” in the sync dialog opens the device share sheet (KakaoTalk, SMS, contacts, etc.) with your score summary and the link <code>https://kyungyunchae.github.io/golf-hud/?watch=ROOMCODE</code>. The share sheet handles it on your device; our servers are not involved. Anyone you send the link to can open it in a browser and see that room's current hole, scorecard and shot records live in a <strong>read-only spectator view</strong>, so share the link only with people you are happy to show your round to. A spectator device only receives sync messages for that room and can never edit or send data.</li>
     <li>Messages are kept only temporarily by ntfy.sh (about 12 hours by default) and then deleted. We do not copy or keep them.</li>
   </ul>
 
@@ -266,6 +271,7 @@
     <li><strong>On-device data</strong>: stays until you delete it — uninstall the App, or Settings → Apps → AIMX Golf → Storage → Clear data. You can keep a copy first with Download backup file.</li>
     <li><strong>Sync messages</strong>: kept temporarily by ntfy.sh and deleted automatically (about 12 hours). Turning sync off stops sending.</li>
     <li><strong>Backup files</strong>: only where you saved them; you delete them yourself.</li>
+    <li><strong>Spectator links</strong>: links do not expire on their own; turning sync off or choosing “New code” for the room stops any new data from being visible through an old link.</li>
     <li><strong>Cloud data</strong>: deleted without undue delay after a deletion request to the contact below.</li>
   </ul>
 
