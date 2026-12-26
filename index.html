@@ -608,19 +608,20 @@
 
   /* ===== v7: 5개 언어 선택 · 5탭 · 스코어카드 · Pro 가격 안내 ===== */
   .brand-spacer { flex: 1; }
-  /* 메타 안경 D-pad/Enter로 바로 누를 수 있는 네이티브 <select> 없는 언어 버튼 (한국어 / EN / 日本語 / 中文 / FR) */
-  .lang-group { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  /* 메타 안경 D-pad/Enter로 바로 누르는 언어 버튼 — 한 · EN · 日 · 中 · FR (네이티브 select 없음) */
+  .lang-group { display: flex; align-items: center; gap: 3px; flex: 0 0 auto; }
   .lang-btn {
-    min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 12px;
-    border: 1px solid var(--border); background: #131c16; color: var(--muted);
-    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    min-height: 40px; min-width: 38px; padding: 0 9px; border-radius: 10px;
+    border: 1px solid var(--border); background: #0b110d; color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    line-height: 1;
   }
   .lang-btn.active { border-color: var(--green); background: var(--green); color: #000; }
   .lang-btn:active { filter: brightness(1.15); }
   @media (max-width: 430px) {
     .brand-bar { font-size: 15px; gap: 6px; }
     .brand-ico { font-size: 16px; }
-    .lang-btn { min-width: 38px; padding: 0 6px; font-size: 12px; }
+    .lang-btn { min-width: 34px; padding: 0 6px; font-size: 12px; }
   }
   .tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .tab { font-size: 13px; padding: 0 2px; }
@@ -629,7 +630,15 @@
     background: rgba(255, 184, 0, 0.12); border: 1px solid var(--amber); color: var(--amber);
     border-radius: 12px; padding: 10px 12px; font-size: 15px; font-weight: 900; line-height: 1.3;
   }
+  /* 정돈된 블랙 HUD: 여백·모서리 통일 */
+  .wrap { gap: 10px; }
+  .card { padding: 14px; gap: 10px; border-radius: 16px; }
+  .course-bar { border-radius: 16px; padding: 10px 12px; gap: 8px; }
+  .tabs { gap: 6px; }
+  .tab { min-height: 46px; border-radius: 12px; font-size: 13px; }
+  .row-actions { gap: 8px; }
   .score-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .score-hint { font-size: 12px; font-weight: 800; color: var(--cyan); text-align: center; letter-spacing: -0.01em; }
   /* 18Birdies 스타일: 전반(OUT) · 후반(IN) · 총합(TOTAL) */
   .score-nine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .score-nine-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 12px; padding: 8px 6px; background: #0a0f0c; }
@@ -662,7 +671,7 @@
   .score-cell .sc-hole { font-size: 10px; font-weight: 800; color: var(--muted); line-height: 1; }
   .score-cell .sc-score { font-size: 19px; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
   .score-cell .sc-putts { font-size: 9px; font-weight: 700; color: var(--muted); line-height: 1; }
-  .score-cell.current { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); background: rgba(0, 255, 136, 0.10); }
+  .score-cell.current { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green), 0 0 0 2px rgba(0, 255, 136, 0.25); background: rgba(0, 255, 136, 0.12); }
   .score-cell.b-eagle .sc-score { color: #ffd84d; }
   .score-cell.b-birdie .sc-score { color: var(--cyan); }
   .score-cell.b-par .sc-score { color: var(--green); }
@@ -671,8 +680,10 @@
   #scoreStatus.ok { color: var(--green); font-weight: 800; }
   #scoreStatus.err { color: var(--amber); font-weight: 800; }
   @media (max-width: 759px) and (max-height: 640px) {
-    .tab { font-size: 12.5px; }
-    .lang-btn { min-height: 40px; font-size: 12.5px; padding: 0 8px; }
+    .tab { font-size: 12.5px; min-height: 44px; }
+    .lang-btn { min-height: 38px; font-size: 12px; padding: 0 7px; }
+    .wrap { gap: 8px; }
+    .card { padding: 12px; gap: 8px; }
     .score-cell { min-height: 50px; }
     .score-cell .sc-score { font-size: 17px; }
     .score-val { font-size: 26px; }
@@ -693,11 +704,11 @@
     <span class="brand-ico" aria-hidden="true">⛳</span><span class="brand-name" data-i18n="brand">AI 안경 퍼터라이</span>
     <span class="brand-spacer"></span>
     <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
-      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English">EN</button>
+      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語" title="日本語">日</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
+      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
     </div>
   </div>
   <div class="topbar">
@@ -734,15 +745,15 @@
     <button type="button" class="tab active" data-tab="green" data-i18n="tab_green">그린 거리</button>
     <button type="button" class="tab" data-tab="wind">바람 보정</button>
     <button type="button" class="tab" data-tab="putt">퍼팅 라이</button>
-    <button type="button" class="tab" data-tab="practice" data-i18n="tab_practice">라이 연습</button>
     <button type="button" class="tab" data-tab="score" data-i18n="tab_score">스코어</button>
+    <button type="button" class="tab" data-tab="practice" data-i18n="tab_practice">라이 연습</button>
   </div>
 
   <!-- 그린 거리 탭 -->
   <section class="card" id="tab-green">
     <div class="lock-box" id="holeLock">
       <div class="lock-title" id="holeLockTitle">🔒 4번 홀은 Pro 전용이에요</div>
-      <div class="status-line" data-i18n="lock_green_desc">무료 체험은 내장 4개 코스의 1~5번 홀 그린 거리·바람 보정과 1~3번 홀 퍼팅 라이까지예요. Pro에서 6~18번 홀 전체와 맞춤 클럽·주변 골프장 검색을 잠금 해제하세요. 라이 연습과 스코어카드는 누구나 무료예요.</div>
+      <div class="status-line" data-i18n="lock_green_desc">무료: 1~5번 홀 그린 거리·바람 보정, 1~3번 홀 퍼팅 라이. 라이 연습·스코어카드는 무료.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $3.99 · 커피 한 잔 가격</div>
       <button class="btn-primary" id="holeLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
@@ -853,7 +864,7 @@
   <section class="card hidden" id="tab-wind">
     <div class="lock-box" id="windLock">
       <div class="lock-title" data-i18n="lock_wind_title">🔒 바람 보정은 Pro 전용이에요 (6~18번 홀)</div>
-      <div class="status-line" data-i18n="lock_wind_desc">1~5번 홀은 무료로 바람 보정을 사용할 수 있어요. 6~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.</div>
+      <div class="status-line" data-i18n="lock_wind_desc">1~5번 홀은 무료 · 6~18번 홀은 Pro에서 잠금 해제.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $3.99 · 커피 한 잔 가격</div>
       <button class="btn-primary" id="windLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
@@ -885,7 +896,7 @@
   <section class="card hidden" id="tab-putt">
     <div class="lock-box" id="puttLock">
       <div class="lock-title" data-i18n="lock_putt_title">🔒 퍼팅 라이는 4~18번 홀에서 Pro 전용이에요</div>
-      <div class="status-line" data-i18n="lock_putt_desc">1~3번 홀은 무료로 퍼팅 라이(AimPoint)를 사용할 수 있어요. 4~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.</div>
+      <div class="status-line" data-i18n="lock_putt_desc">1~3번 홀은 무료 · 4~18번 홀은 Pro에서 잠금 해제.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $3.99 · 커피 한 잔 가격</div>
       <button class="btn-primary" id="puttLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
@@ -937,19 +948,19 @@
         <button type="button" class="btn-icon" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값">▶</button>
       </div>
     </div>
-    <div class="status-line" id="aimKeyHint" data-i18n="aim_key_hint">안경 D-pad: 방향키로 버튼 이동 · Enter로 선택(클릭) · 1·2·3·4·5 탭 전환</div>
+    <div class="status-line" id="aimKeyHint" data-i18n="aim_key_hint">방향키로 버튼 이동 · Enter로 선택 · 1~5 탭</div>
 
     <div class="row-actions">
       <button type="button" class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
       <button type="button" class="btn-secondary" id="aimResetBtn">↺ 3걸음 · 평지로</button>
     </div>
     <div class="status-line hidden" id="gridGuide" data-i18n-html="grid_guide_html">
-      그리드 사용: 화면 중앙 세로선에 <b>내 공(아래) → 홀컵(위)</b>이 겹치게 맞추면 수평 착시를 줄일 수 있어요. (카메라 지원 기기에서는 배경 카메라와 함께 표시)
+      세로 중앙선에 <b>내 공(아래) → 홀컵(위)</b>을 맞추면 수평 착시가 줄어요.
     </div>
 
     <details class="putt-more">
       <summary data-i18n="level_summary">📐 수평계 센서 · 그린 라이 메모 (보조)</summary>
-      <div class="status-line" style="margin-top:6px;" data-i18n-html="level_howto_html">수평계 사용법: 안경(또는 폰)을 <b>내 공 뒤</b>에 평평하게 대고 <b>홀컵 방향을 위(12시)</b>로 향하게 한 뒤 <b>🎯 원터치 영점 맞추기</b>를 누르세요. 측정한 경사는 <b>📐 AimPoint에 반영</b> 버튼으로 바로 AimPoint 값에 넣을 수 있어요.</div>
+      <div class="status-line" style="margin-top:6px;" data-i18n-html="level_howto_html">내 공 뒤에서 홀컵(위쪽)을 향해 평평하게 대고 <b>🎯 원터치 영점</b>을 누른 뒤 <b>📐 AimPoint에 반영</b>을 누르면 끝.</div>
       <div class="putt-box" style="margin-top:8px;">
         <div class="putt-aim" id="puttAim">똑바로 (0컵)</div>
         <div class="putt-sub" id="puttSlopeText">좌우 0.0% · 오르막/내리막 0.0%</div>
@@ -985,7 +996,7 @@
   <section class="card hidden" id="tab-practice">
     <div class="practice-box">
       <div class="lock-title" style="font-size:19px;"><span data-i18n="practice_title">🎯 라이 연습</span> <span style="color:var(--green);font-size:13px;font-weight:800;" data-i18n="practice_free">무료</span></div>
-      <div class="status-line" data-i18n-html="practice_desc_html">랜덤 퍼팅 상황을 보고 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (정답은 가장 가까운 정수 컵 기준 · 모든 사용자 무료)</div>
+      <div class="status-line" data-i18n-html="practice_desc_html">랜덤 퍼팅 상황에서 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (누구나 무료)</div>
       <div class="practice-panel" id="practicePanel">
         <div class="practice-score" id="practiceScore">연속 정답 0 · 최고 0</div>
         <div class="practice-scenario" id="practiceScenario">3걸음 (3m) · 우 2% 경사 · 평지</div>
@@ -1062,6 +1073,7 @@
       </div>
     </div>
 
+    <div class="score-hint" id="scoreHint" data-i18n="score_grid_hint">수정할 홀을 누르세요</div>
     <div class="score-grid" id="scoreGrid" role="list" data-i18n-aria="score_grid_aria" aria-label="18홀 스코어 요약"></div>
 
     <div class="row-actions">
@@ -1071,7 +1083,7 @@
     <div class="status-line" id="scoreStatus" aria-live="polite"></div>
   </section>
 
-  <div class="attr" data-i18n="footer_attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR 등 스마트 디스플레이 안경·폰·태블릿 공용 · 그린 좌표 © OpenStreetMap contributors (ODbL) · 버튼은 방향키·탭으로 이동, Enter로 선택 · 1·2·3·4·5 탭</div>
+  <div class="attr" data-i18n="footer_attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR · 그린 좌표 © OpenStreetMap contributors (ODbL) · 방향키/Tab 이동, Enter 선택</div>
 </div>
 
   <!-- Pro 잠금 해제 모달 -->
@@ -1084,7 +1096,7 @@
         </div>
         <button class="btn-icon" id="proClose" type="button" data-i18n-aria="pro_close_aria" aria-label="닫기">✕</button>
       </div>
-      <div class="status-line" data-i18n="pro_intro">Meta Ray-Ban Display(600×600) · XREAL · Rokid · Android XR 등 스마트 안경과 스마트폰·태블릿까지, 고대비 블랙 HUD로 어디서든 거리·바람·클럽·퍼팅 라이를 보여줘요.</div>
+      <div class="status-line" data-i18n="pro_intro">스마트 안경·폰·태블릿 공용 고대비 블랙 HUD — 거리·바람·클럽·퍼팅 라이를 한눈에.</div>
       <div class="price-banner" id="proPrice" data-i18n="pro_price">☕ Pro 월 $3.99 · 커피 한 잔 가격으로 18홀 전체 잠금 해제</div>
       <div class="pro-list">
         <div data-i18n="pro_free_1">✅ 무료 — 내장 4개 코스 1~5번 홀 그린 거리·바람 보정</div>
@@ -1394,7 +1406,7 @@
       tab_wind_locked: "바람 보정 🔒",
       tab_putt_locked: "퍼팅 라이 🔒",
       lock_green_title: "🔒 {n}번 홀은 Pro 전용이에요",
-      lock_green_desc: "무료 체험은 내장 4개 코스의 1~5번 홀 그린 거리·바람 보정과 1~3번 홀 퍼팅 라이까지예요. Pro에서 6~18번 홀 전체와 맞춤 클럽·주변 골프장 검색을 잠금 해제하세요. 라이 연습과 스코어카드는 누구나 무료예요.",
+      lock_green_desc: "무료: 1~5번 홀 그린 거리·바람 보정, 1~3번 홀 퍼팅 라이. 라이 연습·스코어카드는 무료.",
       lock_pro_price: "☕ Pro 월 $3.99 · 커피 한 잔 가격",
       plays_like_label: "바람 보정 체감",
       fcb_front: "앞핀 (FRONT)",
@@ -1463,7 +1475,7 @@
       reset_pin: "↺ 이 홀 수동 핀 지우고 자동 좌표로",
       gps_status_init: "GPS를 켜면 근처 골프장의 그린 좌표를 자동으로 찾아 거리를 계산해요. 그린에서 '현재 위치=핀 저장'을 누르면 수동 핀도 저장돼요.",
       lock_wind_title: "🔒 바람 보정은 Pro 전용이에요 (6~18번 홀)",
-      lock_wind_desc: "1~5번 홀은 무료로 바람 보정을 사용할 수 있어요. 6~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.",
+      lock_wind_desc: "1~5번 홀은 무료 · 6~18번 홀은 Pro에서 잠금 해제.",
       wind_speed_label: "풍속 설정",
       wind_dir_label: "공 날아가는 방향 기준 풍향",
       wind_head: "↑ 맞바람",
@@ -1475,7 +1487,7 @@
       wind_summary_left: "좌측풍 {s} m/s: 오른쪽으로 약 {d}m 밀릴 수 있어요.",
       wind_summary_right: "우측풍 {s} m/s: 왼쪽으로 약 {d}m 밀릴 수 있어요.",
       lock_putt_title: "🔒 퍼팅 라이는 4~18번 홀에서 Pro 전용이에요",
-      lock_putt_desc: "1~3번 홀은 무료로 퍼팅 라이(AimPoint)를 사용할 수 있어요. 4~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.",
+      lock_putt_desc: "1~3번 홀은 무료 · 4~18번 홀은 Pro에서 잠금 해제.",
       aim_view_hint: "👁 내 공 뒤에서 홀컵 바라보는 기준",
       aim_svg_aria: "내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드",
       svg_hole_top: "홀컵 (위)",
@@ -1492,14 +1504,14 @@
       aria_slope_next: "좌우 경사 다음 값",
       aria_elev_prev: "오르막 내리막 이전 값",
       aria_elev_next: "오르막 내리막 다음 값",
-      aim_key_hint: "안경 D-pad: 방향키로 버튼 이동 · Enter로 선택(클릭) · 1·2·3·4·5 탭 전환",
+      aim_key_hint: "방향키로 버튼 이동 · Enter로 선택 · 1~5 탭",
       grid_off: "📏 수평 그리드 켜기",
       grid_on: "📏 수평 그리드 끄기",
       aim_reset: "↺ {d} · 평지로",
       aim_reset_dist: "3걸음",
-      grid_guide_html: "그리드 사용: 화면 중앙 세로선에 <b>내 공(아래) → 홀컵(위)</b>이 겹치게 맞추면 수평 착시를 줄일 수 있어요. (카메라 지원 기기에서는 배경 카메라와 함께 표시)",
+      grid_guide_html: "세로 중앙선에 <b>내 공(아래) → 홀컵(위)</b>을 맞추면 수평 착시가 줄어요.",
       level_summary: "📐 수평계 센서 · 그린 라이 메모 (보조)",
-      level_howto_html: "수평계 사용법: 안경(또는 폰)을 <b>내 공 뒤</b>에 평평하게 대고 <b>홀컵 방향을 위(12시)</b>로 향하게 한 뒤 <b>🎯 원터치 영점 맞추기</b>를 누르세요. 측정한 경사는 <b>📐 AimPoint에 반영</b> 버튼으로 바로 AimPoint 값에 넣을 수 있어요.",
+      level_howto_html: "내 공 뒤에서 홀컵(위쪽)을 향해 평평하게 대고 <b>🎯 원터치 영점</b>을 누른 뒤 <b>📐 AimPoint에 반영</b>을 누르면 끝.",
       putt_straight: "똑바로 (0컵)",
       putt_left_n: "왼쪽으로 {n}컵",
       putt_right_n: "오른쪽으로 {n}컵",
@@ -1543,7 +1555,7 @@
       sensor_reset_zero: "측정값을 0으로 되돌렸어요. (영점 기준을 다시 잡으려면 🎯 원터치 영점 맞추기)",
       practice_title: "🎯 라이 연습",
       practice_free: "무료",
-      practice_desc_html: "랜덤 퍼팅 상황을 보고 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (정답은 가장 가까운 정수 컵 기준 · 모든 사용자 무료)",
+      practice_desc_html: "랜덤 퍼팅 상황에서 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (누구나 무료)",
       practice_svg_aria: "연습 상황 그린의 휘어짐 곡선",
       practice_score: "연속 정답 {s} · 최고 {b}",
       practice_scenario: "{dist} · {slope} 경사 · {elev}",
@@ -1603,6 +1615,7 @@
       score_total_label: "TOTAL",
       score_nine_aria: "전반 · 후반 · 총합",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
+      score_grid_hint: "수정할 홀을 누르세요",
       score_share: "📤 친구에게 공유하기",
       score_reset: "↺ 이 코스 기록 지우기",
       score_reset_confirm: "⚠️ 한 번 더 누르면 지워요",
@@ -1615,7 +1628,7 @@
       pro_title: "{brand} Pro 열기",
       pro_brandline: "{brand} · SMART GOLF HUD",
       pro_close_aria: "닫기",
-      pro_intro: "Meta Ray-Ban Display(600×600) · XREAL · Rokid · Android XR 등 스마트 안경과 스마트폰·태블릿까지, 고대비 블랙 HUD로 어디서든 거리·바람·클럽·퍼팅 라이를 보여줘요.",
+      pro_intro: "스마트 안경·폰·태블릿 공용 고대비 블랙 HUD — 거리·바람·클럽·퍼팅 라이를 한눈에.",
       pro_price: "☕ Pro 월 $3.99 · 커피 한 잔 가격으로 18홀 전체 잠금 해제",
       pro_free_1: "✅ 무료 — 내장 4개 코스 1~5번 홀 그린 거리·바람 보정",
       pro_free_2: "✅ 무료 — 퍼팅 라이 1~3번 홀 (AimPoint)",
@@ -1653,7 +1666,7 @@
       gumroad_soon_status: "Gumroad 판매 링크는 아직 준비 중이에요. 지금은 오너 패스코드로 Pro를 열 수 있어요.",
       grid_top: "↑ 홀컵 (위) — 중앙선에 맞추기",
       grid_bottom: "● 내 공 (아래)",
-      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR 등 스마트 디스플레이 안경·폰·태블릿 공용 · 그린 좌표 © OpenStreetMap contributors (ODbL) · 버튼은 방향키·탭으로 이동, Enter로 선택 · 1·2·3·4·5 탭",
+      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR · 그린 좌표 © OpenStreetMap contributors (ODbL) · 방향키/Tab 이동, Enter 선택",
       course_auto: "자동 인식",
       course_redwoods: "레드우드",
       course_burnaby: "버나비 마운틴",
@@ -1763,7 +1776,7 @@
       tab_wind_locked: "Wind 🔒",
       tab_putt_locked: "Putt 🔒",
       lock_green_title: "🔒 Hole {n} is a Pro hole",
-      lock_green_desc: "Free: holes 1–5 of the 4 built-in courses (green distance & wind) and holes 1–3 for the putting line. Unlock holes 6–18, custom clubs and nearby course search with Pro. Practice and the scorecard are free for everyone.",
+      lock_green_desc: "Free: holes 1–5 green distance & wind, holes 1–3 putting line. Practice & scorecard are free.",
       lock_pro_price: "☕ Pro $3.99/mo · the price of a coffee",
       plays_like_label: "Wind-adjusted",
       fcb_front: "Front",
@@ -1832,7 +1845,7 @@
       reset_pin: "↺ Clear this hole’s manual pin (use auto coordinates)",
       gps_status_init: "With GPS on, the app finds nearby green coordinates and calculates distances. On the green, tap “Save this spot as pin” to save a manual pin.",
       lock_wind_title: "🔒 Wind is a Pro feature (holes 6–18)",
-      lock_wind_desc: "Holes 1–5 include wind for free. Unlock Pro to use wind on all holes 6–18.",
+      lock_wind_desc: "Holes 1–5 are free · unlock holes 6–18 with Pro.",
       wind_speed_label: "Wind speed",
       wind_dir_label: "Wind direction (relative to ball flight)",
       wind_head: "↑ Headwind",
@@ -1844,7 +1857,7 @@
       wind_summary_left: "Left wind {s} m/s: may push the ball about {d} m right.",
       wind_summary_right: "Right wind {s} m/s: may push the ball about {d} m left.",
       lock_putt_title: "🔒 The putting line is Pro on holes 4–18",
-      lock_putt_desc: "Holes 1–3 include the putting line (AimPoint) for free. Unlock Pro for all holes 4–18.",
+      lock_putt_desc: "Holes 1–3 are free · unlock holes 4–18 with Pro.",
       aim_view_hint: "👁 View from behind your ball toward the hole",
       aim_svg_aria: "Putting aim guide viewed from behind your ball toward the hole",
       svg_hole_top: "Hole (top)",
@@ -1861,14 +1874,14 @@
       aria_slope_next: "Next slope",
       aria_elev_prev: "Previous uphill/downhill",
       aria_elev_next: "Next uphill/downhill",
-      aim_key_hint: "Glasses D-pad: arrow keys move focus · Enter selects (clicks) · 1·2·3·4·5 switch tabs",
+      aim_key_hint: "Arrows move focus · Enter selects · 1–5 tabs",
       grid_off: "📏 Turn on level grid",
       grid_on: "📏 Turn off level grid",
       aim_reset: "↺ {d} · flat",
       aim_reset_dist: "3 paces",
-      grid_guide_html: "Using the grid: line up <b>your ball (bottom) → hole (top)</b> on the center vertical line to reduce horizontal illusion. (On devices with camera support it appears over the camera view.)",
+      grid_guide_html: "Line up <b>your ball (bottom) → hole (top)</b> on the center line to reduce horizontal illusion.",
       level_summary: "📐 Level sensor · green read notes (optional)",
-      level_howto_html: "How to use: hold your glasses (or phone) flat <b>behind your ball</b>, facing <b>the hole (12 o’clock)</b>, then tap <b>🎯 One-tap zero calibrate</b>. The measured slope can be applied straight to AimPoint with <b>📐 Apply to AimPoint</b>.",
+      level_howto_html: "Hold flat behind your ball facing the hole, tap <b>🎯 One-tap zero calibrate</b>, then <b>📐 Apply to AimPoint</b>.",
       putt_straight: "Straight (0 cups)",
       putt_left_n: "Left {n} cups",
       putt_right_n: "Right {n} cups",
@@ -1912,7 +1925,7 @@
       sensor_reset_zero: "Measurements reset to 0. (To re-zero, tap 🎯 One-tap zero calibrate)",
       practice_title: "🎯 Line practice",
       practice_free: "Free",
-      practice_desc_html: "Read the random putting situation and guess <b>which way and how many cups to aim</b>. (Answer is the nearest whole cup · free for everyone)",
+      practice_desc_html: "Guess <b>which way and how many cups to aim</b> in each random putt. (Free for everyone)",
       practice_svg_aria: "Break curve of the practice green",
       practice_score: "Streak {s} · Best {b}",
       practice_scenario: "{dist} · {slope} slope · {elev}",
@@ -1972,6 +1985,7 @@
       score_total_label: "TOTAL",
       score_nine_aria: "Out · In · Total",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
+      score_grid_hint: "Tap a hole to edit its score",
       score_share: "📤 Share with friends",
       score_reset: "↺ Clear this course’s scores",
       score_reset_confirm: "⚠️ Tap again to clear",
@@ -1984,7 +1998,7 @@
       pro_title: "Open {brand} Pro",
       pro_brandline: "{brand} · SMART GOLF HUD",
       pro_close_aria: "Close",
-      pro_intro: "From Meta Ray-Ban Display (600×600), XREAL, Rokid and Android XR glasses to phones and tablets — a high-contrast black HUD showing distance, wind, club and putting line anywhere.",
+      pro_intro: "A high-contrast black HUD for smart glasses, phones and tablets — distance, wind, club and putting line at a glance.",
       pro_price: "☕ Pro $3.99/month · unlock all 18 holes for the price of a coffee",
       pro_free_1: "✅ Free — 4 built-in courses, holes 1–5: green distance & wind",
       pro_free_2: "✅ Free — putting line on holes 1–3 (AimPoint)",
@@ -2022,7 +2036,7 @@
       gumroad_soon_status: "The Gumroad sales link is not ready yet. For now you can open Pro with the owner passcode.",
       grid_top: "↑ Hole (top) — line up on the center line",
       grid_bottom: "● My ball (bottom)",
-      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR smart glasses, phones & tablets · Green data © OpenStreetMap contributors (ODbL) · Move with arrows/Tab, select with Enter · 1·2·3·4·5 tabs",
+      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR · Green data © OpenStreetMap contributors (ODbL)",
       course_auto: "Auto detect",
       course_redwoods: "Redwoods",
       course_burnaby: "Burnaby Mountain",
@@ -2132,7 +2146,7 @@
       tab_wind_locked: "風 🔒",
       tab_putt_locked: "パット 🔒",
       lock_green_title: "🔒 第{n}ホールはPro専用です",
-      lock_green_desc: "無料体験は内蔵4コースの1〜5番ホール（グリーン距離・風補正）と1〜3番ホールのパットラインまで。Proで6〜18番ホール全体・カスタムクラブ・周辺ゴルフ場検索を解放できます。練習とスコアカードは誰でも無料です。",
+      lock_green_desc: "無料：1〜5番グリーン距離・風、1〜3番パットライン。練習・スコアカードは無料。",
       lock_pro_price: "☕ Pro 月額 $3.99・コーヒー1杯の値段",
       plays_like_label: "風補正の体感距離",
       fcb_front: "フロント (FRONT)",
@@ -2201,7 +2215,7 @@
       reset_pin: "↺ このホールの手動ピンを消して自動座標に戻す",
       gps_status_init: "GPSをオンにすると近くのゴルフ場のグリーン座標を自動で見つけて距離を計算します。グリーンで「現在地＝ピンとして保存」を押すと手動ピンも保存できます。",
       lock_wind_title: "🔒 風補正はPro専用です（6〜18番ホール）",
-      lock_wind_desc: "1〜5番ホールは風補正を無料で使えます。6〜18番ホール全体はProを解除してください。",
+      lock_wind_desc: "1〜5番は無料・6〜18番はProで解除。",
       wind_speed_label: "風速設定",
       wind_dir_label: "ボールの飛ぶ方向基準の風向",
       wind_head: "↑ 向かい風",
@@ -2213,7 +2227,7 @@
       wind_summary_left: "左風 {s} m/s：右へ約{d}m流れる可能性があります。",
       wind_summary_right: "右風 {s} m/s：左へ約{d}m流れる可能性があります。",
       lock_putt_title: "🔒 パットラインは4〜18番ホールでPro専用です",
-      lock_putt_desc: "1〜3番ホールはパットライン（AimPoint）を無料で使えます。4〜18番ホール全体はProを解除してください。",
+      lock_putt_desc: "1〜3番は無料・4〜18番はProで解除。",
       aim_view_hint: "👁 ボールの後ろからカップを見る基準",
       aim_svg_aria: "ボールの後ろからカップを見たパットエイミングガイド",
       svg_hole_top: "カップ（上）",
@@ -2230,14 +2244,14 @@
       aria_slope_next: "次の傾斜",
       aria_elev_prev: "上り／下りの前の値",
       aria_elev_next: "上り／下りの次の値",
-      aim_key_hint: "メガネのD-pad：方向キーでボタン移動・Enterで選択（クリック）・1・2・3・4・5でタブ切替",
+      aim_key_hint: "方向キーで移動・Enterで選択・1〜5でタブ",
       grid_off: "📏 水平グリッドをオン",
       grid_on: "📏 水平グリッドをオフ",
       aim_reset: "↺ {d}・平坦に戻す",
       aim_reset_dist: "3歩",
-      grid_guide_html: "グリッドの使い方：画面中央の縦線に<b>ボール（下）→ カップ（上）</b>を重ねると水平の錯視を減らせます。（カメラ対応端末では背景カメラと一緒に表示）",
+      grid_guide_html: "中央の縦線に<b>ボール（下）→カップ（上）</b>を合わせると水平の錯視が減ります。",
       level_summary: "📐 水平センサー・グリーン読みメモ（補助）",
-      level_howto_html: "水平センサーの使い方：メガネ（またはスマホ）を<b>ボールの後ろ</b>に平らに置き、<b>カップ方向を上（12時）</b>に向けて<b>🎯 ワンタップでゼロ点調整</b>を押します。測った傾斜は<b>📐 AimPointに反映</b>ボタンですぐAimPoint値に入れられます。",
+      level_howto_html: "ボールの後ろでカップを向いて平らに置き、<b>🎯 ワンタップでゼロ点調整</b>→<b>📐 AimPointに反映</b>。",
       putt_straight: "まっすぐ（0カップ）",
       putt_left_n: "左へ{n}カップ",
       putt_right_n: "右へ{n}カップ",
@@ -2281,7 +2295,7 @@
       sensor_reset_zero: "測定値を0に戻しました。（基準を取り直すには🎯 ワンタップでゼロ点調整）",
       practice_title: "🎯 ライン練習",
       practice_free: "無料",
-      practice_desc_html: "ランダムなパット状況を見て<b>どちらへ何カップ狙うか</b>を当ててみましょう。（正解は最も近い整数カップ・全ユーザー無料）",
+      practice_desc_html: "ランダムなパットで<b>どちらへ何カップ狙うか</b>を当ててみましょう。（無料）",
       practice_svg_aria: "練習状況のグリーンの曲がりカーブ",
       practice_score: "連続正解 {s}・最高 {b}",
       practice_scenario: "{dist}・{slope}の傾斜・{elev}",
@@ -2341,6 +2355,7 @@
       score_total_label: "TOTAL",
       score_nine_aria: "前半・後半・合計",
       share_nine: "OUT {out}（{outPar}）・IN {inn}（{inPar}）・TOTAL {total}（{toPar}）",
+      score_grid_hint: "編集するホールを押してください",
       score_share: "📤 友達に共有",
       score_reset: "↺ このコースの記録を消す",
       score_reset_confirm: "⚠️ もう一度押すと消えます",
@@ -2353,7 +2368,7 @@
       pro_title: "{brand} Proを開く",
       pro_brandline: "{brand} · SMART GOLF HUD",
       pro_close_aria: "閉じる",
-      pro_intro: "Meta Ray-Ban Display(600×600)・XREAL・Rokid・Android XRなどスマートグラスからスマホ・タブレットまで、高コントラストの黒HUDでどこでも距離・風・クラブ・パットラインを表示します。",
+      pro_intro: "スマートグラス・スマホ・タブレット共用の高コントラスト黒HUD — 距離・風・クラブ・パットラインを一目で。",
       pro_price: "☕ Pro 月額 $3.99・コーヒー1杯の値段で全18ホールを解放",
       pro_free_1: "✅ 無料 — 内蔵4コースの1〜5番ホール：グリーン距離・風補正",
       pro_free_2: "✅ 無料 — 1〜3番ホールのパットライン（AimPoint）",
@@ -2391,7 +2406,7 @@
       gumroad_soon_status: "Gumroadの販売リンクはまだ準備中です。今はオーナーパスコードでProを開けます。",
       grid_top: "↑ カップ（上）— 中央線に合わせる",
       grid_bottom: "● ボール（下）",
-      footer_attr: "Meta Ray-Ban Display・XREAL・Rokid・Android XRなどスマートグラスのほかスマホ・タブレット共用・グリーン座標 © OpenStreetMap contributors (ODbL)・方向キー／Tabで移動、Enterで選択・1・2・3・4・5でタブ切替",
+      footer_attr: "Meta Ray-Ban Display・XREAL・Rokid・Android XR・グリーン座標 © OpenStreetMap contributors (ODbL)",
       course_auto: "自動認識",
       course_redwoods: "レッドウッド",
       course_burnaby: "バーナビーマウンテン",
@@ -2501,7 +2516,7 @@
       tab_wind_locked: "风 🔒",
       tab_putt_locked: "推杆 🔒",
       lock_green_title: "🔒 第{n}洞为 Pro 专享",
-      lock_green_desc: "免费体验：内置 4 个球场的 1~5 洞果岭距离与风力修正，以及 1~3 洞推杆路线。Pro 可解锁 6~18 洞全部内容、自定义球杆和附近球场搜索。瞄线练习与计分卡对所有人免费。",
+      lock_green_desc: "免费：1~5 洞果岭距离与风力修正，1~3 洞推杆路线。瞄线练习与计分卡免费。",
       lock_pro_price: "☕ Pro 每月 $3.99 · 一杯咖啡的价格",
       plays_like_label: "风力修正距离",
       fcb_front: "前旗 (FRONT)",
@@ -2570,7 +2585,7 @@
       reset_pin: "↺ 清除本洞手动旗杆，恢复自动坐标",
       gps_status_init: "开启 GPS 后会自动查找附近球场的果岭坐标并计算距离。在果岭上点“当前位置设为旗杆”可保存手动旗杆。",
       lock_wind_title: "🔒 风力修正为 Pro 功能（6~18 洞）",
-      lock_wind_desc: "1~5 洞可免费使用风力修正。解锁 Pro 可使用 6~18 洞全部功能。",
+      lock_wind_desc: "1~5 洞免费 · 解锁 Pro 使用 6~18 洞。",
       wind_speed_label: "风速设置",
       wind_dir_label: "以球飞行方向为基准的风向",
       wind_head: "↑ 逆风",
@@ -2582,7 +2597,7 @@
       wind_summary_left: "左侧风 {s} m/s：球可能向右偏约 {d} 米。",
       wind_summary_right: "右侧风 {s} m/s：球可能向左偏约 {d} 米。",
       lock_putt_title: "🔒 推杆路线在第 4~18 洞为 Pro 专享",
-      lock_putt_desc: "1~3 洞可免费使用推杆路线（AimPoint）。解锁 Pro 可使用 4~18 洞全部功能。",
+      lock_putt_desc: "1~3 洞免费 · 解锁 Pro 使用 4~18 洞。",
       aim_view_hint: "👁 从球后方向球洞看的视角",
       aim_svg_aria: "从球后方向球洞看的推杆瞄准指引",
       svg_hole_top: "球洞（上）",
@@ -2599,14 +2614,14 @@
       aria_slope_next: "下一个坡度",
       aria_elev_prev: "上一个上坡/下坡",
       aria_elev_next: "下一个上坡/下坡",
-      aim_key_hint: "眼镜 D-pad：方向键移动按钮 · Enter 选择（点击）· 1·2·3·4·5 切换标签",
+      aim_key_hint: "方向键移动 · Enter 选择 · 1~5 切换标签",
       grid_off: "📏 开启水平网格",
       grid_on: "📏 关闭水平网格",
       aim_reset: "↺ 恢复 {d} · 平地",
       aim_reset_dist: "3步",
-      grid_guide_html: "网格用法：让<b>我的球（下）→ 球洞（上）</b>对齐屏幕中央竖线，可减少水平错觉。（支持相机的设备会叠加相机画面）",
+      grid_guide_html: "让<b>我的球（下）→ 球洞（上）</b>对齐中央竖线，可减少水平错觉。",
       level_summary: "📐 水平仪传感器 · 果岭读数笔记（辅助）",
-      level_howto_html: "水平仪用法：将眼镜（或手机）平放在<b>球后方</b>，朝向<b>球洞方向（12点）</b>，然后点<b>🎯 一键归零校准</b>。测得的坡度可用<b>📐 应用到 AimPoint</b>直接写入 AimPoint 数值。",
+      level_howto_html: "在球后方平放并朝向球洞，点<b>🎯 一键归零校准</b>，再点<b>📐 应用到 AimPoint</b>。",
       putt_straight: "直推（0杯）",
       putt_left_n: "向左 {n} 杯",
       putt_right_n: "向右 {n} 杯",
@@ -2650,7 +2665,7 @@
       sensor_reset_zero: "测量值已归零。（要重新设定零点请点🎯 一键归零校准）",
       practice_title: "🎯 瞄线练习",
       practice_free: "免费",
-      practice_desc_html: "看随机的推杆情况，猜猜<b>朝哪边、让几杯</b>。（答案按最近的整数杯计算 · 所有用户免费）",
+      practice_desc_html: "猜猜每个随机推杆要<b>朝哪边、让几杯</b>。（所有人免费）",
       practice_svg_aria: "练习情境的果岭弯曲曲线",
       practice_score: "连续答对 {s} · 最高 {b}",
       practice_scenario: "{dist} · {slope} 坡度 · {elev}",
@@ -2710,6 +2725,7 @@
       score_total_label: "总计",
       score_nine_aria: "前九 · 后九 · 总计",
       share_nine: "前九 {out} ({outPar}) · 后九 {inn} ({inPar}) · 总计 {total} ({toPar})",
+      score_grid_hint: "点击要修改的球洞",
       score_share: "📤 分享给朋友",
       score_reset: "↺ 清除本球场记录",
       score_reset_confirm: "⚠️ 再点一次即清除",
@@ -2722,7 +2738,7 @@
       pro_title: "开启 {brand} Pro",
       pro_brandline: "{brand} · SMART GOLF HUD",
       pro_close_aria: "关闭",
-      pro_intro: "从 Meta Ray-Ban Display(600×600)、XREAL、Rokid、Android XR 等智能眼镜到手机、平板，高对比度黑色 HUD 随时随地显示距离、风、球杆与推杆路线。",
+      pro_intro: "智能眼镜、手机、平板通用高对比度黑色 HUD — 距离、风、球杆、推杆路线一目了然。",
       pro_price: "☕ Pro 每月 $3.99 · 一杯咖啡的价格解锁全部 18 洞",
       pro_free_1: "✅ 免费 — 内置 4 个球场 1~5 洞果岭距离 · 风力修正",
       pro_free_2: "✅ 免费 — 1~3 洞推杆路线（AimPoint）",
@@ -2760,7 +2776,7 @@
       gumroad_soon_status: "Gumroad 销售链接尚未准备好，目前可用所有者口令开启 Pro。",
       grid_top: "↑ 球洞（上）— 对准中线",
       grid_bottom: "● 我的球（下）",
-      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR 等智能眼镜与手机、平板通用 · 果岭坐标 © OpenStreetMap contributors (ODbL) · 方向键/Tab 移动，Enter 选择 · 1·2·3·4·5 切换标签",
+      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR · 果岭坐标 © OpenStreetMap contributors (ODbL)",
       course_auto: "自动识别",
       course_redwoods: "Redwoods",
       course_burnaby: "Burnaby Mountain",
@@ -2870,7 +2886,7 @@
       tab_wind_locked: "Vent 🔒",
       tab_putt_locked: "Putting 🔒",
       lock_green_title: "🔒 Le trou {n} est réservé aux Pro",
-      lock_green_desc: "Version gratuite : trous 1 à 5 des 4 parcours intégrés (distance au green et vent) et trous 1 à 3 pour le putting. Pro débloque les trous 6 à 18, les clubs personnalisés et la recherche de parcours à proximité. Pratique et carte de score gratuites.",
+      lock_green_desc: "Gratuit : trous 1–5 distance et vent, trous 1–3 putting. Pratique et carte de score gratuites.",
       lock_pro_price: "☕ Pro 3,99 $/mois · le prix d’un café",
       plays_like_label: "Distance ajustée vent",
       fcb_front: "Avant (FRONT)",
@@ -2939,7 +2955,7 @@
       reset_pin: "↺ Effacer le drapeau manuel de ce trou (coordonnées auto)",
       gps_status_init: "GPS activé, l’appli trouve les coordonnées du green et calcule les distances. Sur le green, appuyez sur « Enregistrer ici comme drapeau » pour un drapeau manuel.",
       lock_wind_title: "🔒 Le vent est réservé aux Pro (trous 6 à 18)",
-      lock_wind_desc: "Les trous 1 à 5 incluent le vent gratuitement. Débloquez Pro pour tous les trous 6 à 18.",
+      lock_wind_desc: "Trous 1 à 5 gratuits · débloquez les trous 6 à 18 avec Pro.",
       wind_speed_label: "Vitesse du vent",
       wind_dir_label: "Direction du vent (par rapport au tir)",
       wind_head: "↑ Vent de face",
@@ -2951,7 +2967,7 @@
       wind_summary_left: "Vent de gauche {s} m/s : peut dévier d’environ {d} m vers la droite.",
       wind_summary_right: "Vent de droite {s} m/s : peut dévier d’environ {d} m vers la gauche.",
       lock_putt_title: "🔒 Le putting est réservé aux Pro aux trous 4 à 18",
-      lock_putt_desc: "Les trous 1 à 3 incluent le putting (AimPoint) gratuitement. Débloquez Pro pour tous les trous 4 à 18.",
+      lock_putt_desc: "Trous 1 à 3 gratuits · débloquez les trous 4 à 18 avec Pro.",
       aim_view_hint: "👁 Vue depuis l’arrière de la balle vers le trou",
       aim_svg_aria: "Guide de visée au putting vu de derrière la balle vers le trou",
       svg_hole_top: "Trou (haut)",
@@ -2968,14 +2984,14 @@
       aria_slope_next: "Pente suivante",
       aria_elev_prev: "Montée/descente précédente",
       aria_elev_next: "Montée/descente suivante",
-      aim_key_hint: "D-pad des lunettes : flèches pour déplacer le focus · Entrée pour sélectionner · 1·2·3·4·5 pour changer d’onglet",
+      aim_key_hint: "Flèches pour naviguer · Entrée pour choisir · 1–5 onglets",
       grid_off: "📏 Activer la grille",
       grid_on: "📏 Désactiver la grille",
       aim_reset: "↺ {d} · à plat",
       aim_reset_dist: "3 pas",
-      grid_guide_html: "Utilisation de la grille : alignez <b>votre balle (bas) → le trou (haut)</b> sur la ligne centrale pour réduire l’illusion d’horizontale. (Avec caméra, la grille s’affiche par-dessus.)",
+      grid_guide_html: "Alignez <b>votre balle (bas) → le trou (haut)</b> sur la ligne centrale pour réduire l’illusion.",
       level_summary: "📐 Niveau à bulle · notes de lecture (option)",
-      level_howto_html: "Mode d’emploi : posez vos lunettes (ou votre téléphone) à plat <b>derrière votre balle</b>, vers <b>le trou (12 h)</b>, puis appuyez sur <b>🎯 Calibrage zéro en un geste</b>. La pente mesurée s’applique directement à AimPoint via <b>📐 Appliquer à AimPoint</b>.",
+      level_howto_html: "Posez à plat derrière la balle vers le trou, <b>🎯 Calibrage zéro</b> puis <b>📐 Appliquer à AimPoint</b>.",
       putt_straight: "Droit (0 godet)",
       putt_left_n: "{n} godets à gauche",
       putt_right_n: "{n} godets à droite",
@@ -3019,7 +3035,7 @@
       sensor_reset_zero: "Mesures remises à 0. (Pour recalibrer : 🎯 Calibrage zéro)",
       practice_title: "🎯 Entraînement lecture",
       practice_free: "Gratuit",
-      practice_desc_html: "Lisez la situation aléatoire et devinez <b>de quel côté et combien de godets viser</b>. (Réponse au godet entier le plus proche · gratuit pour tous)",
+      practice_desc_html: "Devinez <b>de quel côté et combien de godets viser</b> à chaque putt. (Gratuit)",
       practice_svg_aria: "Courbe de cassure du green d’entraînement",
       practice_score: "Série {s} · Record {b}",
       practice_scenario: "{dist} · pente {slope} · {elev}",
@@ -3079,6 +3095,7 @@
       score_total_label: "TOTAL",
       score_nine_aria: "Aller · Retour · Total",
       share_nine: "ALLER {out} ({outPar}) · RETOUR {inn} ({inPar}) · TOTAL {total} ({toPar})",
+      score_grid_hint: "Touchez un trou pour modifier son score",
       score_share: "📤 Partager avec des amis",
       score_reset: "↺ Effacer les scores du parcours",
       score_reset_confirm: "⚠️ Appuyez encore pour effacer",
@@ -3091,7 +3108,7 @@
       pro_title: "Ouvrir {brand} Pro",
       pro_brandline: "{brand} · SMART GOLF HUD",
       pro_close_aria: "Fermer",
-      pro_intro: "De Meta Ray-Ban Display (600×600) à XREAL, Rokid, Android XR, téléphones et tablettes : un HUD noir haute lisibilité affichant distance, vent, club et putting partout.",
+      pro_intro: "Un HUD noir haute lisibilité pour lunettes, téléphones et tablettes — distance, vent, club et putting en un coup d’œil.",
       pro_price: "☕ Pro 3,99 $/mois · débloquez les 18 trous pour le prix d’un café",
       pro_free_1: "✅ Gratuit — 4 parcours intégrés, trous 1 à 5 : distance au green et vent",
       pro_free_2: "✅ Gratuit — putting sur les trous 1 à 3 (AimPoint)",
@@ -3129,7 +3146,7 @@
       gumroad_soon_status: "Le lien de vente Gumroad n’est pas encore prêt. Ouvrez Pro avec le code propriétaire.",
       grid_top: "↑ Trou (haut) — alignez sur la ligne centrale",
       grid_bottom: "● Ma balle (bas)",
-      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR, lunettes, téléphones et tablettes · Données green © OpenStreetMap contributors (ODbL) · Flèches/Tab pour naviguer, Entrée pour choisir · 1·2·3·4·5 onglets",
+      footer_attr: "Meta Ray-Ban Display · XREAL · Rokid · Android XR · Données green © OpenStreetMap contributors (ODbL)",
       course_auto: "Auto",
       course_redwoods: "Redwoods",
       course_burnaby: "Burnaby Mountain",
@@ -4752,7 +4769,7 @@
       b.setAttribute('data-hole', String(n));
       const hn = document.createElement('span'); hn.className = 'sc-hole'; hn.textContent = String(n);
       const sn = document.createElement('span'); sn.className = 'sc-score'; sn.textContent = String(en.s);
-      const pn = document.createElement('span'); pn.className = 'sc-putts'; pn.textContent = '⛳' + en.p;
+      const pn = document.createElement('span'); pn.className = 'sc-putts'; pn.textContent = 'P' + en.p;
       b.appendChild(hn); b.appendChild(sn); b.appendChild(pn);
       b.setAttribute('aria-label', t('score_cell_aria', { n, s: en.s, label: cellKey === 'none' ? '' : t('score_badge_' + cellKey) }));
       grid.appendChild(b);
@@ -5453,7 +5470,7 @@
   $('gridBtn').addEventListener('click', toggleGrid);
 
   // ===== 숫자키 탭 전환 단축키 — 스마트 안경·외장 컨트롤러 (방향키·Enter는 막지 않음) =====
-  const TAB_ORDER = ['green', 'wind', 'putt', 'practice', 'score'];
+  const TAB_ORDER = ['green', 'wind', 'putt', 'score', 'practice'];
   function activeTabName() {
     const t = document.querySelector('.tab.active');
     return t ? t.dataset.tab : 'green';
