@@ -2219,6 +2219,15 @@
   }
 
   // ===== 상태 갱신 (GPS 위치 변동 / 코스 선택 시) =====
+  function gpsCourseLabel() {
+    const d = resolveCourse();
+    if (d.course) return d.course.name;
+    if (courseSel === 'manual') return '내 저장 핀 모드';
+    if (liveTarget) return liveTarget.name;
+    if (courseSel === 'live') return (liveLoading || nearbyLoading) ? '주변 골프장 찾는 중…' : '내 주변 골프장';
+    if (nearbyList.length || nearbyLoading) return '주변 골프장 추천';
+    return '수동 핀 모드';
+  }
   function refreshCourseState(fromGps) {
     const d = resolveCourse();
     currentCourse = d.course;
@@ -2227,8 +2236,7 @@
     renderCourseUI();
     updateDistances();
     if (currentPos) {
-      const nm = currentCourse ? currentCourse.name : (courseSel === 'manual' ? '내 저장 핀 모드' : '수동 핀 모드');
-      $('gpsStatus').textContent = `GPS 연결됨 (정확도 ±${Math.round(currentPos.acc)}m) · ${nm}`;
+      $('gpsStatus').textContent = `GPS 연결됨 (정확도 ±${Math.round(currentPos.acc)}m) · ${gpsCourseLabel()}`;
     }
   }
 
@@ -2413,9 +2421,7 @@
       }
     }
     refreshCourseState(true);
-    const d = resolveCourse();
-    const nm = d.course ? d.course.name : (courseSel === 'manual' ? '내 저장 핀 모드' : (liveTarget ? liveTarget.name : '수동 핀 모드'));
-    $('gpsStatus').textContent = `${accText} · ${nm}`;
+    $('gpsStatus').textContent = `${accText} · ${gpsCourseLabel()}`;
     flushGpsWaiters(currentPos);
   }
 
