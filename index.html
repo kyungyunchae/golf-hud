@@ -1543,50 +1543,106 @@
   .voice-ask-btn.on { border-color: var(--amber); color: var(--amber); background: rgba(255, 184, 0, 0.12); }
 
   /* --- 안경 컴팩트(≤759×640) = '스크롤 0번' 한 화면 HUD: 여백·카드 높이 압축, 부가 설명 숨김 --- */
+  .wind-glance { display: flex; flex-direction: column; gap: 4px; }
+  .wg-line { font-size: 13.5px; font-weight: 900; color: var(--green); text-align: center; background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.25); border-radius: 12px; padding: 6px 8px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+  .wg-line.wg-rain { color: #7dd3fc; background: rgba(125, 211, 252, 0.07); border-color: rgba(125, 211, 252, 0.28); }
   @media (max-width: 759px) and (max-height: 640px) {
-    .wrap { padding: 4px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
-    .brand-bar { font-size: 13px; padding: 0; gap: 4px; }
-    .brand-ico { font-size: 14px; }
-    .brand-mark { width: 15px; height: 15px; }
+    .wrap { padding: 3px 8px calc(5px + env(safe-area-inset-bottom)); gap: 3px; }
+    .brand-bar { font-size: 12px; padding: 0; gap: 4px; min-height: 24px; }
+    .brand-ico { font-size: 12px; }
+    .brand-mark { width: 13px; height: 13px; }
     .lang-group { gap: 3px; }
-    .lang-btn { min-height: 32px; min-width: 34px; padding: 0 5px; font-size: 11px; border-radius: 9px; }
+    .lang-btn { min-height: 26px; min-width: 31px; padding: 0 4px; font-size: 10.5px; border-radius: 8px; }
     .topbar { padding: 0; gap: 4px; }
     .hole-nav { gap: 4px; }
-    .btn-icon { min-width: 38px; min-height: 38px; font-size: 15px; border-radius: 10px; }
-    .hole-title { font-size: 16px; }
-    .hole-par { font-size: 12px; }
-    .unit-toggle { min-height: 38px; padding: 0 9px; font-size: 11.5px; border-radius: 10px; }
-    .course-bar { padding: 5px 8px; gap: 4px; border-radius: 14px; }
-    .course-head { gap: 4px; }
-    .course-name { font-size: 14px; }
-    .course-badge { font-size: 9.5px; padding: 1px 6px; }
-    .pro-pill, .sync-pill { min-height: 30px; padding: 0 8px; font-size: 10.5px; }
-    .find-btn { min-height: 34px; font-size: 12px; border-radius: 10px; }
-    .course-select { min-height: 34px; font-size: 11.5px; border-radius: 10px; }
+    .btn-icon { min-width: 34px; min-height: 34px; font-size: 14px; border-radius: 9px; }
+    .hole-title { font-size: 15px; }
+    .hole-par { font-size: 11px; }
+    .unit-toggle { min-height: 34px; padding: 0 8px; font-size: 11px; border-radius: 9px; }
+    /* 코스 바: 현재 코스명 + Pro/동기화 / 찾기 + 골프장 선택을 2줄로 압축 */
+    .course-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 6px; align-items: center; padding: 4px 8px; border-radius: 12px; }
+    .course-bar > .course-head { grid-column: 1 / -1; grid-row: 1; flex-wrap: nowrap; align-items: center; gap: 6px; }
+    .course-bar > .find-btn { grid-column: 1; grid-row: 2; }
+    .course-bar > .course-row { grid-column: 2; grid-row: 2; min-width: 0; }
+    .course-bar > .course-meta, .course-bar > .nearby-list { grid-column: 1 / -1; grid-row: 3; }
+    .course-head .plays-label { display: none; }
+    .course-head > div:last-child { flex-direction: row !important; align-items: center !important; justify-content: flex-end; flex-wrap: nowrap; gap: 4px !important; }
+    .course-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .course-badge { font-size: 9px; padding: 1px 5px; white-space: nowrap; }
+    .pro-pill, .sync-pill { min-height: 26px; padding: 0 6px; font-size: 10px; }
+    .find-btn { min-height: 30px; font-size: 10.5px; border-radius: 9px; padding: 0 6px; }
+    .course-select { min-height: 30px; font-size: 11px; border-radius: 9px; }
     .course-meta, .nearby-list:empty { display: none; }
-    .tabs { gap: 4px; }
-    .tab { min-height: 36px; font-size: 12px; padding: 0 4px; border-radius: 9px; }
-    .tab-voice { gap: 4px; }
-    .voice-box { gap: 3px; }
-    .voice-bar { gap: 4px; }
-    .voice-btn, .voice-toggle { min-height: 34px; padding: 0 7px; font-size: 11px; border-radius: 9px; flex: 0 1 auto; }
-    .voice-status { font-size: 10.5px; line-height: 1.25; }
-    .card { padding: 7px 8px; gap: 5px; border-radius: 14px; }
+    .tabs { gap: 3px; }
+    .tab { min-height: 30px; font-size: 11.5px; padding: 0 4px; border-radius: 8px; }
+    .tab-voice { gap: 3px; }
+    .voice-box { gap: 2px; }
+    .voice-bar { gap: 3px; flex-wrap: nowrap; }
+    .voice-btn, .voice-toggle { min-height: 30px; padding: 0 6px; font-size: 10.5px; border-radius: 8px; flex: 1 1 auto; min-width: 0; }
+    .voice-status { font-size: 10px; line-height: 1.2; }
+    .card { padding: 5px 7px; gap: 4px; border-radius: 12px; }
 
-    /* 퍼팅 탭: 원탭 설정 + AimPoint 결과 + 콤팩트 입체 그린이 한 화면에 */
-    .putt-quick { gap: 3px; padding: 4px 5px; border-radius: 12px; }
-    .pq-summary { font-size: 13px; padding: 3px 6px; border-radius: 9px; }
+    /* ---- 플레이 탭: 홀 이동 + 그린 앞/중/뒤 거리 + 추천 클럽 + 🗺️ 지도 버튼 + 샷 기록 ---- */
+    .hud-main { min-height: 0 !important; gap: 4px !important; }
+    .dist-big { font-size: 38px; line-height: 1; }
+    .dist-unit { font-size: 15px; }
+    .plays-val { font-size: 19px; }
+    .fcb-row { padding-top: 1px; gap: 4px; }
+    .fcb-num { font-size: 16px; }
+    .fcb-label { font-size: 9px; }
+    #tab-green .course-map { padding-top: 0; border-top: none; gap: 2px; }
+    #tab-green .course-map-head, #tab-green .course-map-dist, #tab-green #map3dWrap, #tab-green #courseMapSvg, #tab-green #mapLegend,
+    #mapExploreBtnTop, #mapViewOnlyTag { display: none !important; }
+    #tab-green .map-explore-row { justify-content: flex-start; }
+    #tab-green .map-explore-btn { min-height: 34px; font-size: 12px; padding: 0 12px; border-radius: 10px; }
+    #clubEditBtn { display: none; }
+    #tab-green > div > .plays-label { font-size: 9.5px; }
+    #clubRec { font-size: 20px !important; }
+    .shot-tracker { padding: 4px 6px; gap: 3px; border-radius: 12px; }
+    .shot-head { gap: 4px; }
+    .shot-title { font-size: 11.5px; }
+    .shot-live { font-size: 13px; }
+    #shotHint { display: none; }
+    .shot-clubs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+    .shot-club-chip { min-height: 26px; padding: 0 3px; font-size: 10px; border-radius: 7px; }
+    .shot-tracker .row-actions { gap: 4px; }
+    .shot-tracker .row-actions .btn-primary, .shot-tracker .row-actions .btn-secondary { min-height: 28px; font-size: 10.5px; padding: 0 6px; border-radius: 8px; }
+    .shot-hole-list { gap: 2px; }
+    .shot-hole-row { padding: 1px 4px; font-size: 10px; min-height: 0; }
+    .shot-total-row { font-size: 10px; }
+    .shot-stats-box summary { min-height: 26px; font-size: 10.5px; padding: 2px 4px; }
+    #gpsStatus { display: none; }
+
+    /* ---- 바람 탭: 실시간 풍향/풍속 + 보정 거리 + 5km 비구름 한 줄 요약이 첫 화면 맨 위에 ---- */
+    .wind-glance { gap: 2px; }
+    .wg-line { font-size: 11.5px; padding: 3px 6px; border-radius: 9px; }
+    #tab-wind .live-wind-box { gap: 2px; }
+    #tab-wind #liveWindStatus { font-size: 11px; }
+    #tab-wind .speed-row { gap: 6px; }
+    #tab-wind .speed-val { font-size: 17px; }
+    #tab-wind > .plays-label { font-size: 10px; }
+    #tab-wind .wind-grid { gap: 4px; }
+    #tab-wind .wind-grid .chip { min-height: 32px; font-size: 11.5px; border-radius: 8px; }
+    #tab-wind #windSummary { font-size: 11px; }
+    #tab-wind #radarBox { padding: 4px 6px; gap: 2px; }
+    #tab-wind #radarBox .radar-view, #tab-wind #radarNote { display: none; }
+    #tab-wind #radarSummary { min-height: 26px; font-size: 11.5px; }
+    #tab-wind #radarStatus { font-size: 10.5px; }
+
+    /* ---- 퍼팅 탭: 원탭 설정 + AimPoint 결과 + 콤팩트 입체 그린이 한 화면에 ---- */
+    .putt-quick { gap: 3px; padding: 3px 5px; border-radius: 12px; }
+    .pq-summary { font-size: 12.5px; padding: 3px 6px; border-radius: 9px; }
     .pq-row { gap: 3px; }
-    .pq-label { font-size: 10px; min-width: 34px; }
-    .pq-btn { min-height: 32px; padding: 0 4px; font-size: 11px; border-radius: 8px; }
+    .pq-label { font-size: 10px; min-width: 32px; }
+    .pq-btn { min-height: 28px; padding: 0 4px; font-size: 11px; border-radius: 8px; }
     #tab-putt .aim-svg { width: auto; height: 150px; max-height: 150px; max-width: 100%; margin: 0 auto; }
     #tab-putt .view-hint, #tab-putt .aim-accuracy, #tab-putt .aim-detail,
     #tab-putt .putt3d-cap, #tab-putt .status-line.green-speed-note { display: none; }
     #tab-putt .aim-panel { gap: 2px; }
-    #tab-putt .aim-sentence { font-size: 20px; }
-    #tab-putt .green-speed .chip { min-height: 32px; font-size: 11px; }
-    #tab-putt .aim-row { padding: 3px; }
-    #tab-putt .aim-big { font-size: 18px; }
+    #tab-putt .aim-sentence { font-size: 19px; }
+    #tab-putt .green-speed .chip { min-height: 30px; font-size: 11px; }
+    #tab-putt .aim-row { padding: 2px; }
+    #tab-putt .aim-big { font-size: 17px; }
     #tab-putt #aimKeyHint { display: none; }
   }
 
@@ -1841,6 +1897,11 @@
       <div class="status-line" data-i18n="lock_wind_desc">1~5번 홀은 무료 · 6~18번 홀은 Pro에서 잠금 해제.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $4.99 · 연 $29.99 · 7일 무료 체험</div>
       <button class="btn-primary" id="windLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
+    </div>
+    <!-- v13: 바람 탭 맨 위 한 줄 요약 — 보정 거리 + 5km 비구름 (안경 스크롤 0) -->
+    <div class="wind-glance" id="windGlance">
+      <div class="wg-line wg-adj" id="windAdjLine">🎯 바람 보정 — GPS를 켜면 거리를 계산해요</div>
+      <div class="wg-line wg-rain" id="windRainLine">🌧️ 5km 비구름: --</div>
     </div>
     <!-- v9: 🌤️ Open-Meteo 실시간 바람 (GPS 좌표 기준 · 10분 캐시) -->
     <div class="live-wind-box" id="liveWindBox">
@@ -2783,6 +2844,9 @@
       voice_ask_error: "🎤 음성을 듣지 못했어요 — 다시 눌러 말해 보세요",
       voice_ask_aria: "말로 묻기 (음성 인식)",
       lock_pro_live_note: "🔒 내 주변 실시간 코스는 Pro 전용이에요 (1~5번 홀 무료)",
+      wind_adj_line: "🎯 바람 보정 {from} → {to}",
+      wind_adj_need: "🎯 바람 보정 — GPS를 켜면 거리를 계산해요",
+      wind_rain_line: "🌧️ 5km 비구름: {msg}",
       lock_pro_club_note: "🔒 내 클럽 비거리 설정은 Pro 전용이에요",
       nav_aria: "화면 전환",
       nav_play: "플레이",
@@ -3494,6 +3558,9 @@
       voice_ask_error: "🎤 Couldn't hear you — tap again and speak",
       voice_ask_aria: "Ask by voice (speech recognition)",
       lock_pro_live_note: "🔒 Live nearby courses are Pro only (holes 1–5 free)",
+      wind_adj_line: "🎯 Wind-adjusted {from} → {to}",
+      wind_adj_need: "🎯 Wind-adjusted — turn on GPS to see the distance",
+      wind_rain_line: "🌧️ 5km rain radar: {msg}",
       lock_pro_club_note: "🔒 Custom club distances are Pro only",
       nav_aria: "Screen navigation",
       nav_play: "Play",
@@ -4205,6 +4272,9 @@
       voice_ask_error: "🎤 音声を聞き取れませんでした — もう一度押して話してください",
       voice_ask_aria: "音声で質問（音声認識）",
       lock_pro_live_note: "🔒 周辺のライブコースは Pro 専用です（1~5番ホール無料）",
+      wind_adj_line: "🎯 風補正 {from} → {to}",
+      wind_adj_need: "🎯 風補正 — GPSをオンにすると距離を表示します",
+      wind_rain_line: "🌧️ 5km雨雲: {msg}",
       lock_pro_club_note: "🔒 クラブ飛距離設定は Pro 専用です",
       nav_aria: "画面切り替え",
       nav_play: "プレー",
@@ -4916,6 +4986,9 @@
       voice_ask_error: "🎤 没有听清 — 请再按一次并说话",
       voice_ask_aria: "语音提问（语音识别）",
       lock_pro_live_note: "🔒 附近实时球场为 Pro 专用（1~5号洞免费）",
+      wind_adj_line: "🎯 风修正 {from} → {to}",
+      wind_adj_need: "🎯 风修正 — 开启GPS后计算距离",
+      wind_rain_line: "🌧️ 5km雨云: {msg}",
       lock_pro_club_note: "🔒 自定义球杆距离为 Pro 专用",
       nav_aria: "切换画面",
       nav_play: "打球",
@@ -5627,6 +5700,9 @@
       voice_ask_error: "🎤 Je n'ai pas entendu — appuyez de nouveau et parlez",
       voice_ask_aria: "Demander à la voix (reconnaissance vocale)",
       lock_pro_live_note: "🔒 Les parcours à proximité en direct sont réservés à Pro (trous 1–5 gratuits)",
+      wind_adj_line: "🎯 Ajusté au vent {from} → {to}",
+      wind_adj_need: "🎯 Ajusté au vent — activez le GPS pour voir la distance",
+      wind_rain_line: "🌧️ Pluie 5km : {msg}",
       lock_pro_club_note: "🔒 Les distances de clubs personnalisées sont réservées à Pro",
       nav_aria: "Navigation d'écran",
       nav_play: "Jouer",
@@ -6629,6 +6705,8 @@
   // 그린 거리 탭 — 실제 홀 데이터(tee·c·g)를 플레이 방향 위쪽으로 회전·정렬한 코스 레이아웃 SVG
   function renderCourseMap() {
     try { updateMap3D(); } catch (_) {}
+    try { updateWindAdjLine(); } catch (_) {}
+    try { updateWindRainLine(); } catch (_) {}
     const svg = $('courseMapSvg');
     if (!svg) return;
     const layout = $('mapLayout'), manual = $('mapManual');
@@ -7529,6 +7607,8 @@
     }
     updateDistances();
     try { renderLiveWindStatus(); } catch (_) {}
+    try { updateWindAdjLine(); } catch (_) {}
+    try { updateWindRainLine(); } catch (_) {}
   }
 
   function updatePuttUI() {
@@ -8705,6 +8785,7 @@
     if (!el) return;
     el.textContent = msg || '';
     el.className = 'status-line radar-status' + (kind ? ' ' + kind : '') + (msg ? '' : ' hidden');
+    try { updateWindRainLine(msg); } catch (_) {}
   }
   function fmtClockHM(unixSec) {
     try {
@@ -12333,6 +12414,25 @@
       } catch (_) {}
     });
   })();
+
+  // ---------- v13 steering: 바람 탭 맨 위 한 줄 요약 (보정 거리 · 5km 비구름) ----------
+  function updateWindAdjLine() {
+    const el = $('windAdjLine');
+    if (!el) return;
+    let md = null;
+    try { md = measureDistances(); } catch (_) {}
+    if (!md || md.cd == null) { el.textContent = t('wind_adj_need'); return; }
+    const from = fmt(md.cd) + unit;
+    const to = fmt(md.cd * windFactor()) + unit;
+    el.textContent = t('wind_adj_line', { from: from, to: to });
+  }
+  function updateWindRainLine(msg) {
+    const el = $('windRainLine');
+    if (!el) return;
+    let m = msg;
+    if (m == null) { try { const rs = $('radarStatus'); m = rs ? rs.textContent : ''; } catch (_) {} }
+    el.textContent = t('wind_rain_line', { msg: m || '--' });
+  }
 
   // ---------- v13 steering: 포커스 복원 — 어떤 설정·탭·버튼을 눌러도 포커스가 맨 위 언어 버튼으로 튀지 않는다 ----------
   let v13FocusLast = { sel: '', at: 0 };
