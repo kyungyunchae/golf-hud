@@ -10922,7 +10922,7 @@
     // 선택한 경사(에이밍 가이드)를 우선 사용하고, 없으면 수평계 센서 경사를 쓴다
     const lr = (aim.slope !== 0 ? Number(aim.slope) : (Number(lrSlope) || 0));   // + = 우 경사(오른쪽으로 꺾임) → 내리막이 오른쪽
     const ud = (aim.elev === 'uphill' ? 1.5 : (aim.elev === 'downhill' ? -1.5 : (Number(udSlope) || 0)));   // + = 오르막(홀컵 쪽이 높다)
-    const mag = Math.min(1, Math.sqrt(lr * lr + ud * ud) / 3);
+    const mag = Math.min(1, Math.sqrt(lr * lr + ud * ud) / 1.5);
     const lenLR = Math.hypot(lr, ud) || 1;
     const nx0 = lr / lenLR, ny0 = ud / lenLR; // 경사 벡터(화면: +x 오른쪽, +y 아래)
     const yTop = 30, yBot = 196, halfTop = 104, halfBot = 146, cx = 160;
@@ -10941,20 +10941,20 @@
         if (mag < 0.05) {
           v = ((i + j) % 2 === 0) ? 0.08 : -0.06; // 평지: 은은한 체크 무늬
         } else {
-          v = (nx * nx0 + ny * ny0) * mag * 1.35; // 경사 벡터 방향(내리막 쪽)이 +값 → 밝은 셀
+          v = (nx * nx0 + ny * ny0) * mag * 1.45; // 경사 벡터 방향(내리막 쪽)이 +값 → 밝은 셀
         }
         const ptsAttr = `${x00.toFixed(1)},${y0.toFixed(1)} ${x01.toFixed(1)},${y0.toFixed(1)} ${x11.toFixed(1)},${y1.toFixed(1)} ${x10.toFixed(1)},${y1.toFixed(1)}`;
         // 사각형 대신 사다리꼴(polygon)로 원근감 유지
         const poly = svgEl('polygon');
         poly.setAttribute('points', ptsAttr);
         poly.setAttribute('fill', puttHeatColor(v));
-        poly.setAttribute('fill-opacity', (0.20 + 0.30 * Math.abs(v)).toFixed(2));
+        poly.setAttribute('fill-opacity', (0.24 + 0.36 * Math.abs(v)).toFixed(2));
         poly.setAttribute('stroke', '#06170a');
         poly.setAttribute('stroke-opacity', '0.35');
         poly.setAttribute('stroke-width', '0.5');
         poly.setAttribute('class', 'putt-heat-cell');
-        const o1 = (0.28 + 0.30 * Math.abs(v)).toFixed(2);
-        const o2 = (0.55 + 0.42 * Math.abs(v)).toFixed(2);
+        const o1 = (0.30 + 0.34 * Math.abs(v)).toFixed(2);
+        const o2 = (0.62 + 0.36 * Math.abs(v)).toFixed(2);
         const delay = (((i + j) * 0.18) + (mag < 0.05 ? 0 : (1 - (v + 1) / 2) * 0.9)).toFixed(2);
         poly.setAttribute('style', `--o1:${o1};--o2:${o2};animation-delay:-${delay}s`);
         grid.appendChild(poly);
