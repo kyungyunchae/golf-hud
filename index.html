@@ -6369,13 +6369,16 @@
     const lat = radarInfo.lat, lon = radarInfo.lon;
     const z = radarZoom(lat);
     const wp = radarWorldPx(lat, lon, z);
-    const tx0 = Math.floor(wp.wx / RADAR_TILE_PX), ty0 = Math.floor(wp.wy / RADAR_TILE_PX);
     const span = RADAR_GRID * RADAR_TILE_PX;
     const size = 100 / RADAR_GRID;
-    const half = Math.floor(RADAR_GRID / 2);
+    // 화면(4×4 타일 폭)을 빈틈없이 덮는 타일 범위 (중심이 타일 가장자리에 있어도 항상 채워지게)
+    const txMin = Math.floor((wp.wx - span / 2) / RADAR_TILE_PX);
+    const txMax = Math.ceil((wp.wx + span / 2) / RADAR_TILE_PX) - 1;
+    const tyMin = Math.floor((wp.wy - span / 2) / RADAR_TILE_PX);
+    const tyMax = Math.ceil((wp.wy + span / 2) / RADAR_TILE_PX) - 1;
     const tiles = [];
-    for (let dy = -half; dy < RADAR_GRID - half; dy++) {
-      for (let dx = -half; dx < RADAR_GRID - half; dx++) tiles.push([tx0 + dx, ty0 + dy]);
+    for (let ty = tyMin; ty <= tyMax; ty++) {
+      for (let tx = txMin; tx <= txMax; tx++) tiles.push([tx, ty]);
     }
     const place = (img, tx, ty) => {
       img.style.left = (((tx * RADAR_TILE_PX - wp.wx) / span) * 100 + 50).toFixed(2) + '%';
@@ -6397,8 +6400,8 @@
     const wpR = radarWorldPx(lat, lon, rz);
     const kR = Math.pow(2, z - rz);
     const halfR = span / 2 / kR;
-    const txR0 = Math.floor((wpR.wx - halfR) / RADAR_TILE_PX), txR1 = Math.floor((wpR.wx + halfR) / RADAR_TILE_PX);
-    const tyR0 = Math.floor((wpR.wy - halfR) / RADAR_TILE_PX), tyR1 = Math.floor((wpR.wy + halfR) / RADAR_TILE_PX);
+    const txR0 = Math.floor((wpR.wx - halfR) / RADAR_TILE_PX), txR1 = Math.ceil((wpR.wx + halfR) / RADAR_TILE_PX) - 1;
+    const tyR0 = Math.floor((wpR.wy - halfR) / RADAR_TILE_PX), tyR1 = Math.ceil((wpR.wy + halfR) / RADAR_TILE_PX) - 1;
     const rSizePct = (RADAR_TILE_PX * kR / span) * 100;
     for (let ty = tyR0; ty <= tyR1; ty++) {
       for (let tx = txR0; tx <= txR1; tx++) {
