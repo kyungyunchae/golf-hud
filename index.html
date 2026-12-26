@@ -778,7 +778,7 @@
         <button type="button" class="btn-icon" data-aim="elev" data-dir="1" aria-label="오르막 내리막 변경">▶</button>
       </div>
     </div>
-    <div class="status-line" id="aimKeyHint">안경 터치패드: ← → 값 조절 · ↑ ↓ 항목 이동 · Enter 다음 값 · 1·2·3·4 탭 전환</div>
+    <div class="status-line" id="aimKeyHint">안경 D-pad: 방향키로 버튼 이동 · Enter로 선택(클릭) · 1·2·3·4 탭 전환</div>
 
     <div class="row-actions">
       <button type="button" class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
@@ -845,7 +845,7 @@
     </div>
   </section>
 
-  <div class="attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR 등 스마트 디스플레이 안경·폰·태블릿 공용 · 그린 좌표 © OpenStreetMap contributors (ODbL) · 그린 탭 ←→ 홀, ↑↓/Enter 탭 · 퍼팅 탭 ↔ 값, ↕ 항목, Enter 다음 값 · 라이 연습 탭 보기 선택 · 1·2·3·4 탭</div>
+  <div class="attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR 등 스마트 디스플레이 안경·폰·태블릿 공용 · 그린 좌표 © OpenStreetMap contributors (ODbL) · 버튼은 방향키·탭으로 이동, Enter로 선택 · 1·2·3·4 탭</div>
 </div>
 
   <!-- Pro 잠금 해제 모달 -->
@@ -2742,7 +2742,7 @@
   });
   $('gridBtn').addEventListener('click', toggleGrid);
 
-  // ===== 방향키 / 터치패드(Enter) 조작 — 스마트 안경·외장 컨트롤러 =====
+  // ===== 숫자키 탭 전환 단축키 — 스마트 안경·외장 컨트롤러 (방향키·Enter는 막지 않음) =====
   const TAB_ORDER = ['green', 'wind', 'putt', 'practice'];
   function activeTabName() {
     const t = document.querySelector('.tab.active');
