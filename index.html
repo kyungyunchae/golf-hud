@@ -677,6 +677,14 @@
   .score-cell.b-par .sc-score { color: var(--green); }
   .score-cell.b-bogey .sc-score { color: var(--amber); }
   .score-cell.b-double .sc-score, .score-cell.b-triple .sc-score { color: var(--red); }
+  /* 퍼팅 라이 퀄리티: 그린 스피드(Stimp) · 정확도 기준 · 발로 느끼는 경사 가이드 */
+  .aim-accuracy { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+  .green-speed { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
+  .green-speed .plays-label { white-space: nowrap; font-weight: 800; }
+  .green-speed .chip { min-height: 46px; font-size: 13px; font-weight: 800; }
+  .green-speed .chip.active { border-color: var(--amber); background: rgba(255, 184, 0, 0.16); color: var(--amber); }
+  .green-speed-note { text-align: center; font-size: 12px; margin-top: -4px; }
+  .slope-feel { font-size: 11.5px; font-weight: 700; color: var(--cyan); text-align: center; line-height: 1.4; padding: 0 2px; margin-top: -2px; }
   #scoreStatus.ok { color: var(--green); font-weight: 800; }
   #scoreStatus.err { color: var(--amber); font-weight: 800; }
   @media (max-width: 759px) and (max-height: 640px) {
@@ -904,7 +912,8 @@
 
     <div class="aim-panel">
       <div class="aim-sentence" id="aimInstruction">평지 · 3m(3걸음) 세기로</div>
-      <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지</div>
+      <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지 · 스팀프10</div>
+      <div class="aim-accuracy" id="aimAccuracy" data-i18n="aim_accuracy">1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵</div>
       <svg class="aim-svg" viewBox="0 0 320 210" role="img" data-i18n-aria="aim_svg_aria" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
         <rect x="0" y="0" width="320" height="210" rx="14" fill="#070b08" stroke="#1e2b22"/>
         <!-- 현재 홀의 실제 그린 폴리곤 윤곽 (은은한 네온그린) -->
@@ -931,6 +940,15 @@
       </svg>
     </div>
 
+    <!-- 그린 스피드 (Stimp) 1-탭 선택: 느림 8 · 보통 10 · 빠름 12 -->
+    <div class="green-speed" id="greenSpeedRow" role="group" data-i18n-aria="green_speed_aria" aria-label="그린 스피드">
+      <span class="plays-label" data-i18n="green_speed_label">그린 스피드</span>
+      <button type="button" class="chip speed-chip" data-speed="slow" data-i18n="green_speed_slow">느림 8</button>
+      <button type="button" class="chip speed-chip active" data-speed="med" data-i18n="green_speed_med">보통 10</button>
+      <button type="button" class="chip speed-chip" data-speed="fast" data-i18n="green_speed_fast">빠름 12</button>
+    </div>
+    <div class="status-line green-speed-note" id="greenSpeedNote">보통 그린(스팀프10): 휘어짐 ×1.0 · 세기 0%</div>
+
     <div class="aim-controls">
       <div class="aim-row selected" id="aimRow0" data-row="0">
         <button type="button" class="btn-icon" data-aim="dist" data-dir="-1" data-i18n-aria="aria_dist_dec" aria-label="거리 줄이기">◀</button>
@@ -942,6 +960,7 @@
         <button type="button" class="aim-val-btn" data-aim="slope" data-dir="1" data-i18n-aria="aria_slope_next" aria-label="좌우 경사 다음 값"><span class="plays-label" data-i18n="putt_slope_label">좌우 경사 (우 = 오른쪽으로 꺾임)</span><span class="aim-big" id="aimSlopeVal">평지</span></button>
         <button type="button" class="btn-icon" data-aim="slope" data-dir="1" data-i18n-aria="aria_slope_inc" aria-label="좌우 경사 오른쪽">▶</button>
       </div>
+      <div class="slope-feel" id="slopeFeel" data-i18n="slope_feel_guide" aria-live="polite">1%: 거의 평지(한쪽 발 살짝 무게) · 2%: 기울어짐 분명 · 3%: 가파름 | 보통 그린(스팀프10) 기준</div>
       <div class="aim-row" id="aimRow2" data-row="2">
         <button type="button" class="btn-icon" data-aim="elev" data-dir="-1" data-i18n-aria="aria_elev_prev" aria-label="오르막 내리막 이전 값">◀</button>
         <button type="button" class="aim-val-btn" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값"><span class="plays-label" data-i18n="putt_elev_label">오르막 / 내리막</span><span class="aim-big" id="aimElevVal">평지</span></button>
@@ -1334,6 +1353,38 @@
   if (!(puttSlopeIdx >= 0 && puttSlopeIdx < PUTT_SLOPES.length)) puttSlopeIdx = 3;
   let puttElevIdx = Number(store.get('golf_aim_elev') || 1);
   if (!(puttElevIdx >= 0 && puttElevIdx < PUTT_ELEVS.length)) puttElevIdx = 1;
+  // 그린 스피드 (Stimp): 느림 8 · 보통 10 · 빠름 12 — 휘어짐(컵 수)과 추천 세기를 보정
+  const GREEN_SPEEDS = {
+    slow: { stimp: 8, breakMul: 0.8, speedMul: 1.15 },
+    med: { stimp: 10, breakMul: 1.0, speedMul: 1.0 },
+    fast: { stimp: 12, breakMul: 1.25, speedMul: 0.85 }
+  };
+  let greenSpeed = store.get('golf_green_speed') || 'med';
+  if (!GREEN_SPEEDS[greenSpeed]) greenSpeed = 'med';
+  function greenSpeedInfo() { return GREEN_SPEEDS[greenSpeed] || GREEN_SPEEDS.med; }
+  function updateGreenSpeedUI() {
+    const row = $('greenSpeedRow');
+    if (row) row.querySelectorAll('.speed-chip').forEach((el) => el.classList.toggle('active', el.dataset.speed === greenSpeed));
+    const mulMap = { slow: '0.8', med: '1.0', fast: '1.25' };
+    const pctMap = { slow: '+15%', med: '0%', fast: '-15%' };
+    const note = $('greenSpeedNote');
+    if (note) note.textContent = t('green_speed_note', { green: t('green_speed_long_' + greenSpeed), breakMul: mulMap[greenSpeed], speedSign: pctMap[greenSpeed] });
+    const feel = $('slopeFeel');
+    if (feel) feel.textContent = t('slope_feel_guide', { green: t('green_speed_long_' + greenSpeed) });
+  }
+  function bindGreenSpeedRow() {
+    const row = $('greenSpeedRow');
+    if (!row) return;
+    row.addEventListener('click', (e) => {
+      const b = e.target && e.target.closest ? e.target.closest('.speed-chip') : null;
+      if (!b) return;
+      const v = b.getAttribute('data-speed');
+      if (!GREEN_SPEEDS[v] || v === greenSpeed) return;
+      greenSpeed = v;
+      store.set('golf_green_speed', greenSpeed);
+      renderAimUI();
+    });
+  }
   let aimRow = 0;
   let gridOn = false;
   let camStream = null;
@@ -1534,8 +1585,22 @@
       putt_status_init: "안경/폰을 내 공 뒤에 평평하게 두거나, 위 버튼으로 경사를 바로 기록할 수 있어요.",
       putt_note_label: "나만의 그린 라이 보는 법 · 메모",
       putt_note_ph: "예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기",
+      aim_accuracy: "1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵",
+      green_speed_aria: "그린 스피드",
+      green_speed_label: "그린 스피드",
+      green_speed_slow: "느림 8",
+      green_speed_med: "보통 10",
+      green_speed_fast: "빠름 12",
+      green_speed_short_slow: "스팀프8",
+      green_speed_short_med: "스팀프10",
+      green_speed_short_fast: "스팀프12",
+      green_speed_long_slow: "느린 그린(스팀프8)",
+      green_speed_long_med: "보통 그린(스팀프10)",
+      green_speed_long_fast: "빠른 그린(스팀프12)",
+      green_speed_note: "{green}: 휘어짐 ×{breakMul} · 세기 {speedSign}",
+      slope_feel_guide: "1%: 거의 평지(한쪽 발 살짝 무게) · 2%: 기울어짐 분명 · 3%: 가파름 | {green} 기준",
       aim_sentence: "{dir} · {dist} 세기로",
-      aim_detail: "{slope} 경사 · {dist} · {elev}",
+      aim_detail: "{slope} 경사 · {dist} · {elev} · {green}",
       aim_dir_left: "왼쪽 {cups}컵",
       aim_dir_right: "오른쪽 {cups}컵",
       aim_dir_straight: "거의 직선",
@@ -1904,8 +1969,22 @@
       putt_status_init: "Lay your glasses/phone flat behind your ball, or record the slope directly with the buttons above.",
       putt_note_label: "My green-reading notes",
       putt_note_ph: "e.g. 1% slope = 0.6 cup, downhill hit 20% shorter",
+      aim_accuracy: "1% slope · 10ft ≈ 1.2 cups break (1 cup = 4.25in) · formula-based, ±0.5 cup",
+      green_speed_aria: "Green speed",
+      green_speed_label: "Green speed",
+      green_speed_slow: "Slow 8",
+      green_speed_med: "Medium 10",
+      green_speed_fast: "Fast 12",
+      green_speed_short_slow: "Stimp 8",
+      green_speed_short_med: "Stimp 10",
+      green_speed_short_fast: "Stimp 12",
+      green_speed_long_slow: "slow green (Stimp 8)",
+      green_speed_long_med: "medium green (Stimp 10)",
+      green_speed_long_fast: "fast green (Stimp 12)",
+      green_speed_note: "{green}: break ×{breakMul} · speed {speedSign}",
+      slope_feel_guide: "1%: almost flat (slight weight on one foot) · 2%: clearly sloped · 3%: steep | for a {green}",
       aim_sentence: "{dir} · hit it {dist}",
-      aim_detail: "{slope} slope · {dist} · {elev}",
+      aim_detail: "{slope} slope · {dist} · {elev} · {green}",
       aim_dir_left: "Left {cups} cups",
       aim_dir_right: "Right {cups} cups",
       aim_dir_straight: "Almost straight",
@@ -2274,8 +2353,22 @@
       putt_status_init: "メガネ／スマホをボールの後ろに平らに置くか、上のボタンで傾斜をすぐ記録できます。",
       putt_note_label: "自分だけのグリーン読みメモ",
       putt_note_ph: "例：1%傾斜＝0.6カップ、下りは距離を20%短く打つ",
+      aim_accuracy: "1%の傾斜・10ft＝約1.2カップ曲がる（1カップ＝4.25in）・経験式で±0.5カップ",
+      green_speed_aria: "グリーンスピード",
+      green_speed_label: "グリーン速度",
+      green_speed_slow: "遅い 8",
+      green_speed_med: "普通 10",
+      green_speed_fast: "速い 12",
+      green_speed_short_slow: "スティンプ8",
+      green_speed_short_med: "スティンプ10",
+      green_speed_short_fast: "スティンプ12",
+      green_speed_long_slow: "遅いグリーン（スティンプ8）",
+      green_speed_long_med: "普通のグリーン（スティンプ10）",
+      green_speed_long_fast: "速いグリーン（スティンプ12）",
+      green_speed_note: "{green}：曲がり×{breakMul}・強さ{speedSign}",
+      slope_feel_guide: "1%: ほぼ平坦（片足に少し体重）・2%: 傾きがはっきり・3%: 急 | {green}基準",
       aim_sentence: "{dir}・{dist}の強さで",
-      aim_detail: "{slope}の傾斜・{dist}・{elev}",
+      aim_detail: "{slope}の傾斜・{dist}・{elev}・{green}",
       aim_dir_left: "左 {cups}カップ",
       aim_dir_right: "右 {cups}カップ",
       aim_dir_straight: "ほぼ直線",
@@ -2644,8 +2737,22 @@
       putt_status_init: "将眼镜/手机平放在球后方，或用上方按钮直接记录坡度。",
       putt_note_label: "我的果岭读数笔记",
       putt_note_ph: "例：1% 坡度 = 0.6 杯，下坡距离减少 20%",
+      aim_accuracy: "1% 坡度 · 10ft ≈ 弯 1.2 杯（1杯 = 4.25in）· 经验公式误差 ±0.5 杯",
+      green_speed_aria: "果岭速度",
+      green_speed_label: "果岭速度",
+      green_speed_slow: "慢 8",
+      green_speed_med: "中 10",
+      green_speed_fast: "快 12",
+      green_speed_short_slow: "速度8",
+      green_speed_short_med: "速度10",
+      green_speed_short_fast: "速度12",
+      green_speed_long_slow: "慢速果岭（速度8）",
+      green_speed_long_med: "中速果岭（速度10）",
+      green_speed_long_fast: "快速果岭（速度12）",
+      green_speed_note: "{green}：弯曲 ×{breakMul} · 力度 {speedSign}",
+      slope_feel_guide: "1%: 几乎平地（一只脚稍用力）· 2%: 明显倾斜 · 3%: 陡峭 | 以{green}为准",
       aim_sentence: "{dir} · 力度 {dist}",
-      aim_detail: "{slope} 坡度 · {dist} · {elev}",
+      aim_detail: "{slope} 坡度 · {dist} · {elev} · {green}",
       aim_dir_left: "向左 {cups} 杯",
       aim_dir_right: "向右 {cups} 杯",
       aim_dir_straight: "几乎直线",
@@ -3014,8 +3121,22 @@
       putt_status_init: "Posez lunettes/téléphone à plat derrière votre balle, ou enregistrez la pente avec les boutons ci-dessus.",
       putt_note_label: "Mes notes de lecture du green",
       putt_note_ph: "ex. : pente 1 % = 0,6 godet, descente : 20 % plus court",
+      aim_accuracy: "Pente 1 % · 10ft ≈ 1,2 godet de cassure (1 godet = 4,25 in) · formule, ±0,5 godet",
+      green_speed_aria: "Vitesse du green",
+      green_speed_label: "Vitesse green",
+      green_speed_slow: "Lent 8",
+      green_speed_med: "Moyen 10",
+      green_speed_fast: "Rapide 12",
+      green_speed_short_slow: "Stimp 8",
+      green_speed_short_med: "Stimp 10",
+      green_speed_short_fast: "Stimp 12",
+      green_speed_long_slow: "green lent (Stimp 8)",
+      green_speed_long_med: "green moyen (Stimp 10)",
+      green_speed_long_fast: "green rapide (Stimp 12)",
+      green_speed_note: "{green} : cassure ×{breakMul} · vitesse {speedSign}",
+      slope_feel_guide: "1 % : presque plat (léger appui sur un pied) · 2 % : pente nette · 3 % : raide | pour un {green}",
       aim_sentence: "{dir} · frappez {dist}",
-      aim_detail: "Pente {slope} · {dist} · {elev}",
+      aim_detail: "Pente {slope} · {dist} · {elev} · {green}",
       aim_dir_left: "{cups} godets à gauche",
       aim_dir_right: "{cups} godets à droite",
       aim_dir_straight: "Quasi droit",
@@ -4412,12 +4533,15 @@
     const ft = PUTT_DISTANCES[puttDistIdx];
     const slope = PUTT_SLOPES[puttSlopeIdx]; // + = 우 경사(오른쪽으로 꺾임)
     const elev = PUTT_ELEVS[puttElevIdx];
-    // 경험식: 1% 경사 · 10ft → 약 5인치(≈1.2컵) 휘어짐. 1컵 = 4.25인치
+    const gs = greenSpeedInfo();
+    // 경험식: 1% 경사 · 10ft → 약 5인치(≈1.2컵) 휘어짐. 1컵 = 4.25인치.
+    // 그린 스피드 보정: 느림(스팀프8) 휘어짐 ×0.8·세기 +15% / 보통(10) ×1.0 / 빠름(12) ×1.25·세기 -15%
     const breakIn = slope * ft * 0.5;
-    const cups = Math.round(Math.abs(breakIn) / 4.25 * 10) / 10;
+    const cups = Math.round(Math.abs(breakIn) / 4.25 * gs.breakMul * 10) / 10;
     let speedFt = ft;
-    if (elev === 'uphill') speedFt = Math.round(ft * 1.15);
-    else if (elev === 'downhill') speedFt = Math.max(1, Math.round(ft * 0.85));
+    if (elev === 'uphill') speedFt = ft * 1.15;
+    else if (elev === 'downhill') speedFt = ft * 0.85;
+    speedFt = Math.max(1, Math.round(speedFt * gs.speedMul));
     let aimDir = 'straight';
     if (cups >= 0.2) aimDir = slope > 0 ? 'left' : 'right'; // 우 경사 → 왼쪽 겨냥, 좌 경사 → 오른쪽 겨냥
     const dirText = aimDir === 'left' ? t('aim_dir_left', { cups }) : (aimDir === 'right' ? t('aim_dir_right', { cups }) : t('aim_dir_straight'));
@@ -4426,8 +4550,9 @@
     const unitFt = puttDistUnit(ft), unitSpeed = puttDistUnit(speedFt);
     return {
       ft, slope, elev, cups, speedFt, aimDir, slopeText, elevText,
+      stimp: gs.stimp, greenSpeed,
       sentence: t('aim_sentence', { dir: dirText, dist: unitSpeed.short }),
-      detail: t('aim_detail', { slope: slopeText, dist: unitFt.label, elev: elevText })
+      detail: t('aim_detail', { slope: slopeText, dist: unitFt.label, elev: elevText, green: t('green_speed_short_' + greenSpeed) })
     };
   }
   function renderAimUI() {
@@ -4448,6 +4573,7 @@
     $('aimTargetLabel').setAttribute('x', (tx + 12).toFixed(1));
     $('aimCurve').setAttribute('d', `M ${ballX} ${ballY} Q ${(cupX + off * 2.1).toFixed(1)} ${((ballY + cupY) / 2).toFixed(1)} ${cupX} ${cupY}`);
     $('aimSideLabel').textContent = a.aimDir === 'straight' ? t('aim_side_straight') : (a.aimDir === 'left' ? t('aim_side_left') : t('aim_side_right'));
+    updateGreenSpeedUI();
     renderAimGreen();
   }
   function syncAimRow() {
@@ -5535,6 +5661,7 @@
     });
   }
   applyI18nDom();
+  bindGreenSpeedRow();
   $('findNearbyBtn').textContent = t('find_idle');
   $('puttStatus').textContent = t('putt_status_init');
   $('courseSelect').value = courseSel;
