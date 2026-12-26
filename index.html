@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -2043,6 +2043,26 @@
     .wrap { padding-top: max(12px, env(safe-area-inset-top)); }
   }
 
+  /* ===================== v18: ⚙️ 클럽 추가 바로가기 · 🎯 데모 모드 ===================== */
+  .club-rec-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; min-width: 0; }
+  .quick-club-edit-btn { flex: 0 0 auto; min-height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.08); background: var(--panel-2); color: var(--text); font-family: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .quick-club-edit-btn:active { background: #222A2D; }
+  .demo-mode-btn { flex: 0 0 auto; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(155, 255, 0, 0.35); background: transparent; color: var(--green); font-family: inherit; font-size: 11.5px; font-weight: 900; white-space: nowrap; cursor: pointer; }
+  .demo-mode-btn.on { background: var(--green); border-color: transparent; color: #0A0F0A; }
+  .demo-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 999px; background: rgba(155, 255, 0, 0.14); border: 1px solid rgba(155, 255, 0, 0.45); color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 0.12em; white-space: nowrap; }
+  .demo-badge.hidden { display: none; }
+  .club-editor:focus { outline: 2px solid rgba(155, 255, 0, 0.45); outline-offset: 4px; border-radius: 12px; }
+  @media (max-width: 430px) {
+    .demo-mode-btn { min-height: 28px; padding: 0 8px; font-size: 10.5px; }
+    .quick-club-edit-btn { min-height: 30px; padding: 0 8px; font-size: 11px; }
+    .demo-badge { min-height: 22px; padding: 0 6px; font-size: 10px; }
+  }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .demo-mode-btn { min-height: 26px; padding: 0 8px; font-size: 10.5px; }
+    .quick-club-edit-btn { min-height: 28px; padding: 0 8px; font-size: 10.5px; }
+    .demo-badge { min-height: 20px; padding: 0 6px; font-size: 9.5px; }
+  }
+
 </style>
 </head>
 <body>
@@ -2141,6 +2161,8 @@
     <div class="play-hero" id="playHero">
       <div class="play-hero-head">
         <span class="play-hero-brand" data-i18n="brand">AIMX</span>
+        <button type="button" class="demo-mode-btn" id="demoModeBtn" data-i18n="demo_btn" data-i18n-aria="demo_btn_aria" aria-label="가상 코스 데모 모드 켜기/끄기" aria-pressed="false">🎯 데모 보기</button>
+        <span class="demo-badge hidden" id="demoBadge" aria-live="polite">DEMO</span>
         <span class="play-hero-spacer"></span>
         <span class="play-hero-hole" id="playHoleMeta">HOLE 1 · PAR 4</span>
       </div>
@@ -2179,7 +2201,10 @@
         <div class="club-rec-label"><span class="buddy-badge buddy-sm buddy-art" id="playBuddyBadge" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></span><span class="plays-label" data-i18n="club_rec_label">추천 클럽 (체감 거리 기준)</span></div>
         <div style="font-size:24px; font-weight:900; color:var(--cyan);" id="clubRec">--</div>
       </div>
-      <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
+      <div class="club-rec-side">
+        <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
+        <button type="button" class="quick-club-edit-btn" id="quickClubEditBtn" data-i18n="quick_club_edit" data-i18n-aria="quick_club_edit_aria" aria-label="클럽 비거리 추가·설정 열기">⚙️ 클럽 추가</button>
+      </div>
     </div>
 
     <button type="button" class="suggest-btn hidden" id="suggestBtn" data-i18n="suggest_hole">GPS 추천 홀</button>
@@ -2986,7 +3011,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v17</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v18</span>
       </div>
     </div>
   </div>
@@ -3026,7 +3051,7 @@
 
       <div class="settings-section">
         <button type="button" class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
-        <div class="club-editor hidden" id="clubEditor">
+        <div class="club-editor hidden" id="clubEditor" tabindex="-1">
           <div class="status-line" data-i18n="club_editor_desc">클럽별 평균 비거리(m)를 조정하면 추천 클럽에 바로 반영돼요. (이 기기에 저장)</div>
           <div class="club-add-row">
             <input type="text" id="clubNewName" class="modal-input" maxlength="16" autocomplete="off" spellcheck="false" data-i18n-ph="club_add_name_ph" data-i18n-aria="club_add_name_ph" placeholder="클럽 이름 (예: 5W)" aria-label="클럽 이름 (예: 5W)">
@@ -3034,7 +3059,9 @@
             <button type="button" class="btn-primary" id="clubAddBtn" data-i18n="club_add_btn">추가</button>
           </div>
           <div class="club-presets" id="clubPresets" role="group" data-i18n-aria="club_presets_aria" aria-label="빠른 클럽 프리셋"></div>
-          <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <div id="clubGrid">
+            <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
           <div class="status-line" id="clubEditorStatus" aria-live="polite"></div>
           <button type="button" class="btn-small" id="clubResetBtn" style="width:100%;" data-i18n="club_reset">↺ 기본 비거리로 되돌리기</button>
         </div>
@@ -3042,7 +3069,7 @@
 
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼">❓ <span data-i18n="tutorial_reopen_btn">❓ 튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v17</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v18</span>
       </div>
     </div>
   </div>
@@ -3053,6 +3080,7 @@
       <span class="ultra-brand" data-i18n="brand">AIMX</span>
       <span class="ultra-hole" id="ultraHoleMeta">HOLE 1 · PAR 4</span>
       <span class="tour-badge hidden" id="ultraTourBadge" data-i18n="tour_badge">🏆 대회 모드</span>
+      <span class="demo-badge hidden" id="ultraDemoBadge">DEMO</span>
       <span class="ultra-spacer"></span>
       <button type="button" class="ultra-exit" id="ultraExitBtn">✕ <span data-i18n="hud_mode_exit">HUD 끄기</span></button>
     </div>
@@ -3329,6 +3357,11 @@
   let findNote = null;        // ‘자동 찾기’ 진행/실패 안내(코스 안내 문구를 잠시 대신 표시)
   let findResetTimer = null;  // 찾기 버튼 글자 되돌림 타이머
   let lastGeoError = null;    // 마지막 위치 오류(원인별 안내 문구용)
+  // v18: 🎯 가상 코스 데모 모드 (opt-in) · ⚙️ 클럽 추가 바로가기
+  let demoMode = false;       // 데모 모드 ON/OFF — 처음엔 꺼짐 (GPS 미연결 '--' 초기 상태 유지)
+  let demoReturn = null;      // 데모 이전 코스·홀 복원용
+  let lastQuickClubFocus = '';
+  const DEMO_POS = { lat: 49.16388, lon: -122.61626, acc: 5 }; // Redwoods Golf Course 1번 홀 티박스
   // ===== 반경 20km 주변 골프장 검색 상태 =====
   let nearbyList = [];        // [{key, kind:'builtin'|'osm', id/osmType/osmId, name, label, lat, lon, dist}]
   let nearbyPos = null;       // 마지막 검색 기준 위치
@@ -4134,6 +4167,14 @@
       break_flow_left: "공 → 왼쪽 흐름",
       break_flow_right: "공 → 오른쪽 흐름",
       aim_sentence_tournament: "대회 모드 · AimPoint 보조 꺼짐",
+      quick_club_edit: "⚙️ 클럽 추가",
+      quick_club_edit_aria: "클럽 비거리 추가·설정 열기",
+      demo_btn: "🎯 데모 보기",
+      demo_btn_on: "🎯 데모 종료",
+      demo_btn_aria: "가상 코스 데모 모드 켜기/끄기",
+      demo_badge: "DEMO",
+      demo_status: "🎯 데모 모드 · 레드우즈 1번 홀 가상 GPS — 실제 GPS가 잡히면 자동으로 꺼져요",
+      demo_pin_disabled: "🎯 데모 모드에서는 핀을 저장하지 않아요",
     },
     en: {
       tutorial_desc: "Play, Wind, Putt, Score — that's all four tabs.",
@@ -4925,6 +4966,14 @@
       break_flow_left: "Ball → breaks left",
       break_flow_right: "Ball → breaks right",
       aim_sentence_tournament: "Tournament mode · AimPoint assist off",
+      quick_club_edit: "⚙️ Add club",
+      quick_club_edit_aria: "Open club distance settings",
+      demo_btn: "🎯 Demo",
+      demo_btn_on: "🎯 Exit demo",
+      demo_btn_aria: "Toggle virtual course demo mode",
+      demo_badge: "DEMO",
+      demo_status: "🎯 Demo mode · virtual GPS at Redwoods hole 1 — turns off automatically when real GPS arrives",
+      demo_pin_disabled: "Demo mode doesn't save pins",
     },
     ja: {
       tutorial_desc: "プレイ・風・パット・スコアの4タブだけ。",
@@ -5716,6 +5765,14 @@
       break_flow_left: "ボール → 左へ流れる",
       break_flow_right: "ボール → 右へ流れる",
       aim_sentence_tournament: "競技モード・AimPoint補助オフ",
+      quick_club_edit: "⚙️ クラブ追加",
+      quick_club_edit_aria: "クラブの飛距離設定を開く",
+      demo_btn: "🎯 デモを見る",
+      demo_btn_on: "🎯 デモ終了",
+      demo_btn_aria: "仮想コースのデモモードを切り替え",
+      demo_badge: "DEMO",
+      demo_status: "🎯 デモモード・レッドウッズ1番ホールの仮想GPS — 実際のGPSを受信すると自動でオフになります",
+      demo_pin_disabled: "デモモードではピンを保存しません",
     },
     zh: {
       tutorial_desc: "打球、风、推杆、记分——就这四个标签。",
@@ -6507,6 +6564,14 @@
       break_flow_left: "球 → 向左滚",
       break_flow_right: "球 → 向右滚",
       aim_sentence_tournament: "比赛模式 · AimPoint 辅助已关闭",
+      quick_club_edit: "⚙️ 添加球杆",
+      quick_club_edit_aria: "打开球杆距离设置",
+      demo_btn: "🎯 查看演示",
+      demo_btn_on: "🎯 退出演示",
+      demo_btn_aria: "切换虚拟球场演示模式",
+      demo_badge: "DEMO",
+      demo_status: "🎯 演示模式 · 红木球场第 1 洞虚拟 GPS — 收到真实 GPS 后自动关闭",
+      demo_pin_disabled: "演示模式不会保存旗杆",
     },
     fr: {
       tutorial_desc: "Jeu, Vent, Putt, Score — quatre onglets, c'est tout.",
@@ -7298,6 +7363,14 @@
       break_flow_left: "Balle → part à gauche",
       break_flow_right: "Balle → part à droite",
       aim_sentence_tournament: "Mode tournoi · aide AimPoint coupée",
+      quick_club_edit: "⚙️ Ajouter un club",
+      quick_club_edit_aria: "Ouvrir les réglages des distances de clubs",
+      demo_btn: "🎯 Démo",
+      demo_btn_on: "🎯 Quitter la démo",
+      demo_btn_aria: "Activer/désactiver le mode démo du parcours virtuel",
+      demo_badge: "DEMO",
+      demo_status: "🎯 Mode démo · GPS virtuel au trou 1 de Redwoods — s’arrête dès qu’un vrai GPS arrive",
+      demo_pin_disabled: "Le mode démo n'enregistre pas de drapeau",
     }
   };
   const PUTT_UNITS = {
@@ -7406,7 +7479,7 @@
     try { $('gpsBtn').textContent = watchId != null ? t('gps_btn_on') : t('gps_btn'); } catch (_) {}
     try {
       $('gpsStatus').textContent = currentPos
-        ? t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel()
+        ? (demoMode ? t('demo_status') : t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel())
         : t('gps_status_init');
     } catch (_) {}
     try { $('puttStatus').textContent = t('putt_status_init'); } catch (_) {}
@@ -7426,7 +7499,7 @@
     try { renderProfile(); } catch (_) {}
     try { tutorialRender(); } catch (_) {}
     try { updateWindHero(); } catch (_) {}
-    try { applyTournamentUI(); renderPlayHeroMeta(); applyUltraHud(); renderClubPresets(); } catch (_) {}
+    try { applyTournamentUI(); renderPlayHeroMeta(); applyUltraHud(); renderClubPresets(); applyDemoUI(); } catch (_) {}
     try { renderStatToggles(hole, (function () { const hh = currentHoleObj(); return hh && hh.par ? hh.par : null; })()); } catch (_) {}
     try { updateMap3DToggleLabel(); } catch (_) {}
     try { updateCompassUI(); } catch (_) {}
@@ -8340,7 +8413,7 @@
 
   function courseMetaText(kind, course) {
     if (findNote) return findNote;
-    const gpsOn = watchId != null && currentPos;
+    const gpsOn = (watchId != null || demoMode) && currentPos;
     const liveFailedRecently = !!liveFailedAt && (Date.now() - liveFailedAt < 600000);
     if (kind === 'none') {
       if (nearbyLoading) return t('meta_near_searching');
@@ -10556,6 +10629,8 @@
     return true;
   }
   function onPosition(pos) {
+    // v18: 실제 GPS 수신 성공 → 데모 모드 자동 해제
+    if (demoMode) { demoMode = false; demoReturn = null; try { applyDemoUI(); } catch (_) {} }
     currentPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
     if (!findBusy) findNote = null;
     lastGeoError = null;
@@ -10724,6 +10799,10 @@
   }, true);
 
   $('markPinBtn').addEventListener('click', () => {
+    if (demoMode) {
+      $('gpsStatus').textContent = t('demo_pin_disabled');
+      return;
+    }
     if (!currentPos) {
       $('gpsStatus').textContent = t('pin_need_gps');
       return;
@@ -11482,7 +11561,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 17, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 18, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -14107,6 +14186,111 @@
     updateUltraHud();
   }
 
+  // ---------- v18: 🎯 가상 코스 데모 모드 · ⚙️ 클럽 추가 바로가기 ----------
+  function applyDemoUI() {
+    const b = $('demoModeBtn');
+    if (b) {
+      b.classList.toggle('on', demoMode);
+      b.setAttribute('aria-pressed', demoMode ? 'true' : 'false');
+      b.textContent = demoMode ? t('demo_btn_on') : t('demo_btn');
+    }
+    const badge = $('demoBadge');
+    if (badge) badge.classList.toggle('hidden', !demoMode);
+    const ub = $('ultraDemoBadge');
+    if (ub) ub.classList.toggle('hidden', !demoMode);
+    try { if (document.body && document.body.classList) document.body.classList.toggle('demo-on', demoMode); } catch (_) {}
+  }
+  function stopRealGpsWatch() {
+    if (watchId != null) {
+      try { navigator.geolocation.clearWatch(watchId); } catch (_) {}
+      watchId = null;
+    }
+  }
+  function applyDemoPosition() {
+    currentPos = { lat: DEMO_POS.lat, lon: DEMO_POS.lon, acc: DEMO_POS.acc };
+    lastGeoError = null;
+    if (!findBusy) findNote = null;
+    courseSel = 'auto';
+    store.set('golf_course_sel', 'auto');
+    const sel = $('courseSelect'); if (sel) sel.value = 'auto';
+    liveTarget = null; liveCourse = null; liveLoading = false;
+    clearNearby();
+    const det = detectNearestCourse(currentPos);
+    detectedId = isNearBuiltin(det) ? det.id : null;
+    hole = 1; // 레드우즈 1번 홀 데모
+    manualHoleUntil = 0;
+    store.set('golf_hole', '1');
+    refreshCourseState(true);
+    try { $('gpsStatus').textContent = t('demo_status'); } catch (_) {}
+    try { updateShotTrackerUI(); } catch (_) {}
+    try { updateWindHero(); } catch (_) {}
+    try { maybeFetchLiveWind(currentPos); } catch (_) {}
+    try { maybeFetchRadar(currentPos); } catch (_) {}
+  }
+  function setDemoMode(on) {
+    on = !!on;
+    if (on === demoMode) { applyDemoUI(); return demoMode; }
+    if (on) {
+      demoReturn = { courseSel: courseSel, hole: hole };
+      stopRealGpsWatch();
+      demoMode = true;
+      applyDemoUI();
+      applyDemoPosition();
+      return demoMode;
+    }
+    demoMode = false;
+    const ret = demoReturn;
+    demoReturn = null;
+    applyDemoUI();
+    currentPos = null;
+    detectedId = null;
+    try { applySuggestion(false); } catch (_) {}
+    if (ret) {
+      if (COURSE_ORDER.includes(ret.courseSel)) { courseSel = ret.courseSel; store.set('golf_course_sel', courseSel); }
+      if (ret.hole >= 1 && ret.hole <= 18) { hole = ret.hole; store.set('golf_hole', String(hole)); }
+    }
+    $('gpsStatus').textContent = t('gps_status_init');
+    refreshCourseState(false);
+    try { updateShotTrackerUI(); } catch (_) {}
+    try { updateWindHero(); } catch (_) {}
+    try { renderWeather(); } catch (_) {}
+    try { refreshRadarUI(); } catch (_) {}
+    return demoMode;
+  }
+  function toggleDemoMode() { return setDemoMode(!demoMode); }
+  function openQuickClubEditor() {
+    openSettingsModal();
+    const pro = isPro();
+    const ed = $('clubEditor');
+    if (pro && ed) {
+      ed.classList.remove('hidden');
+      try { renderClubEditor(); } catch (_) {}
+      try { $('clubEditBtn').textContent = t('club_edit_close'); } catch (_) {}
+    } else {
+      try { $('clubSub').textContent = t('lock_pro_club_note'); } catch (_) {}
+    }
+    const target = (pro && ed) ? ed : ($('clubEditBtn') || ed);
+    try { if (target && target.scrollIntoView) target.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) { try { target.scrollIntoView(); } catch (_) {} }
+    const focusEl = (pro && ed) ? ($('clubNewName') || ed) : ($('clubEditBtn') || target);
+    lastQuickClubFocus = focusEl && focusEl.id ? focusEl.id : '';
+    const doFocus = () => {
+      try { if (focusEl && typeof focusEl.focus === 'function') focusEl.focus({ preventScroll: true }); } catch (_) {}
+      // v13 포커스 복원(클릭한 버튼으로 되돌림)이 방금 옮긴 포커스를 덮어쓰지 않게 대상 셀렉터를 바꿔 둔다
+      try { v13FocusLast = { sel: lastQuickClubFocus ? ('#' + lastQuickClubFocus) : '', at: Date.now() }; } catch (_) {}
+    };
+    doFocus();
+    // v13 클릭 포커스 복원(클릭한 버튼으로 되돌림)이 끝난 뒤 마이크로태스크에서 다시 포커스를 옮긴다
+    try { Promise.resolve().then(doFocus); } catch (_) {}
+    return !!focusEl;
+  }
+
+  (function bindV18() {
+    try {
+      const db = $('demoModeBtn'); if (db) db.addEventListener('click', () => { try { toggleDemoMode(); } catch (_) {} });
+      const qc = $('quickClubEditBtn'); if (qc) qc.addEventListener('click', () => { try { openQuickClubEditor(); } catch (_) {} });
+    } catch (_) {}
+  })();
+
   (function bindV17() {
     try {
       const st = $('settingsBtn'); if (st) st.addEventListener('click', () => { try { openSettingsModal(); } catch (_) {} });
@@ -14150,6 +14334,13 @@
       voice: { rate: function () { return VOICE_RATE; }, audioRate: function () { return VOICE_AUDIO_RATE; }, pickVoice: pickVoice, isFemale: isFemaleVoice },
       hero: { meta: playHoleMetaText, wind: playWindLineText }
     };
+    window.__golfV18 = {
+      demo: { on: function () { return demoMode; }, set: setDemoMode, toggle: toggleDemoMode,
+        pos: function () { return { lat: DEMO_POS.lat, lon: DEMO_POS.lon, acc: DEMO_POS.acc }; },
+        badge: function () { const b = $('demoBadge'); return !!(b && !b.classList.contains('hidden')); } },
+      quickClub: { open: openQuickClubEditor, lastFocus: function () { return lastQuickClubFocus; } },
+      clubGrid: function () { return $('clubGrid'); }
+    };
     window.__golfV15 = {
       voice: {
         audioEl: function () { return voiceAudioEl; }, unlocked: function () { return voiceAudioUnlocked; },
@@ -14174,7 +14365,7 @@
     });
   }
   applyI18nDom();
-  try { applyUltraHud(); applyTournamentUI(); renderClubPresets(); } catch (_) {}
+  try { applyUltraHud(); applyTournamentUI(); renderClubPresets(); applyDemoUI(); } catch (_) {}
   bindGreenSpeedRow();
   $('findNearbyBtn').textContent = t('find_idle');
   $('puttStatus').textContent = t('putt_status_init');
