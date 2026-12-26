@@ -6320,6 +6320,7 @@
   const RADAR_RANGE_M = 5000;
   const RADAR_GRID = 4;              // 4×4 타일 — 반경 5km 원이 들어가는 최소 폭
   const RADAR_TILE_PX = 256;
+  const RADAR_MAX_TILE_ZOOM = 7;     // RainViewer 공개 레이더 타일 최대 줌 (공식 문서: max zoom 7)
   const RADAR_CACHE_MS = 5 * 60 * 1000;
   const RADAR_REFETCH_M = 500;
   const EARTH_M_PER_TILE_Z0 = 40075016.686;
@@ -6391,20 +6392,34 @@
       place(img, txy[0], txy[1]);
       box.appendChild(img);
     }
-    for (const txy of tiles) {
-      const img = document.createElement('img');
-      img.className = 'radar-tile radar-rain';
-      img.alt = '';
-      img.setAttribute('draggable', 'false');
-      img.setAttribute('src', `${radarInfo.host}${radarInfo.path}/${RADAR_TILE_PX}/${z}/${txy[0]}/${txy[1]}/2/1_1.png`);
-      place(img, txy[0], txy[1]);
-      box.appendChild(img);
+    // RainViewer 공개 레이더 타일은 최대 줌 7까지만 제공 → 줌 7 타일을 현재 위치 기준으로 지리 위치에 맞게 확대해 겹친다
+    const rz = Math.min(z, RADAR_MAX_TILE_ZOOM);
+    const wpR = radarWorldPx(lat, lon, rz);
+    const kR = Math.pow(2, z - rz);
+    const halfR = span / 2 / kR;
+    const txR0 = Math.floor((wpR.wx - halfR) / RADAR_TILE_PX), txR1 = Math.floor((wpR.wx + halfR) / RADAR_TILE_PX);
+    const tyR0 = Math.floor((wpR.wy - halfR) / RADAR_TILE_PX), tyR1 = Math.floor((wpR.wy + halfR) / RADAR_TILE_PX);
+    const rSizePct = (RADAR_TILE_PX * kR / span) * 100;
+    for (let ty = tyR0; ty <= tyR1; ty++) {
+      for (let tx = txR0; tx <= txR1; tx++) {
+        const img = document.createElement('img');
+        img.className = 'radar-tile radar-rain';
+        img.alt = '';
+        img.setAttribute('draggable', 'false');
+        img.setAttribute('data-zoom', String(rz));
+        img.setAttribute('src', `${radarInfo.host}${radarInfo.path}/${RADAR_TILE_PX}/${rz}/${tx}/${ty}/2/1_1.png`);
+        img.style.left = (((span / 2 + (tx * RADAR_TILE_PX - wpR.wx) * kR) / span) * 100).toFixed(2) + '%';
+        img.style.top = (((span / 2 + (ty * RADAR_TILE_PX - wpR.wy) * kR) / span) * 100).toFixed(2) + '%';
+        img.style.width = rSizePct.toFixed(2) + '%';
+        img.style.height = rSizePct.toFixed(2) + '%';
+        box.appendChild(img);
+      }
     }
     const rPct = (RADAR_RANGE_M / (RADAR_GRID * radarTileSpanM(z, lat))) * 100;
     const circ = $('radarCircle');
     if (circ) circ.setAttribute('r', Math.min(48, rPct).toFixed(2));
     const view = $('radarView');
-    if (view) view.setAttribute('data-zoom', String(z));
+    if (view) { view.setAttribute('data-zoom', String(z)); view.setAttribute('data-radar-zoom', String(rz)); }
   }
   function refreshRadarUI() {
     if (radarFresh() && radarInfo) {
