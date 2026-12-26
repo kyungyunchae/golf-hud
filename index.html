@@ -8343,13 +8343,22 @@
 
   function getSyncDeviceId() {
     if (syncDeviceId) return syncDeviceId;
-    let id = store.get(SYNC_KEY_DEVICE);
-    if (!id) {
-      id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-      store.set(SYNC_KEY_DEVICE, id);
+    let base = store.get(SYNC_KEY_DEVICE);
+    if (!base) {
+      base = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      store.set(SYNC_KEY_DEVICE, base);
     }
-    syncDeviceId = id;
-    return id;
+    // 같은 브라우저의 탭 여러 개(예: 폰 화면 + 관전 탭)도 서로 다른 기기로 구분되게 탭별 접미사를 붙인다.
+    // sessionStorage 가 없는 웹뷰·테스트에서는 기존처럼 base id 그대로 쓴다.
+    let tab = '';
+    try {
+      if (window.sessionStorage) {
+        tab = window.sessionStorage.getItem('golf_sync_tab') || '';
+        if (!tab) { tab = 't' + Math.random().toString(36).slice(2, 7); window.sessionStorage.setItem('golf_sync_tab', tab); }
+      }
+    } catch (_) { tab = ''; }
+    syncDeviceId = tab ? (base + '-' + tab) : base;
+    return syncDeviceId;
   }
   function syncTopic(room) { return SYNC_TOPIC_PREFIX + '-' + room; }
   function syncTimeLabel(d) {
