@@ -458,6 +458,8 @@
     .attr { display: none; }
   }
 
+  .col-left { display: contents; }
+
   /* ===== 스마트 안경 와이드(가로) / 데스크톱: 좌우 2단 HUD ===== */
   @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
     .wrap {
@@ -745,7 +747,6 @@
   }
 
   /* ===== v9: 🔊 음성 캐디 · 🌤️ 실시간 바람 · 📏 샷 비거리 측정 (공통) ===== */
-  .col-left { display: contents; }
   .tab-voice { display: flex; flex-direction: column; gap: 10px; }
   .voice-box { display: flex; flex-direction: column; gap: 6px; }
   .voice-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
