@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AIMX Golf v13 frames — phone 390×844 / glasses 600×600</title>
+<style>
+  html,body{margin:0;background:#101216;color:#cfd6df;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+  .row{display:flex;gap:10px;padding:8px;align-items:flex-start;flex-wrap:wrap}
+  figure{margin:0}
+  figcaption{font-size:11px;padding:3px 4px;color:#9aa398}
+  iframe{border:1px solid #3a3f47;display:block;background:#000}
+  pre{white-space:pre-wrap;font-size:11px;padding:8px;margin:8px;background:#0c0e12;border:1px solid #2a2f37;max-height:520px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="row">
+  <figure><figcaption>Phone 390×844 — 플레이 탭</figcaption><iframe id="fphone" width="390" height="844"></iframe></figure>
+  <figure><figcaption>Phone 390×844 — 퍼팅 탭</figcaption><iframe id="fputt" width="390" height="844"></iframe></figure>
+  <figure><figcaption>Phone 390×844 — 🗺️ 지도 탐색</figcaption><iframe id="fphone_mapx" width="390" height="844"></iframe></figure>
+  <figure><figcaption>Glasses 600×600 — 플레이(스크롤 0)</figcaption><iframe id="fgl_play" width="600" height="600"></iframe></figure>
+  <figure><figcaption>Glasses 600×600 — 바람(스크롤 0)</figcaption><iframe id="fgl_wind" width="600" height="600"></iframe></figure>
+  <figure><figcaption>Glasses 600×600 — 퍼팅(스크롤 0)</figcaption><iframe id="fgl_putt" width="600" height="600"></iframe></figure>
+  <figure><figcaption>Glasses 600×600 — 🗺️ 지도 탐색</figcaption><iframe id="fgl_mapx" width="600" height="600"></iframe></figure>
+</div>
+<pre id="report">measuring…</pre>
+<script>
+var HIST = [{"id": "r3", "date": "2026-12-01", "courseId": "redwoods", "course": "레드우드", "total": 74, "par": 71, "diff": 3, "putts": 36, "holes": [{"n": 1, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 2, "s": 4, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 3, "s": 3, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 4, "s": 5, "p": 2, "par": 5, "rec": true, "fir": true, "gir": false}, {"n": 5, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 6, "s": 3, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 7, "s": 4, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 8, "s": 5, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 9, "s": 4, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 10, "s": 4, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 11, "s": 4, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 12, "s": 3, "p": 2, "par": 3, "rec": true, "gir": false}, {"n": 13, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 14, "s": 4, "p": 2, "par": 5, "rec": true, "fir": false, "gir": true}, {"n": 15, "s": 3, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 16, "s": 4, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 17, "s": 5, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 18, "s": 4, "p": 2, "par": 5, "rec": true, "fir": false, "gir": false}]}, {"id": "r2", "date": "2026-11-15", "courseId": "redwoods", "course": "레드우드", "total": 82, "par": 71, "diff": 11, "putts": 36, "holes": [{"n": 1, "s": 5, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 2, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 3, "s": 4, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 4, "s": 6, "p": 2, "par": 5, "rec": true, "fir": true, "gir": false}, {"n": 5, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 6, "s": 3, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 7, "s": 5, "p": 2, "par": 3, "rec": true, "gir": false}, {"n": 8, "s": 6, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 9, "s": 5, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 10, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 11, "s": 4, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 12, "s": 3, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 13, "s": 5, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 14, "s": 4, "p": 2, "par": 5, "rec": true, "fir": true, "gir": true}, {"n": 15, "s": 3, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 16, "s": 4, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 17, "s": 5, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 18, "s": 5, "p": 2, "par": 5, "rec": true, "fir": false, "gir": false}]}, {"id": "r1", "date": "2026-11-01", "courseId": "redwoods", "course": "레드우드", "total": 88, "par": 71, "diff": 17, "putts": 36, "holes": [{"n": 1, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 2, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 3, "s": 4, "p": 2, "par": 3, "rec": true, "gir": true}, {"n": 4, "s": 6, "p": 2, "par": 5, "rec": true, "fir": false, "gir": false}, {"n": 5, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 6, "s": 3, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 7, "s": 5, "p": 2, "par": 3, "rec": true, "gir": false}, {"n": 8, "s": 6, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 9, "s": 5, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 10, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": false}, {"n": 11, "s": 4, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 12, "s": 4, "p": 2, "par": 3, "rec": true, "gir": false}, {"n": 13, "s": 6, "p": 2, "par": 4, "rec": true, "fir": false, "gir": false}, {"n": 14, "s": 5, "p": 2, "par": 5, "rec": true, "fir": true, "gir": false}, {"n": 15, "s": 4, "p": 2, "par": 4, "rec": true, "fir": false, "gir": true}, {"n": 16, "s": 5, "p": 2, "par": 4, "rec": true, "fir": true, "gir": true}, {"n": 17, "s": 6, "p": 2, "par": 3, "rec": true, "gir": false}, {"n": 18, "s": 5, "p": 2, "par": 5, "rec": true, "fir": false, "gir": false}]}];
+var SHOTS = [{"club": "driver", "f": [49.16388, -122.61626], "t": [49.16571, -122.61648], "d": 206, "side": 1, "rel": 0, "bearing": 354, "ts": 1}, {"club": "iron7", "f": [49.16571, -122.61648], "t": [49.167, -122.61673], "d": 148, "side": -1, "rel": 0, "bearing": 354, "ts": 2}];
+var SCORE = {"1": {"s": 4, "p": 2, "fir": true, "gir": true}, "2": {"s": 5, "p": 2, "fir": false, "gir": true}, "3": {"s": 3, "p": 1, "gir": true}};
+try {
+  localStorage.setItem('golf_round_history', JSON.stringify(HIST));
+  localStorage.setItem('golf_profile_name', '채경윤');
+  localStorage.setItem('golf_score_goal', '90');
+  localStorage.setItem('golf_home_course', 'redwoods');
+  localStorage.setItem('golf_score_redwoods', JSON.stringify(SCORE));
+  localStorage.setItem('golf_hole_shots_redwoods_1', JSON.stringify(SHOTS));
+  localStorage.setItem('golf_hole', '1');
+  localStorage.setItem('golf_course_sel', 'redwoods');
+  localStorage.setItem('golf_unit', 'm');
+  localStorage.setItem('golf_aim_slope', '3');
+  localStorage.setItem('golf_aim_dist', '2');
+  localStorage.setItem('golf_aim_elev', '1');
+  localStorage.setItem('golf_green_speed', 'med');
+  localStorage.setItem('golf_voice_auto', '0');
+  localStorage.removeItem('golf_pro_unlock');
+} catch (e) {}
+window.__report = { cases: {}, done: false };
+var BASE = 'index.html?owner=ERIN-PRO&v=13&lang=ko&cb=' + Date.now();
+function whenReady(id, fn) {
+  var f = document.getElementById(id);
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      if (w && w.__golfV13 && w.__golfV12 && d.readyState === 'complete') { clearInterval(timer); fn(w, d); }
+    } catch (e) {}
+    if (tries > 300) clearInterval(timer);
+  }, 100);
+}
+function rectOf(d, sel) {
+  var el = d.querySelector(sel);
+  if (!el) return null;
+  var r = el.getBoundingClientRect();
+  return { top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height), w: Math.round(r.width) };
+}
+function measure(w, d, name, extra) {
+  var out = {
+    innerH: w.innerHeight, innerW: w.innerWidth,
+    scrollY: Math.round(w.scrollY), scrollH: d.documentElement.scrollHeight, bodyH: d.body.scrollHeight,
+    fitsNoScroll: d.documentElement.scrollHeight <= w.innerHeight + 1,
+    overflowBy: d.documentElement.scrollHeight - w.innerHeight,
+    activeTab: w.__golfV12.activeTab(),
+    rects: {},
+    mapHit: null, mapPE: null, svgPE: null, handlers: null
+  };
+  ['#holeTitle', '#courseName', '#map3dStage', '#courseMapSvg', '#mapExploreBtn', '#mapExploreBtnBottom', '#puttQuick', '#puttQuickSummary', '#putt3dSvg', '#greenSpeedRow', '#aimRow0', '#hudMain', '#fcbRow', '#clubRec', '#shotTracker', '#shotClubChips', '#liveWindBox', '#liveWindStatus', '#windSpeedText', '#windSummary', '#radarBox', '#wxStrip', '#voiceBox', '#tab-putt', '#tab-wind', '#tab-green', '#tab-score', '.tabs', '.brand-bar', '.topbar', '.course-bar'].forEach(function (s) { out.rects[s] = rectOf(d, s); });
+  try {
+    var st = d.getElementById('map3dStage');
+    if (st) {
+      var r = st.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        var cx = Math.round(r.left + r.width / 2), cy = Math.round(r.top + r.height / 2);
+        var hit = d.elementFromPoint(cx, cy);
+        out.mapHit = hit ? (hit.id || hit.className || hit.tagName) : null;
+        out.mapHitInStage = !!(hit && hit.closest && hit.closest('#map3dStage'));
+        out.mapPE = w.getComputedStyle(d.getElementById('map3d')).pointerEvents;
+        out.stagePE = w.getComputedStyle(st).pointerEvents;
+      }
+    }
+    var svg = d.getElementById('courseMapSvg');
+    if (svg) {
+      var rs = svg.getBoundingClientRect();
+      if (rs.width > 0 && rs.height > 0) {
+        var hx = Math.round(rs.left + rs.width / 2), hy = Math.round(rs.top + rs.height / 2);
+        var h2 = d.elementFromPoint(hx, hy);
+        out.svgHitInSvg = !!(h2 && h2.closest && h2.closest('#courseMapSvg'));
+        out.svgPE = w.getComputedStyle(svg).pointerEvents;
+      }
+    }
+    var inst = w.__golfV12.map3d.instance && w.__golfV12.map3d.instance();
+    if (inst) {
+      out.handlers = {};
+      ['dragPan', 'scrollZoom', 'touchZoomRotate', 'doubleClickZoom', 'dragRotate', 'touchPitch', 'keyboard'].forEach(function (k) {
+        try { out.handlers[k] = !!(inst[k] && typeof inst[k].isEnabled === 'function' && inst[k].isEnabled()); } catch (e) {}
+      });
+      try { out.mapLoaded = w.__golfV12.map3d.ready(); } catch (e) {}
+    }
+    out.bodyTouchAction = w.getComputedStyle(d.body).touchAction;
+    out.htmlTouchAction = w.getComputedStyle(d.documentElement).touchAction;
+    out.mapxOpen = w.__golfV13.mapx.isOpen();
+    if (extra) extra(out, w, d);
+  } catch (e) { out.err = String(e); }
+  window.__report.cases[name] = out;
+  document.getElementById('report').textContent = JSON.stringify(window.__report, null, 1);
+  return out;
+}
+
+document.getElementById('fphone').src = BASE + '&f=phone';
+whenReady('fphone', function (w, d) {
+  setTimeout(function () {
+    measure(w, d, 'phone_play', function (out, w, d) {
+      // 플레이 탭 지도 위에서 스와이프 → 다음 탭 전환 확인 후 되돌림
+      var t0 = w.__golfV12.activeTab();
+      var el = d.elementFromPoint(Math.round(d.getElementById('map3dStage').getBoundingClientRect().left + 150), Math.round(d.getElementById('map3dStage').getBoundingClientRect().top + 120)) || d.body;
+      w.__golfV12.swipe.start(300, 300, el); w.__golfV12.swipe.end(120, 305);
+      out.swipeT0 = t0; out.swipeT1 = w.__golfV12.activeTab();
+      w.__golfV12.swipe.start(100, 300, el); w.__golfV12.swipe.end(270, 305);
+      out.swipeBack = w.__golfV12.activeTab();
+    });
+  }, 3200);
+});
+document.getElementById('fputt').src = BASE + '&f=putt';
+whenReady('fputt', function (w, d) {
+  d.querySelector('.bnav-btn[data-btab="putt"]').click();
+  setTimeout(function () {
+    measure(w, d, 'phone_putt', function (out, w, d) {
+      d.querySelector('#pqSlopeRow .pq-btn[data-val="1"]').click();
+      d.querySelector('#pqElevRow .pq-btn[data-val="uphill"]').click();
+      out.summaryAfter = d.getElementById('puttQuickSummary').textContent;
+      out.aimSentence = d.getElementById('aimInstruction').textContent;
+      w.scrollTo(0, 0);
+    });
+  }, 600);
+});
+document.getElementById('fphone_mapx').src = BASE + '&f=phone_mapx';
+whenReady('fphone_mapx', function (w, d) {
+  setTimeout(function () {
+    d.getElementById('mapExploreBtn').click();
+    setTimeout(function () {
+      measure(w, d, 'phone_mapx', function (out, w, d) {
+        var inst = w.__golfV13.mapx.instance();
+        out.mapxInteractive = inst ? true : false;
+        out.mapxHandlers = {};
+        if (inst) ['dragPan', 'scrollZoom', 'touchZoomRotate', 'dragRotate', 'touchPitch'].forEach(function (k) { try { out.mapxHandlers[k] = inst[k].isEnabled(); } catch (e) {} });
+        out.mapxReady = w.__golfV13.mapx.ready();
+        out.mapxStageTouchAction = w.getComputedStyle(d.getElementById('mapxStage')).touchAction;
+        out.bodyTouchActionOpen = w.getComputedStyle(d.body).touchAction;
+        out.mapxBadge = d.getElementById('mapxBadge').textContent;
+        out.mapxClose = d.getElementById('mapxClose').textContent;
+      });
+    }, 3500);
+  }, 2500);
+});
+function glassesCase(id, name, tab, extra) {
+  document.getElementById(id).src = 'index.html?owner=ERIN-PRO&v=13&lang=ko&cb=' + Date.now() + '&f=' + name;
+  whenReady(id, function (w, d) {
+    if (tab) { try { d.querySelector('.tab[data-tab="' + tab + '"]').click(); } catch (e) {} }
+    setTimeout(function () { measure(w, d, name, extra); }, 3200);
+  });
+}
+glassesCase('fgl_play', 'glasses_play', null, function (out, w, d) {
+  out.saveH = d.documentElement.scrollHeight;
+});
+glassesCase('fgl_wind', 'glasses_wind', 'wind', null);
+glassesCase('fgl_putt', 'glasses_putt', 'putt', function (out, w, d) {
+  d.querySelector('.tab[data-tab="putt"]').click();
+});
+glassesCase('fgl_mapx', 'glasses_mapx', null, function (out, w, d) {});
+whenReady('fgl_mapx', function (w, d) {
+  setTimeout(function () {
+    d.getElementById('mapExploreBtn').click();
+    setTimeout(function () {
+      var o = measure(w, d, 'glasses_mapx_open', function (out, w, d) {
+        out.mapxReady = w.__golfV13.mapx.ready();
+        out.mapxBadge = d.getElementById('mapxBadge').textContent;
+        out.mapxClose = d.getElementById('mapxClose').textContent;
+        out.mapxOpen = w.__golfV13.mapx.isOpen();
+      });
+    }, 3500);
+  }, 1200);
+});
+setTimeout(function () { window.__report.done = true; document.getElementById('report').textContent = JSON.stringify(window.__report, null, 1); }, 12000);
+</script>
+</body>
+</html>

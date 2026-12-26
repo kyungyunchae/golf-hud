@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="12">
+<meta name="app-version" content="13">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>AIMX Golf — SMART GOLF HUD</title>
@@ -1436,6 +1436,160 @@
     .stats-goal-card, .stats-card, .stats-bar-card, .stats-handicap-card { background: linear-gradient(165deg, rgba(26, 30, 36, 0.9) 0%, rgba(17, 19, 23, 0.96) 100%); }
   }
 
+  /* ===================== v13: 지도 스크롤 엉킴 분리 — 보기 전용 지도 + 🗺️ 지도 탐색 전용 전체화면 뷰 ===================== */
+  /* 플레이 탭의 지도(#map3dStage · MapLibre 캔버스 · SVG 미니맵)는 기본 보기 전용:
+     포인터·터치·스크롤·D-pad 포커스를 절대 가로채지 않는다 (pointer-events: none) */
+  #map3dStage, #map3dStage * { pointer-events: none !important; -webkit-user-select: none; user-select: none; }
+  #map3dStage .map3d-layerbtn { display: none; }
+  #courseMapSvg, #courseMapSvg * { pointer-events: none; -webkit-user-select: none; user-select: none; }
+  .course-map-head { flex-wrap: wrap; row-gap: 6px; }
+  .course-map-head-actions { flex-wrap: wrap; }
+  .map-explore-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+  .map-explore-btn {
+    min-height: 46px; padding: 0 16px; border-radius: 14px;
+    border: 1px solid var(--green); background: rgba(163, 230, 53, 0.12); color: var(--green);
+    font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .map-explore-btn.mini { min-height: 38px; padding: 0 10px; border-radius: 999px; font-size: 12.5px; }
+  .map-explore-btn:active { filter: brightness(1.18); }
+  .map-explore-btn.hidden { display: none !important; }
+  .row-actions .map-explore-btn { grid-column: 1 / -1; }
+  .map-viewonly-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; color: var(--muted);
+    border: 1px dashed rgba(163, 230, 53, 0.32); border-radius: 999px; padding: 3px 10px;
+    background: rgba(163, 230, 53, 0.06); text-align: center; line-height: 1.3;
+  }
+  /* --- 🗺️ 지도 탐색: 전용 전체화면 지도 뷰 (여기서만 MapLibre interactive:true) --- */
+  body.mapx-open { overflow: hidden; }
+  .mapx {
+    position: fixed; inset: 0; z-index: 9990; background: #05070a; color: var(--text);
+    display: flex; flex-direction: column; min-height: 0;
+  }
+  .mapx.hidden { display: none !important; }
+  .mapx-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top));
+    background: rgba(9, 11, 14, 0.96); border-bottom: 1px solid var(--border);
+  }
+  .mapx-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .mapx-title { font-size: 16px; font-weight: 900; color: var(--green); line-height: 1.2; }
+  .mapx-sub { font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+  .mapx-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mapx-btn {
+    min-height: 44px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid rgba(163, 230, 53, 0.55); background: #10140a; color: #e4f9b8;
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+  }
+  .mapx-btn.on { background: linear-gradient(135deg, #b4f000, #84cc16); border-color: transparent; color: #0c1204; }
+  .mapx-btn:active { filter: brightness(1.18); }
+  .mapx-close {
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--red); background: rgba(255, 77, 77, 0.12); color: #ffd7d7;
+    font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; touch-action: manipulation;
+  }
+  .mapx-close:active { filter: brightness(1.2); }
+  .mapx-stage { position: relative; flex: 1 1 auto; min-height: 0; background: #0a0c09; touch-action: none; }
+  .mapx-map { position: absolute; inset: 0; }
+  .mapx-map.maplibregl-map { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .mapx-map .maplibregl-canvas-container { width: 100%; height: 100%; }
+  .mapx-map .maplibregl-canvas { outline: none; }
+  .mapx-badge { position: absolute; top: 10px; left: 10px; z-index: 5; pointer-events: none; background: rgba(6, 8, 6, 0.78); border: 1px solid rgba(163, 230, 53, 0.5); color: #a3e635; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; }
+  .mapx-bearing { position: absolute; top: 10px; right: 10px; z-index: 5; pointer-events: none; background: rgba(6, 8, 6, 0.78); border: 1px solid rgba(163, 230, 53, 0.35); color: #e4f9b8; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .mapx-hint { position: absolute; left: 10px; bottom: 10px; z-index: 5; pointer-events: none; background: rgba(6, 8, 6, 0.8); border: 1px solid rgba(163, 230, 53, 0.3); color: #d7e6c0; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; max-width: calc(100% - 20px); }
+  .mapx-status { position: absolute; left: 10px; right: 10px; bottom: 52px; z-index: 6; pointer-events: none; text-align: center; font-size: 13px; font-weight: 800; color: var(--cyan); background: rgba(6, 8, 6, 0.86); border: 1px solid rgba(125, 211, 252, 0.4); border-radius: 12px; padding: 8px 10px; line-height: 1.4; }
+  .mapx-status.hidden { display: none; }
+  .mapx-foot { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); background: rgba(9, 11, 14, 0.96); border-top: 1px solid var(--border); }
+  .mapx-compass-status { font-size: 13px; font-weight: 900; color: var(--green); line-height: 1.3; text-align: center; }
+  .mapx-compass-status.left, .mapx-compass-status.right { color: var(--amber); }
+  .mapx-compass-status.off { color: var(--muted); font-weight: 700; }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .mapx-title { font-size: 14px; }
+    .mapx-sub { display: none; }
+    .mapx-btn, .mapx-close { min-height: 40px; padding: 0 9px; font-size: 11.5px; }
+    .map-explore-btn { min-height: 44px; font-size: 13.5px; }
+    .map-viewonly-tag { font-size: 10.5px; padding: 2px 8px; }
+  }
+  @media (max-width: 260px) {
+    .map-explore-row .map-viewonly-tag { display: none; }
+    .map-explore-btn { min-height: 34px; font-size: 11px; padding: 0 8px; border-radius: 10px; }
+    .map-explore-btn.mini { min-height: 30px; font-size: 10px; padding: 0 6px; }
+  }
+
+  /* ===================== v13 steering: 부드러운 스크롤 · ⚡ 원탭 퍼팅 · 🔊 음성 · 안경 컴팩트 한 화면 ===================== */
+  /* 세로 스크롤이 걸림 없이 부드럽게 — 가로 스와이프·지도 터치는 세로 스크롤을 막지 않는다 */
+  html, body, .app, .tab-panel, .wrap, .card,
+  #tab-green, #tab-wind, #tab-putt, #tab-score, #tab-practice, #tab-profile {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* 지도 탐색 뷰가 열려 있을 때만 모든 터치 제스처를 지도에 넘긴다 (확대·이동·회전) */
+  body.mapx-open, body.mapx-open .wrap, body.mapx-open .card { touch-action: none; }
+  .mapx, .mapx * { touch-action: none; }
+  /* --- ⚡ 원탭 퍼팅 설정 + 에이밍 한 줄 요약 --- */
+  .putt-quick { display: flex; flex-direction: column; gap: 6px; border: 1px solid rgba(163, 230, 53, 0.3); border-radius: 16px; background: #12160f; padding: 8px; }
+  .pq-summary { font-size: 15px; font-weight: 900; color: var(--green); text-align: center; line-height: 1.3; background: rgba(163, 230, 53, 0.08); border: 1px solid rgba(163, 230, 53, 0.25); border-radius: 12px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
+  .pq-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .pq-label { font-size: 11.5px; font-weight: 800; color: var(--muted); flex: 0 0 auto; min-width: 46px; }
+  .pq-btn {
+    flex: 1 1 auto; min-height: 44px; padding: 0 9px; border-radius: 11px;
+    border: 1px solid var(--border); background: #1a1e24; color: var(--text);
+    font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .pq-btn:active { filter: brightness(1.2); }
+  .pq-btn.active { border-color: var(--green); background: linear-gradient(135deg, #b4f000, #84cc16); color: #0c1204; }
+  .voice-ask-btn { border-color: rgba(190, 242, 100, 0.35); }
+  .voice-ask-btn.on { border-color: var(--amber); color: var(--amber); background: rgba(255, 184, 0, 0.12); }
+
+  /* --- 안경 컴팩트(≤759×640) = '스크롤 0번' 한 화면 HUD: 여백·카드 높이 압축, 부가 설명 숨김 --- */
+  @media (max-width: 759px) and (max-height: 640px) {
+    .wrap { padding: 4px 8px calc(6px + env(safe-area-inset-bottom)); gap: 4px; }
+    .brand-bar { font-size: 13px; padding: 0; gap: 4px; }
+    .brand-ico { font-size: 14px; }
+    .brand-mark { width: 15px; height: 15px; }
+    .lang-group { gap: 3px; }
+    .lang-btn { min-height: 32px; min-width: 34px; padding: 0 5px; font-size: 11px; border-radius: 9px; }
+    .topbar { padding: 0; gap: 4px; }
+    .hole-nav { gap: 4px; }
+    .btn-icon { min-width: 38px; min-height: 38px; font-size: 15px; border-radius: 10px; }
+    .hole-title { font-size: 16px; }
+    .hole-par { font-size: 12px; }
+    .unit-toggle { min-height: 38px; padding: 0 9px; font-size: 11.5px; border-radius: 10px; }
+    .course-bar { padding: 5px 8px; gap: 4px; border-radius: 14px; }
+    .course-head { gap: 4px; }
+    .course-name { font-size: 14px; }
+    .course-badge { font-size: 9.5px; padding: 1px 6px; }
+    .pro-pill, .sync-pill { min-height: 30px; padding: 0 8px; font-size: 10.5px; }
+    .find-btn { min-height: 34px; font-size: 12px; border-radius: 10px; }
+    .course-select { min-height: 34px; font-size: 11.5px; border-radius: 10px; }
+    .course-meta, .nearby-list:empty { display: none; }
+    .tabs { gap: 4px; }
+    .tab { min-height: 36px; font-size: 12px; padding: 0 4px; border-radius: 9px; }
+    .tab-voice { gap: 4px; }
+    .voice-box { gap: 3px; }
+    .voice-bar { gap: 4px; }
+    .voice-btn, .voice-toggle { min-height: 34px; padding: 0 7px; font-size: 11px; border-radius: 9px; flex: 0 1 auto; }
+    .voice-status { font-size: 10.5px; line-height: 1.25; }
+    .card { padding: 7px 8px; gap: 5px; border-radius: 14px; }
+
+    /* 퍼팅 탭: 원탭 설정 + AimPoint 결과 + 콤팩트 입체 그린이 한 화면에 */
+    .putt-quick { gap: 3px; padding: 4px 5px; border-radius: 12px; }
+    .pq-summary { font-size: 13px; padding: 3px 6px; border-radius: 9px; }
+    .pq-row { gap: 3px; }
+    .pq-label { font-size: 10px; min-width: 34px; }
+    .pq-btn { min-height: 32px; padding: 0 4px; font-size: 11px; border-radius: 8px; }
+    #tab-putt .aim-svg { width: auto; height: 150px; max-height: 150px; max-width: 100%; margin: 0 auto; }
+    #tab-putt .view-hint, #tab-putt .aim-accuracy, #tab-putt .aim-detail,
+    #tab-putt .putt3d-cap, #tab-putt .status-line.green-speed-note { display: none; }
+    #tab-putt .aim-panel { gap: 2px; }
+    #tab-putt .aim-sentence { font-size: 20px; }
+    #tab-putt .green-speed .chip { min-height: 32px; font-size: 11px; }
+    #tab-putt .aim-row { padding: 3px; }
+    #tab-putt .aim-big { font-size: 18px; }
+    #tab-putt #aimKeyHint { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1445,11 +1599,11 @@
     <span class="brand-ico" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="brand-name" data-i18n="brand">AIMX</span><span class="brand-sub" data-i18n="brand_sub">SMART GOLF HUD</span>
     <span class="brand-spacer"></span>
     <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
-      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
-      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English">EN</button>
-      <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語" title="日本語">日</button>
-      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
-      <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
+      <button type="button" data-focus-key="lang-ko" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
+      <button type="button" data-focus-key="lang-en" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English">EN</button>
+      <button type="button" data-focus-key="lang-ja" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語" title="日本語">日</button>
+      <button type="button" data-focus-key="lang-zh" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
+      <button type="button" data-focus-key="lang-fr" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
     </div>
   </div>
   <!-- v11: 👀 관전 모드 배너 (?watch=<6자리 방 코드> 로 들어오면 표시) -->
@@ -1494,17 +1648,18 @@
 
   <div class="tab-voice">
   <div class="tabs">
-    <button type="button" class="tab active" data-tab="green" data-i18n="tab_green">그린 거리</button>
-    <button type="button" class="tab" data-tab="wind">바람 보정</button>
-    <button type="button" class="tab" data-tab="putt">퍼팅 라이</button>
-    <button type="button" class="tab" data-tab="score" data-i18n="tab_score">스코어</button>
-    <button type="button" class="tab" data-tab="practice" data-i18n="tab_practice">라이 연습</button>
+    <button type="button" data-focus-key="tab-green" class="tab active" data-tab="green" data-i18n="tab_green">그린 거리</button>
+    <button type="button" data-focus-key="tab-wind" class="tab" data-tab="wind">바람 보정</button>
+    <button type="button" data-focus-key="tab-putt" class="tab" data-tab="putt">퍼팅 라이</button>
+    <button type="button" data-focus-key="tab-score" class="tab" data-tab="score" data-i18n="tab_score">스코어</button>
+    <button type="button" data-focus-key="tab-practice" class="tab" data-tab="practice" data-i18n="tab_practice">라이 연습</button>
   </div>
 
   <!-- v9: 🔊 5개 국어 음성 캐디 (현재 탭 핵심 정보 낭독 + 자동 읽기 토글) -->
   <div class="voice-box" id="voiceBox">
     <div class="voice-bar" id="voiceBar" role="group" data-i18n-aria="voice_bar_aria" aria-label="음성 캐디">
-      <button type="button" class="voice-btn" id="voiceBtn" data-i18n="voice_btn" data-i18n-aria="voice_btn_aria" aria-label="음성 안내">🔊 음성 안내</button>
+      <button type="button" class="voice-btn" id="voiceBtn" data-i18n="voice_btn" data-i18n-aria="voice_btn_aria" aria-label="음성 안내">🔊 음성 켜기</button>
+      <button type="button" class="voice-btn voice-ask-btn" id="voiceAskBtn" data-i18n="voice_ask_btn" data-i18n-aria="voice_ask_aria" aria-label="말로 묻기 (음성 인식)">🎤 말로 묻기</button>
       <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" data-i18n-aria="voice_auto_label" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
     </div>
     <div class="status-line voice-status hidden" id="voiceStatus" aria-live="polite"></div>
@@ -1555,6 +1710,7 @@
       <div class="course-map-head">
         <span class="course-map-title" data-i18n="map_title">🗺 실측 코스 레이아웃</span>
         <span class="course-map-head-actions">
+          <button type="button" class="map-explore-btn mini" id="mapExploreBtnTop" data-i18n="mapx_open_btn" data-i18n-aria="mapx_open_aria" aria-label="지도 탐색 열기 (확대·이동·회전)">🗺️ 지도 탐색</button>
           <button type="button" class="map3d-toggle" id="map3dToggle" data-i18n-aria="map3d_toggle_aria" aria-label="3D 위성 지도 켜기/끄기">🛰 3D 위성</button>
           <span class="course-map-tag" id="mapTag">코스 대기</span>
         </span>
@@ -1565,7 +1721,7 @@
       </div>
       <!-- v12: 3D 위성 항공사진 지도 (MapLibre GL JS + Esri World Imagery 무료 위성 타일 · 실패 시 아래 SVG로 자동 폴백) -->
       <div class="map3d-wrap hidden" id="map3dWrap">
-        <div class="map3d-stage">
+        <div class="map3d-stage" id="map3dStage">
           <div class="map3d" id="map3d" role="img" data-i18n-aria="map3d_aria" aria-label="3D 위성 항공사진 골프장 지도와 조준선"></div>
           <span class="map3d-badge" id="map3dBadge">3D 위성</span>
           <span class="map3d-bearing" id="map3dBearingTag">방위 --°</span>
@@ -1621,6 +1777,10 @@
           <text id="mapManualSub" x="160" y="180" text-anchor="middle" fill="#9aa398" font-size="10" font-weight="700">GPS를 켜면 코스 레이아웃을 그려요</text>
         </g>
       </svg>
+      <div class="map-explore-row">
+        <button type="button" class="map-explore-btn" id="mapExploreBtn" data-i18n="mapx_open_btn" data-i18n-aria="mapx_open_aria" aria-label="지도 탐색 열기 (확대·이동·회전)">🗺️ 지도 탐색</button>
+        <span class="map-viewonly-tag" id="mapViewOnlyTag" data-i18n="mapx_viewonly_tag">보기 전용 · 스크롤 엉킴 없음</span>
+      </div>
       <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#bef264; font-weight:800;">● 나</span> 내 위치</div>
     </div>
 
@@ -1664,6 +1824,7 @@
     <div class="row-actions">
       <button type="button" class="btn-primary" id="gpsBtn">📍 GPS 거리 켜기</button>
       <button type="button" class="btn-secondary" id="markPinBtn" data-i18n="mark_pin">⛳ 현재 위치=핀 저장</button>
+      <button type="button" class="map-explore-btn" id="mapExploreBtnBottom" data-i18n="mapx_open_btn" data-i18n-aria="mapx_open_aria" aria-label="지도 탐색 열기 (확대·이동·회전)">🗺️ 지도 탐색</button>
     </div>
     <div class="status-line" id="gpsStatus">
       GPS를 켜면 근처 골프장의 그린 좌표를 자동으로 찾아 거리를 계산해요. 그린에서 '현재 위치=핀 저장'을 누르면 수동 핀도 저장돼요.
@@ -1738,6 +1899,13 @@
       <div class="status-line" data-i18n="lock_putt_desc">1~3번 홀은 무료 · 4~18번 홀은 Pro에서 잠금 해제.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $4.99 · 연 $29.99 · 7일 무료 체험</div>
       <button class="btn-primary" id="puttLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
+    </div>
+    <!-- v13: ⚡ 원탭 퍼팅 설정 (오르막·평지·내리막 · 좌우 경사 1~3% · 거리) + 에이밍 한 줄 요약 — 스크롤 없이 첫 화면에서 바로 -->
+    <div class="putt-quick" id="puttQuick" role="group" data-i18n-aria="pq_group_aria" aria-label="원탭 퍼팅 설정">
+      <div class="pq-summary" id="puttQuickSummary" aria-live="polite">⚡ 거의 직선 · 3m(3걸음) 세기로 · 평지</div>
+      <div class="pq-row" id="pqElevRow" role="group" data-i18n-aria="pq_elev_aria" aria-label="오르막·평지·내리막"></div>
+      <div class="pq-row" id="pqSlopeRow" role="group" data-i18n-aria="pq_slope_aria" aria-label="좌우 경사 1~3%"></div>
+      <div class="pq-row" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음)"></div>
     </div>
     <div class="view-hint" id="aimViewHint" data-i18n="aim_view_hint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
 
@@ -2135,12 +2303,37 @@
 
   <!-- v12: 하단 고정 탭바 (폰·데스크톱) — 안경 컴팩트(≤759×640)에서는 숨기고 기존 상단 탭을 유지 -->
   <nav class="bottom-nav" id="bottomNav" role="tablist" data-i18n-aria="nav_aria" aria-label="화면 전환">
-    <button type="button" class="bnav-btn active" data-btab="green" role="tab" aria-selected="true"><span class="bnav-ico" aria-hidden="true">⛳</span><span class="bnav-lbl" data-i18n="nav_play">플레이</span></button>
-    <button type="button" class="bnav-btn" data-btab="wind" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🌬️</span><span class="bnav-lbl" data-i18n="nav_wind">바람</span></button>
-    <button type="button" class="bnav-btn" data-btab="putt" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🥅</span><span class="bnav-lbl" data-i18n="nav_putt">퍼팅</span></button>
-    <button type="button" class="bnav-btn" data-btab="score" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">📊</span><span class="bnav-lbl" data-i18n="nav_stats">스코어·통계</span></button>
-    <button type="button" class="bnav-btn" data-btab="profile" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">👤</span><span class="bnav-lbl" data-i18n="nav_profile">내 프로필</span></button>
+    <button type="button" data-focus-key="bnav-green" class="bnav-btn active" data-btab="green" role="tab" aria-selected="true"><span class="bnav-ico" aria-hidden="true">⛳</span><span class="bnav-lbl" data-i18n="nav_play">플레이</span></button>
+    <button type="button" data-focus-key="bnav-wind" class="bnav-btn" data-btab="wind" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🌬️</span><span class="bnav-lbl" data-i18n="nav_wind">바람</span></button>
+    <button type="button" data-focus-key="bnav-putt" class="bnav-btn" data-btab="putt" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">🥅</span><span class="bnav-lbl" data-i18n="nav_putt">퍼팅</span></button>
+    <button type="button" data-focus-key="bnav-score" class="bnav-btn" data-btab="score" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">📊</span><span class="bnav-lbl" data-i18n="nav_stats">스코어·통계</span></button>
+    <button type="button" data-focus-key="bnav-profile" class="bnav-btn" data-btab="profile" role="tab" aria-selected="false"><span class="bnav-ico" aria-hidden="true">👤</span><span class="bnav-lbl" data-i18n="nav_profile">내 프로필</span></button>
   </nav>
+
+  <!-- v13: 🗺️ 지도 탐색 — 전용 전체화면 지도 뷰 (여기서만 확대·이동·회전 · MapLibre interactive:true) -->
+  <div class="mapx hidden" id="mapExplorer" role="dialog" aria-modal="true" aria-labelledby="mapxTitle">
+    <div class="mapx-head">
+      <div class="mapx-title-wrap">
+        <span class="mapx-title" id="mapxTitle" data-i18n="mapx_title">🗺️ 지도 탐색</span>
+        <span class="mapx-sub" id="mapxSub" data-i18n="mapx_sub">여기서만 확대·이동·회전할 수 있어요. 닫으면 플레이 화면 그대로.</span>
+      </div>
+      <div class="mapx-actions">
+        <button type="button" class="mapx-btn" id="mapxLayerBtn" data-i18n-aria="map3d_layer_aria" aria-label="위성/지도 전환">🛰 위성</button>
+        <button type="button" class="mapx-btn mapx-compass" id="mapxCompassBtn">🧭 나침반 켜기</button>
+        <button type="button" class="mapx-close" id="mapxClose" data-i18n="mapx_close" data-i18n-aria="mapx_close_aria" aria-label="지도 탐색 닫기">✕ 지도 닫기</button>
+      </div>
+    </div>
+    <div class="mapx-stage" id="mapxStage">
+      <div class="mapx-map" id="mapx" role="img" data-i18n-aria="map3d_aria" aria-label="3D 위성 항공사진 골프장 지도와 조준선"></div>
+      <span class="mapx-badge" id="mapxBadge">3D 위성</span>
+      <span class="mapx-bearing" id="mapxBearingTag">방위 --°</span>
+      <span class="mapx-hint" data-i18n="mapx_gesture_hint">🖐 한 손가락 끌기 = 이동 · 두 손가락 = 확대/회전</span>
+      <div class="mapx-status hidden" id="mapxStatus" aria-live="polite"></div>
+    </div>
+    <div class="mapx-foot">
+      <span class="mapx-compass-status off" id="mapxCompassStatus" aria-live="polite">나침반 꺼짐 — 켜면 현재 조준 방향과 핀 편차를 보여줘요</span>
+    </div>
+  </div>
 
   <!-- Pro 잠금 해제 모달 -->
   <div class="modal hidden" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
@@ -2281,7 +2474,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v12</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v13</span>
       </div>
     </div>
   </div>
@@ -2368,6 +2561,8 @@
   function openProModal(reason) {
     const m = $('proModal');
     if (!m) return;
+    // v13: 이미 Pro(오너 모드 ?owner=ERIN-PRO 포함)면 잠금 해제/로그인 유도 창을 절대 띄우지 않는다.
+    if (isPro()) return false;
     $('gumroadStatus').textContent = '';
     $('ownerStatus').textContent = '';
     try { renderProState(); } catch (_) {}
@@ -2553,6 +2748,42 @@
   const LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   const I18N = {
     ko: {
+      mapx_open_btn: "🗺️ 지도 탐색",
+      mapx_open_aria: "지도 탐색 열기 (확대·이동·회전)",
+      mapx_viewonly_tag: "보기 전용 · 스크롤 엉킴 없음",
+      mapx_title: "🗺️ 지도 탐색",
+      mapx_sub: "여기서만 확대·이동·회전할 수 있어요. 닫으면 플레이 화면 그대로.",
+      mapx_close: "✕ 지도 닫기",
+      mapx_close_aria: "지도 탐색 닫기",
+      mapx_gesture_hint: "🖐 한 손가락 끌기 = 이동 · 두 손가락 = 확대/회전",
+      mapx_loading: "🛰 지도 탐색 불러오는 중…",
+      mapx_fallback_tile: "🛰 위성 타일을 불러오지 못했어요 — ✕ 지도 닫기로 돌아가세요",
+      mapx_fallback_lib: "🛰 3D 지도를 불러오지 못했어요 — ✕ 지도 닫기로 돌아가세요",
+      mapx_fallback_init: "🛰 지도를 시작하지 못했어요 — ✕ 지도 닫기로 돌아가세요",
+      mapx_no_scene: "이 홀에서는 지도를 탐색할 수 없어요",
+      pq_group_aria: "원탭 퍼팅 설정 (오르막·내리막 · 좌우 경사 · 거리)",
+      pq_elev_label: "오르막/내리막",
+      pq_slope_label: "좌우 경사",
+      pq_dist_label: "거리",
+      pq_elev_aria: "오르막·평지·내리막 원탭 선택",
+      pq_slope_aria: "좌우 경사 1~3% 원탭 선택",
+      pq_dist_aria: "거리(걸음) 원탭 선택",
+      pq_dist_1: "1걸음",
+      pq_dist_2: "2걸음",
+      pq_dist_3: "3걸음",
+      pq_dist_5: "5걸음",
+      pq_dist_8: "8걸음",
+      voice_btn_again: "🔊 다시 듣기",
+      voice_error_hint: "🔇 음성 재생 실패 — 블루투스·볼륨 확인",
+      voice_ask_btn: "🎤 말로 묻기",
+      voice_ask_listening_btn: "🎙 듣는 중…",
+      voice_ask_listening_msg: "🎙 듣는 중… 질문을 말해 보세요 (예: 그린 거리, 퍼팅, 바람)",
+      voice_ask_unsupported: "🎤 이 기기·브라우저에서는 말로 묻기를 지원하지 않아요 (음성 인식 미지원)",
+      voice_ask_heard: "🎤 “{text}”",
+      voice_ask_error: "🎤 음성을 듣지 못했어요 — 다시 눌러 말해 보세요",
+      voice_ask_aria: "말로 묻기 (음성 인식)",
+      lock_pro_live_note: "🔒 내 주변 실시간 코스는 Pro 전용이에요 (1~5번 홀 무료)",
+      lock_pro_club_note: "🔒 내 클럽 비거리 설정은 Pro 전용이에요",
       nav_aria: "화면 전환",
       nav_play: "플레이",
       nav_wind: "바람",
@@ -3052,12 +3283,12 @@
       radar_failed: "레이더를 불러오지 못했어요 · 잠시 후 다시 시도할게요",
       radar_aria: "현재 위치 반경 5km 비구름 레이더 지도",
       voice_bar_aria: "음성 캐디",
-      voice_btn: "🔊 음성 안내",
+      voice_btn: "🔊 음성 켜기",
       voice_btn_aria: "현재 화면의 핵심 정보를 음성으로 듣기",
       voice_auto_on: "자동 읽기 켜짐",
       voice_auto_label: "자동 읽기 토글",
       voice_auto_off: "자동 읽기 꺼짐",
-      voice_unsupported: "이 기기에서는 음성 안내를 지원하지 않아요. 화면으로 확인해 주세요.",
+      voice_unsupported: "🔇 음성 미지원 — 이 기기에서는 음성 안내를 지원하지 않아요. 화면으로 확인해 주세요.",
       voice_locked: "{n}번 홀은 Pro 전용이에요. 잠금을 해제하면 음성 안내를 들을 수 있어요.",
       voice_need_gps: "GPS 위치를 받으면 그린 거리와 추천 클럽을 읽어 드려요.",
       voice_par: "파{par}",
@@ -3228,6 +3459,42 @@
       pin_cleared: "{n}번 홀 수동 핀을 지우고 자동 그린 좌표로 되돌렸어요.",
     },
     en: {
+      mapx_open_btn: "🗺️ Explore map",
+      mapx_open_aria: "Open map explorer (zoom, pan, rotate)",
+      mapx_viewonly_tag: "View only · no scroll capture",
+      mapx_title: "🗺️ Map explorer",
+      mapx_sub: "Zoom, pan and rotate only here. Close to return to the play screen.",
+      mapx_close: "✕ Close map",
+      mapx_close_aria: "Close map explorer",
+      mapx_gesture_hint: "🖐 Drag with one finger to pan · two fingers to zoom/rotate",
+      mapx_loading: "🛰 Loading the map explorer…",
+      mapx_fallback_tile: "🛰 Satellite tiles could not load — tap ✕ Close map to go back",
+      mapx_fallback_lib: "🛰 Could not load the 3D map — tap ✕ Close map to go back",
+      mapx_fallback_init: "🛰 Could not start the map — tap ✕ Close map to go back",
+      mapx_no_scene: "No map to explore for this hole",
+      pq_group_aria: "One-tap putting setup (uphill/downhill · side slope · distance)",
+      pq_elev_label: "Uphill/Downhill",
+      pq_slope_label: "Side slope",
+      pq_dist_label: "Distance",
+      pq_elev_aria: "One-tap uphill, flat, downhill",
+      pq_slope_aria: "One-tap side slope 1–3%",
+      pq_dist_aria: "One-tap distance in paces",
+      pq_dist_1: "1 pace",
+      pq_dist_2: "2 paces",
+      pq_dist_3: "3 paces",
+      pq_dist_5: "5 paces",
+      pq_dist_8: "8 paces",
+      voice_btn_again: "🔊 Listen again",
+      voice_error_hint: "🔇 Voice playback failed — check Bluetooth & volume",
+      voice_ask_btn: "🎤 Ask by voice",
+      voice_ask_listening_btn: "🎙 Listening…",
+      voice_ask_listening_msg: "🎙 Listening… ask something (e.g. green distance, putt, wind)",
+      voice_ask_unsupported: "🎤 Voice questions aren't supported on this device or browser (speech recognition unavailable)",
+      voice_ask_heard: "🎤 “{text}”",
+      voice_ask_error: "🎤 Couldn't hear you — tap again and speak",
+      voice_ask_aria: "Ask by voice (speech recognition)",
+      lock_pro_live_note: "🔒 Live nearby courses are Pro only (holes 1–5 free)",
+      lock_pro_club_note: "🔒 Custom club distances are Pro only",
       nav_aria: "Screen navigation",
       nav_play: "Play",
       nav_wind: "Wind",
@@ -3727,12 +3994,12 @@
       radar_failed: "Couldn't load the radar · will retry shortly",
       radar_aria: "5km rain radar map around current location",
       voice_bar_aria: "Voice caddy",
-      voice_btn: "🔊 Voice guide",
+      voice_btn: "🔊 Turn on voice",
       voice_btn_aria: "Hear the key info for this screen",
       voice_auto_on: "Auto read ON",
       voice_auto_label: "Auto read toggle",
       voice_auto_off: "Auto read OFF",
-      voice_unsupported: "Voice guidance isn't supported on this device. Please check the screen.",
+      voice_unsupported: "🔇 Voice unavailable — voice guidance isn't supported on this device. Please check the screen.",
       voice_locked: "Hole {n} is Pro only. Unlock Pro to hear the voice guide.",
       voice_need_gps: "Once GPS locks on, I'll read the green distance and club recommendation.",
       voice_par: "par {par}",
@@ -3903,6 +4170,42 @@
       pin_cleared: "Cleared the manual pin for hole {n} and restored auto green coordinates.",
     },
     ja: {
+      mapx_open_btn: "🗺️ 地図を探索",
+      mapx_open_aria: "地図探索を開く（拡大・移動・回転）",
+      mapx_viewonly_tag: "閲覧専用 · スクロール干渉なし",
+      mapx_title: "🗺️ 地図探索",
+      mapx_sub: "ここでのみ拡大・移動・回転できます。閉じるとプレー画面に戻ります。",
+      mapx_close: "✕ 地図を閉じる",
+      mapx_close_aria: "地図探索を閉じる",
+      mapx_gesture_hint: "🖐 1本指ドラッグ=移動 · 2本指=拡大/回転",
+      mapx_loading: "🛰 地図探索を読み込み中…",
+      mapx_fallback_tile: "🛰 衛星タイルを読み込めません — ✕ 地図を閉じて戻ってください",
+      mapx_fallback_lib: "🛰 3D地図を読み込めません — ✕ 地図を閉じて戻ってください",
+      mapx_fallback_init: "🛰 地図を開始できません — ✕ 地図を閉じて戻ってください",
+      mapx_no_scene: "このホールでは地図を探索できません",
+      pq_group_aria: "ワンタップパット設定（上り・下り · 左右傾斜 · 距離）",
+      pq_elev_label: "上り/下り",
+      pq_slope_label: "左右傾斜",
+      pq_dist_label: "距離",
+      pq_elev_aria: "上り・平ら・下りをワンタップ選択",
+      pq_slope_aria: "左右傾斜 1~3% をワンタップ選択",
+      pq_dist_aria: "距離（歩数）をワンタップ選択",
+      pq_dist_1: "1歩",
+      pq_dist_2: "2歩",
+      pq_dist_3: "3歩",
+      pq_dist_5: "5歩",
+      pq_dist_8: "8歩",
+      voice_btn_again: "🔊 もう一度聞く",
+      voice_error_hint: "🔇 音声の再生に失敗 — Bluetooth・音量を確認",
+      voice_ask_btn: "🎤 音声で質問",
+      voice_ask_listening_btn: "🎙 聞き取り中…",
+      voice_ask_listening_msg: "🎙 聞き取り中… 質問を話してください（例：グリーン距離、パット、風）",
+      voice_ask_unsupported: "🎤 この端末・ブラウザでは音声で質問できません（音声認識非対応）",
+      voice_ask_heard: "🎤 “{text}”",
+      voice_ask_error: "🎤 音声を聞き取れませんでした — もう一度押して話してください",
+      voice_ask_aria: "音声で質問（音声認識）",
+      lock_pro_live_note: "🔒 周辺のライブコースは Pro 専用です（1~5番ホール無料）",
+      lock_pro_club_note: "🔒 クラブ飛距離設定は Pro 専用です",
       nav_aria: "画面切り替え",
       nav_play: "プレー",
       nav_wind: "風",
@@ -4402,12 +4705,12 @@
       radar_failed: "レーダーを取得できませんでした · しばらくして再試行します",
       radar_aria: "現在地半径5kmの雨雲レーダー地図",
       voice_bar_aria: "音声キャディ",
-      voice_btn: "🔊 音声ガイド",
+      voice_btn: "🔊 音声をオン",
       voice_btn_aria: "この画面の要点を音声で聞く",
       voice_auto_on: "自動読み上げ オン",
       voice_auto_label: "自動読み上げの切り替え",
       voice_auto_off: "自動読み上げ オフ",
-      voice_unsupported: "この端末は音声ガイドに対応していません。画面で確認してください。",
+      voice_unsupported: "🔇 音声非対応 — この端末は音声ガイドに対応していません。画面で確認してください。",
       voice_locked: "{n}番ホールは Pro 専用です。解除すると音声ガイドを聞けます。",
       voice_need_gps: "GPS の位置が取れたら、グリーン距離とおすすめクラブを読み上げます。",
       voice_par: "パー{par}",
@@ -4578,6 +4881,42 @@
       pin_cleared: "第{n}ホールの手動ピンを消して自動グリーン座標に戻しました。",
     },
     zh: {
+      mapx_open_btn: "🗺️ 地图探索",
+      mapx_open_aria: "打开地图探索（缩放·移动·旋转）",
+      mapx_viewonly_tag: "仅查看 · 不拦截滚动",
+      mapx_title: "🗺️ 地图探索",
+      mapx_sub: "仅在这里缩放、移动、旋转。关闭后回到打球画面。",
+      mapx_close: "✕ 关闭地图",
+      mapx_close_aria: "关闭地图探索",
+      mapx_gesture_hint: "🖐 单指拖动=移动 · 双指=缩放/旋转",
+      mapx_loading: "🛰 正在加载地图探索…",
+      mapx_fallback_tile: "🛰 卫星瓦片加载失败 — 请点 ✕ 关闭地图返回",
+      mapx_fallback_lib: "🛰 无法加载3D地图 — 请点 ✕ 关闭地图返回",
+      mapx_fallback_init: "🛰 无法启动地图 — 请点 ✕ 关闭地图返回",
+      mapx_no_scene: "此洞无法探索地图",
+      pq_group_aria: "一键推杆设置（上坡/下坡 · 左右坡度 · 距离）",
+      pq_elev_label: "上坡/下坡",
+      pq_slope_label: "左右坡度",
+      pq_dist_label: "距离",
+      pq_elev_aria: "一键选择上坡·平地·下坡",
+      pq_slope_aria: "一键选择左右坡度 1~3%",
+      pq_dist_aria: "一键选择距离（步）",
+      pq_dist_1: "1步",
+      pq_dist_2: "2步",
+      pq_dist_3: "3步",
+      pq_dist_5: "5步",
+      pq_dist_8: "8步",
+      voice_btn_again: "🔊 再听一次",
+      voice_error_hint: "🔇 语音播放失败 — 请检查蓝牙与音量",
+      voice_ask_btn: "🎤 语音提问",
+      voice_ask_listening_btn: "🎙 聆听中…",
+      voice_ask_listening_msg: "🎙 正在聆听… 请说出问题（例如：果岭距离、推杆、风）",
+      voice_ask_unsupported: "🎤 此设备或浏览器不支持语音提问（不支持语音识别）",
+      voice_ask_heard: "🎤 “{text}”",
+      voice_ask_error: "🎤 没有听清 — 请再按一次并说话",
+      voice_ask_aria: "语音提问（语音识别）",
+      lock_pro_live_note: "🔒 附近实时球场为 Pro 专用（1~5号洞免费）",
+      lock_pro_club_note: "🔒 自定义球杆距离为 Pro 专用",
       nav_aria: "切换画面",
       nav_play: "打球",
       nav_wind: "风",
@@ -5077,12 +5416,12 @@
       radar_failed: "无法获取雷达 · 稍后重试",
       radar_aria: "当前定位半径5km雨云雷达地图",
       voice_bar_aria: "语音球童",
-      voice_btn: "🔊 语音播报",
+      voice_btn: "🔊 开启语音",
       voice_btn_aria: "用语音收听当前画面的关键信息",
       voice_auto_on: "自动朗读 开启",
       voice_auto_label: "自动朗读开关",
       voice_auto_off: "自动朗读 关闭",
-      voice_unsupported: "此设备不支持语音播报，请查看屏幕。",
+      voice_unsupported: "🔇 不支持语音 — 此设备不支持语音播报，请查看屏幕。",
       voice_locked: "{n} 洞为 Pro 专属。解锁后即可收听语音播报。",
       voice_need_gps: "获得 GPS 定位后，将播报果岭距离和推荐球杆。",
       voice_par: "标准杆 {par}",
@@ -5253,6 +5592,42 @@
       pin_cleared: "已清除第 {n} 洞手动旗杆，恢复自动果岭坐标。",
     },
     fr: {
+      mapx_open_btn: "🗺️ Explorer la carte",
+      mapx_open_aria: "Ouvrir l'exploration de la carte (zoom, déplacement, rotation)",
+      mapx_viewonly_tag: "Lecture seule · sans capture du défilement",
+      mapx_title: "🗺️ Exploration de la carte",
+      mapx_sub: "Zoom, déplacement et rotation uniquement ici. Fermez pour revenir à l'écran de jeu.",
+      mapx_close: "✕ Fermer la carte",
+      mapx_close_aria: "Fermer l'exploration de la carte",
+      mapx_gesture_hint: "🖐 Un doigt = déplacer · deux doigts = zoom/rotation",
+      mapx_loading: "🛰 Chargement de l'exploration…",
+      mapx_fallback_tile: "🛰 Impossible de charger les tuiles satellite — appuyez sur ✕ Fermer la carte",
+      mapx_fallback_lib: "🛰 Impossible de charger la carte 3D — appuyez sur ✕ Fermer la carte",
+      mapx_fallback_init: "🛰 Impossible de démarrer la carte — appuyez sur ✕ Fermer la carte",
+      mapx_no_scene: "Aucune carte à explorer pour ce trou",
+      pq_group_aria: "Réglage du putt en un tap (montée/descente · pente · distance)",
+      pq_elev_label: "Montée/Descente",
+      pq_slope_label: "Pente latérale",
+      pq_dist_label: "Distance",
+      pq_elev_aria: "Montée, plat, descente en un tap",
+      pq_slope_aria: "Pente latérale 1–3 % en un tap",
+      pq_dist_aria: "Distance en pas, en un tap",
+      pq_dist_1: "1 pas",
+      pq_dist_2: "2 pas",
+      pq_dist_3: "3 pas",
+      pq_dist_5: "5 pas",
+      pq_dist_8: "8 pas",
+      voice_btn_again: "🔊 Réécouter",
+      voice_error_hint: "🔇 Échec de la lecture — vérifiez Bluetooth et volume",
+      voice_ask_btn: "🎤 Demander à la voix",
+      voice_ask_listening_btn: "🎙 Écoute…",
+      voice_ask_listening_msg: "🎙 Écoute… posez votre question (ex. distance du green, putt, vent)",
+      voice_ask_unsupported: "🎤 Les questions vocales ne sont pas prises en charge sur cet appareil ou navigateur (reconnaissance vocale indisponible)",
+      voice_ask_heard: "🎤 « {text} »",
+      voice_ask_error: "🎤 Je n'ai pas entendu — appuyez de nouveau et parlez",
+      voice_ask_aria: "Demander à la voix (reconnaissance vocale)",
+      lock_pro_live_note: "🔒 Les parcours à proximité en direct sont réservés à Pro (trous 1–5 gratuits)",
+      lock_pro_club_note: "🔒 Les distances de clubs personnalisées sont réservées à Pro",
       nav_aria: "Navigation d'écran",
       nav_play: "Jouer",
       nav_wind: "Vent",
@@ -5752,12 +6127,12 @@
       radar_failed: "Radar indisponible · nouvel essai bientôt",
       radar_aria: "Carte radar pluie 5km autour de la position actuelle",
       voice_bar_aria: "Caddie vocal",
-      voice_btn: "🔊 Guide vocal",
+      voice_btn: "🔊 Activer la voix",
       voice_btn_aria: "Écouter les infos clés de cet écran",
       voice_auto_on: "Lecture auto ACTIVÉE",
       voice_auto_label: "Activer/désactiver la lecture auto",
       voice_auto_off: "Lecture auto DÉSACTIVÉE",
-      voice_unsupported: "La guidance vocale n'est pas prise en charge sur cet appareil. Consultez l'écran.",
+      voice_unsupported: "🔇 Voix indisponible — la guidance vocale n'est pas prise en charge sur cet appareil. Consultez l'écran.",
       voice_locked: "Le trou {n} est réservé à Pro. Débloquez Pro pour écouter le guide vocal.",
       voice_need_gps: "Dès que le GPS est capté, j'annonce la distance du green et le club conseillé.",
       voice_par: "par {par}",
@@ -6023,7 +6398,7 @@
     try { refreshCourseState(false); } catch (_) {}
     try { updateWindUI(); } catch (_) {}
     try { updatePuttUI(); } catch (_) {}
-    try { syncAimRow(); renderAimUI(); } catch (_) {}
+    try { buildPuttQuick(); syncAimRow(); renderAimUI(); } catch (_) {}
     try { updateGridUI(); } catch (_) {}
     try {
       if (practiceScenario && !$('tab-practice').classList.contains('hidden')) renderPractice();
@@ -6057,6 +6432,7 @@
     try { updateCompassUI(); } catch (_) {}
     try { renderPuttGreen3D(); } catch (_) {}
     try { if (map3dReady) applyMap3DScene(computeMap3dScene()); } catch (_) {}
+    try { if (mapExplorerOpen) updateMapExplorer(); } catch (_) {}
     try { if (watchMode) { const wb = $('watchBannerTitle'); if (wb) wb.textContent = t('watch_banner_title'); watchSetStatus(watchStatusKind); } } catch (_) {}
   }
 
@@ -6919,7 +7295,7 @@
       clearNearby();
       refreshCourseState(true);
     } else {
-      if (!isPro()) { openProModal('live'); return; }
+      if (!isPro()) { findNote = t('lock_pro_live_note'); refreshCourseState(true); return; }
       liveTarget = { osmType: item.osmType, osmId: item.osmId, name: item.name, lat: item.lat, lon: item.lon };
       courseSel = 'live';
       store.set('golf_course_sel', courseSel);
@@ -7218,6 +7594,7 @@
     updateGreenSpeedUI();
     renderAimGreen();
     try { renderPuttGreen3D(a); } catch (_) {}
+    try { renderPuttQuickUI(a); } catch (_) {}
   }
   function syncAimRow() {
     [0, 1, 2].forEach((i) => $('aimRow' + i).classList.toggle('selected', i === aimRow));
@@ -7555,6 +7932,7 @@
       b.type = 'button';
       b.className = 'score-cell b-' + cellKey + ((!unnum && n === hole) ? ' current' : '');
       b.setAttribute('data-hole', String(n));
+      b.setAttribute('data-focus-key', 'score-cell-' + n);
       const hn = document.createElement('span'); hn.className = 'sc-hole'; hn.textContent = String(n);
       const sn = document.createElement('span'); sn.className = 'sc-score'; sn.textContent = String(en.s);
       const pn = document.createElement('span'); pn.className = 'sc-putts'; pn.textContent = 'P' + en.p;
@@ -7740,6 +8118,19 @@
     el.className = 'status-line voice-status' + (kind ? ' ' + kind : '') + (msg ? '' : ' hidden');
   }
   function renderVoiceUI() {
+    const vb = $('voiceBtn');
+    if (vb) {
+      const vk = voiceSpokenOnce ? 'voice_btn_again' : 'voice_btn';
+      vb.setAttribute('data-i18n', vk);
+      vb.textContent = t(vk);
+    }
+    const ab = $('voiceAskBtn');
+    if (ab) {
+      const ak = voiceListening ? 'voice_ask_listening_btn' : 'voice_ask_btn';
+      ab.setAttribute('data-i18n', ak);
+      ab.textContent = t(ak);
+      ab.classList.toggle('on', voiceListening);
+    }
     const b = $('voiceAutoBtn');
     if (!b) return;
     const key = voiceAuto ? 'voice_auto_on' : 'voice_auto_off';
@@ -7748,6 +8139,7 @@
     b.setAttribute('aria-checked', voiceAuto ? 'true' : 'false');
     b.classList.toggle('on', voiceAuto);
   }
+
   function buildVoiceGreenText(withWind) {
     if (holeLockedNow()) return t('voice_locked', { n: hole });
     const md = measureDistances();
@@ -7794,29 +8186,187 @@
     }
     return buildVoiceGreenText(tab === 'wind');
   }
+
+  // ---------- v13 steering: 🔊 음성 지원 보강 (안경·웹뷰 호환: 오디오 언락 · 보이스 폴백 · 명확한 오류 안내 · 말로 묻기) ----------
+  let voiceSpokenOnce = false;
+  let voiceSeq = 0;
+  let voiceVoices = [];
+  let voiceVoicesHooked = false;
+  let voiceListening = false;
+  let voiceRecog = null;
+  let audioUnlockCtx = null;
+  let voiceLastError = '';
+
+  function refreshVoiceVoices() {
+    try {
+      const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+      if (synth && typeof synth.getVoices === 'function') {
+        const v = synth.getVoices();
+        if (v && v.length) voiceVoices = v;
+      }
+    } catch (_) {}
+    return voiceVoices;
+  }
+  function hookVoiceEvents() {
+    if (voiceVoicesHooked) return;
+    try {
+      const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+      if (!synth) return;
+      refreshVoiceVoices();
+      const onCh = () => { try { refreshVoiceVoices(); } catch (_) {} };
+      if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', onCh);
+      else { try { synth.onvoiceschanged = onCh; } catch (_) {} }
+      voiceVoicesHooked = true;
+    } catch (_) {}
+  }
+  // 현재 언어에 맞는 보이스가 있으면 고르고, 없으면 null → 기본 보이스로 그대로 재생 시도
+  function pickVoice(locale) {
+    try {
+      refreshVoiceVoices();
+      const list = voiceVoices || [];
+      if (!list.length) return null;
+      const lc = String(locale || '').toLowerCase();
+      const base = lc.split('-')[0];
+      let prefix = null;
+      for (let i = 0; i < list.length; i++) {
+        const vl = String(list[i].lang || '').toLowerCase().replace('_', '-');
+        if (vl === lc) return list[i];
+        if (!prefix && vl.split('-')[0] === base) prefix = list[i];
+      }
+      return prefix || null;
+    } catch (_) { return null; }
+  }
+  // 사용자 제스처 안에서 오디오 잠금 해제: speechSynthesis cancel → resume, 짧은 AudioContext 무음 재생
+  function unlockAudioForSpeech() {
+    try {
+      const synth = (typeof window !== 'undefined') ? window.speechSynthesis : null;
+      if (synth) {
+        try { if (typeof synth.cancel === 'function') synth.cancel(); } catch (_) {}
+        try { if (typeof synth.resume === 'function') synth.resume(); } catch (_) {}
+      }
+    } catch (_) {}
+    try {
+      const AC = (typeof window !== 'undefined') ? (window.AudioContext || window.webkitAudioContext) : null;
+      if (AC) {
+        if (!audioUnlockCtx) audioUnlockCtx = new AC();
+        try { if (audioUnlockCtx.state === 'suspended' && typeof audioUnlockCtx.resume === 'function') audioUnlockCtx.resume(); } catch (_) {}
+        try {
+          const buf = audioUnlockCtx.createBuffer(1, 1, 22050);
+          const src = audioUnlockCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioUnlockCtx.destination);
+          src.start(0);
+        } catch (_) {}
+      }
+    } catch (_) {}
+    return true;
+  }
+  function speechRecogCtor() {
+    try {
+      if (typeof window === 'undefined') return null;
+      return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    } catch (_) { return null; }
+  }
+  function voiceAskTab(transcript) {
+    const s = String(transcript || '').toLowerCase();
+    let tab = null;
+    if (/그린|거리|클럽|green|distance|club|グリーン|距離|果岭|距离/.test(s)) tab = 'green';
+    if (/퍼팅|퍼트|경사|라이|putt|slope|break|パット|推杆/.test(s)) tab = 'putt';
+    if (/바람|풍속|풍향|wind|風|风|vent/.test(s)) tab = 'wind';
+    if (/스코어|점수|타수|score|スコア|比分|分数/.test(s)) tab = 'score';
+    if (tab) { try { setTab(tab); } catch (_) {} }
+    return tab;
+  }
+  function startVoiceAsk() {
+    const Rec = speechRecogCtor();
+    if (!Rec) {
+      setVoiceStatus(t('voice_ask_unsupported'), 'err');
+      return false;
+    }
+    if (voiceListening && voiceRecog) {
+      try { if (typeof voiceRecog.stop === 'function') voiceRecog.stop(); } catch (_) {}
+      return false;
+    }
+    try { if (voiceRecog && typeof voiceRecog.abort === 'function') voiceRecog.abort(); } catch (_) {}
+    unlockAudioForSpeech();
+    try {
+      voiceRecog = new Rec();
+      voiceRecog.lang = SPEECH_LOCALE[lang] || 'ko-KR';
+      try { voiceRecog.interimResults = false; } catch (_) {}
+      try { voiceRecog.maxAlternatives = 1; } catch (_) {}
+      voiceRecog.onresult = (ev) => {
+        try {
+          let text = '';
+          if (ev && ev.results && ev.results[0]) {
+            const r0 = ev.results[0];
+            if (r0[0] && r0[0].transcript != null) text = String(r0[0].transcript);
+            else if (r0.transcript != null) text = String(r0.transcript);
+          } else if (ev && ev.transcript != null) text = String(ev.transcript);
+          setVoiceStatus(t('voice_ask_heard', { text: text }), 'ok');
+          voiceAskTab(text);
+          try { if (voiceTimer) clearTimeout(voiceTimer); } catch (_) {}
+          voiceTimer = setTimeout(() => { voiceTimer = null; try { speakCurrentTab(); } catch (_) {} }, 80);
+        } catch (_) {}
+      };
+      voiceRecog.onerror = () => { setVoiceStatus(t('voice_ask_error'), 'err'); };
+      voiceRecog.onend = () => { voiceListening = false; voiceRecog = null; try { renderVoiceUI(); } catch (_) {} };
+      voiceListening = true;
+      try { renderVoiceUI(); } catch (_) {}
+      setVoiceStatus(t('voice_ask_listening_msg'), '');
+      voiceRecog.start();
+      return true;
+    } catch (_) {
+      voiceListening = false; voiceRecog = null;
+      try { renderVoiceUI(); } catch (_) {}
+      setVoiceStatus(t('voice_ask_unsupported'), 'err');
+      return false;
+    }
+  }
+
   function speakCurrentTab() {
     let text = '';
     try { text = buildVoiceText(); } catch (_) { text = ''; }
     if (!text) return false;
     if (!speechSupported()) {
+      voiceLastError = 'unsupported';
       setVoiceStatus(t('voice_unsupported'), 'err');
       return false;
     }
+    const seq = ++voiceSeq;
     try {
       const synth = window.speechSynthesis;
-      try { if (typeof synth.cancel === 'function') synth.cancel(); } catch (_) {}
+      // 사용자 제스처 안에서 오디오 잠금 해제 (cancel → resume → 짧은 AudioContext 무음)
+      unlockAudioForSpeech();
+      hookVoiceEvents();
       const u = new window.SpeechSynthesisUtterance(text);
       u.lang = SPEECH_LOCALE[lang] || 'ko-KR';
+      const pv = pickVoice(u.lang);
+      if (pv) { try { u.voice = pv; } catch (_) {} }
       u.rate = 1.0;
       u.pitch = 1.0;
+      try {
+        u.onerror = (ev) => {
+          const code = (ev && ev.error) ? String(ev.error) : '';
+          if (code === 'interrupted' || code === 'canceled' || code === 'cancelled') return;
+          if (seq !== voiceSeq) return;
+          voiceLastError = code || 'error';
+          setVoiceStatus(t('voice_error_hint') + (code ? ' (' + code + ')' : ''), 'err');
+        };
+        u.onend = () => { if (voiceSpokenOnce) return; voiceSpokenOnce = true; try { renderVoiceUI(); } catch (_) {} };
+      } catch (_) {}
       synth.speak(u);
+      voiceSpokenOnce = true;
+      voiceLastError = '';
+      try { renderVoiceUI(); } catch (_) {}
       setVoiceStatus('🔊 ' + text, 'ok');
       return true;
     } catch (_) {
-      setVoiceStatus(t('voice_unsupported'), 'err');
+      voiceLastError = 'throw';
+      setVoiceStatus(t('voice_error_hint'), 'err');
       return false;
     }
   }
+
   function scheduleVoiceAuto(delay) {
     if (!voiceAuto) return;
     try { if (voiceTimer) clearTimeout(voiceTimer); } catch (_) {}
@@ -7827,6 +8377,7 @@
     }, delay == null ? 450 : delay);
   }
   if ($('voiceBtn')) $('voiceBtn').addEventListener('click', () => { speakCurrentTab(); });
+  if ($('voiceAskBtn')) $('voiceAskBtn').addEventListener('click', () => { try { startVoiceAsk(); } catch (_) {} });
   if ($('voiceAutoBtn')) $('voiceAutoBtn').addEventListener('click', () => {
     voiceAuto = !voiceAuto;
     store.set('golf_voice_auto', voiceAuto ? '1' : '0');
@@ -8392,6 +8943,7 @@
       b.className = 'chip shot-club-chip';
       if (shotPending && shotPending.club === id) b.classList.add('pending');
       b.setAttribute('data-club', id);
+      b.setAttribute('data-focus-key', 'shot-club-' + id);
       b.textContent = t('club_' + id);
       b.setAttribute('aria-label', t('shot_club_aria', { club: t('club_' + id) }));
       box.appendChild(b);
@@ -8734,7 +9286,8 @@
     manualHoleUntil = 0;
     findNote = null;
     if (blockedLive) {
-      openProModal('live');
+      // v13: 골프장을 바꾸다 실수로/자동으로 Pro 모달이 뜨지 않게 인라인 안내만 표시한다.
+      findNote = t('lock_pro_live_note');
       refreshCourseState(true);
       return;
     }
@@ -9229,7 +9782,7 @@
     }
   }
   $('clubEditBtn').addEventListener('click', () => {
-    if (!isPro()) { openProModal('club'); return; }
+    if (!isPro()) { try { $('clubSub').textContent = t('lock_pro_club_note'); } catch (_) {} return; }
     const ed = $('clubEditor');
     ed.classList.toggle('hidden');
     $('clubEditBtn').textContent = ed.classList.contains('hidden') ? t('club_edit') : t('club_edit_close');
@@ -9274,6 +9827,10 @@
     if (name === 'profile') activateTab('profile');
   }
   document.addEventListener('keydown', (e) => {
+    if ($('mapExplorer') && !$('mapExplorer').classList.contains('hidden')) {
+      if (e.key === 'Escape') closeMapExplorer();
+      return;
+    }
     if (!$('proModal').classList.contains('hidden')) {
       if (e.key === 'Escape') closeProModal();
       return;
@@ -9742,7 +10299,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 12, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 13, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -10830,7 +11387,7 @@
     });
   }
   function anyModalOpen() {
-    return ['proModal', 'syncModal'].some((id) => { const el = $(id); return el && !el.classList.contains('hidden'); });
+    return ['proModal', 'syncModal', 'mapExplorer'].some((id) => { const el = $(id); return el && !el.classList.contains('hidden'); });
   }
   const SWIPE_ORDER = ['green', 'wind', 'putt', 'score', 'profile'];
   function swipeStep(dir) {
@@ -10846,7 +11403,9 @@
   function swipeIgnoreTarget(el) {
     try {
       if (!el || !el.closest) return false;
-      if (el.closest('.maplibregl-map')) return true;
+      // v13: 지도 탐색 뷰(전용 전체화면 지도) 안에서만 스와이프를 무시한다.
+      // 플레이 탭의 보기 전용 지도(pointer-events:none) 위에서는 좌우 스와이프·상하 스크롤이 정상 동작해야 한다.
+      if (el.closest('#mapExplorer')) return true;
       if (el.closest('[data-swipe-ignore]')) return true;
       const tag = el.tagName ? String(el.tagName).toUpperCase() : '';
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
@@ -11145,10 +11704,12 @@
       } catch (e) { map3dLibFailed = true; reject(e); }
     }).then((lib) => {
       try { updateMap3D(); } catch (_) {}
+      try { updateMapExplorer(); } catch (_) {}
       return lib;
     }).catch((e) => {
       map3dLibFailed = true;
       try { updateMap3D(); } catch (_) {}
+      try { updateMapExplorer(); } catch (_) {}
       throw e;
     });
     return map3dLibPromise;
@@ -11189,10 +11750,14 @@
       map3d = new map3dLib.Map({
         container: box, style: map3dStyle(),
         center: [scene.pin.lon, scene.pin.lat], zoom: 16, pitch: MAP3D_PITCH, bearing: scene.bearing || 0,
-        attributionControl: true, antialias: true, fadeDuration: 0, preserveDrawingBuffer: true
+        attributionControl: true, antialias: true, fadeDuration: 0, preserveDrawingBuffer: true,
+        // v13: 플레이 탭 지도는 보기 전용 — 터치/스크롤/드래그를 절대 가로채지 않는다 (지도 탐색 뷰에서만 interactive:true)
+        interactive: false, dragPan: false, scrollZoom: false, touchZoomRotate: false,
+        doubleClickZoom: false, boxZoom: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, keyboard: false
       });
     } catch (e) { fallbackToSvg('init'); return false; }
-    try { map3d.on('load', () => { map3dReady = true; map3dTileErrors = 0; try { addMap3dLayers(); } catch (_) {} try { applyMap3DScene(computeMap3dScene() || scene); } catch (_) {} try { setMap3dStatus(''); } catch (_) {} }); } catch (_) {}
+    try { guardViewOnlyFocus(box); } catch (_) {}
+    try { map3d.on('load', () => { map3dReady = true; map3dTileErrors = 0; try { addMap3dLayers(); } catch (_) {} try { applyMap3DScene(computeMap3dScene() || scene); } catch (_) {} try { setMap3dStatus(''); } catch (_) {} try { guardViewOnlyFocus(box); } catch (_) {} }); } catch (_) {}
     try {
       map3d.on('error', (ev) => {
         try {
@@ -11281,6 +11846,7 @@
   function updateMap3D() {
     const wrap = $('map3dWrap'), svg = $('courseMapSvg');
     if (!wrap) return;
+    if (mapExplorerOpen) { try { updateMapExplorer(); } catch (_) {} }
     updateMap3DToggleLabel();
     const locked = holeLockedNow();
     const want3d = map3dPreferred() && !map3dFailed && !map3dUserOff && !locked && !!currentCourse && !!currentHoleObj() && canLoadMapLibre();
@@ -11329,9 +11895,16 @@
         map3d.setLayoutProperty('base-osm', 'visibility', map3dMode === 'vec' ? 'visible' : 'none');
       } catch (_) {}
     }
+    if (mapx && mapxReady) {
+      try {
+        mapx.setLayoutProperty('base-sat', 'visibility', map3dMode === 'vec' ? 'none' : 'visible');
+        mapx.setLayoutProperty('base-osm', 'visibility', map3dMode === 'vec' ? 'visible' : 'none');
+      } catch (_) {}
+    }
     map3dLastKey = '';
+    mapxLastKey = '';
     const sc = computeMap3dScene();
-    if (sc) { updateMap3dBearingTag(sc); fitMap3dToScene(sc); }
+    if (sc) { updateMap3dBearingTag(sc); fitMap3dToScene(sc); updateMapxLabels(sc); fitMapxToScene(sc); }
     return map3dMode;
   }
 
@@ -11360,6 +11933,7 @@
     compassHeading = h;
     try { updateCompassUI(); } catch (_) {}
     try { if (map3dReady) applyMap3DScene(computeMap3dScene()); } catch (_) {}
+    try { if (mapxReady) applyMapExplorerScene(computeMap3dScene()); } catch (_) {}
   }
   function compassAttach() {
     try {
@@ -11392,23 +11966,27 @@
   }
   function updateCompassUI() {
     const st = $('aimCompassStatus'), btn = $('compassBtn');
-    if (btn) {
-      btn.textContent = compassOn ? t('map3d_compass_btn_on') : t('map3d_compass_btn_off');
-      btn.classList.toggle('on', compassOn);
-    }
-    if (!st) return;
+    const xst = $('mapxCompassStatus'), xbtn = $('mapxCompassBtn');
+    [btn, xbtn].forEach((b) => {
+      if (!b) return;
+      b.textContent = compassOn ? t('map3d_compass_btn_on') : t('map3d_compass_btn_off');
+      b.classList.toggle('on', compassOn);
+    });
     const scene = computeMap3dScene();
     const pinB = scene ? (scene.me ? bearingBetween(scene.me.lat, scene.me.lon, scene.pin.lat, scene.pin.lon) : scene.bearing) : null;
+    let msg = '', cls = 'off';
     if (!compassOn || compassHeading == null) {
-      st.textContent = compassOn ? (compassMsg || t('map3d_compass_wait')) : (compassMsg || t('map3d_compass_off'));
-      st.className = 'aim-compass-status off';
-      return;
+      msg = compassOn ? (compassMsg || t('map3d_compass_wait')) : (compassMsg || t('map3d_compass_off'));
+      cls = 'off';
+    } else {
+      const dev = aimDeviation(compassHeading, pinB);
+      msg = aimDeviationText(dev) + (pinB != null ? ' · ' + t('map3d_pin_bearing', { deg: Math.round(pinB) }) : '');
+      cls = (dev ? (dev.side === 'exact' ? 'exact' : dev.side) : 'off');
     }
-    const dev = aimDeviation(compassHeading, pinB);
-    st.textContent = aimDeviationText(dev) + (pinB != null ? ' · ' + t('map3d_pin_bearing', { deg: Math.round(pinB) }) : '');
-    st.className = 'aim-compass-status ' + (dev ? (dev.side === 'exact' ? 'exact' : dev.side) : 'off');
+    if (st) { st.textContent = msg; st.className = 'aim-compass-status ' + cls; }
+    if (xst) { xst.textContent = msg; xst.className = 'mapx-compass-status ' + cls; }
   }
-  function setCompassHeadingForTest(h) { compassHeading = normalizeHeading(h); updateCompassUI(); if (map3dReady) { try { applyMap3DScene(computeMap3dScene()); } catch (_) {} } return compassHeading; }
+  function setCompassHeadingForTest(h) { compassHeading = normalizeHeading(h); updateCompassUI(); if (map3dReady) { try { applyMap3DScene(computeMap3dScene()); } catch (_) {} } if (mapxReady) { try { applyMapExplorerScene(computeMap3dScene()); } catch (_) {} } return compassHeading; }
 
   // ---------- v12 이벤트 바인딩 ----------
   (function bindV12() {
@@ -11453,6 +12031,388 @@
     refreshMap3dModeFromStore();
   })();
 
+
+  // ---------- v13: 🗺️ 지도 탐색 (전용 전체화면 지도 뷰 · 여기서만 interactive:true) ----------
+  // 기본 상태: mapInteractive = false — 플레이 탭의 지도(#map3dStage · SVG 미니맵)는 보기 전용이라
+  // 페이지 스크롤·좌우 스와이프·D-pad 포커스를 절대 가로채지 않는다 (pointer-events:none).
+  // 확대·이동·회전은 🗺️ 지도 탐색 전체화면 뷰에서만 켠다.
+  let mapInteractive = false;
+  let mapExplorerOpen = false;
+  let mapx = null, mapxReady = false, mapxTileErrors = 0, mapxFailed = false, mapxFailedReason = '';
+  let mapxMarkers = [], mapxMarkerSig = '', mapxLastKey = '';
+  let mapxReturnFocus = null;
+
+  function setMapInteractive(on) {
+    mapInteractive = !!on;
+    return mapInteractive;
+  }
+  // 보기 전용 플레이 지도: 캔버스·컨트롤이 D-pad/Tab 포커스를 가로채지 못하게 tabindex 제거
+  function guardViewOnlyFocus(box) {
+    try {
+      if (!box || !box.querySelectorAll) return;
+      const els = box.querySelectorAll('canvas, .maplibregl-canvas-container, .maplibregl-control-container, .maplibregl-ctrl, a, button');
+      for (let i = 0; i < els.length; i++) {
+        try { els[i].setAttribute('tabindex', '-1'); } catch (_) {}
+        try { els[i].setAttribute('aria-hidden', 'true'); } catch (_) {}
+      }
+      try { box.setAttribute('tabindex', '-1'); } catch (_) {}
+    } catch (_) {}
+  }
+  function mapxSetStatus(msg) {
+    const el = $('mapxStatus');
+    if (!el) return;
+    if (msg) { el.textContent = msg; el.classList.remove('hidden'); }
+    else { el.textContent = ''; el.classList.add('hidden'); }
+  }
+  function mapxFallback(reason) {
+    if (mapxFailed) return;
+    mapxFailed = true;
+    mapxFailedReason = String(reason || '');
+    try { mapxSetStatus(t('mapx_fallback_' + (reason === 'tile' ? 'tile' : (reason === 'lib' ? 'lib' : 'init')))); } catch (_) {}
+  }
+  function addMapxLayers() {
+    if (!mapx) return;
+    const addSrc = (id) => { if (!mapx.getSource(id)) mapx.addSource(id, { type: 'geojson', data: emptyFC() }); };
+    ['aim-line', 'compass-line', 'rings', 'landing-fill', 'landing-line', 'shots', 'shot-pending'].forEach(addSrc);
+    const addLine = (id, src, paint, layout) => {
+      if (mapx.getLayer(id)) return;
+      mapx.addLayer({ id: id, type: 'line', source: src, layout: layout || { 'line-cap': 'round', 'line-join': 'round' }, paint: paint });
+    };
+    if (!mapx.getLayer('landing-fill-layer')) mapx.addLayer({ id: 'landing-fill-layer', type: 'fill', source: 'landing-fill', paint: { 'fill-color': '#a3e635', 'fill-opacity': 0.16 } });
+    if (!mapx.getLayer('landing-line-layer')) mapx.addLayer({ id: 'landing-line-layer', type: 'line', source: 'landing-line', paint: { 'line-color': '#a3e635', 'line-width': 2.2, 'line-opacity': 0.95 } });
+    addLine('rings-line', 'rings', { 'line-color': '#bef264', 'line-width': 1.6, 'line-opacity': 0.88, 'line-dasharray': [2, 2] });
+    addLine('aim-line-layer', 'aim-line', { 'line-color': '#a3e635', 'line-width': 4, 'line-opacity': 0.95, 'line-blur': 0.5 }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('compass-line-layer', 'compass-line', { 'line-color': '#7dd3fc', 'line-width': 3.2, 'line-opacity': 0.95, 'line-dasharray': [1.4, 1.4] }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('shots-line', 'shots', { 'line-color': '#ffb800', 'line-width': 3, 'line-opacity': 0.95 }, { 'line-cap': 'round', 'line-join': 'round' });
+    addLine('shot-pending-line', 'shot-pending', { 'line-color': '#ffb800', 'line-width': 2.4, 'line-opacity': 0.9, 'line-dasharray': [2, 2] }, { 'line-cap': 'round', 'line-join': 'round' });
+  }
+  function clearMapxMarkers() {
+    mapxMarkers.forEach((m) => { try { m.remove(); } catch (_) {} });
+    mapxMarkers = [];
+    mapxMarkerSig = '';
+  }
+  function addMapxMarker(lon, lat, cls, text, anchor) {
+    try {
+      const el = document.createElement('div');
+      el.className = 'map3d-mk ' + cls;
+      if (text != null) el.textContent = text;
+      const m = new map3dLib.Marker({ element: el, anchor: anchor || 'center' }).setLngLat([lon, lat]).addTo(mapx);
+      mapxMarkers.push(m);
+      return m;
+    } catch (_) { return null; }
+  }
+  function renderMapxMarkers(scene, fc) {
+    if (!mapx || !mapxReady) return;
+    const sig = JSON.stringify(fc.labels.map((l) => l.text)) + '|' + (scene.me ? 'm' : 't');
+    if (sig === mapxMarkerSig) return;
+    clearMapxMarkers();
+    mapxMarkerSig = sig;
+    if (scene.tee) addMapxMarker(scene.tee.lon, scene.tee.lat, 'map3d-tee', 'TEE', 'center');
+    addMapxMarker(scene.pin.lon, scene.pin.lat, 'map3d-pin', '⛳', 'bottom');
+    if (scene.me) addMapxMarker(scene.me.lon, scene.me.lat, 'map3d-me', '', 'center');
+    fc.labels.forEach((l) => { addMapxMarker(l.lon, l.lat, l.cls || 'map3d-shot-lbl', l.text, 'center'); });
+  }
+  function fitMapxToScene(scene, force) {
+    if (!mapx || !mapxReady) return;
+    const key = [scene.hole, scene.cur.id, map3dMode, scene.me ? (Math.round(scene.me.lat * 1500) + ',' + Math.round(scene.me.lon * 1500)) : 't'].join('|');
+    if (!force && key === mapxLastKey) return;
+    mapxLastKey = key;
+    try {
+      const b = new map3dLib.LngLatBounds();
+      b.extend([scene.pin.lon, scene.pin.lat]);
+      if (scene.tee) b.extend([scene.tee.lon, scene.tee.lat]);
+      if (scene.me) b.extend([scene.me.lon, scene.me.lat]);
+      mapx.fitBounds(b, { padding: { top: 90, bottom: 70, left: 42, right: 42 }, pitch: MAP3D_PITCH, bearing: scene.bearing || 0, maxZoom: 18.2, duration: 0 });
+    } catch (_) {
+      try { mapx.jumpTo({ center: [scene.pin.lon, scene.pin.lat], zoom: 16.2, pitch: MAP3D_PITCH, bearing: scene.bearing || 0 }); } catch (_) {}
+    }
+  }
+  function updateMapxLabels(scene) {
+    const badge = $('mapxBadge');
+    if (badge) badge.textContent = map3dMode === 'vec' ? t('map3d_badge_vec') : t('map3d_badge_sat');
+    const lb = $('mapxLayerBtn');
+    if (lb) lb.textContent = map3dMode === 'vec' ? t('map3d_vector') : t('map3d_sat');
+    const bt = $('mapxBearingTag');
+    if (bt) {
+      if (compassOn && compassHeading != null) bt.textContent = t('map3d_heading_tag', { deg: Math.round(compassHeading) });
+      else bt.textContent = t('map3d_bearing_tag', { deg: Math.round((scene && scene.bearing) || 0) });
+    }
+  }
+  function applyMapExplorerScene(scene) {
+    if (!mapx || !mapxReady || !scene) return;
+    const fc = buildMap3dOverlayFC(scene, (compassOn && compassHeading != null) ? compassHeading : null);
+    ['aim-line', 'compass-line', 'rings', 'landing-fill', 'landing-line', 'shots', 'shot-pending'].forEach((id) => {
+      try { const src = mapx.getSource(id); if (src && src.setData) src.setData(fc[id]); } catch (_) {}
+    });
+    fitMapxToScene(scene);
+    renderMapxMarkers(scene, fc);
+    updateMapxLabels(scene);
+  }
+  function initMapExplorer(scene) {
+    const box = $('mapx');
+    if (!box || !map3dLib) return false;
+    try {
+      mapx = new map3dLib.Map({
+        container: box, style: map3dStyle(),
+        center: [scene.pin.lon, scene.pin.lat], zoom: 16, pitch: MAP3D_PITCH, bearing: scene.bearing || 0,
+        attributionControl: true, antialias: true, fadeDuration: 0, preserveDrawingBuffer: true,
+        // 여기서만 interactive:true — 확대·이동·회전 허용 (플레이 탭 지도는 interactive:false 고정)
+        interactive: true, dragPan: true, scrollZoom: true, touchZoomRotate: true,
+        doubleClickZoom: true, boxZoom: true, dragRotate: true, pitchWithRotate: true, touchPitch: true, keyboard: false
+      });
+    } catch (e) { mapxFallback('init'); return false; }
+    try { mapx.on('load', () => { mapxReady = true; mapxTileErrors = 0; try { addMapxLayers(); } catch (_) {} try { applyMapExplorerScene(computeMap3dScene() || scene); } catch (_) {} try { mapxSetStatus(''); } catch (_) {} }); } catch (_) {}
+    try {
+      mapx.on('error', (ev) => {
+        try {
+          const msg = (ev && ev.error) ? String(ev.error.message || ev.error) : '';
+          const src = ev ? String(ev.sourceId || '') : '';
+          if (src === 'sat' || src === 'osm' || /tile|image|fetch|network/i.test(msg)) {
+            mapxTileErrors++;
+            if ((!mapxReady && mapxTileErrors >= 3) || mapxTileErrors >= 9) mapxFallback('tile');
+          }
+        } catch (_) {}
+      });
+    } catch (_) {}
+    setTimeout(() => { if (mapx && !mapxReady && !mapxFailed) mapxFallback('tile'); }, 12000);
+    return true;
+  }
+  function updateMapExplorer() {
+    if (!mapExplorerOpen) return;
+    const scene = computeMap3dScene();
+    try { updateMapxLabels(scene); } catch (_) {}
+    if (!scene || holeLockedNow()) { mapxSetStatus(t('mapx_no_scene')); return; }
+    if (mapxFailed) { mapxSetStatus(t('mapx_fallback_' + (mapxFailedReason === 'tile' ? 'tile' : (mapxFailedReason === 'lib' ? 'lib' : 'init')))); return; }
+    if (!map3dLib) {
+      if (map3dLibFailed) { mapxFallback('lib'); return; }
+      mapxSetStatus(t('mapx_loading'));
+      loadMapLibre().catch(() => {});
+      return;
+    }
+    if (!mapx) { mapxSetStatus(t('mapx_loading')); initMapExplorer(scene); return; }
+    try { mapx.resize(); } catch (_) {}
+    applyMapExplorerScene(scene);
+    if (mapxReady) mapxSetStatus('');
+  }
+  function openMapExplorer() {
+    const el = $('mapExplorer');
+    if (!el) return false;
+    if (holeLockedNow()) return false; // 잠금 홀(무료 6~18번)은 지도 자체가 없음
+    const ae = document.activeElement;
+    mapxReturnFocus = ae && ae !== document.body && typeof ae.focus === 'function' ? ae : null;
+    mapExplorerOpen = true;
+    setMapInteractive(true);
+    el.classList.remove('hidden');
+    try { if (document.body && document.body.classList) document.body.classList.add('mapx-open'); } catch (_) {}
+    mapxFailed = false; mapxFailedReason = ''; mapxTileErrors = 0;
+    if (map3dLibFailed && !map3dLib) { map3dLibFailed = false; map3dLibPromise = null; } // CDN 재시도 허용
+    try { updateCompassUI(); } catch (_) {}
+    try { updateMapExplorer(); } catch (_) {}
+    return true;
+  }
+  function closeMapExplorer() {
+    const el = $('mapExplorer');
+    if (el) el.classList.add('hidden');
+    mapExplorerOpen = false;
+    setMapInteractive(false);
+    try { if (document.body && document.body.classList) document.body.classList.remove('mapx-open'); } catch (_) {}
+    try { clearMapxMarkers(); } catch (_) {}
+    try { if (mapx && typeof mapx.remove === 'function') mapx.remove(); } catch (_) {}
+    mapx = null; mapxReady = false; mapxFailed = false; mapxFailedReason = ''; mapxTileErrors = 0; mapxLastKey = ''; mapxMarkerSig = '';
+    try { mapxSetStatus(''); } catch (_) {}
+    const back = mapxReturnFocus;
+    mapxReturnFocus = null;
+    if (back && back.isConnected && typeof back.focus === 'function') { try { back.focus(); } catch (_) {} }
+    return false;
+  }
+  (function bindV13() {
+    ['mapExploreBtn', 'mapExploreBtnTop', 'mapExploreBtnBottom'].forEach((id) => {
+      const b = $(id);
+      if (b) b.addEventListener('click', (e) => { try { e.preventDefault(); } catch (_) {} try { openMapExplorer(); } catch (_) {} });
+    });
+    const xc = $('mapxClose'); if (xc) xc.addEventListener('click', () => { try { closeMapExplorer(); } catch (_) {} });
+    const xl = $('mapxLayerBtn'); if (xl) xl.addEventListener('click', () => { try { toggleMap3dLayer(); } catch (_) {} });
+    const xcp = $('mapxCompassBtn'); if (xcp) xcp.addEventListener('click', () => { try { const r = enableCompass(); if (r && typeof r.catch === 'function') r.catch(() => {}); } catch (_) {} });
+  })();
+  // ---------- v13 테스트·네이티브 셸 훅 ----------
+  try {
+    window.__golfV13 = {
+      mapx: {
+        open: openMapExplorer, close: closeMapExplorer, isOpen: function () { return mapExplorerOpen; },
+        update: updateMapExplorer, interactive: function () { return mapInteractive; },
+        instance: function () { return mapx; }, ready: function () { return mapxReady; },
+        failed: function () { return mapxFailed; }, failedReason: function () { return mapxFailedReason; },
+        tileErrors: function () { return mapxTileErrors; }, layerCount: function () { return mapxMarkers.length; }
+      },
+      swipeIgnoreTarget: swipeIgnoreTarget,
+      setMapInteractive: setMapInteractive
+    };
+  } catch (_) {}
+
+  // ---------- v13 steering: ⚡ 원탭 퍼팅 설정 (오르막/평지/내리막 · 좌우 경사 1~3% · 거리) + 에이밍 한 줄 요약 ----------
+  function pqDistKeys() { return ['pq_dist_1', 'pq_dist_2', 'pq_dist_3', 'pq_dist_5', 'pq_dist_8']; }
+  function buildPuttQuick() {
+    const mk = (attrs, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pq-btn';
+      for (const k in attrs) b.setAttribute(k, attrs[k]);
+      b.textContent = label;
+      return b;
+    };
+    const lbl = (text) => { const s = document.createElement('span'); s.className = 'pq-label'; s.textContent = text; return s; };
+    const elevRow = $('pqElevRow'), slopeRow = $('pqSlopeRow'), distRow = $('pqDistRow');
+    if (elevRow) {
+      elevRow.innerHTML = '';
+      elevRow.appendChild(lbl(t('pq_elev_label')));
+      [['uphill', '⬆ ' + t('elev_uphill')], ['flat', '➖ ' + t('flat')], ['downhill', '⬇ ' + t('elev_downhill')]].forEach((p) => {
+        elevRow.appendChild(mk({ 'data-pq': 'elev', 'data-val': p[0], 'data-focus-key': 'pq-elev-' + p[0] }, p[1]));
+      });
+    }
+    if (slopeRow) {
+      slopeRow.innerHTML = '';
+      slopeRow.appendChild(lbl(t('pq_slope_label')));
+      [-3, -2, -1].forEach((n) => {
+        slopeRow.appendChild(mk({ 'data-pq': 'slope', 'data-val': String(n), 'data-focus-key': 'pq-slope-' + n }, '← ' + t('slope_left', { n: Math.abs(n) })));
+      });
+      slopeRow.appendChild(mk({ 'data-pq': 'slope', 'data-val': '0', 'data-focus-key': 'pq-slope-0' }, t('flat')));
+      [1, 2, 3].forEach((n) => {
+        slopeRow.appendChild(mk({ 'data-pq': 'slope', 'data-val': String(n), 'data-focus-key': 'pq-slope-' + n }, t('slope_right', { n }) + ' →'));
+      });
+    }
+    if (distRow) {
+      distRow.innerHTML = '';
+      distRow.appendChild(lbl(t('pq_dist_label')));
+      pqDistKeys().forEach((k, i) => {
+        distRow.appendChild(mk({ 'data-pq': 'dist', 'data-val': String(i), 'data-focus-key': 'pq-dist-' + i }, t(k)));
+      });
+    }
+  }
+  function renderPuttQuickUI(a) {
+    const aim = a || computeAim();
+    const s = $('puttQuickSummary');
+    if (s) {
+      const parts = [aim.sentence];
+      if (aim.slope !== 0) parts.push(aim.slopeText);
+      if (aim.elev !== 'flat') parts.push(aim.elevText);
+      if (parts.length === 1) parts.push(t('flat'));
+      s.textContent = '⚡ ' + parts.join(' · ');
+    }
+    try {
+      document.querySelectorAll('#pqElevRow .pq-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-val') === aim.elev));
+      document.querySelectorAll('#pqSlopeRow .pq-btn').forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-val')) === aim.slope));
+      document.querySelectorAll('#pqDistRow .pq-btn').forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-val')) === puttDistIdx));
+    } catch (_) {}
+  }
+  function applyPuttQuick(kind, val) {
+    if (kind === 'elev') {
+      const i = PUTT_ELEVS.indexOf(String(val));
+      if (i < 0) return false;
+      puttElevIdx = i; store.set('golf_aim_elev', String(puttElevIdx));
+    } else if (kind === 'slope') {
+      const i = PUTT_SLOPES.indexOf(Number(val));
+      if (i < 0) return false;
+      puttSlopeIdx = i; store.set('golf_aim_slope', String(puttSlopeIdx));
+    } else if (kind === 'dist') {
+      const i = Number(val);
+      if (!(i >= 0 && i < PUTT_DISTANCES.length)) return false;
+      puttDistIdx = i; store.set('golf_aim_dist', String(puttDistIdx));
+    } else return false;
+    renderAimUI();
+    return true;
+  }
+  (function bindPuttQuick() {
+    const pq = $('puttQuick');
+    if (!pq) return;
+    pq.addEventListener('click', (e) => {
+      try {
+        const b = e.target && e.target.closest ? e.target.closest('.pq-btn') : null;
+        if (!b) return;
+        if (e.preventDefault) e.preventDefault();
+        applyPuttQuick(b.getAttribute('data-pq'), b.getAttribute('data-val'));
+      } catch (_) {}
+    });
+  })();
+
+  // ---------- v13 steering: 포커스 복원 — 어떤 설정·탭·버튼을 눌러도 포커스가 맨 위 언어 버튼으로 튀지 않는다 ----------
+  let v13FocusLast = { sel: '', at: 0 };
+  function v13FocusSelectorOf(el) {
+    try {
+      if (!el || el === document.body || el === document.documentElement) return '';
+      if (el.id) return '#' + el.id;
+      if (el.getAttribute) {
+        const fk = el.getAttribute('data-focus-key');
+        if (fk) return '[data-focus-key="' + String(fk).replace(/"/g, '\\"') + '"]';
+      }
+    } catch (_) {}
+    return '';
+  }
+  function v13RestoreFocus(sel) {
+    if (!sel) return false;
+    try {
+      if (document.body && document.body.classList && document.body.classList.contains('mapx-open')) return false;
+      const el = document.querySelector(sel);
+      if (!el || typeof el.focus !== 'function') return false;
+      if (document.activeElement === el) return true;
+      try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
+      return true;
+    } catch (_) { return false; }
+  }
+  function v13KeepFocus(fn) {
+    const sel = v13FocusSelectorOf(document.activeElement);
+    try { return fn(); } finally {
+      if (sel) { try { v13RestoreFocus(sel); } catch (_) {} }
+    }
+  }
+  (function bindV13FocusKeep() {
+    try {
+      document.addEventListener('click', (e) => {
+        try {
+          const tEl = e.target && e.target.closest ? e.target.closest('button, a, input, select, textarea, summary, [tabindex]') : null;
+          const sel = v13FocusSelectorOf(tEl) || v13FocusSelectorOf(document.activeElement);
+          v13FocusLast = { sel: sel || '', at: Date.now() };
+        } catch (_) {}
+      }, true);
+      document.addEventListener('click', () => {
+        try {
+          const f = v13FocusLast;
+          if (!f || !f.sel || (Date.now() - f.at) > 1200) return;
+          const run = () => { try { v13RestoreFocus(f.sel); } catch (_) {} };
+          run();
+          setTimeout(run, 0);
+        } catch (_) {}
+      });
+      document.addEventListener('change', (e) => {
+        try {
+          const sel = v13FocusSelectorOf(e.target);
+          if (!sel) return;
+          const run = () => { try { v13RestoreFocus(sel); } catch (_) {} };
+          run(); setTimeout(run, 0);
+        } catch (_) {}
+      });
+      document.addEventListener('keydown', (e) => {
+        try {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const sel = v13FocusSelectorOf(document.activeElement);
+          if (!sel) return;
+          setTimeout(() => { try { v13RestoreFocus(sel); } catch (_) {} }, 0);
+        } catch (_) {}
+      });
+    } catch (_) {}
+  })();
+  try {
+    if (window.__golfV13) {
+      window.__golfV13.focus = { selector: v13FocusSelectorOf, restore: v13RestoreFocus, keep: v13KeepFocus };
+      window.__golfV13.puttQuick = { build: buildPuttQuick, render: renderPuttQuickUI, apply: applyPuttQuick, distKeys: pqDistKeys };
+      window.__golfV13.voice = {
+        speak: speakCurrentTab, ask: startVoiceAsk, unlock: unlockAudioForSpeech, pickVoice: pickVoice, hook: hookVoiceEvents,
+        voices: function () { return voiceVoices; }, spokenOnce: function () { return voiceSpokenOnce; },
+        listening: function () { return voiceListening; }, error: function () { return voiceLastError; },
+        supported: speechSupported, askTab: voiceAskTab,
+        reset: function () { voiceSpokenOnce = false; try { renderVoiceUI(); } catch (_) {} }
+      };
+    }
+  } catch (_) {}
   // ---------- 테스트·네이티브 셸 훅 ----------
   try {
     window.__golfV12 = {
@@ -11493,11 +12453,13 @@
   refreshCourseState(false);
   updateWindUI();
   updatePuttUI();
+  try { buildPuttQuick(); } catch (_) {}
   syncAimRow();
   renderAimUI();
   updateGridUI();
   renderScore();
   renderVoiceUI();
+  try { hookVoiceEvents(); } catch (_) {}
   renderLiveWindStatus();
   renderWeather();
   renderShotClubChips();
