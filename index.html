@@ -3,7 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>레이번 그린라이·골프 HUD</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="골프 HUD Pro">
+<meta name="description" content="메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23000000%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2725%27%20fill%3D%27none%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%275%27%2F%3E%3Cpath%20d%3D%27M25%2046V17%27%20stroke%3D%27%2300ff88%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M25%2017l16%208-16%208z%27%20fill%3D%27%2300ff88%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%2746%27%20r%3D%274%27%20fill%3D%27%2300ff88%27%2F%3E%3C%2Fsvg%3E">
+<title>레이번·스마트 안경 공용 골프 HUD Pro</title>
 <style>
   :root {
     --bg: #000000;
@@ -350,7 +357,185 @@
     text-align: center;
     line-height: 1.4;
   }
+  .club-editor { display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:12px; }
+  .club-row { display:grid; grid-template-columns: minmax(0,1fr) 44px 62px 44px 14px; gap:6px; align-items:center; }
+  .club-name { font-size:14px; font-weight:700; }
+  .club-step { min-width:44px; min-height:44px; font-size:20px; }
+  .club-input { width:100%; min-height:44px; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--cyan); font-family:inherit; font-size:17px; font-weight:800; text-align:center; padding:0 4px; }
+  .club-unit { font-size:12px; color:var(--muted); }
   .hidden { display: none; }
+
+  /* ===== 스마트 디스플레이: 정사각(600×600, 메타 레이번 디스플레이) 밀집 모드 ===== */
+  @media (max-width: 759px) and (max-height: 640px) {
+    .wrap { padding: 8px 10px calc(10px + env(safe-area-inset-bottom)); gap: 6px; }
+    .topbar { padding: 2px; }
+    .hole-title { font-size: 18px; }
+    .course-bar { padding: 8px 10px; gap: 6px; }
+    .course-name { font-size: 17px; }
+    .course-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tabs { gap: 6px; }
+    .tab { min-height: 44px; font-size: 14px; }
+    .card { padding: 12px; gap: 8px; }
+    .dist-big { font-size: 54px; }
+    .dist-unit { font-size: 18px; }
+    .plays-val { font-size: 24px; }
+    .fcb-row { padding-top: 8px; }
+    .fcb-num { font-size: 19px; }
+    .row-actions .btn-primary, .row-actions .btn-secondary { min-height: 44px; font-size: 14px; }
+    .aim-sentence { font-size: 24px; }
+    .aim-svg { max-height: 170px; }
+    .attr { display: none; }
+  }
+
+  /* ===== 스마트 안경 와이드(가로) / 데스크톱: 좌우 2단 HUD ===== */
+  @media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+    .wrap {
+      max-width: 1280px;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.4fr);
+      grid-template-rows: auto auto auto 1fr;
+      grid-template-areas:
+        "top card"
+        "course card"
+        "tabs card"
+        "attr attr";
+      align-items: start;
+      column-gap: 16px;
+      row-gap: 10px;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+    }
+    .topbar { grid-area: top; }
+    .course-bar { grid-area: course; }
+    .tabs { grid-area: tabs; }
+    #tab-green, #tab-wind, #tab-putt { grid-area: card; }
+    .attr { grid-area: attr; align-self: end; }
+    .card { min-height: 0; }
+    .dist-big { font-size: clamp(64px, 11vw, 132px); }
+    .dist-unit { font-size: clamp(20px, 3vw, 34px); }
+    .plays-val { font-size: clamp(26px, 4vw, 46px); }
+    .fcb-num { font-size: clamp(22px, 3vw, 34px); }
+    .aim-sentence { font-size: clamp(30px, 4vw, 48px); }
+    .aim-big { font-size: clamp(22px, 2.6vw, 30px); }
+    #clubRec { font-size: 30px !important; }
+    .status-line { font-size: 14px; }
+  }
+  @media (min-width: 760px) and (min-aspect-ratio: 1/1) and (max-height: 520px) {
+    .wrap { padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+    .card { padding: 12px; gap: 8px; }
+    .dist-big { font-size: 56px; }
+    .dist-unit { font-size: 20px; }
+    .plays-val { font-size: 26px; }
+    .fcb-row { padding-top: 8px; }
+    .fcb-num { font-size: 22px; }
+    .tab { min-height: 44px; }
+    .course-bar { padding: 8px 10px; gap: 6px; }
+    .attr { display: none; }
+  }
+
+  /* ===== Pro / 잠금 UI ===== */
+  .pro-pill {
+    min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--amber); background: #1a1405; color: var(--amber);
+    font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  .pro-pill.is-pro { border-color: var(--green); color: #000; background: var(--green); }
+  .lock-box { display: none; flex-direction: column; gap: 12px; }
+  #tab-green.pro-locked > *:not(.lock-box),
+  #tab-wind.pro-locked > *:not(.lock-box),
+  #tab-putt.pro-locked > *:not(.lock-box) { display: none !important; }
+  #tab-green.pro-locked > .lock-box,
+  #tab-wind.pro-locked > .lock-box,
+  #tab-putt.pro-locked > .lock-box { display: flex; }
+  .lock-title { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.25; }
+  .pro-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); line-height: 1.35; }
+  .modal {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.84);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 14px; overflow-y: auto;
+  }
+  .modal.hidden { display: none; }
+  .modal-card {
+    width: 100%; max-width: 560px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; margin: auto 0;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .form-block { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .pro-form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .pro-forms { display: flex; flex-direction: column; gap: 12px; }
+  .pro-forms.hidden { display: none; }
+  .modal-input {
+    min-height: 48px; border-radius: 12px; border: 1px solid var(--border); background: #070b08;
+    color: var(--text); font-family: inherit; font-size: 16px; padding: 0 12px; width: 100%; min-width: 0;
+  }
+  a.btn-secondary { color: var(--text); text-decoration: none; }
+  a.btn-secondary.disabled { opacity: 0.5; pointer-events: none; }
+  .unlocked-box { display: flex; flex-direction: column; gap: 8px; }
+  .unlocked-box.hidden { display: none; }
+
+  /* ===== 핸즈프리 그린 라이 (AimPoint · 시각 에이밍 가이드 · 수평 그리드) ===== */
+  .view-hint {
+    text-align: center; font-size: 14px; font-weight: 800; color: var(--cyan);
+    background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px; padding: 8px 10px;
+  }
+  .aim-panel { display: flex; flex-direction: column; gap: 4px; }
+  .aim-sentence { font-size: 30px; font-weight: 900; color: var(--green); text-align: center; line-height: 1.15; letter-spacing: -0.02em; }
+  .aim-detail { text-align: center; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .aim-svg { width: 100%; height: auto; max-height: 240px; display: block; }
+  .aim-controls { display: flex; flex-direction: column; gap: 8px; }
+  .aim-row {
+    display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; align-items: center;
+    border: 1px solid var(--border); border-radius: 14px; padding: 4px; background: #0a0f0c;
+  }
+  .aim-row.selected { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan); }
+  .aim-val-btn {
+    min-height: 52px; border-radius: 10px; border: none; background: #131c16; color: var(--text);
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: inherit; padding: 2px 6px;
+  }
+  .aim-big { font-size: 22px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
+  .putt-more summary {
+    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    font-size: 14px; font-weight: 700; color: var(--muted); list-style: none;
+  }
+  .putt-more summary::-webkit-details-marker { display: none; }
+  .putt-more summary::before { content: '▸ '; margin-right: 4px; }
+  .putt-more[open] summary::before { content: '▾ '; }
+  .grid-overlay { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .grid-overlay.hidden { display: none; }
+  .cam-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
+  .cam-preview.hidden { display: none; }
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(to bottom, rgba(0, 255, 136, 0.30) 0px, rgba(0, 255, 136, 0.30) 1px, transparent 1px, transparent 48px);
+  }
+  .grid-center { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-1px); background: rgba(56, 189, 248, 0.75); }
+  .grid-label {
+    position: absolute; left: 50%; transform: translateX(-50%); color: var(--cyan); font-size: 12px; font-weight: 800;
+    background: rgba(0, 0, 0, 0.78); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .grid-label.top { top: 6px; }
+  .grid-label.bottom { bottom: calc(8px + env(safe-area-inset-bottom)); }
+
+  /* ===== 홈 라이 연습 (AimPoint 감각 훈련) ===== */
+  .practice-box { display: flex; flex-direction: column; gap: 10px; }
+  .practice-panel { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border); border-radius: 14px; padding: 12px; background: #0a0f0c; }
+  .practice-panel.hidden { display: none; }
+  .practice-score { font-size: 14px; font-weight: 800; color: var(--amber); }
+  .practice-scenario { font-size: 20px; font-weight: 900; color: var(--text); text-align: center; line-height: 1.25; }
+  .practice-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .practice-choices .chip { min-height: 48px; font-size: 15px; font-weight: 800; }
+  .practice-choices .chip.correct { border-color: var(--green); background: rgba(0, 255, 136, 0.18); color: var(--green); }
+  .practice-choices .chip.wrong { border-color: var(--red); background: rgba(255, 77, 77, 0.15); color: var(--red); }
+  .practice-feedback { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); background: #131c16; border-radius: 12px; padding: 10px 12px; }
+  .practice-feedback.hidden { display: none; }
+
+  /* 포커스 표시 (터치패드/방향키·키보드 조작용) */
+  button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 2px;
+  }
 </style>
 </head>
 <body>
@@ -372,13 +557,16 @@
         <div class="plays-label">현재 코스</div>
         <div class="course-name" id="courseName">자동 인식 대기 중</div>
       </div>
-      <div class="course-badge dim" id="courseBadge">GPS 자동</div>
+      <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
+        <div class="course-badge dim" id="courseBadge">GPS 자동</div>
+        <button class="pro-pill" id="proBtn">무료 체험 · Pro</button>
+      </div>
     </div>
     <div class="course-row">
       <select id="courseSelect" class="course-select" aria-label="골프장 선택"></select>
       <button class="btn-small" id="searchBtn">🔄 주변 검색</button>
     </div>
-    <div class="status-line" id="courseMeta">GPS를 켜면 근처 골프장을 자동으로 인식해요.</div>
+    <div class="status-line course-meta" id="courseMeta">GPS를 켜면 근처 골프장을 자동으로 인식해요.</div>
   </section>
 
   <div class="tabs">
@@ -389,6 +577,11 @@
 
   <!-- 그린 거리 탭 -->
   <section class="card" id="tab-green">
+    <div class="lock-box" id="holeLock">
+      <div class="lock-title" id="holeLockTitle">🔒 4번 홀은 Pro 전용이에요</div>
+      <div class="status-line">무료 체험은 내장 4개 코스의 1~3번 홀 기본 그린 거리까지예요. Pro에서 4~18번 홀 전체 거리와 모든 기능을 잠금 해제하세요.</div>
+      <button class="btn-primary" id="holeLockBtn">🔓 Pro 잠금 해제</button>
+    </div>
     <div class="hud-main">
       <div>
         <span class="dist-big" id="centerDist">--</span><span class="dist-unit" id="distUnit">m</span>
@@ -422,6 +615,13 @@
       <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
     </div>
 
+    <button class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
+    <div class="club-editor hidden" id="clubEditor">
+      <div class="status-line">클럽별 평균 비거리(m)를 조정하면 추천 클럽에 바로 반영돼요. (이 기기에 저장)</div>
+      <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <button class="btn-small" id="clubResetBtn" style="width:100%;">↺ 기본 비거리로 되돌리기</button>
+    </div>
+
     <button class="suggest-btn hidden" id="suggestBtn">GPS 추천 홀</button>
 
     <div class="row-actions">
@@ -438,6 +638,11 @@
 
   <!-- 바람 보정 탭 -->
   <section class="card hidden" id="tab-wind">
+    <div class="lock-box" id="windLock">
+      <div class="lock-title">🔒 바람 보정은 Pro 기능이에요</div>
+      <div class="status-line">풍속·풍향에 따른 체감 비거리 보정을 사용하려면 Pro를 잠금 해제하세요.</div>
+      <button class="btn-primary" id="windLockBtn">🔓 Pro 잠금 해제</button>
+    </div>
     <div class="speed-row">
       <div>
         <div class="plays-label">풍속 설정</div>
@@ -464,36 +669,174 @@
 
   <!-- 퍼팅 라이 탭 -->
   <section class="card hidden" id="tab-putt">
-    <div class="putt-box">
-      <div class="putt-aim" id="puttAim">똑바로 (0컵)</div>
-      <div class="putt-sub" id="puttSlopeText">좌우 0.0% · 오르막/내리막 0.0%</div>
-      <div class="level-meter">
-        <div class="level-bubble" id="levelBubble"></div>
+    <div class="lock-box" id="puttLock">
+      <div class="lock-title">🔒 퍼팅 라이는 Pro 기능이에요</div>
+      <div class="status-line">수평계 센서와 경사 메모로 그린 라이를 읽으려면 Pro를 잠금 해제하세요.</div>
+      <button class="btn-primary" id="puttLockBtn">🔓 Pro 잠금 해제</button>
+    </div>
+    <div class="view-hint" id="aimViewHint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
+
+    <div class="aim-panel">
+      <div class="aim-sentence" id="aimInstruction">평지 · 10ft 세기로</div>
+      <div class="aim-detail" id="aimDetail">평지 경사 · 10ft · 평지</div>
+      <svg class="aim-svg" viewBox="0 0 320 210" role="img" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
+        <rect x="0" y="0" width="320" height="210" rx="14" fill="#070b08" stroke="#1e2b22"/>
+        <line x1="160" y1="22" x2="160" y2="186" stroke="#1e2b22" stroke-dasharray="3 5"/>
+        <path id="aimCurve" d="M160 172 Q160 113 160 54" fill="none" stroke="#ffb800" stroke-width="3" stroke-dasharray="7 6" stroke-linecap="round"/>
+        <line id="aimLine" x1="160" y1="172" x2="160" y2="54" stroke="#00ff88" stroke-width="2" stroke-dasharray="3 5"/>
+        <g id="aimTargetX" transform="translate(160,54)">
+          <line x1="-7" y1="-7" x2="7" y2="7" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="-7" y1="7" x2="7" y2="-7" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <circle cx="160" cy="54" r="10" fill="#000" stroke="#f5f7f5" stroke-width="2.5"/>
+        <path d="M160 54 V28" stroke="#f5f7f5" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M160 28 l14 5 -14 5z" fill="#ffb800"/>
+        <circle cx="160" cy="172" r="7" fill="#f5f7f5"/>
+        <text x="12" y="22" fill="#8fa396" font-size="12">홀컵 (위)</text>
+        <text x="12" y="198" fill="#8fa396" font-size="12">내 공 (아래)</text>
+        <text id="aimTargetLabel" x="176" y="44" fill="#38bdf8" font-size="12" font-weight="700">겨냥 X</text>
+        <text id="aimSideLabel" x="308" y="22" fill="#00ff88" font-size="12" font-weight="700" text-anchor="end"></text>
+      </svg>
+    </div>
+
+    <div class="aim-controls">
+      <div class="aim-row selected" id="aimRow0" data-row="0">
+        <button class="btn-icon" data-aim="dist" data-dir="-1" aria-label="거리 줄이기">◀</button>
+        <button class="aim-val-btn" data-aim="dist" data-dir="1" aria-label="거리 다음 값"><span class="plays-label">거리 (탭해서 변경)</span><span class="aim-big" id="aimDistVal">10 ft</span></button>
+        <button class="btn-icon" data-aim="dist" data-dir="1" aria-label="거리 늘리기">▶</button>
+      </div>
+      <div class="aim-row" id="aimRow1" data-row="1">
+        <button class="btn-icon" data-aim="slope" data-dir="-1" aria-label="좌우 경사 왼쪽">◀</button>
+        <button class="aim-val-btn" data-aim="slope" data-dir="1" aria-label="좌우 경사 다음 값"><span class="plays-label">좌우 경사 (우 = 오른쪽으로 꺾임)</span><span class="aim-big" id="aimSlopeVal">평지</span></button>
+        <button class="btn-icon" data-aim="slope" data-dir="1" aria-label="좌우 경사 오른쪽">▶</button>
+      </div>
+      <div class="aim-row" id="aimRow2" data-row="2">
+        <button class="btn-icon" data-aim="elev" data-dir="-1" aria-label="오르막 내리막 변경">◀</button>
+        <button class="aim-val-btn" data-aim="elev" data-dir="1" aria-label="오르막 내리막 다음 값"><span class="plays-label">오르막 / 내리막</span><span class="aim-big" id="aimElevVal">평지</span></button>
+        <button class="btn-icon" data-aim="elev" data-dir="1" aria-label="오르막 내리막 변경">▶</button>
+      </div>
+    </div>
+    <div class="status-line" id="aimKeyHint">안경 터치패드: ← → 값 조절 · ↑ ↓ 항목 이동 · Enter 다음 값 · 1·2·3 탭 전환</div>
+
+    <div class="row-actions">
+      <button class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
+      <button class="btn-secondary" id="aimResetBtn">↺ 10ft · 평지로</button>
+    </div>
+    <div class="status-line hidden" id="gridGuide">
+      그리드 사용: 화면 중앙 세로선에 <b>내 공(아래) → 홀컵(위)</b>이 겹치게 맞추면 수평 착시를 줄일 수 있어요. (카메라 지원 기기에서는 배경 카메라와 함께 표시)
+    </div>
+
+    <div class="practice-box">
+      <button class="btn-secondary" id="practiceToggle" style="width:100%;">🎯 라이 연습 (홈 AimPoint 훈련)</button>
+      <div class="practice-panel hidden" id="practicePanel">
+        <div class="status-line">랜덤 퍼팅 상황을 보고 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (정답은 가장 가까운 정수 컵 기준)</div>
+        <div class="practice-score" id="practiceScore">연속 정답 0 · 최고 0</div>
+        <div class="practice-scenario" id="practiceScenario">10ft · 우 2% 경사 · 평지</div>
+        <svg class="aim-svg" viewBox="0 0 320 150" role="img" aria-label="연습 상황 그린의 휘어짐 곡선">
+          <rect x="0" y="0" width="320" height="150" rx="14" fill="#070b08" stroke="#1e2b22"/>
+          <line x1="160" y1="18" x2="160" y2="136" stroke="#1e2b22" stroke-dasharray="3 5"/>
+          <path id="practiceCurve" d="M 160 128 Q 160 84 160 40" fill="none" stroke="#ffb800" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <circle cx="160" cy="40" r="9" fill="#000" stroke="#f5f7f5" stroke-width="2.5"/>
+          <path d="M160 40 V20" stroke="#f5f7f5" stroke-width="2.5"/>
+          <path d="M160 20 l12 4.5 -12 4.5z" fill="#ffb800"/>
+          <circle cx="160" cy="128" r="6" fill="#f5f7f5"/>
+          <text x="10" y="20" fill="#8fa396" font-size="11">홀컵 (위)</text>
+          <text x="10" y="142" fill="#8fa396" font-size="11">내 공 (아래)</text>
+          <text id="practiceSlopeMark" x="310" y="20" fill="#00ff88" font-size="12" font-weight="700" text-anchor="end"></text>
+        </svg>
+        <div class="practice-choices" id="practiceChoices"></div>
+        <div class="practice-feedback hidden" id="practiceFeedback"></div>
+        <button class="btn-primary hidden" id="practiceNext">다음 문제 ▶</button>
       </div>
     </div>
 
-    <div class="row-actions">
-      <button class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
-      <button class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
-    </div>
-
-    <div class="wind-grid" id="manualSlope">
-      <button class="chip" data-lr="-1">좌 1컵</button>
-      <button class="chip" data-lr="1">우 1컵</button>
-      <button class="chip" data-ud="1">오르막</button>
-      <button class="chip" data-ud="-1">내리막</button>
-    </div>
-    <div class="status-line" id="puttStatus">
-      폰을 그린 위에 평평하게 놓거나, 아래 버튼으로 경사를 바로 기록할 수 있어요.
-    </div>
-
-    <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:6px;">
-      <label for="puttNote" class="plays-label">나만의 그린 라이 보는 법 · 메모</label>
-      <textarea id="puttNote" rows="2" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
-    </div>
+    <details class="putt-more">
+      <summary>📐 수평계 센서 · 그린 라이 메모 (보조)</summary>
+      <div class="status-line" style="margin-top:6px;">수평계 사용법: 안경(또는 폰)을 <b>내 공 뒤</b>에 평평하게 대고 <b>홀컵 방향을 위(12시)</b>로 향하게 한 뒤 <b>0점 맞추기</b>를 누르세요.</div>
+      <div class="putt-box" style="margin-top:8px;">
+        <div class="putt-aim" id="puttAim">똑바로 (0컵)</div>
+        <div class="putt-sub" id="puttSlopeText">좌우 0.0% · 오르막/내리막 0.0%</div>
+        <div class="level-meter">
+          <div class="level-bubble" id="levelBubble"></div>
+        </div>
+      </div>
+      <div class="row-actions" style="margin-top:8px;">
+        <button class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
+        <button class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
+      </div>
+      <div class="wind-grid" id="manualSlope" style="margin-top:8px;">
+        <button class="chip" data-lr="-1">좌 1컵</button>
+        <button class="chip" data-lr="1">우 1컵</button>
+        <button class="chip" data-ud="1">오르막</button>
+        <button class="chip" data-ud="-1">내리막</button>
+      </div>
+      <div class="status-line" id="puttStatus" style="margin-top:8px;">
+        안경/폰을 내 공 뒤에 평평하게 두거나, 위 버튼으로 경사를 바로 기록할 수 있어요.
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px; display:flex; flex-direction:column; gap:6px;">
+        <label for="puttNote" class="plays-label">나만의 그린 라이 보는 법 · 메모</label>
+        <textarea id="puttNote" rows="2" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
+      </div>
+    </details>
   </section>
 
-  <div class="attr">그린 좌표 출처: © OpenStreetMap contributors (ODbL) · 내장 코스는 OSM의 golf=hole·golf=green 데이터에서 추출</div>
+  <div class="attr">Meta Ray-Ban Display · XREAL · Rokid · Android XR 등 스마트 디스플레이 안경·폰·태블릿 공용 · 그린 좌표 © OpenStreetMap contributors (ODbL) · 그린 탭 ←→ 홀, ↑↓/Enter 탭 · 퍼팅 탭 ↔ 값, ↕ 항목, Enter 다음 값 · 1·2·3 탭</div>
+</div>
+
+  <!-- Pro 잠금 해제 모달 -->
+  <div class="modal hidden" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="plays-label">META RAY-BAN · SMART DISPLAY GLASSES</div>
+          <div class="lock-title" id="proTitle">레이번·스마트 디스플레이 안경 공용 골프 HUD Pro</div>
+        </div>
+        <button class="btn-icon" id="proClose" aria-label="닫기">✕</button>
+      </div>
+      <div class="status-line">Meta Ray-Ban Display(600×600) · XREAL · Rokid · Android XR 등 스마트 안경과 스마트폰·태블릿까지, 고대비 블랙 HUD로 어디서든 거리·바람·클럽·퍼팅 라이를 보여줘요.</div>
+      <div class="pro-list">
+        <div>✅ 무료 체험 — 내장 4개 코스(GTA) 1~3번 홀 기본 그린 거리</div>
+        <div>🔓 Pro — 4~18번 홀 전체 그린 거리</div>
+        <div>🔓 Pro — 바람 보정 체감 거리</div>
+        <div>🔓 Pro — 내 클럽 비거리 맞춤 추천</div>
+        <div>🔓 Pro — 퍼팅 라이 수평계·메모</div>
+        <div>🔓 Pro — 전 세계 골프 코스 자동 인식 (OSM 현장 검색)</div>
+      </div>
+
+      <div class="unlocked-box hidden" id="proUnlockedBox">
+        <div class="lock-title" style="color:var(--green);">✅ Pro 활성화됨</div>
+        <div class="status-line" id="proLicenseInfo"></div>
+        <button class="btn-secondary" id="proSignOut">이 기기에서 Pro 해제</button>
+      </div>
+
+      <div id="proForms" class="pro-forms">
+        <div class="form-block">
+          <label class="plays-label" for="gumroadKey">Gumroad 라이선스 키</label>
+          <div class="pro-form-row">
+            <input type="text" id="gumroadKey" class="modal-input" placeholder="라이선스 키 붙여넣기" autocomplete="off" spellcheck="false">
+            <button class="btn-primary" id="gumroadVerify">확인</button>
+          </div>
+          <div class="status-line" id="gumroadStatus"></div>
+        </div>
+        <a class="btn-secondary disabled" id="gumroadBuy" href="#" target="_blank" rel="noopener">🛒 Gumroad에서 Pro 구매하기</a>
+        <div class="form-block">
+          <label class="plays-label" for="ownerCode">오너 패스코드 (소유자 전용)</label>
+          <div class="pro-form-row">
+            <input type="password" id="ownerCode" class="modal-input" placeholder="패스코드 입력" autocomplete="off">
+            <button class="btn-primary" id="ownerUnlock">패스코드 확인</button>
+          </div>
+          <div class="status-line" id="ownerStatus"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="grid-overlay hidden" id="gridOverlay" aria-hidden="true">
+  <video id="camPreview" class="cam-preview hidden" playsinline muted autoplay></video>
+  <div class="grid-lines"></div>
+  <div class="grid-center"></div>
+  <div class="grid-label top">↑ 홀컵 (위) — 중앙선에 맞추기</div>
+  <div class="grid-label bottom">● 내 공 (아래)</div>
 </div>
 
 <script>
@@ -512,6 +855,101 @@
   };
   const courseById = (id) => COURSES.find((c) => c.id === id) || null;
 
+  // ===== Pro / Gumroad 라이선스 설정 =====
+  const GUMROAD_CONFIG = {
+    productId: '', // ← Gumroad 상품의 product_id 를 여기에 입력하세요 (예: 'xxxxxxxxxxxxxxxxxxxxxx')
+    productUrl: '' // ← Gumroad 구매 페이지 URL (예: 'https://gumroad.com/l/rayban-golf-hud-pro')
+  };
+  const OWNER_PASSCODE = 'ERIN-PRO'; // 소유자(오너) 전용 즉시 Pro 잠금 해제 패스코드
+  const PRO_KEY = 'golf_pro_unlock';
+  const FREE_MAX_HOLE = 3;
+  function loadPro() {
+    try {
+      const j = JSON.parse(localStorage.getItem(PRO_KEY) || 'null');
+      return j && j.pro ? j : null;
+    } catch (_) { return null; }
+  }
+  let proLicense = loadPro();
+  const isPro = () => !!proLicense;
+
+  function openProModal(reason) {
+    const m = $('proModal');
+    m.classList.remove('hidden');
+    $('gumroadStatus').textContent = '';
+    $('ownerStatus').textContent = '';
+    renderProState();
+    if (reason === 'live') $('gumroadStatus').textContent = '전 세계 코스 자동 인식(OSM 현장 검색)은 Pro 기능이에요.';
+    if (reason === 'club') $('gumroadStatus').textContent = '내 클럽 비거리 맞춤 추천은 Pro 기능이에요.';
+    try { $('proClose').focus(); } catch (_) {}
+  }
+  function closeProModal() {
+    $('proModal').classList.add('hidden');
+  }
+  async function verifyGumroad() {
+    const st = $('gumroadStatus');
+    const key = ($('gumroadKey').value || '').trim();
+    if (!key) { st.textContent = '라이선스 키를 입력해 주세요.'; return; }
+    if (!GUMROAD_CONFIG.productId) {
+      st.textContent = 'Gumroad 상품 ID가 아직 연결되지 않았어요. (스크립트 상단 GUMROAD_CONFIG.productId 설정 필요) 오너 패스코드로 먼저 이용하실 수 있어요.';
+      return;
+    }
+    st.textContent = 'Gumroad에서 라이선스 키를 확인하는 중이에요…';
+    try {
+      const body = new URLSearchParams({
+        product_id: GUMROAD_CONFIG.productId,
+        license_key: key,
+        increment_uses_count: 'false'
+      });
+      const res = await fetch('https://api.gumroad.com/v2/licenses/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+      const data = await res.json();
+      if (data && data.success && data.purchase && !data.purchase.refunded && !data.purchase.chargebacked) {
+        proLicense = { pro: true, source: 'gumroad', key: key, email: data.purchase.email || '', activatedAt: new Date().toISOString() };
+        localStorage.setItem(PRO_KEY, JSON.stringify(proLicense));
+        $('gumroadKey').value = '';
+        st.textContent = 'Pro가 활성화되었어요!';
+        onProChange();
+      } else {
+        st.textContent = (data && data.message) ? `확인 실패: ${data.message}` : '유효하지 않은 라이선스 키예요.';
+      }
+    } catch (_) {
+      st.textContent = 'Gumroad 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    }
+  }
+  function verifyOwner() {
+    const st = $('ownerStatus');
+    const code = ($('ownerCode').value || '').trim();
+    if (code.toUpperCase() === OWNER_PASSCODE) {
+      proLicense = { pro: true, source: 'owner', activatedAt: new Date().toISOString() };
+      localStorage.setItem(PRO_KEY, JSON.stringify(proLicense));
+      $('ownerCode').value = '';
+      st.textContent = '오너 Pro가 활성화되었어요!';
+      onProChange();
+    } else {
+      st.textContent = '패스코드가 일치하지 않아요.';
+    }
+  }
+  function onProChange() {
+    renderProState();
+    if (isPro()) {
+      if (currentPos && courseSel === 'auto' && !detectedId) maybeFetchLive(true);
+      else if (currentPos && courseSel === 'live' && !liveCourse) maybeFetchLive(true);
+    } else {
+      liveCourse = null;
+      if (courseSel === 'live') {
+        courseSel = 'auto';
+        localStorage.setItem('golf_course_sel', courseSel);
+      }
+      $('clubEditor').classList.add('hidden');
+    }
+    refreshCourseState(false);
+    updateWindUI();
+    updatePuttUI();
+  }
+
   const holeKey = (h) => `golf_pin_${h}`;
   const overrideKey = (cid, h) => `golf_pin_ov_${cid}_${h}`;
 
@@ -528,6 +966,25 @@
   let udSlope = 0; // %
   let sensorActive = false;
   let baseBeta = 0, baseGamma = 0;
+  const PUTT_DISTANCES = [3, 6, 10, 15, 25];
+  const PUTT_SLOPES = [-3, -2, -1, 0, 1, 2, 3]; // + = 우 경사(오른쪽으로 꺾임)
+  const PUTT_ELEVS = ['uphill', 'flat', 'downhill'];
+  let puttDistIdx = Number(localStorage.getItem('golf_aim_dist') ?? 2);
+  if (!(puttDistIdx >= 0 && puttDistIdx < PUTT_DISTANCES.length)) puttDistIdx = 2;
+  let puttSlopeIdx = Number(localStorage.getItem('golf_aim_slope') ?? 3);
+  if (!(puttSlopeIdx >= 0 && puttSlopeIdx < PUTT_SLOPES.length)) puttSlopeIdx = 3;
+  let puttElevIdx = Number(localStorage.getItem('golf_aim_elev') ?? 1);
+  if (!(puttElevIdx >= 0 && puttElevIdx < PUTT_ELEVS.length)) puttElevIdx = 1;
+  let aimRow = 0;
+  let gridOn = false;
+  let camStream = null;
+  const PRACTICE_CHOICES = ['정중앙', '좌1컵', '좌2컵', '좌3컵', '좌4컵', '우1컵', '우2컵', '우3컵', '우4컵'];
+  let practiceOn = false;
+  let practiceScenario = null;
+  let practiceAnswered = false;
+  let practiceStreak = 0;
+  let practiceBest = Number(localStorage.getItem('golf_practice_best') || 0);
+  if (!(practiceBest >= 0)) practiceBest = 0;
 
   let detectedId = null;      // GPS로 자동 인식된 내장 코스 id
   let currentCourse = null;   // 현재 적용 중인 코스 객체 (내장 / 현장 / null)
@@ -562,32 +1019,45 @@
     return 1;
   }
 
-  const CLUBS_M = [
-    { name: '드라이버', dist: 210 },
-    { name: '3번 우드', dist: 190 },
-    { name: '유틸리티', dist: 175 },
-    { name: '5번 아이언', dist: 162 },
-    { name: '6번 아이언', dist: 152 },
-    { name: '7번 아이언', dist: 142 },
-    { name: '8번 아이언', dist: 132 },
-    { name: '9번 아이언', dist: 120 },
-    { name: '피칭 웨지(PW)', dist: 108 },
-    { name: '52도 웨지', dist: 92 },
-    { name: '56도 샌드(SW)', dist: 75 },
-    { name: '어프로치', dist: 45 },
-    { name: '퍼터', dist: 20 }
+  const DEFAULT_CLUBS = [
+    { id: 'driver', name: '드라이버', dist: 210 },
+    { id: 'wood3', name: '3번 우드', dist: 190 },
+    { id: 'utility', name: '유틸리티', dist: 175 },
+    { id: 'iron5', name: '5번 아이언', dist: 162 },
+    { id: 'iron6', name: '6번 아이언', dist: 152 },
+    { id: 'iron7', name: '7번 아이언', dist: 142 },
+    { id: 'iron8', name: '8번 아이언', dist: 132 },
+    { id: 'iron9', name: '9번 아이언', dist: 120 },
+    { id: 'pw', name: '피칭 웨지(PW)', dist: 108 },
+    { id: 'wedge52', name: '52도 웨지', dist: 92 },
+    { id: 'wedge56', name: '56도 샌드(SW)', dist: 75 },
+    { id: 'approach', name: '어프로치', dist: 45 },
+    { id: 'putter', name: '퍼터', dist: 20 }
   ];
+  const CLUB_MIN = 10, CLUB_MAX = 300;
+  const clubKey = (id) => `golf_club_${id}`;
+  function clubDist(c) {
+    const raw = localStorage.getItem(clubKey(c.id));
+    if (raw == null) return c.dist;
+    const n = Number(raw);
+    if (!isFinite(n) || n <= 0) return c.dist;
+    return Math.max(CLUB_MIN, Math.min(CLUB_MAX, n));
+  }
+  function clubs() {
+    return DEFAULT_CLUBS.map((c) => ({ ...c, dist: clubDist(c) }));
+  }
 
   function recommendClub(adjMeters) {
     if (adjMeters == null || isNaN(adjMeters)) return { name: '--', sub: '거리 측정 후 추천' };
-    let best = CLUBS_M[CLUBS_M.length - 1];
+    const list = clubs();
+    let best = list[list.length - 1];
     let minDiff = Infinity;
-    for (const c of CLUBS_M) {
+    for (const c of list) {
       const diff = Math.abs(c.dist - adjMeters);
       if (diff < minDiff) { minDiff = diff; best = c; }
     }
-    const disp = unit === 'yd' ? `${Math.round(best.dist * 1.09361)}yd` : `${best.dist}m`;
-    return { name: best.name, sub: `표준 비거리 ${disp}` };
+    const disp = unit === 'yd' ? `${Math.round(best.dist * 1.09361)}yd` : `${Math.round(best.dist)}m`;
+    return { name: best.name, sub: `내 클럽 비거리 ${disp}` };
   }
 
   // ===== 코스 / 그린 지오메트리 유틸 =====
@@ -709,7 +1179,10 @@
       return { course: null, badge: '수동 핀 모드', kind: 'none' };
     }
     if (courseSel === 'manual') return { course: null, badge: '내 저장 핀', kind: 'manual' };
-    if (courseSel === 'live') return { course: liveCourse, badge: liveLoading ? '검색 중…' : 'OSM 검색', kind: 'live' };
+    if (courseSel === 'live') {
+      if (!isPro()) return { course: null, badge: 'Pro 전용', kind: 'none' };
+      return { course: liveCourse, badge: liveLoading ? '검색 중…' : 'OSM 검색', kind: 'live' };
+    }
     const c = courseById(courseSel);
     return { course: c, badge: '직접 선택', kind: 'builtin' };
   }
@@ -820,6 +1293,7 @@
 
   function maybeFetchLive(force) {
     if (!currentPos) return;
+    if (!isPro()) return; // 전 세계 코스 자동 인식(OSM 현장 검색)은 Pro 전용
     const now = Date.now();
     if (liveLoading) return;
     if (!force) {
@@ -881,6 +1355,10 @@
   function courseMetaText(kind, course) {
     const gpsOn = watchId != null && currentPos;
     if (kind === 'none') {
+      if (!isPro()) {
+        if (gpsOn) return '내장 4개 코스 근처가 아니에요 · 전 세계 코스 자동 인식은 Pro (무료 체험: 내장 코스 1~3번 홀)';
+        return 'GPS를 켜면 내장 4개 코스 중 가까운 곳을 자동 인식해요. 전 세계 코스 자동 인식은 Pro.';
+      }
       if (liveLoading) return '주변 그린을 검색하는 중이에요…';
       if (gpsOn) {
         if (liveFailedAt && Date.now() - liveFailedAt < 600000) return '내장 코스 근처가 아니에요 · 주변 검색 불가 → 수동 핀 모드 (그린에서 핀 저장)';
@@ -899,7 +1377,7 @@
     const ov = course && h && !course.unnumbered ? localStorage.getItem(overrideKey(course.id, hole)) : null;
     const base = courseSel === 'auto' ? 'GPS 자동 인식' : '직접 선택';
     const src = ov ? '이 홀은 수동 핀 사용 중' : 'OpenStreetMap 그린 좌표 (18홀 검증됨)';
-    return `${base} · ${src}`;
+    return `${base} · ${src}${isPro() ? '' : ' · 무료 체험 1~3번 홀'}`;
   }
 
   function renderCourseUI() {
@@ -916,6 +1394,12 @@
       const det = detectedId ? courseById(detectedId) : null;
       autoOpt.textContent = det ? `자동 인식 (GPS) · ${det.name}` : '자동 인식 (GPS)';
     }
+    const liveOpt = sel.querySelector('option[value="live"]');
+    if (liveOpt) {
+      liveOpt.disabled = !isPro();
+      liveOpt.textContent = isPro() ? COURSE_LABEL.live : '🔒 OSM 전 세계 코스 자동 인식 (Pro)';
+    }
+    if (!isPro() && courseSel === 'live') courseSel = 'auto';
     if (sel.value !== courseSel) sel.value = courseSel;
     $('courseMeta').textContent = courseMetaText(d.kind, cur);
     const hasOv = !!(cur && !cur.live && currentHoleObj() && localStorage.getItem(overrideKey(cur.id, hole)));
@@ -989,17 +1473,23 @@
       $('midDist').textContent = '--';
       $('frontDist').textContent = '--';
       $('backDist').textContent = '--';
-      $('playsLike').textContent = '--';
-      $('clubRec').textContent = '--';
-      $('clubSub').textContent = '거리 측정 후 자동 추천';
+      $('playsLike').textContent = isPro() ? '--' : '🔒 Pro';
+      $('clubRec').textContent = isPro() ? '--' : '🔒 Pro';
+      $('clubSub').textContent = isPro() ? '거리 측정 후 자동 추천' : '바람 보정·맞춤 클럽 추천은 Pro';
       return;
     }
 
-    const adjMeters = cd * windFactor();
     $('centerDist').textContent = fmt(cd);
     $('midDist').textContent = fmt(cd);
     $('frontDist').textContent = fmt(fd);
     $('backDist').textContent = fmt(bd);
+    if (!isPro()) {
+      $('playsLike').textContent = '🔒 Pro';
+      $('clubRec').textContent = '🔒 Pro';
+      $('clubSub').textContent = '바람 보정·맞춤 클럽 추천은 Pro';
+      return;
+    }
+    const adjMeters = cd * windFactor();
     $('playsLike').textContent = `${fmt(adjMeters)} ${unit}`;
     const rec = recommendClub(adjMeters);
     $('clubRec').textContent = rec.name;
@@ -1039,11 +1529,246 @@
     $('levelBubble').style.left = `calc(${pctPos}% - 12px)`;
   }
 
+  // ===== 핸즈프리 그린 라이 (1-탭 AimPoint 계산 + 시각 에이밍 가이드) =====
+  function computeAim() {
+    const ft = PUTT_DISTANCES[puttDistIdx];
+    const slope = PUTT_SLOPES[puttSlopeIdx]; // + = 우 경사(오른쪽으로 꺾임)
+    const elev = PUTT_ELEVS[puttElevIdx];
+    // 경험식: 1% 경사 · 10ft → 약 5인치(≈1.2컵) 휘어짐. 1컵 = 4.25인치
+    const breakIn = slope * ft * 0.5;
+    const cups = Math.round(Math.abs(breakIn) / 4.25 * 10) / 10;
+    let speedFt = ft;
+    if (elev === 'uphill') speedFt = Math.round(ft * 1.15);
+    else if (elev === 'downhill') speedFt = Math.max(1, Math.round(ft * 0.85));
+    let aimDir = 'straight';
+    if (cups >= 0.2) aimDir = slope > 0 ? 'left' : 'right'; // 우 경사 → 왼쪽 겨냥, 좌 경사 → 오른쪽 겨냥
+    const dirText = aimDir === 'left' ? `왼쪽 ${cups}컵` : (aimDir === 'right' ? `오른쪽 ${cups}컵` : '거의 직선');
+    const slopeText = slope === 0 ? '평지' : (slope > 0 ? `우 ${slope}%` : `좌 ${Math.abs(slope)}%`);
+    const elevText = elev === 'uphill' ? '오르막' : (elev === 'downhill' ? '내리막' : '평지');
+    return {
+      ft, slope, elev, cups, speedFt, aimDir, slopeText, elevText,
+      sentence: `${dirText} · ${speedFt}ft 세기로`,
+      detail: `${slopeText} 경사 · ${ft}ft · ${elevText}`
+    };
+  }
+  function renderAimUI() {
+    const a = computeAim();
+    $('aimInstruction').textContent = a.sentence;
+    $('aimDetail').textContent = a.detail;
+    $('aimDistVal').textContent = `${a.ft} ft`;
+    $('aimSlopeVal').textContent = a.slopeText;
+    $('aimElevVal').textContent = a.elevText;
+    const cupX = 160, cupY = 54, ballX = 160, ballY = 172;
+    const off = Math.min(120, a.cups * 13) * (a.aimDir === 'left' ? -1 : (a.aimDir === 'right' ? 1 : 0));
+    const tx = cupX + off;
+    const line = $('aimLine');
+    line.setAttribute('x1', ballX); line.setAttribute('y1', ballY);
+    line.setAttribute('x2', tx.toFixed(1)); line.setAttribute('y2', cupY);
+    $('aimTargetX').setAttribute('transform', `translate(${tx.toFixed(1)},${cupY})`);
+    $('aimTargetLabel').setAttribute('x', (tx + 12).toFixed(1));
+    $('aimCurve').setAttribute('d', `M ${ballX} ${ballY} Q ${(cupX + off * 2.1).toFixed(1)} ${((ballY + cupY) / 2).toFixed(1)} ${cupX} ${cupY}`);
+    $('aimSideLabel').textContent = a.aimDir === 'straight' ? '직선' : (a.aimDir === 'left' ? '← 왼쪽 겨냥' : '오른쪽 겨냥 →');
+  }
+  function syncAimRow() {
+    [0, 1, 2].forEach((i) => $('aimRow' + i).classList.toggle('selected', i === aimRow));
+  }
+  function adjustAim(row, dir) {
+    if (row === 0 || row === 'dist') {
+      puttDistIdx = (puttDistIdx + dir + PUTT_DISTANCES.length) % PUTT_DISTANCES.length;
+      localStorage.setItem('golf_aim_dist', String(puttDistIdx));
+    } else if (row === 1 || row === 'slope') {
+      puttSlopeIdx = Math.max(0, Math.min(PUTT_SLOPES.length - 1, puttSlopeIdx + dir));
+      localStorage.setItem('golf_aim_slope', String(puttSlopeIdx));
+    } else {
+      puttElevIdx = (puttElevIdx + dir + PUTT_ELEVS.length) % PUTT_ELEVS.length;
+      localStorage.setItem('golf_aim_elev', String(puttElevIdx));
+    }
+    renderAimUI();
+  }
+  function updateGridUI() {
+    $('gridOverlay').classList.toggle('hidden', !gridOn);
+    $('gridBtn').textContent = gridOn ? '📏 수평 그리드 끄기' : '📏 수평 그리드 켜기';
+    $('gridGuide').classList.toggle('hidden', !gridOn);
+  }
+  async function startCameraPreview() {
+    const v = $('camPreview');
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      camStream = stream;
+      v.srcObject = stream;
+      v.classList.remove('hidden');
+      try { await v.play(); } catch (_) {}
+    } catch (_) {
+      v.classList.add('hidden'); // 카메라 미지원/거부 → 블랙 HUD 위 수평 그리드만 표시
+    }
+  }
+  function stopCameraPreview() {
+    const v = $('camPreview');
+    if (camStream) {
+      try { camStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+      camStream = null;
+    }
+    try { v.srcObject = null; } catch (_) {}
+    v.classList.add('hidden');
+  }
+  function toggleGrid() {
+    gridOn = !gridOn;
+    updateGridUI();
+    if (gridOn) startCameraPreview(); else stopCameraPreview();
+  }
+
+  // ===== 홈 라이 연습 (AimPoint 감각 훈련) =====
+  function scenarioMetrics(s) {
+    const breakIn = s.slope * s.ft * 0.5;
+    const cups = Math.round(Math.abs(breakIn) / 4.25 * 10) / 10;
+    const speedFt = s.elev === 'uphill' ? Math.round(s.ft * 1.15) : (s.elev === 'downhill' ? Math.max(1, Math.round(s.ft * 0.85)) : s.ft);
+    const slopeText = s.slope === 0 ? '평지' : (s.slope > 0 ? `우 ${s.slope}%` : `좌 ${Math.abs(s.slope)}%`);
+    const elevText = s.elev === 'uphill' ? '오르막' : (s.elev === 'downhill' ? '내리막' : '평지');
+    const rounded = Math.round(cups);
+    let correct = '정중앙';
+    if (rounded >= 1) {
+      const aimSide = s.slope > 0 ? '좌' : '우'; // 우 경사 → 왼쪽 겨냥, 좌 경사 → 오른쪽 겨냥
+      correct = `${aimSide}${Math.min(4, rounded)}컵`;
+    }
+    const aimDirText = correct === '정중앙' ? '거의 직선' : (correct.startsWith('좌') ? `왼쪽 ${cups}컵` : `오른쪽 ${cups}컵`);
+    return { cups, speedFt, slopeText, elevText, correct, aimDirText, rounded };
+  }
+  function newPracticeScenario() {
+    let s = null;
+    for (let i = 0; i < 80; i++) {
+      const ft = PUTT_DISTANCES[Math.floor(Math.random() * PUTT_DISTANCES.length)];
+      const slope = Math.random() < 0.12 ? 0 : PUTT_SLOPES[Math.floor(Math.random() * PUTT_SLOPES.length)];
+      const elev = Math.random() < 0.25 ? 'flat' : (Math.random() < 0.5 ? 'uphill' : 'downhill');
+      const cand = { ft, slope, elev };
+      if (scenarioMetrics(cand).cups <= 4.2) { s = cand; break; }
+    }
+    if (!s) s = { ft: 10, slope: 2, elev: 'flat' };
+    practiceScenario = s;
+    practiceAnswered = false;
+    renderPractice();
+  }
+  function renderPractice() {
+    $('practiceScore').textContent = `연속 정답 ${practiceStreak} · 최고 ${practiceBest}`;
+    $('practicePanel').classList.toggle('hidden', !practiceOn);
+    $('practiceToggle').textContent = practiceOn ? '🎯 라이 연습 접기' : '🎯 라이 연습 (홈 AimPoint 훈련)';
+    if (!practiceOn || !practiceScenario) return;
+    const s = practiceScenario;
+    const m = scenarioMetrics(s);
+    $('practiceScenario').textContent = `${s.ft}ft · ${m.slopeText} 경사 · ${m.elevText}`;
+    $('practiceSlopeMark').textContent = s.slope === 0 ? '평지' : (s.slope > 0 ? '우 경사 · 오른쪽으로 꺾임 ↗' : '좌 경사 · 왼쪽으로 꺾임 ↖');
+    const off = Math.min(70, Math.max(6, m.cups * 10)) * (s.slope > 0 ? 1 : (s.slope < 0 ? -1 : 0));
+    $('practiceCurve').setAttribute('d', `M 160 128 Q ${(160 + off * 2).toFixed(1)} 84 160 40`);
+    const box = $('practiceChoices');
+    box.innerHTML = '';
+    for (const c of PRACTICE_CHOICES) {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = c;
+      b.addEventListener('click', () => answerPractice(c, b));
+      box.appendChild(b);
+    }
+    $('practiceFeedback').classList.add('hidden');
+    $('practiceNext').classList.add('hidden');
+  }
+  function answerPractice(choice, btn) {
+    if (practiceAnswered || !practiceScenario) return;
+    practiceAnswered = true;
+    const s = practiceScenario;
+    const m = scenarioMetrics(s);
+    const ok = choice === m.correct;
+    if (ok) {
+      practiceStreak++;
+      if (practiceStreak > practiceBest) {
+        practiceBest = practiceStreak;
+        localStorage.setItem('golf_practice_best', String(practiceBest));
+      }
+    } else {
+      practiceStreak = 0;
+    }
+    Array.from($('practiceChoices').children).forEach((b) => {
+      if (b.textContent === m.correct) b.classList.add('correct');
+      else if (b === btn && !ok) b.classList.add('wrong');
+    });
+    const breakWord = s.slope > 0 ? '오른쪽' : (s.slope < 0 ? '왼쪽' : '');
+    const aimWord = s.slope > 0 ? '왼쪽' : (s.slope < 0 ? '오른쪽' : '');
+    let expl;
+    if (s.slope === 0) expl = '평지라면 경사 보정 없이 홀컵 정면을 봐요.';
+    else if (m.correct === '정중앙') expl = `${m.slopeText} 경사지만 짧은 거리라 보정이 거의 없어 정중앙을 봐요.`;
+    else expl = `${m.slopeText} 경사는 공이 ${breakWord}으로 휘어요 → 반대인 ${aimWord}으로 약 ${m.cups}컵 겨냥.`;
+    const speedNote = s.elev === 'uphill' ? `오르막이라 ${s.ft}ft보다 15% 세게 (${m.speedFt}ft 세기).`
+      : (s.elev === 'downhill' ? `내리막이라 ${s.ft}ft보다 15% 약하게 (${m.speedFt}ft 세기).` : `평지라 ${m.speedFt}ft 그대로.`);
+    const fb = $('practiceFeedback');
+    fb.innerHTML = '';
+    const head = document.createElement('div');
+    head.style.color = ok ? 'var(--green)' : 'var(--red)';
+    head.style.fontWeight = '900';
+    head.textContent = ok ? `✅ 정답! ${m.aimDirText} · ${m.speedFt}ft 세기로` : `❌ 아쉬워요. 정답은 ${m.correct} — ${m.aimDirText} · ${m.speedFt}ft 세기로`;
+    const body = document.createElement('div');
+    body.className = 'status-line';
+    body.style.marginTop = '4px';
+    body.textContent = `${expl} ${speedNote}`;
+    fb.appendChild(head);
+    fb.appendChild(body);
+    fb.classList.remove('hidden');
+    $('practiceNext').classList.remove('hidden');
+    $('practiceScore').textContent = `연속 정답 ${practiceStreak} · 최고 ${practiceBest}`;
+  }
+  $('practiceToggle').addEventListener('click', () => {
+    practiceOn = !practiceOn;
+    if (practiceOn && !practiceScenario) newPracticeScenario();
+    renderPractice();
+  });
+  $('practiceNext').addEventListener('click', newPracticeScenario);
+
+  // ===== Pro 잠금 상태 반영 =====
+  function holeLockedNow() {
+    if (isPro()) return false;
+    if (currentCourse && currentCourse.unnumbered) return false;
+    return hole > FREE_MAX_HOLE;
+  }
+  function renderProState() {
+    const pro = isPro();
+    $('tab-wind').classList.toggle('pro-locked', !pro);
+    $('tab-putt').classList.toggle('pro-locked', !pro);
+    $('tab-green').classList.toggle('pro-locked', holeLockedNow());
+    $('holeLockTitle').textContent = `🔒 ${hole}번 홀은 Pro 전용이에요`;
+    const pb = $('proBtn');
+    pb.textContent = pro ? 'PRO ✓' : '무료 체험';
+    pb.classList.toggle('is-pro', pro);
+    const ce = $('clubEditBtn');
+    ce.textContent = pro
+      ? ($('clubEditor').classList.contains('hidden') ? '⚙️ 내 클럽 비거리 설정' : '⚙️ 내 클럽 비거리 설정 닫기')
+      : '🔒 내 클럽 비거리 맞춤 설정 (Pro)';
+    const windTab = document.querySelector('.tab[data-tab="wind"]');
+    const puttTab = document.querySelector('.tab[data-tab="putt"]');
+    if (windTab) windTab.textContent = pro ? '바람 보정' : '바람 보정 🔒';
+    if (puttTab) puttTab.textContent = pro ? '퍼팅 라이' : '퍼팅 라이 🔒';
+    $('proForms').classList.toggle('hidden', pro);
+    $('proUnlockedBox').classList.toggle('hidden', !pro);
+    if (pro) {
+      $('proLicenseInfo').textContent = proLicense.source === 'owner'
+        ? '오너 패스코드로 활성화됨 (이 기기에 저장)'
+        : `Gumroad 라이선스 인증됨${proLicense.email ? ' · ' + proLicense.email : ''}`;
+    }
+    const buy = $('gumroadBuy');
+    if (GUMROAD_CONFIG.productUrl) {
+      buy.href = GUMROAD_CONFIG.productUrl;
+      buy.classList.remove('disabled');
+      buy.textContent = '🛒 Gumroad에서 Pro 구매하기';
+    } else {
+      buy.href = '#';
+      buy.classList.add('disabled');
+      buy.textContent = '🛒 Gumroad 구매 링크 준비 중 (productUrl 설정 필요)';
+    }
+  }
+
   // ===== 상태 갱신 (GPS 위치 변동 / 코스 선택 시) =====
   function refreshCourseState(fromGps) {
     const d = resolveCourse();
     currentCourse = d.course;
     if (fromGps || currentPos) applySuggestion(true);
+    renderProState();
     renderCourseUI();
     updateDistances();
   }
@@ -1065,18 +1790,34 @@
   $('courseSelect').addEventListener('change', (e) => {
     courseSel = e.target.value;
     if (!COURSE_ORDER.includes(courseSel)) courseSel = 'auto';
+    let blockedLive = false;
+    if (courseSel === 'live' && !isPro()) {
+      courseSel = 'auto';
+      blockedLive = true;
+    }
     localStorage.setItem('golf_course_sel', courseSel);
     manualHoleUntil = 0;
-    if (courseSel === 'live' && !liveCourse) maybeFetchLive(true);
+    if (blockedLive) {
+      openProModal('live');
+    } else if (courseSel === 'live' && !liveCourse && isPro()) {
+      maybeFetchLive(true);
+    }
     if (courseSel === 'auto' && currentPos) {
       const det = detectNearestCourse(currentPos);
       detectedId = det && det.dist < 700 ? det.id : null;
-      if (!detectedId) maybeFetchLive(false);
+      if (!detectedId && isPro()) maybeFetchLive(false);
     }
     refreshCourseState(true);
   });
 
   $('searchBtn').addEventListener('click', () => {
+    if (!isPro()) {
+      if (!currentPos) {
+        $('gpsStatus').textContent = 'GPS를 먼저 켜 주세요. 전 세계 코스 자동 인식은 Pro 기능이에요.';
+      }
+      openProModal('live');
+      return;
+    }
     if (!currentPos) {
       $('gpsStatus').textContent = 'GPS를 먼저 켜면 주변 코스를 검색할 수 있어요.';
       return;
@@ -1135,9 +1876,9 @@
         if (detectedId !== det.id) { detectedId = det.id; manualHoleUntil = 0; }
       } else {
         detectedId = null;
-        maybeFetchLive(false);
+        if (isPro()) maybeFetchLive(false);
       }
-    } else if (courseSel === 'live') {
+    } else if (courseSel === 'live' && isPro()) {
       const moved = liveCenter ? haversine(currentPos.lat, currentPos.lon, liveCenter[0], liveCenter[1]) : Infinity;
       if (!liveCourse || moved > 600) maybeFetchLive(false);
     }
@@ -1279,11 +2020,160 @@
     localStorage.setItem('golf_putt_note', $('puttNote').value);
   });
 
+  // ===== 내 클럽 비거리 맞춤 설정 =====
+  function renderClubEditor() {
+    const rows = $('clubRows');
+    rows.innerHTML = '';
+    for (const c of clubs()) {
+      const row = document.createElement('div');
+      row.className = 'club-row';
+      const nm = document.createElement('div');
+      nm.className = 'club-name';
+      nm.textContent = c.name;
+      const minus = document.createElement('button');
+      minus.className = 'btn-icon club-step';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', `${c.name} 5m 줄이기`);
+      const input = document.createElement('input');
+      input.type = 'number';
+      input.className = 'club-input';
+      input.inputMode = 'numeric';
+      input.min = String(CLUB_MIN);
+      input.max = String(CLUB_MAX);
+      input.step = '1';
+      input.value = String(Math.round(c.dist));
+      input.setAttribute('aria-label', `${c.name} 비거리(m)`);
+      const plus = document.createElement('button');
+      plus.className = 'btn-icon club-step';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', `${c.name} 5m 늘리기`);
+      const unitEl = document.createElement('div');
+      unitEl.className = 'club-unit';
+      unitEl.textContent = 'm';
+      const setVal = (v) => {
+        if (isNaN(v)) v = c.dist;
+        v = Math.max(CLUB_MIN, Math.min(CLUB_MAX, Math.round(v)));
+        localStorage.setItem(clubKey(c.id), String(v));
+        input.value = String(v);
+        updateDistances();
+      };
+      minus.addEventListener('click', () => setVal(Number(input.value || c.dist) - 5));
+      plus.addEventListener('click', () => setVal(Number(input.value || c.dist) + 5));
+      input.addEventListener('change', () => setVal(Number(input.value || c.dist)));
+      row.append(nm, minus, input, plus, unitEl);
+      rows.appendChild(row);
+    }
+  }
+  $('clubEditBtn').addEventListener('click', () => {
+    if (!isPro()) { openProModal('club'); return; }
+    const ed = $('clubEditor');
+    ed.classList.toggle('hidden');
+    $('clubEditBtn').textContent = ed.classList.contains('hidden') ? '⚙️ 내 클럽 비거리 설정' : '⚙️ 내 클럽 비거리 설정 닫기';
+    if (!ed.classList.contains('hidden')) renderClubEditor();
+  });
+  $('clubResetBtn').addEventListener('click', () => {
+    for (const c of DEFAULT_CLUBS) localStorage.removeItem(clubKey(c.id));
+    renderClubEditor();
+    updateDistances();
+  });
+
+  // ===== 그린 라이/그리드 이벤트 =====
+  document.querySelectorAll('[data-aim]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rowEl = btn.closest('.aim-row');
+      aimRow = rowEl ? Number(rowEl.dataset.row) : 0;
+      syncAimRow();
+      adjustAim(btn.dataset.aim, Number(btn.dataset.dir));
+    });
+  });
+  $('aimResetBtn').addEventListener('click', () => {
+    puttDistIdx = 2; puttSlopeIdx = 3; puttElevIdx = 1;
+    localStorage.setItem('golf_aim_dist', String(puttDistIdx));
+    localStorage.setItem('golf_aim_slope', String(puttSlopeIdx));
+    localStorage.setItem('golf_aim_elev', String(puttElevIdx));
+    renderAimUI();
+  });
+  $('gridBtn').addEventListener('click', toggleGrid);
+
+  // ===== 방향키 / 터치패드(Enter) 조작 — 스마트 안경·외장 컨트롤러 =====
+  const TAB_ORDER = ['green', 'wind', 'putt'];
+  function activeTabName() {
+    const t = document.querySelector('.tab.active');
+    return t ? t.dataset.tab : 'green';
+  }
+  function setTab(name) {
+    const btn = document.querySelector(`.tab[data-tab="${name}"]`);
+    if (btn) btn.click();
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!$('proModal').classList.contains('hidden')) {
+      if (e.key === 'Escape') closeProModal();
+      return;
+    }
+    const tgt = e.target;
+    const tag = tgt && tgt.tagName ? tgt.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === '1' || e.key === '2' || e.key === '3') {
+      e.preventDefault();
+      setTab(TAB_ORDER[Number(e.key) - 1]);
+      return;
+    }
+    if (activeTabName() === 'putt' && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter'].includes(e.key)) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); adjustAim(aimRow, -1); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); adjustAim(aimRow, 1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); if (aimRow > 0) { aimRow--; syncAimRow(); } else setTab('wind'); return; }
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (aimRow < 2) { aimRow++; syncAimRow(); } else setTab('green'); return; }
+      if (e.key === 'Enter') { if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return; e.preventDefault(); adjustAim(aimRow, 1); return; }
+    }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (!$('prevHole').disabled) $('prevHole').click();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (!$('nextHole').disabled) $('nextHole').click();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const i = TAB_ORDER.indexOf(activeTabName());
+      setTab(TAB_ORDER[(i + TAB_ORDER.length - 1) % TAB_ORDER.length]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const i = TAB_ORDER.indexOf(activeTabName());
+      setTab(TAB_ORDER[(i + 1) % TAB_ORDER.length]);
+    } else if (e.key === 'Enter') {
+      if (tag === 'BUTTON' || tag === 'A') return; // 포커스된 버튼은 기본 클릭 동작
+      e.preventDefault();
+      const i = TAB_ORDER.indexOf(activeTabName());
+      setTab(TAB_ORDER[(i + 1) % TAB_ORDER.length]);
+    }
+  });
+
+  // ===== Pro 모달 이벤트 =====
+  $('proBtn').addEventListener('click', () => openProModal());
+  $('proClose').addEventListener('click', closeProModal);
+  $('proModal').addEventListener('click', (e) => { if (e.target === $('proModal')) closeProModal(); });
+  $('holeLockBtn').addEventListener('click', () => openProModal());
+  $('windLockBtn').addEventListener('click', () => openProModal());
+  $('puttLockBtn').addEventListener('click', () => openProModal());
+  $('gumroadVerify').addEventListener('click', verifyGumroad);
+  $('gumroadKey').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); verifyGumroad(); } });
+  $('ownerUnlock').addEventListener('click', verifyOwner);
+  $('ownerCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); verifyOwner(); } });
+  $('proSignOut').addEventListener('click', () => {
+    proLicense = null;
+    localStorage.removeItem(PRO_KEY);
+    onProChange();
+    $('ownerStatus').textContent = '';
+    $('gumroadStatus').textContent = '';
+  });
+
   // 초기 렌더
   $('courseSelect').value = courseSel;
   refreshCourseState(false);
   updateWindUI();
   updatePuttUI();
+  syncAimRow();
+  renderAimUI();
+  updateGridUI();
 })();
 </script>
 </body>
