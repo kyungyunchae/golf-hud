@@ -828,7 +828,7 @@
         <div class="form-block">
           <label class="plays-label" for="ownerCode">오너 패스코드 (소유자 전용 · 즉시 Pro 열기)</label>
           <div class="pro-form-row">
-            <input type="password" id="ownerCode" class="modal-input" placeholder="패스코드 입력 (예: ERIN-PRO)" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
+            <input type="password" id="ownerCode" class="modal-input" placeholder="패스코드 입력" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
             <button class="btn-primary" id="ownerUnlock" type="button">패스코드 확인</button>
           </div>
           <div class="status-line" id="ownerStatus"></div>
@@ -1797,6 +1797,10 @@
     renderProState();
     renderCourseUI();
     updateDistances();
+    if (currentPos) {
+      const nm = currentCourse ? currentCourse.name : (courseSel === 'manual' ? '내 저장 핀 모드' : '수동 핀 모드');
+      $('gpsStatus').textContent = `GPS 연결됨 (정확도 ±${Math.round(currentPos.acc)}m) · ${nm}`;
+    }
   }
 
   // Tabs
