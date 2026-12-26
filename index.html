@@ -1610,10 +1610,13 @@
     .shot-club-chip { min-height: 24px; padding: 0 3px; font-size: 9.5px; border-radius: 7px; }
     .shot-tracker .row-actions { gap: 4px; }
     .shot-tracker .row-actions .btn-primary, .shot-tracker .row-actions .btn-secondary { min-height: 24px; font-size: 10px; padding: 0 6px; border-radius: 8px; }
-    .shot-hole-list { gap: 1px; }
-    .shot-hole-row { padding: 0 4px; font-size: 9.5px; line-height: 1.25; min-height: 0; }
-    .shot-total-row { font-size: 9.5px; line-height: 1.25; }
-    .shot-stats-box summary { min-height: 22px; font-size: 10px; padding: 1px 4px; }
+    .shot-hole-list { gap: 0; }
+    .shot-hole-row { padding: 0 4px !important; font-size: 9.5px; line-height: 1.15; min-height: 0 !important; }
+    .shot-total-row { font-size: 9.5px; line-height: 1.15; }
+    .shot-stats-box summary { min-height: 20px; font-size: 10px; padding: 0 4px; }
+    .shot-tracker { padding: 2px 5px; }
+    #tab-green > .row-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    #tab-green > .row-actions .btn-secondary, #tab-green > .row-actions .map-explore-btn { min-height: 30px; font-size: 10px; padding: 0 4px; border-radius: 8px; }
     #gpsStatus { display: none; }
 
     /* ---- 바람 탭: 실시간 풍향/풍속 + 보정 거리 + 5km 비구름 한 줄 요약이 첫 화면 맨 위에 ---- */
