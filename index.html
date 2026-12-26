@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>레이번 그린라이·골프 HUD</title>
+<style>
+  :root {
+    --bg: #000000;
+    --panel: #0d120f;
+    --border: #1e2b22;
+    --green: #00ff88;
+    --amber: #ffb800;
+    --red: #ff4d4d;
+    --cyan: #38bdf8;
+    --text: #f5f7f5;
+    --muted: #8fa396;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100dvh;
+  }
+  .wrap {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 2px;
+  }
+  .hole-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-icon {
+    min-width: 44px; min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-icon:active { transform: scale(0.96); background: #17241b; }
+  .hole-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .unit-toggle {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--green);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .tab {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab.active {
+    border-color: var(--green);
+    color: #000;
+    background: var(--green);
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hud-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dist-big {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .dist-unit {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .plays-like {
+    text-align: right;
+  }
+  .plays-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .plays-val {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--amber);
+    font-variant-numeric: tabular-nums;
+  }
+  .fcb-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    text-align: center;
+  }
+  .fcb-label { font-size: 12px; color: var(--muted); }
+  .fcb-num { font-size: 22px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .row-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .btn-primary {
+    min-height: 48px;
+    border-radius: 14px;
+    border: none;
+    background: var(--green);
+    color: #000;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 12px;
+  }
+  .btn-secondary {
+    min-height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #131c16;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 12px;
+  }
+  .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+  .status-line {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .wind-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .chip {
+    min-height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #131c16;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip.active {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.18);
+    color: var(--cyan);
+  }
+  .speed-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .speed-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--cyan);
+    font-variant-numeric: tabular-nums;
+  }
+  .putt-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+  }
+  .putt-aim {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--green);
+    text-align: center;
+  }
+  .putt-sub {
+    font-size: 16px;
+    color: var(--amber);
+    font-weight: 700;
+  }
+  .level-meter {
+    width: 100%;
+    height: 16px;
+    background: #141c17;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .level-bubble {
+    width: 24px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--green);
+    position: absolute;
+    top: 0;
+    left: calc(50% - 12px);
+    transition: left 0.12s ease-out;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="hole-nav">
+      <button class="btn-icon" id="prevHole" aria-label="이전 홀">◀</button>
+      <div class="hole-title" id="holeTitle">1번 홀</div>
+      <button class="btn-icon" id="nextHole" aria-label="다음 홀">▶</button>
+    </div>
+    <button class="unit-toggle" id="unitBtn">미터 (m)</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="green">그린 거리</button>
+    <button class="tab" data-tab="wind">바람 보정</button>
+    <button class="tab" data-tab="putt">퍼팅 라이</button>
+  </div>
+
+  <!-- 그린 거리 탭 -->
+  <section class="card" id="tab-green">
+    <div class="hud-main">
+      <div>
+        <span class="dist-big" id="centerDist">--</span><span class="dist-unit" id="distUnit">m</span>
+      </div>
+      <div class="plays-like">
+        <div class="plays-label">바람 보정 체감</div>
+        <div class="plays-val" id="playsLike">--</div>
+      </div>
+    </div>
+
+    <div class="fcb-row">
+      <div>
+        <div class="fcb-label">앞핀 (FRONT)</div>
+        <div class="fcb-num" id="frontDist">--</div>
+      </div>
+      <div>
+        <div class="fcb-label">중앙 (CENTER)</div>
+        <div class="fcb-num" id="midDist">--</div>
+      </div>
+      <div>
+        <div class="fcb-label">뒤핀 (BACK)</div>
+        <div class="fcb-num" id="backDist">--</div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
+      <div>
+        <div class="plays-label">추천 클럽 (체감 거리 기준)</div>
+        <div style="font-size:24px; font-weight:900; color:var(--cyan);" id="clubRec">--</div>
+      </div>
+      <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn-primary" id="gpsBtn">📍 GPS 거리 켜기</button>
+      <button class="btn-secondary" id="markPinBtn">⛳ 현재 위치=핀 저장</button>
+    </div>
+    <div class="status-line" id="gpsStatus">
+      GPS를 켜고 그린 중앙에서 '현재 위치=핀 저장'을 누르면 다음 라운드부터 거리가 자동 계산돼요.
+    </div>
+  </section>
+
+  <!-- 바람 보정 탭 -->
+  <section class="card hidden" id="tab-wind">
+    <div class="speed-row">
+      <div>
+        <div class="plays-label">풍속 설정</div>
+        <div class="speed-val" id="windSpeedText">3 m/s</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-icon" id="windDown">-</button>
+        <button class="btn-icon" id="windUp">+</button>
+      </div>
+    </div>
+
+    <div class="plays-label">공 날아가는 방향 기준 풍향</div>
+    <div class="wind-grid" id="windDirs">
+      <button class="chip active" data-dir="head">↑ 맞바람</button>
+      <button class="chip" data-dir="tail">↓ 뒷바람</button>
+      <button class="chip" data-dir="left">← 좌측풍</button>
+      <button class="chip" data-dir="right">→ 우측풍</button>
+    </div>
+
+    <div class="status-line" id="windSummary">
+      맞바람 3 m/s: 비거리 약 +4% 더 길게 공략하세요.
+    </div>
+  </section>
+
+  <!-- 퍼팅 라이 탭 -->
+  <section class="card hidden" id="tab-putt">
+    <div class="putt-box">
+      <div class="putt-aim" id="puttAim">똑바로 (0컵)</div>
+      <div class="putt-sub" id="puttSlopeText">좌우 0.0% · 오르막/내리막 0.0%</div>
+      <div class="level-meter">
+        <div class="level-bubble" id="levelBubble"></div>
+      </div>
+    </div>
+
+    <div class="row-actions">
+      <button class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
+      <button class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
+    </div>
+
+    <div class="wind-grid" id="manualSlope">
+      <button class="chip" data-lr="-1">좌 1컵</button>
+      <button class="chip" data-lr="1">우 1컵</button>
+      <button class="chip" data-ud="1">오르막</button>
+      <button class="chip" data-ud="-1">내리막</button>
+    </div>
+    <div class="status-line" id="puttStatus">
+      폰을 그린 위에 평평하게 놓거나, 아래 버튼으로 경사를 바로 기록할 수 있어요.
+    </div>
+
+    <div style="border-top:1px solid var(--border); padding-top:12px; display:flex; flex-direction:column; gap:6px;">
+      <label for="puttNote" class="plays-label">나만의 그린 라이 보는 법 · 메모</label>
+      <textarea id="puttNote" rows="2" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const holeKey = (h) => `golf_pin_${h}`;
+  let hole = Number(localStorage.getItem('golf_hole') || 1);
+  let unit = localStorage.getItem('golf_unit') || 'm';
+  let windSpeed = Number(localStorage.getItem('golf_wind_speed') || 3);
+  let windDir = localStorage.getItem('golf_wind_dir') || 'head';
+  let currentPos = null;
+  let watchId = null;
+  let lrSlope = 0; // %
+  let udSlope = 0; // %
+  let sensorActive = false;
+  let baseBeta = 0, baseGamma = 0;
+
+  const $ = (id) => document.getElementById(id);
+
+  function fmt(meters) {
+    if (meters == null || isNaN(meters)) return '--';
+    return unit === 'yd' ? Math.round(meters * 1.09361) : Math.round(meters);
+  }
+
+  function haversine(lat1, lon1, lat2, lon2) {
+    const R = 6371000;
+    const toRad = (d) => d * Math.PI / 180;
+    const dLat = toRad(lat2 - lat1);
+    const dLon = toRad(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function windFactor() {
+    if (windDir === 'head') return 1 + windSpeed * 0.014;
+    if (windDir === 'tail') return Math.max(0.75, 1 - windSpeed * 0.01);
+    return 1;
+  }
+
+  const CLUBS_M = [
+    { name: '드라이버', dist: 210 },
+    { name: '3번 우드', dist: 190 },
+    { name: '유틸리티', dist: 175 },
+    { name: '5번 아이언', dist: 162 },
+    { name: '6번 아이언', dist: 152 },
+    { name: '7번 아이언', dist: 142 },
+    { name: '8번 아이언', dist: 132 },
+    { name: '9번 아이언', dist: 120 },
+    { name: '피칭 웨지(PW)', dist: 108 },
+    { name: '52도 웨지', dist: 92 },
+    { name: '56도 샌드(SW)', dist: 75 },
+    { name: '어프로치', dist: 45 },
+    { name: '퍼터', dist: 20 }
+  ];
+
+  function recommendClub(adjMeters) {
+    if (adjMeters == null || isNaN(adjMeters)) return { name: '--', sub: '거리 측정 후 추천' };
+    let best = CLUBS_M[CLUBS_M.length - 1];
+    let minDiff = Infinity;
+    for (const c of CLUBS_M) {
+      const diff = Math.abs(c.dist - adjMeters);
+      if (diff < minDiff) { minDiff = diff; best = c; }
+    }
+    const disp = unit === 'yd' ? `${Math.round(best.dist * 1.09361)}yd` : `${best.dist}m`;
+    return { name: best.name, sub: `표준 비거리 ${disp}` };
+  }
+
+  function updateDistances() {
+    $('holeTitle').textContent = `${hole}번 홀`;
+    $('unitBtn').textContent = unit === 'm' ? '미터 (m)' : '야드 (yd)';
+    $('distUnit').textContent = unit;
+
+    const saved = localStorage.getItem(holeKey(hole));
+    const pin = saved ? JSON.parse(saved) : null;
+    let baseMeters = null;
+
+    if (currentPos && pin) {
+      baseMeters = haversine(currentPos.lat, currentPos.lon, pin.lat, pin.lon);
+    } else if (pin && pin.demoDist) {
+      baseMeters = pin.demoDist;
+    }
+
+    if (baseMeters == null) {
+      $('centerDist').textContent = '--';
+      $('midDist').textContent = '--';
+      $('frontDist').textContent = '--';
+      $('backDist').textContent = '--';
+      $('playsLike').textContent = '--';
+      $('clubRec').textContent = '--';
+      $('clubSub').textContent = '거리 측정 후 자동 추천';
+      return;
+    }
+
+    const adjMeters = baseMeters * windFactor();
+    $('centerDist').textContent = fmt(baseMeters);
+    $('midDist').textContent = fmt(baseMeters);
+    $('frontDist').textContent = fmt(Math.max(0, baseMeters - 12));
+    $('backDist').textContent = fmt(baseMeters + 12);
+    $('playsLike').textContent = `${fmt(adjMeters)} ${unit}`;
+    const rec = recommendClub(adjMeters);
+    $('clubRec').textContent = rec.name;
+    $('clubSub').textContent = rec.sub;
+  }
+
+  function updateWindUI() {
+    $('windSpeedText').textContent = `${windSpeed} m/s`;
+    document.querySelectorAll('#windDirs .chip').forEach((el) => {
+      el.classList.toggle('active', el.dataset.dir === windDir);
+    });
+    const pct = Math.round((windFactor() - 1) * 100);
+    if (windDir === 'head') {
+      $('windSummary').textContent = `맞바람 ${windSpeed} m/s: 비거리 약 +${pct}% 더 길게 공략하세요.`;
+    } else if (windDir === 'tail') {
+      $('windSummary').textContent = `뒷바람 ${windSpeed} m/s: 비거리 약 ${pct}% 짧게 보세요.`;
+    } else if (windDir === 'left') {
+      $('windSummary').textContent = `좌측풍 ${windSpeed} m/s: 오른쪽으로 약 ${windSpeed * 2}m 밀릴 수 있어요.`;
+    } else {
+      $('windSummary').textContent = `우측풍 ${windSpeed} m/s: 왼쪽으로 약 ${windSpeed * 2}m 밀릴 수 있어요.`;
+    }
+    updateDistances();
+  }
+
+  function updatePuttUI() {
+    const cups = Math.round(lrSlope * 0.6 * 10) / 10;
+    const absCups = Math.abs(cups);
+    let dirText = '똑바로 (0컵)';
+    if (absCups >= 0.2) {
+      dirText = cups < 0 ? `왼쪽으로 ${absCups}컵` : `오른쪽으로 ${absCups}컵`;
+    }
+    $('puttAim').textContent = dirText;
+    const udText = udSlope > 0.2 ? `오르막 ${udSlope.toFixed(1)}%` : (udSlope < -0.2 ? `내리막 ${Math.abs(udSlope).toFixed(1)}%` : '평지');
+    $('puttSlopeText').textContent = `좌우 ${lrSlope.toFixed(1)}% · ${udText}`;
+    const clamped = Math.max(-5, Math.min(5, lrSlope));
+    const pctPos = 50 + clamped * 9;
+    $('levelBubble').style.left = `calc(${pctPos}% - 12px)`;
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      ['green', 'wind', 'putt'].forEach((t) => {
+        $(`tab-${t}`).classList.toggle('hidden', t !== target);
+      });
+    });
+  });
+
+  // Hole & unit
+  $('prevHole').addEventListener('click', () => {
+    hole = hole <= 1 ? 18 : hole - 1;
+    localStorage.setItem('golf_hole', String(hole));
+    updateDistances();
+  });
+  $('nextHole').addEventListener('click', () => {
+    hole = hole >= 18 ? 1 : hole + 1;
+    localStorage.setItem('golf_hole', String(hole));
+    updateDistances();
+  });
+  $('unitBtn').addEventListener('click', () => {
+    unit = unit === 'm' ? 'yd' : 'm';
+    localStorage.setItem('golf_unit', unit);
+    updateDistances();
+  });
+
+  // GPS
+  $('gpsBtn').addEventListener('click', () => {
+    if (!navigator.geolocation) {
+      $('gpsStatus').textContent = '이 기기에서는 GPS를 지원하지 않아요.';
+      return;
+    }
+    if (watchId != null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      $('gpsBtn').textContent = '📍 GPS 거리 켜기';
+      $('gpsStatus').textContent = 'GPS 측정을 잠시 멈췄어요.';
+      return;
+    }
+    $('gpsBtn').textContent = '🟢 GPS 측정 중...';
+    $('gpsStatus').textContent = '현재 위치를 잡는 중이에요...';
+    watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        currentPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
+        $('gpsStatus').textContent = `GPS 연결됨 (정확도 ±${Math.round(currentPos.acc)}m)`;
+        updateDistances();
+      },
+      (err) => {
+        $('gpsBtn').textContent = '📍 GPS 거리 켜기';
+        $('gpsStatus').textContent = `위치 권한을 허용해 주세요 (${err.message})`;
+        watchId = null;
+      },
+      { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 }
+    );
+  });
+
+  $('markPinBtn').addEventListener('click', () => {
+    if (!currentPos) {
+      $('gpsStatus').textContent = '먼저 GPS 거리를 켜고 위치가 잡히면 눌러 주세요.';
+      return;
+    }
+    localStorage.setItem(holeKey(hole), JSON.stringify({ lat: currentPos.lat, lon: currentPos.lon }));
+    $('gpsStatus').textContent = `${hole}번 홀 그린 중앙 좌표를 저장했어요!`;
+    updateDistances();
+  });
+
+  // Wind
+  $('windUp').addEventListener('click', () => {
+    windSpeed = Math.min(20, windSpeed + 1);
+    localStorage.setItem('golf_wind_speed', String(windSpeed));
+    updateWindUI();
+  });
+  $('windDown').addEventListener('click', () => {
+    windSpeed = Math.max(0, windSpeed - 1);
+    localStorage.setItem('golf_wind_speed', String(windSpeed));
+    updateWindUI();
+  });
+  document.querySelectorAll('#windDirs .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      windDir = chip.dataset.dir;
+      localStorage.setItem('golf_wind_dir', windDir);
+      updateWindUI();
+    });
+  });
+
+  // Putting sensor & manual
+  function onOrient(e) {
+    if (e.beta == null || e.gamma == null) return;
+    const dBeta = e.beta - baseBeta;
+    const dGamma = e.gamma - baseGamma;
+    udSlope = Math.tan(dBeta * Math.PI / 180) * 100;
+    lrSlope = Math.tan(dGamma * Math.PI / 180) * 100;
+    updatePuttUI();
+  }
+
+  $('sensorBtn').addEventListener('click', async () => {
+    if (sensorActive) {
+      window.removeEventListener('deviceorientation', onOrient);
+      sensorActive = false;
+      $('sensorBtn').textContent = '📐 수평계 센서 켜기';
+      $('puttStatus').textContent = '센서를 껐어요.';
+      return;
+    }
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      try {
+        const res = await DeviceOrientationEvent.requestPermission();
+        if (res !== 'granted') {
+          $('puttStatus').textContent = '모션 센서 권한이 거부되었어요.';
+          return;
+        }
+      } catch (_) {}
+    }
+    window.addEventListener('deviceorientation', onOrient);
+    sensorActive = true;
+    $('sensorBtn').textContent = '🟢 수평계 작동 중';
+    $('puttStatus').textContent = '폰을 그린에 평평하게 대면 경사를 실시간으로 읽어요.';
+  });
+
+  $('resetSlopeBtn').addEventListener('click', () => {
+    lrSlope = 0; udSlope = 0;
+    updatePuttUI();
+  });
+
+  document.querySelectorAll('#manualSlope .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      if (chip.dataset.lr) lrSlope += Number(chip.dataset.lr) * 1.6;
+      if (chip.dataset.ud) udSlope += Number(chip.dataset.ud) * 1.5;
+      updatePuttUI();
+    });
+  });
+
+  const savedNote = localStorage.getItem('golf_putt_note');
+  if (savedNote !== null) $('puttNote').value = savedNote;
+  $('puttNote').addEventListener('input', () => {
+    localStorage.setItem('golf_putt_note', $('puttNote').value);
+  });
+
+  updateWindUI();
+  updatePuttUI();
+  updateDistances();
+})();
+</script>
+</body>
+</html>
