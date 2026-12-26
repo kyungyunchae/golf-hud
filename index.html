@@ -677,6 +677,47 @@
   .score-cell.b-par .sc-score { color: var(--green); }
   .score-cell.b-bogey .sc-score { color: var(--amber); }
   .score-cell.b-double .sc-score, .score-cell.b-triple .sc-score { color: var(--red); }
+  /* ===== v8: 스코어 탭 대형 홀 이동 바 + 18Birdies 원탭 점수 버튼 ===== */
+  .score-hole-head { flex-wrap: wrap; }
+  .score-hole-nav { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; gap: 8px; align-items: center; flex: 1 1 190px; min-width: 0; }
+  .score-nav-btn {
+    min-width: 52px; min-height: 52px; padding: 0; border-radius: 12px; border: 1px solid var(--green);
+    background: rgba(0, 255, 136, 0.10); color: var(--green); font-family: inherit;
+    font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation;
+  }
+  .score-nav-btn:active { filter: brightness(1.2); background: rgba(0, 255, 136, 0.2); }
+  .score-nav-btn:disabled { opacity: 0.35; }
+  .score-hole-title { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .score-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .quick-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 56px; padding: 5px 2px; border-radius: 12px; border: 1px solid var(--border);
+    background: #121a14; color: var(--text); font-family: inherit; line-height: 1.1;
+    cursor: pointer; touch-action: manipulation;
+  }
+  .quick-btn:active { filter: brightness(1.2); }
+  .quick-btn:disabled { opacity: 0.35; }
+  .quick-btn .q-label { font-size: 13px; font-weight: 900; white-space: nowrap; }
+  .quick-btn .q-val { font-size: 11px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .quick-btn.q-birdie { border-color: rgba(56, 189, 248, 0.5); }
+  .quick-btn.q-birdie .q-label { color: var(--cyan); }
+  .quick-btn.q-par { border-color: rgba(0, 255, 136, 0.5); }
+  .quick-btn.q-par .q-label { color: var(--green); }
+  .quick-btn.q-bogey { border-color: rgba(255, 184, 0, 0.5); }
+  .quick-btn.q-bogey .q-label { color: var(--amber); }
+  .quick-btn.q-double { border-color: rgba(255, 77, 77, 0.5); }
+  .quick-btn.q-double .q-label { color: var(--red); }
+  .quick-btn.q-birdie.active { border-color: var(--cyan); box-shadow: inset 0 0 0 2px var(--cyan); background: rgba(56, 189, 248, 0.20); }
+  .quick-btn.q-par.active { border-color: var(--green); box-shadow: inset 0 0 0 2px var(--green); background: rgba(0, 255, 136, 0.16); }
+  .quick-btn.q-bogey.active { border-color: var(--amber); box-shadow: inset 0 0 0 2px var(--amber); background: rgba(255, 184, 0, 0.20); }
+  .quick-btn.q-double.active { border-color: var(--red); box-shadow: inset 0 0 0 2px var(--red); background: rgba(255, 77, 77, 0.20); }
+  @media (max-width: 430px) {
+    .score-hole-nav { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; }
+    .score-nav-btn { min-width: 48px; min-height: 48px; font-size: 18px; }
+    .score-hole-title { font-size: 16.5px; }
+    .score-badge { padding: 0 10px; font-size: 13px; }
+    .quick-btn .q-label { font-size: 12px; }
+  }
   /* 퍼팅 라이 퀄리티: 그린 스피드(Stimp) · 정확도 기준 · 발로 느끼는 경사 가이드 */
   .aim-accuracy { text-align: center; font-size: 11.5px; font-weight: 700; color: var(--muted); line-height: 1.35; }
   .green-speed { display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 6px; align-items: center; }
@@ -695,6 +736,11 @@
     .score-cell { min-height: 50px; }
     .score-cell .sc-score { font-size: 17px; }
     .score-val { font-size: 26px; }
+    .score-hole-nav { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; }
+    .score-nav-btn { min-width: 48px; min-height: 48px; font-size: 18px; }
+    .score-hole-title { font-size: 17px; }
+    .quick-btn { min-height: 48px; }
+    .quick-btn .q-label { font-size: 12px; }
   }
 
   /* 포커스 표시 — 메타 안경 D-pad/뉴럴밴드·키보드 조작에서 현재 선택된 버튼이 한눈에 보이도록 고대비 네온그린 링 */
@@ -1069,8 +1115,19 @@
 
     <div class="score-hole-box">
       <div class="score-hole-head">
-        <div class="score-hole-title" id="scoreHoleTitle">1번 홀 · Par 4</div>
+        <div class="score-hole-nav" role="group" data-i18n-aria="score_hole_nav_aria" aria-label="스코어 홀 이동">
+          <button type="button" class="score-nav-btn" id="scorePrevHole" data-i18n-aria="prev_hole" aria-label="이전 홀">◀</button>
+          <div class="score-hole-title" id="scoreHoleTitle">1번 홀 · Par 4</div>
+          <button type="button" class="score-nav-btn" id="scoreNextHole" data-i18n-aria="next_hole" aria-label="다음 홀">▶</button>
+        </div>
         <div class="score-badge b-par" id="scoreBadge">파</div>
+      </div>
+      <!-- v8: 18Birdies 스타일 원탭 점수 — 한 번 누르면 이 홀 점수가 바로 기록된다 -->
+      <div class="score-quick" id="scoreQuick" role="group" data-i18n-aria="score_quick_aria" aria-label="원탭 빠른 점수 입력">
+        <button type="button" class="quick-btn q-birdie" id="scoreQuickBirdie" data-par-diff="-1" data-i18n-aria="quick_birdie_aria" aria-label="버디로 기록 (파 대비 -1)"><span class="q-label" data-i18n="quick_birdie">버디</span><span class="q-val">-1</span></button>
+        <button type="button" class="quick-btn q-par" id="scoreQuickPar" data-par-diff="0" data-i18n-aria="quick_par_aria" aria-label="파로 기록 (이븐)"><span class="q-label" data-i18n="quick_par">파</span><span class="q-val">E</span></button>
+        <button type="button" class="quick-btn q-bogey" id="scoreQuickBogey" data-par-diff="1" data-i18n-aria="quick_bogey_aria" aria-label="보기로 기록 (파 대비 +1)"><span class="q-label" data-i18n="quick_bogey">보기</span><span class="q-val">+1</span></button>
+        <button type="button" class="quick-btn q-double" id="scoreQuickDouble" data-par-diff="2" data-i18n-aria="quick_double_aria" aria-label="더블 보기로 기록 (파 대비 +2)"><span class="q-label" data-i18n="quick_double">더블</span><span class="q-val">+2</span></button>
       </div>
       <div class="score-row">
         <div class="score-field">
@@ -1681,6 +1738,16 @@
       score_nine_aria: "전반 · 후반 · 총합",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "수정할 홀을 누르세요",
+      quick_birdie: "버디",
+      quick_par: "파",
+      quick_bogey: "보기",
+      quick_double: "더블",
+      score_hole_nav_aria: "스코어 홀 이동",
+      score_quick_aria: "원탭 빠른 점수 입력",
+      quick_birdie_aria: "버디로 기록 (파 대비 -1)",
+      quick_par_aria: "파로 기록 (이븐)",
+      quick_bogey_aria: "보기로 기록 (파 대비 +1)",
+      quick_double_aria: "더블 보기로 기록 (파 대비 +2)",
       score_share: "📤 친구에게 공유하기",
       score_reset: "↺ 이 코스 기록 지우기",
       score_reset_confirm: "⚠️ 한 번 더 누르면 지워요",
@@ -2065,6 +2132,16 @@
       score_nine_aria: "Out · In · Total",
       share_nine: "OUT {out} ({outPar}) · IN {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "Tap a hole to edit its score",
+      quick_birdie: "Birdie",
+      quick_par: "Par",
+      quick_bogey: "Bogey",
+      quick_double: "Double",
+      score_hole_nav_aria: "Score hole navigation",
+      score_quick_aria: "One-tap quick score",
+      quick_birdie_aria: "Record birdie (1 under par)",
+      quick_par_aria: "Record par (even)",
+      quick_bogey_aria: "Record bogey (1 over par)",
+      quick_double_aria: "Record double bogey (2 over par)",
       score_share: "📤 Share with friends",
       score_reset: "↺ Clear this course’s scores",
       score_reset_confirm: "⚠️ Tap again to clear",
@@ -2449,6 +2526,16 @@
       score_nine_aria: "前半・後半・合計",
       share_nine: "OUT {out}（{outPar}）・IN {inn}（{inPar}）・TOTAL {total}（{toPar}）",
       score_grid_hint: "編集するホールを押してください",
+      quick_birdie: "バーディー",
+      quick_par: "パー",
+      quick_bogey: "ボギー",
+      quick_double: "ダブル",
+      score_hole_nav_aria: "スコアのホール移動",
+      score_quick_aria: "ワンタップでスコア入力",
+      quick_birdie_aria: "バーディーで記録（パー −1）",
+      quick_par_aria: "パーで記録（イーブン）",
+      quick_bogey_aria: "ボギーで記録（パー +1）",
+      quick_double_aria: "ダブルボギーで記録（パー +2）",
       score_share: "📤 友達に共有",
       score_reset: "↺ このコースの記録を消す",
       score_reset_confirm: "⚠️ もう一度押すと消えます",
@@ -2833,6 +2920,16 @@
       score_nine_aria: "前九 · 后九 · 总计",
       share_nine: "前九 {out} ({outPar}) · 后九 {inn} ({inPar}) · 总计 {total} ({toPar})",
       score_grid_hint: "点击要修改的球洞",
+      quick_birdie: "小鸟",
+      quick_par: "标准杆",
+      quick_bogey: "柏忌",
+      quick_double: "双柏忌",
+      score_hole_nav_aria: "计分球洞切换",
+      score_quick_aria: "一键快速记分",
+      quick_birdie_aria: "记为小鸟（低于标准杆 1 杆）",
+      quick_par_aria: "记为标准杆（平杆）",
+      quick_bogey_aria: "记为柏忌（高于标准杆 1 杆）",
+      quick_double_aria: "记为双柏忌（高于标准杆 2 杆）",
       score_share: "📤 分享给朋友",
       score_reset: "↺ 清除本球场记录",
       score_reset_confirm: "⚠️ 再点一次即清除",
@@ -3217,6 +3314,16 @@
       score_nine_aria: "Aller · Retour · Total",
       share_nine: "ALLER {out} ({outPar}) · RETOUR {inn} ({inPar}) · TOTAL {total} ({toPar})",
       score_grid_hint: "Touchez un trou pour modifier son score",
+      quick_birdie: "Birdie",
+      quick_par: "Par",
+      quick_bogey: "Bogey",
+      quick_double: "Double",
+      score_hole_nav_aria: "Navigation des trous (score)",
+      score_quick_aria: "Score rapide en un geste",
+      quick_birdie_aria: "Enregistrer birdie (1 sous le par)",
+      quick_par_aria: "Enregistrer par (dans le par)",
+      quick_bogey_aria: "Enregistrer bogey (1 au-dessus du par)",
+      quick_double_aria: "Enregistrer double bogey (2 au-dessus du par)",
       score_share: "📤 Partager avec des amis",
       score_reset: "↺ Effacer les scores du parcours",
       score_reset_confirm: "⚠️ Appuyez encore pour effacer",
@@ -3891,6 +3998,7 @@
     return bestN == null ? null : { n: bestN, dist: best };
   }
 
+  const AUTO_HOLE_NEAR_M = 120; // v8: GPS 자동 홀 전환·추천은 이 홀 구간(티~그린)에서 120m 이내일 때만 (코스 밖에서는 홀이 9번 등으로 튀지 않게)
   function applySuggestion(lockAware) {
     const cur = currentCourse;
     if (!cur || !currentPos) { suggestedHole = null; return; }
@@ -3902,7 +4010,12 @@
       return;
     }
     const s = computeSuggestion();
-    suggestedHole = s ? s.n : null;
+    const near = !!(s && s.dist <= AUTO_HOLE_NEAR_M);
+    suggestedHole = near ? s.n : null;
+    if (!near) return;
+    // v8: 스코어 탭에서 점수를 입력하는 동안에는 홀을 자동으로 바꾸지 않는다 (사용자가 고른 홀 우선)
+    const tabNow = document.querySelector('.tab.active');
+    if (tabNow && tabNow.dataset && tabNow.dataset.tab === 'score') return;
     if (!cur.holes.some((h) => h.n === hole) && s) {
       hole = s.n;
       store.set('golf_hole', String(hole));
@@ -4884,7 +4997,22 @@
     if (!unnum && e.par != null) bk = scoreBadgeKey(e.s - e.par);
     bEl.textContent = bk === 'none' ? '—' : t('score_badge_' + bk);
     bEl.className = 'score-badge b-' + bk;
+    // v8: 스코어 탭 내부 홀 이동 바 · 원탭 점수 버튼 상태 동기화
+    const sPrevBtn = $('scorePrevHole'), sNextBtn = $('scoreNextHole');
+    if (sPrevBtn) sPrevBtn.disabled = unnum;
+    if (sNextBtn) sNextBtn.disabled = unnum;
+    const rawEntry = scoreData[sel];
+    const recorded = !!(rawEntry && rawEntry.s != null && isFinite(rawEntry.s));
+    const quickUsable = !unnum && e.par != null;
+    const qbtns = document.querySelectorAll('#scoreQuick .quick-btn');
+    for (let qi = 0; qi < qbtns.length; qi++) {
+      const qb = qbtns[qi];
+      const qd = Number(qb.getAttribute('data-par-diff'));
+      qb.disabled = !quickUsable;
+      qb.classList.toggle('active', quickUsable && recorded && (e.s - e.par) === qd);
+    }
     const grid = $('scoreGrid');
+    const gridHadFocus = !!(document.activeElement && grid.contains && grid.contains(document.activeElement));
     grid.innerHTML = '';
     for (const n of nums) {
       const en = scoreEntry(n);
@@ -4899,6 +5027,13 @@
       b.appendChild(hn); b.appendChild(sn); b.appendChild(pn);
       b.setAttribute('aria-label', t('score_cell_aria', { n, s: en.s, label: cellKey === 'none' ? '' : t('score_badge_' + cellKey) }));
       grid.appendChild(b);
+    }
+    // v8: 그리드를 다시 그려도 선택한 홀 셀에 포커스를 유지 (안경 D-pad 조작)
+    if (gridHadFocus) {
+      try {
+        const curCell = grid.querySelector('.score-cell.current');
+        if (curCell && typeof curCell.focus === 'function') curCell.focus({ preventScroll: true });
+      } catch (_) {}
     }
     const rb = $('scoreResetBtn');
     if (rb && Date.now() > scoreResetArmedUntil) rb.textContent = t('score_reset');
@@ -4980,9 +5115,20 @@
     }
     setScoreStatus(ok ? t('score_copied') : t('score_share_fail'), ok ? 'ok' : 'err');
   }
+  function stepScoreHole(dir) {
+    const cur = currentCourse;
+    if (cur && cur.unnumbered) return;
+    hole = dir < 0 ? (hole <= 1 ? 18 : hole - 1) : (hole >= 18 ? 1 : hole + 1);
+    store.set('golf_hole', String(hole));
+    manualHoleUntil = Date.now() + 180000;
+    renderCourseUI();
+    updateDistances();
+    renderScore();
+  }
   function selectScoreHole(n) {
     if (!(n >= 1 && n <= 18)) return;
     if (currentCourse && currentCourse.unnumbered) return;
+    if (hole === n) return;
     hole = n;
     store.set('golf_hole', String(hole));
     manualHoleUntil = Date.now() + 180000;
@@ -4990,10 +5136,31 @@
     updateDistances();
     renderScore();
   }
+  function quickScoreByPar(diff) {
+    ensureScoresLoaded();
+    const cur = currentCourse;
+    if (cur && cur.unnumbered) return;
+    const n = hole;
+    const par = holeParByNum(n);
+    if (par == null) return;
+    const e = scoreEntry(n);
+    const s = Math.max(SCORE_MIN, Math.min(SCORE_MAX, par + diff));
+    scoreData[n] = { s, p: e.p };
+    saveScores();
+    setScoreStatus('');
+    renderScore();
+  }
   $('scoreStrokesMinus').addEventListener('click', () => adjustScore('s', -1));
   $('scoreStrokesPlus').addEventListener('click', () => adjustScore('s', 1));
   $('scorePuttsMinus').addEventListener('click', () => adjustScore('p', -1));
   $('scorePuttsPlus').addEventListener('click', () => adjustScore('p', 1));
+  $('scorePrevHole').addEventListener('click', () => stepScoreHole(-1));
+  $('scoreNextHole').addEventListener('click', () => stepScoreHole(1));
+  $('scoreQuick').addEventListener('click', (e) => {
+    const b = e.target && e.target.closest ? e.target.closest('.quick-btn') : null;
+    if (!b || b.disabled) return;
+    quickScoreByPar(Number(b.getAttribute('data-par-diff')));
+  });
   $('scoreGrid').addEventListener('click', (e) => {
     const b = e.target && e.target.closest ? e.target.closest('.score-cell') : null;
     if (!b) return;
