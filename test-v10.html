@@ -993,7 +993,7 @@
 (function(){
   try {
     window.__mockWx = { speed: 2.1, deg: 354, temp: 3.7, prob: 30, code: 3, rain: 0.2, snow: 0 };
-    try { localStorage.removeItem('golf_shot_stats'); Object.keys(localStorage).forEach(function(k){ if (k.indexOf('golf_hole_shots_') === 0 || k.indexOf('golf_shot_pending_') === 0) localStorage.removeItem(k); }); localStorage.setItem('golf_unit', 'yd'); } catch(_){}
+    try { if (location.search.indexOf('keep=1') < 0) { localStorage.removeItem('golf_shot_stats'); Object.keys(localStorage).forEach(function(k){ if (k.indexOf('golf_hole_shots_') === 0 || k.indexOf('golf_shot_pending_') === 0) localStorage.removeItem(k); }); } localStorage.setItem('golf_unit', 'yd'); } catch(_){}
     var fakeGeo = { pos: { lat: 49.16388, lon: -122.61626 }, _ok: null };
     var geoObj = {
       watchPosition: function(ok, err){ fakeGeo._ok = ok; setTimeout(function(){ try { ok({coords:{latitude:fakeGeo.pos.lat, longitude:fakeGeo.pos.lon, accuracy:5}}); } catch(_){} }, 60); return 1; },
