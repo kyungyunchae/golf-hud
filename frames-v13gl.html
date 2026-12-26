@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>AIMX Golf v13 single-frame</title>
+<style>html,body{margin:0;background:#101216}#f{border:0;display:block}</style></head>
+<body>
+<iframe id="f" width="600" height="600"></iframe>
+<script>
+var q = new URLSearchParams(location.search);
+var id = q.get('id') || 'gl_play';
+var W = parseInt(q.get('w') || '600', 10), H = parseInt(q.get('h') || '600', 10);
+var f = document.getElementById('f'); f.width = W; f.height = H;
+f.src = 'index.html?owner=ERIN-PRO&v=13&lang=ko&cb=' + Date.now() + '&f=' + id;
+var tries = 0;
+var t = setInterval(function () {
+  tries++;
+  try {
+    var w = f.contentWindow, d = f.contentDocument;
+    if (w && w.__golfV13 && w.__golfV12 && d.readyState === 'complete') {
+      var tab = q.get('tab');
+      if (tab) { try { d.querySelector('.tab[data-tab="' + tab + '"]').click(); } catch (e) {} }
+      if (q.get('mapx') === '1') { setTimeout(function () { try { d.getElementById('mapExploreBtn').click(); } catch (e) {} }, 1500); }
+      clearInterval(t);
+    }
+  } catch (e) {}
+  if (tries > 200) clearInterval(t);
+}, 100);
+</script>
+</body></html>
