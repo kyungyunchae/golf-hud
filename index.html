@@ -24,7 +24,13 @@
     --muted: #8fa396;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  button, select, input, textarea, a, summary { touch-action: manipulation; }
+  button, select, summary, a, input, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(34, 197, 94, 0.28);
+  }
+  button, select, summary, a, [role="button"] {
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+  }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg);
@@ -54,7 +60,7 @@
     min-width: 0;
   }
   .btn-icon {
-    min-width: 44px; min-height: 44px;
+    min-width: 46px; min-height: 46px;
     border-radius: 12px;
     border: 1px solid var(--border);
     background: var(--panel);
@@ -63,7 +69,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .btn-icon:active { transform: scale(0.96); background: #17241b; }
+  .btn-icon:active { background: #17241b; filter: brightness(1.15); }
   .btn-icon:disabled { opacity: 0.35; }
   .hole-title {
     font-size: 20px;
@@ -78,7 +84,7 @@
     white-space: nowrap;
   }
   .unit-toggle {
-    min-height: 44px;
+    min-height: 46px;
     padding: 0 14px;
     border-radius: 12px;
     border: 1px solid var(--border);
@@ -96,7 +102,7 @@
     padding: 12px 14px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
   .course-head {
     display: flex;
@@ -124,7 +130,7 @@
   .course-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
+    gap: 10px;
   }
   .find-btn {
     width: 100%; min-height: 54px; padding: 0 14px;
@@ -135,24 +141,24 @@
     box-shadow: 0 6px 18px rgba(0, 255, 136, 0.22);
     display: flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .find-btn:active { transform: scale(0.985); }
+  .find-btn:active { filter: brightness(1.08); }
   .find-btn.is-busy { opacity: 0.85; }
   .course-select {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 12px;
     border-radius: 12px;
     border: 1px solid var(--border);
     background: #131c16;
     color: var(--text);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     width: 100%;
     min-width: 0;
   }
   .course-select option { background: #0d120f; color: #f5f7f5; }
   .btn-small {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 12px;
     border-radius: 12px;
     border: 1px solid var(--border);
@@ -163,9 +169,9 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .btn-small:active { transform: scale(0.97); }
+  .btn-small:active { filter: brightness(1.2); }
   .link-btn {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 6px;
     border: none;
     background: transparent;
@@ -179,10 +185,10 @@
   .tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 10px;
   }
   .tab {
-    min-height: 48px;
+    min-height: 50px;
     border-radius: 14px;
     border: 1px solid var(--border);
     background: var(--panel);
@@ -250,7 +256,7 @@
   .row-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 10px;
   }
   .btn-primary {
     min-height: 48px;
@@ -274,14 +280,15 @@
     cursor: pointer;
     padding: 0 12px;
   }
-  .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+  .btn-primary:active, .btn-secondary:active { filter: brightness(1.12); }
+  .tab:active, .chip:active, .pro-pill:active, .aim-val-btn:active, .course-select:active { filter: brightness(1.18); }
   .status-line {
     font-size: 13px;
     color: var(--muted);
     line-height: 1.4;
   }
   .suggest-btn {
-    min-height: 44px;
+    min-height: 50px;
     border-radius: 12px;
     border: 1px dashed var(--green);
     background: rgba(0, 255, 136, 0.08);
@@ -293,14 +300,14 @@
     padding: 0 12px;
     cursor: pointer;
   }
-  .suggest-btn:active { transform: scale(0.98); }
+  .suggest-btn:active { filter: brightness(1.15); }
   .wind-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    gap: 10px;
   }
   .chip {
-    min-height: 44px;
+    min-height: 48px;
     border-radius: 12px;
     border: 1px solid var(--border);
     background: #131c16;
@@ -370,10 +377,10 @@
     line-height: 1.4;
   }
   .club-editor { display:flex; flex-direction:column; gap:8px; border-top:1px solid var(--border); padding-top:12px; }
-  .club-row { display:grid; grid-template-columns: minmax(0,1fr) 44px 62px 44px 14px; gap:6px; align-items:center; }
+  .club-row { display:grid; grid-template-columns: minmax(0,1fr) 46px 62px 46px 14px; gap:6px; align-items:center; }
   .club-name { font-size:14px; font-weight:700; }
-  .club-step { min-width:44px; min-height:44px; font-size:20px; }
-  .club-input { width:100%; min-height:44px; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--cyan); font-family:inherit; font-size:17px; font-weight:800; text-align:center; padding:0 4px; }
+  .club-step { min-width:46px; min-height:46px; font-size:20px; }
+  .club-input { width:100%; min-height:48px; border-radius:12px; border:1px solid var(--border); background:#070b08; color:var(--cyan); font-family:inherit; font-size:17px; font-weight:800; text-align:center; padding:0 4px; }
   .club-unit { font-size:12px; color:var(--muted); }
   .hidden { display: none !important; }
 
@@ -447,7 +454,7 @@
 
   /* ===== Pro / 잠금 UI ===== */
   .pro-pill {
-    min-height: 44px; padding: 0 16px; border-radius: 999px;
+    min-height: 48px; padding: 0 16px; border-radius: 999px;
     border: 1px solid var(--amber); background: #1a1405; color: var(--amber);
     font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; white-space: nowrap;
     touch-action: manipulation;
@@ -510,13 +517,14 @@
   }
   .aim-big { font-size: 22px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; }
   .putt-more summary {
-    min-height: 44px; display: flex; align-items: center; cursor: pointer;
+    min-height: 48px; display: flex; align-items: center; cursor: pointer;
     font-size: 14px; font-weight: 700; color: var(--muted); list-style: none;
   }
   .putt-more summary::-webkit-details-marker { display: none; }
   .putt-more summary::before { content: '▸ '; margin-right: 4px; }
   .putt-more[open] summary::before { content: '▾ '; }
   .grid-overlay { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+  .grid-overlay > * { pointer-events: none !important; }
   .grid-overlay.hidden { display: none; }
   .cam-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.5; }
   .cam-preview.hidden { display: none; }
@@ -556,12 +564,12 @@
 <div class="wrap">
   <div class="topbar">
     <div class="hole-nav">
-      <button class="btn-icon" id="prevHole" aria-label="이전 홀">◀</button>
+      <button type="button" class="btn-icon" id="prevHole" aria-label="이전 홀">◀</button>
       <div class="hole-title" id="holeTitle">1번 홀</div>
       <div class="hole-par" id="holePar"></div>
-      <button class="btn-icon" id="nextHole" aria-label="다음 홀">▶</button>
+      <button type="button" class="btn-icon" id="nextHole" aria-label="다음 홀">▶</button>
     </div>
-    <button class="unit-toggle" id="unitBtn">미터 (m)</button>
+    <button type="button" class="unit-toggle" id="unitBtn">미터 (m)</button>
   </div>
 
   <!-- 코스 선택 카테고리 -->
@@ -584,16 +592,16 @@
   </section>
 
   <div class="tabs">
-    <button class="tab active" data-tab="green">그린 거리</button>
-    <button class="tab" data-tab="wind">바람 보정</button>
-    <button class="tab" data-tab="putt">퍼팅 라이</button>
+    <button type="button" class="tab active" data-tab="green">그린 거리</button>
+    <button type="button" class="tab" data-tab="wind">바람 보정</button>
+    <button type="button" class="tab" data-tab="putt">퍼팅 라이</button>
   </div>
 
   <!-- 그린 거리 탭 -->
   <section class="card" id="tab-green">
     <div class="lock-box" id="holeLock">
       <div class="lock-title" id="holeLockTitle">🔒 4번 홀은 Pro 전용이에요</div>
-      <div class="status-line">무료 체험은 내장 4개 코스의 1~3번 홀 기본 그린 거리까지예요. Pro에서 4~18번 홀 전체 거리와 모든 기능을 잠금 해제하세요.</div>
+      <div class="status-line">무료 체험은 내장 4개 코스의 1~5번 홀 그린 거리·바람 보정·퍼팅 라이까지예요. Pro에서 6~18번 홀 전체와 맞춤 클럽·홈 라이 연습·주변 골프장 검색을 잠금 해제하세요.</div>
       <button class="btn-primary" id="holeLockBtn" type="button" data-pro-open="">🔓 Pro 잠금 해제</button>
     </div>
     <div class="hud-main">
@@ -629,32 +637,32 @@
       <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
     </div>
 
-    <button class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
+    <button type="button" class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
     <div class="club-editor hidden" id="clubEditor">
       <div class="status-line">클럽별 평균 비거리(m)를 조정하면 추천 클럽에 바로 반영돼요. (이 기기에 저장)</div>
       <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
-      <button class="btn-small" id="clubResetBtn" style="width:100%;">↺ 기본 비거리로 되돌리기</button>
+      <button type="button" class="btn-small" id="clubResetBtn" style="width:100%;">↺ 기본 비거리로 되돌리기</button>
     </div>
 
-    <button class="suggest-btn hidden" id="suggestBtn">GPS 추천 홀</button>
+    <button type="button" class="suggest-btn hidden" id="suggestBtn">GPS 추천 홀</button>
 
     <div class="row-actions">
-      <button class="btn-primary" id="gpsBtn">📍 GPS 거리 켜기</button>
-      <button class="btn-secondary" id="markPinBtn">⛳ 현재 위치=핀 저장</button>
+      <button type="button" class="btn-primary" id="gpsBtn">📍 GPS 거리 켜기</button>
+      <button type="button" class="btn-secondary" id="markPinBtn">⛳ 현재 위치=핀 저장</button>
     </div>
     <div class="status-line" id="gpsStatus">
       GPS를 켜면 근처 골프장의 그린 좌표를 자동으로 찾아 거리를 계산해요. 그린에서 '현재 위치=핀 저장'을 누르면 수동 핀도 저장돼요.
     </div>
     <div class="status-line hidden" id="overrideRow">
-      <button class="link-btn" id="resetPinBtn">↺ 이 홀 수동 핀 지우고 자동 좌표로</button>
+      <button type="button" class="link-btn" id="resetPinBtn">↺ 이 홀 수동 핀 지우고 자동 좌표로</button>
     </div>
   </section>
 
   <!-- 바람 보정 탭 -->
   <section class="card hidden" id="tab-wind">
     <div class="lock-box" id="windLock">
-      <div class="lock-title">🔒 바람 보정은 Pro 기능이에요</div>
-      <div class="status-line">풍속·풍향에 따른 체감 비거리 보정을 사용하려면 Pro를 잠금 해제하세요.</div>
+      <div class="lock-title">🔒 바람 보정은 Pro 전용이에요 (6~18번 홀)</div>
+      <div class="status-line">1~5번 홀은 무료로 바람 보정을 사용할 수 있어요. 6~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.</div>
       <button class="btn-primary" id="windLockBtn" type="button" data-pro-open="">🔓 Pro 잠금 해제</button>
     </div>
     <div class="speed-row">
@@ -663,17 +671,17 @@
         <div class="speed-val" id="windSpeedText">3 m/s</div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn-icon" id="windDown">-</button>
-        <button class="btn-icon" id="windUp">+</button>
+        <button type="button" class="btn-icon" id="windDown">-</button>
+        <button type="button" class="btn-icon" id="windUp">+</button>
       </div>
     </div>
 
     <div class="plays-label">공 날아가는 방향 기준 풍향</div>
     <div class="wind-grid" id="windDirs">
-      <button class="chip active" data-dir="head">↑ 맞바람</button>
-      <button class="chip" data-dir="tail">↓ 뒷바람</button>
-      <button class="chip" data-dir="left">← 좌측풍</button>
-      <button class="chip" data-dir="right">→ 우측풍</button>
+      <button type="button" class="chip active" data-dir="head">↑ 맞바람</button>
+      <button type="button" class="chip" data-dir="tail">↓ 뒷바람</button>
+      <button type="button" class="chip" data-dir="left">← 좌측풍</button>
+      <button type="button" class="chip" data-dir="right">→ 우측풍</button>
     </div>
 
     <div class="status-line" id="windSummary">
@@ -684,8 +692,8 @@
   <!-- 퍼팅 라이 탭 -->
   <section class="card hidden" id="tab-putt">
     <div class="lock-box" id="puttLock">
-      <div class="lock-title">🔒 퍼팅 라이는 Pro 기능이에요</div>
-      <div class="status-line">수평계 센서와 경사 메모로 그린 라이를 읽으려면 Pro를 잠금 해제하세요.</div>
+      <div class="lock-title">🔒 퍼팅 라이는 Pro 전용이에요 (6~18번 홀)</div>
+      <div class="status-line">1~5번 홀은 무료로 퍼팅 라이(AimPoint)를 사용할 수 있어요. 6~18번 홀 전체를 쓰려면 Pro를 잠금 해제하세요.</div>
       <button class="btn-primary" id="puttLockBtn" type="button" data-pro-open="">🔓 Pro 잠금 해제</button>
     </div>
     <div class="view-hint" id="aimViewHint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
@@ -715,33 +723,33 @@
 
     <div class="aim-controls">
       <div class="aim-row selected" id="aimRow0" data-row="0">
-        <button class="btn-icon" data-aim="dist" data-dir="-1" aria-label="거리 줄이기">◀</button>
-        <button class="aim-val-btn" data-aim="dist" data-dir="1" aria-label="거리 다음 값"><span class="plays-label">거리 (탭해서 변경)</span><span class="aim-big" id="aimDistVal">10 ft</span></button>
-        <button class="btn-icon" data-aim="dist" data-dir="1" aria-label="거리 늘리기">▶</button>
+        <button type="button" class="btn-icon" data-aim="dist" data-dir="-1" aria-label="거리 줄이기">◀</button>
+        <button type="button" class="aim-val-btn" data-aim="dist" data-dir="1" aria-label="거리 다음 값"><span class="plays-label">거리 (탭해서 변경)</span><span class="aim-big" id="aimDistVal">10 ft</span></button>
+        <button type="button" class="btn-icon" data-aim="dist" data-dir="1" aria-label="거리 늘리기">▶</button>
       </div>
       <div class="aim-row" id="aimRow1" data-row="1">
-        <button class="btn-icon" data-aim="slope" data-dir="-1" aria-label="좌우 경사 왼쪽">◀</button>
-        <button class="aim-val-btn" data-aim="slope" data-dir="1" aria-label="좌우 경사 다음 값"><span class="plays-label">좌우 경사 (우 = 오른쪽으로 꺾임)</span><span class="aim-big" id="aimSlopeVal">평지</span></button>
-        <button class="btn-icon" data-aim="slope" data-dir="1" aria-label="좌우 경사 오른쪽">▶</button>
+        <button type="button" class="btn-icon" data-aim="slope" data-dir="-1" aria-label="좌우 경사 왼쪽">◀</button>
+        <button type="button" class="aim-val-btn" data-aim="slope" data-dir="1" aria-label="좌우 경사 다음 값"><span class="plays-label">좌우 경사 (우 = 오른쪽으로 꺾임)</span><span class="aim-big" id="aimSlopeVal">평지</span></button>
+        <button type="button" class="btn-icon" data-aim="slope" data-dir="1" aria-label="좌우 경사 오른쪽">▶</button>
       </div>
       <div class="aim-row" id="aimRow2" data-row="2">
-        <button class="btn-icon" data-aim="elev" data-dir="-1" aria-label="오르막 내리막 변경">◀</button>
-        <button class="aim-val-btn" data-aim="elev" data-dir="1" aria-label="오르막 내리막 다음 값"><span class="plays-label">오르막 / 내리막</span><span class="aim-big" id="aimElevVal">평지</span></button>
-        <button class="btn-icon" data-aim="elev" data-dir="1" aria-label="오르막 내리막 변경">▶</button>
+        <button type="button" class="btn-icon" data-aim="elev" data-dir="-1" aria-label="오르막 내리막 변경">◀</button>
+        <button type="button" class="aim-val-btn" data-aim="elev" data-dir="1" aria-label="오르막 내리막 다음 값"><span class="plays-label">오르막 / 내리막</span><span class="aim-big" id="aimElevVal">평지</span></button>
+        <button type="button" class="btn-icon" data-aim="elev" data-dir="1" aria-label="오르막 내리막 변경">▶</button>
       </div>
     </div>
     <div class="status-line" id="aimKeyHint">안경 터치패드: ← → 값 조절 · ↑ ↓ 항목 이동 · Enter 다음 값 · 1·2·3 탭 전환</div>
 
     <div class="row-actions">
-      <button class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
-      <button class="btn-secondary" id="aimResetBtn">↺ 10ft · 평지로</button>
+      <button type="button" class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
+      <button type="button" class="btn-secondary" id="aimResetBtn">↺ 10ft · 평지로</button>
     </div>
     <div class="status-line hidden" id="gridGuide">
       그리드 사용: 화면 중앙 세로선에 <b>내 공(아래) → 홀컵(위)</b>이 겹치게 맞추면 수평 착시를 줄일 수 있어요. (카메라 지원 기기에서는 배경 카메라와 함께 표시)
     </div>
 
     <div class="practice-box">
-      <button class="btn-secondary" id="practiceToggle" style="width:100%;">🎯 라이 연습 (홈 AimPoint 훈련)</button>
+      <button type="button" class="btn-secondary" id="practiceToggle" style="width:100%;">🎯 라이 연습 (홈 AimPoint 훈련)</button>
       <div class="practice-panel hidden" id="practicePanel">
         <div class="status-line">랜덤 퍼팅 상황을 보고 <b>어느 쪽으로 몇 컵 겨냥할지</b> 맞혀 보세요. (정답은 가장 가까운 정수 컵 기준)</div>
         <div class="practice-score" id="practiceScore">연속 정답 0 · 최고 0</div>
@@ -760,7 +768,7 @@
         </svg>
         <div class="practice-choices" id="practiceChoices"></div>
         <div class="practice-feedback hidden" id="practiceFeedback"></div>
-        <button class="btn-primary hidden" id="practiceNext">다음 문제 ▶</button>
+        <button type="button" class="btn-primary hidden" id="practiceNext">다음 문제 ▶</button>
       </div>
     </div>
 
@@ -775,14 +783,14 @@
         </div>
       </div>
       <div class="row-actions" style="margin-top:8px;">
-        <button class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
-        <button class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
+        <button type="button" class="btn-primary" id="sensorBtn">📐 수평계 센서 켜기</button>
+        <button type="button" class="btn-secondary" id="resetSlopeBtn">0점 맞추기</button>
       </div>
       <div class="wind-grid" id="manualSlope" style="margin-top:8px;">
-        <button class="chip" data-lr="-1">좌 1컵</button>
-        <button class="chip" data-lr="1">우 1컵</button>
-        <button class="chip" data-ud="1">오르막</button>
-        <button class="chip" data-ud="-1">내리막</button>
+        <button type="button" class="chip" data-lr="-1">좌 1컵</button>
+        <button type="button" class="chip" data-lr="1">우 1컵</button>
+        <button type="button" class="chip" data-ud="1">오르막</button>
+        <button type="button" class="chip" data-ud="-1">내리막</button>
       </div>
       <div class="status-line" id="puttStatus" style="margin-top:8px;">
         안경/폰을 내 공 뒤에 평평하게 두거나, 위 버튼으로 경사를 바로 기록할 수 있어요.
@@ -809,11 +817,10 @@
       </div>
       <div class="status-line">Meta Ray-Ban Display(600×600) · XREAL · Rokid · Android XR 등 스마트 안경과 스마트폰·태블릿까지, 고대비 블랙 HUD로 어디서든 거리·바람·클럽·퍼팅 라이를 보여줘요.</div>
       <div class="pro-list">
-        <div>✅ 무료 체험 — 내장 4개 코스 1~3번 홀 기본 그린 거리</div>
-        <div>🔓 Pro — 4~18번 홀 전체 그린 거리</div>
-        <div>🔓 Pro — 바람 보정 체감 거리</div>
+        <div>✅ 무료 체험 — 내장 4개 코스 1~5번 홀 그린 거리·바람 보정·퍼팅 라이</div>
+        <div>🔓 Pro — 6~18번 홀 전체 그린 거리</div>
         <div>🔓 Pro — 내 클럽 비거리 맞춤 추천</div>
-        <div>🔓 Pro — 퍼팅 라이 수평계·메모</div>
+        <div>🔓 Pro — 홈 라이 연습 모드</div>
         <div>🔓 Pro — 주변 모든 골프장 자동 검색</div>
       </div>
 
@@ -883,7 +890,7 @@
   };
   const OWNER_PASSCODE = 'ERIN-PRO'; // 소유자(오너) 전용 즉시 Pro 잠금 해제 패스코드
   const PRO_KEY = 'golf_pro_unlock';
-  const FREE_MAX_HOLE = 3;
+  const FREE_MAX_HOLE = 5; // 무료 체험: 내장 4개 코스 1~5번 홀(그린 거리·바람 보정·퍼팅 라이)
   // 저장소(로컬스토리지)가 막힌 브라우저·앱 웹뷰에서도 스크립트 전체가 멈추지 않도록 안전하게 감싼다.
   const store = {
     get(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } },
@@ -907,6 +914,7 @@
     renderProState();
     if (reason === 'live') $('ownerStatus').textContent = '주변 모든 골프장 자동 검색은 Pro 기능이에요. 오너 패스코드로 바로 열 수 있어요.';
     if (reason === 'club') $('ownerStatus').textContent = '내 클럽 비거리 맞춤 추천은 Pro 기능이에요. 오너 패스코드로 바로 열 수 있어요.';
+    if (reason === 'practice') $('ownerStatus').textContent = '홈 라이 연습 모드는 Pro 기능이에요. 오너 패스코드로 바로 열 수 있어요.';
     try { $('proClose').focus(); } catch (_) {}
   }
   function closeProModal() {
@@ -1409,7 +1417,7 @@
     const ov = course && h && !course.unnumbered ? store.get(overrideKey(course.id, hole)) : null;
     const base = courseSel === 'auto' ? 'GPS 자동 인식' : '직접 선택';
     const src = ov ? '이 홀은 수동 핀 사용 중' : '그린 좌표 내장 (18홀)';
-    return `${base} · ${src}${isPro() ? '' : ' · 무료 체험 1~3번 홀'}`;
+    return `${base} · ${src}${isPro() ? '' : ' · 무료 체험 1~5번 홀'}`;
   }
 
   function renderCourseUI() {
@@ -1506,9 +1514,9 @@
       $('midDist').textContent = '--';
       $('frontDist').textContent = '--';
       $('backDist').textContent = '--';
-      $('playsLike').textContent = isPro() ? '--' : '🔒 Pro';
+      $('playsLike').textContent = holeLockedNow() ? '🔒 Pro' : '--';
       $('clubRec').textContent = isPro() ? '--' : '🔒 Pro';
-      $('clubSub').textContent = isPro() ? '거리 측정 후 자동 추천' : '바람 보정·맞춤 클럽 추천은 Pro';
+      $('clubSub').textContent = isPro() ? '거리 측정 후 자동 추천' : '내 클럽 비거리 맞춤은 Pro';
       return;
     }
 
@@ -1516,15 +1524,19 @@
     $('midDist').textContent = fmt(cd);
     $('frontDist').textContent = fmt(fd);
     $('backDist').textContent = fmt(bd);
-    if (!isPro()) {
+    // 바람 보정 체감 거리: 1~5번 홀은 무료, 6~18번 홀은 Pro
+    if (holeLockedNow()) {
       $('playsLike').textContent = '🔒 Pro';
+    } else {
+      $('playsLike').textContent = `${fmt(cd * windFactor())} ${unit}`;
+    }
+    // 내 클럽 비거리 맞춤 추천은 Pro 전용
+    if (!isPro()) {
       $('clubRec').textContent = '🔒 Pro';
-      $('clubSub').textContent = '바람 보정·맞춤 클럽 추천은 Pro';
+      $('clubSub').textContent = '내 클럽 비거리 맞춤은 Pro';
       return;
     }
-    const adjMeters = cd * windFactor();
-    $('playsLike').textContent = `${fmt(adjMeters)} ${unit}`;
-    const rec = recommendClub(adjMeters);
+    const rec = recommendClub(cd * windFactor());
     $('clubRec').textContent = rec.name;
     $('clubSub').textContent = rec.sub;
   }
@@ -1696,6 +1708,7 @@
     box.innerHTML = '';
     for (const c of PRACTICE_CHOICES) {
       const b = document.createElement('button');
+      b.type = 'button';
       b.className = 'chip';
       b.textContent = c;
       b.addEventListener('click', () => answerPractice(c, b));
@@ -1748,6 +1761,7 @@
     $('practiceScore').textContent = `연속 정답 ${practiceStreak} · 최고 ${practiceBest}`;
   }
   $('practiceToggle').addEventListener('click', () => {
+    if (!isPro()) { openProModal('practice'); return; }
     practiceOn = !practiceOn;
     if (practiceOn && !practiceScenario) newPracticeScenario();
     renderPractice();
@@ -1762,9 +1776,10 @@
   }
   function renderProState() {
     const pro = isPro();
-    $('tab-wind').classList.toggle('pro-locked', !pro);
-    $('tab-putt').classList.toggle('pro-locked', !pro);
-    $('tab-green').classList.toggle('pro-locked', holeLockedNow());
+    const locked = holeLockedNow(); // 6~18번 홀에서만 잠금 (1~5번 홀은 바람·퍼팅 라이까지 무료)
+    $('tab-wind').classList.toggle('pro-locked', !pro && locked);
+    $('tab-putt').classList.toggle('pro-locked', !pro && locked);
+    $('tab-green').classList.toggle('pro-locked', locked);
     $('holeLockTitle').textContent = `🔒 ${hole}번 홀은 Pro 전용이에요`;
     const pb = $('proBtn');
     pb.textContent = pro ? 'PRO ✓' : '🔓 Pro 잠금 해제';
@@ -1775,8 +1790,12 @@
       : '🔒 내 클럽 비거리 맞춤 설정 (Pro)';
     const windTab = document.querySelector('.tab[data-tab="wind"]');
     const puttTab = document.querySelector('.tab[data-tab="putt"]');
-    if (windTab) windTab.textContent = pro ? '바람 보정' : '바람 보정 🔒';
-    if (puttTab) puttTab.textContent = pro ? '퍼팅 라이' : '퍼팅 라이 🔒';
+    const tabLocked = !pro && locked;
+    if (windTab) windTab.textContent = tabLocked ? '바람 보정 🔒' : '바람 보정';
+    if (puttTab) puttTab.textContent = tabLocked ? '퍼팅 라이 🔒' : '퍼팅 라이';
+    // 홈 라이 연습 모드는 Pro 전용
+    if (!pro && practiceOn) { practiceOn = false; $('practicePanel').classList.add('hidden'); }
+    $('practiceToggle').textContent = practiceOn ? '🎯 라이 연습 접기' : (pro ? '🎯 라이 연습 (홈 AimPoint 훈련)' : '🔒 라이 연습 (홈 AimPoint 훈련 · Pro)');
     $('proForms').classList.toggle('hidden', pro);
     $('proUnlockedBox').classList.toggle('hidden', !pro);
     if (pro) {
@@ -2004,7 +2023,7 @@
         } else {
           refreshCourseState(true);
           $('courseMeta').textContent = '내장 4개 코스 근처가 아니에요 · 주변 모든 골프장 자동 검색은 Pro에서 지원돼요';
-          $('gpsStatus').textContent = '무료 체험: 내장 4개 코스(레드우드·버나비 마운틴·노스뷰 캐널/리지)에서 1~3번 홀 거리를 볼 수 있어요.';
+          $('gpsStatus').textContent = '무료 체험: 내장 4개 코스(레드우드·버나비 마운틴·노스뷰 캐널/리지)에서 1~5번 홀 거리·바람 보정·퍼팅 라이를 볼 수 있어요.';
         }
       }
     } finally {
@@ -2128,6 +2147,7 @@
       nm.className = 'club-name';
       nm.textContent = c.name;
       const minus = document.createElement('button');
+      minus.type = 'button';
       minus.className = 'btn-icon club-step';
       minus.textContent = '−';
       minus.setAttribute('aria-label', `${c.name} 5m 줄이기`);
@@ -2141,6 +2161,7 @@
       input.value = String(Math.round(c.dist));
       input.setAttribute('aria-label', `${c.name} 비거리(m)`);
       const plus = document.createElement('button');
+      plus.type = 'button';
       plus.className = 'btn-icon club-step';
       plus.textContent = '+';
       plus.setAttribute('aria-label', `${c.name} 5m 늘리기`);
