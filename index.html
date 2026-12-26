@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="13">
+<meta name="app-version" content="14">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <title>AIMX Golf — SMART GOLF HUD</title>
@@ -1652,6 +1652,156 @@
     #tab-putt #aimKeyHint { display: none; }
   }
 
+  /* ===================== v14: 🤖 AIMX 버디 캐릭터 · 플레이 하단 3D 위성 지도 · 바람 첫 화면 히어로 · 🎓 4단계 튜토리얼 ===================== */
+  .buddy-art { display: inline-block; background-position: center; background-repeat: no-repeat; background-size: contain; flex: 0 0 auto; }
+  .buddy-badge { border-radius: 50%; background-color: #141a10; border: 2px solid rgba(163, 230, 53, 0.55); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); vertical-align: middle; }
+  .buddy-xs { width: 24px; height: 24px; }
+  .buddy-sm { width: 22px; height: 22px; }
+  .buddy-fill { width: 100%; height: 100%; border-radius: 50%; display: block; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .tutorial-open-btn { border-color: rgba(163, 230, 53, 0.5); color: var(--green); font-size: 17px; }
+  .club-rec-label { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .club-rec-label .plays-label { min-width: 0; }
+  .profile-avatar { background: radial-gradient(circle at 50% 30%, #1d2a12 0%, #0b0d10 100%) !important; padding: 2px; overflow: hidden; }
+  #profileAvatarText { display: none; }
+  .tutorial-reopen { border-color: rgba(163, 230, 53, 0.55); color: var(--green); }
+
+  /* --- 🌬️ 바람 탭 첫 화면 히어로: 풍향·풍속 + 바람 보정 거리 + 5km 비구름 레이더 카드(원형 레이더 · 비/눈 확률 · 기온) --- */
+  .wind-hero { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 8px; align-items: stretch; }
+  .wind-hero-info { display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; }
+  .wh-wind { font-size: 16px; font-weight: 900; color: var(--cyan); line-height: 1.2; }
+  .wh-adj { font-size: 20px; padding: 6px 8px; }
+  .wh-rain { font-size: 11px; padding: 3px 6px; text-align: left; }
+  .wind-radar-card { min-width: 0; display: flex; }
+  .wind-radar-card .radar-box { flex: 1 1 auto; min-width: 0; padding: 6px 8px; gap: 4px; border-radius: 14px; }
+  #windHero #radarBox > summary { min-height: 24px; font-size: 11.5px; }
+  #windHero #radarBox > summary::before { content: ''; margin-right: 0; }
+  #windHero #radarView { max-width: 132px; width: 100%; margin: 0 auto; border-radius: 50%; }
+  #windHero #radarNote, #windHero #radarStatus { display: none; }
+  .wind-hero-wx { font-size: 12.5px; font-weight: 900; color: var(--text); text-align: center; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .wind-hero-wx.off { color: var(--muted); font-weight: 700; }
+  .radar-deco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  @keyframes radarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .radar-sweep { transform-origin: 50px 50px; animation: radarSweep 4.2s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .radar-sweep { animation: none; } }
+
+  /* --- 🎓 첫 실행 4단계 인터랙티브 튜토리얼 --- */
+  .tutorial-card { max-width: 520px; gap: 10px; position: relative; overflow: hidden; }
+  .tutorial-head { display: flex; align-items: center; gap: 10px; }
+  .tutorial-buddy-wrap { position: relative; flex: 0 0 auto; width: 64px; height: 64px; }
+  .tutorial-buddy { width: 64px; height: 64px; background-color: #0f140b; border-radius: 18px; border: 1px solid rgba(163, 230, 53, 0.45); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(163, 230, 53, 0.10); animation: tutBuddyBob 2.6s ease-in-out infinite; }
+  @keyframes tutBuddyBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+  .tutorial-step-badge { position: absolute; right: -8px; bottom: -6px; min-width: 38px; text-align: center; padding: 2px 6px; border-radius: 999px; background: linear-gradient(135deg, #b4f000, #84cc16); color: #0c1204; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; box-shadow: 0 4px 12px rgba(180, 240, 0, 0.4); animation: tutBadgePop 0.45s ease; }
+  @keyframes tutBadgePop { 0% { transform: scale(0.7); opacity: 0.4; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+  .tutorial-head-text { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+  .tutorial-card .lock-title { font-size: 18px; }
+  .tutorial-visual { position: relative; min-height: 62px; border: 1px solid rgba(163, 230, 53, 0.32); border-radius: 14px; background: radial-gradient(circle at 30% 20%, rgba(163, 230, 53, 0.16), rgba(10, 12, 9, 0.95) 70%); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8px; }
+  .tut-vis-badge { display: inline-block; padding: 8px 14px; border-radius: 999px; background: rgba(163, 230, 53, 0.14); border: 1px solid var(--green); color: var(--green); font-size: 15px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; animation: tutVisSlide 2.4s ease-in-out infinite; }
+  @keyframes tutVisSlide { 0%, 100% { transform: translateX(-14px) scale(0.98); box-shadow: 0 0 0 rgba(180, 240, 0, 0); } 50% { transform: translateX(14px) scale(1.04); box-shadow: 0 0 22px rgba(180, 240, 0, 0.35); } }
+  .tut-vis-ping { position: absolute; font-size: 12px; color: var(--cyan); animation: tutPing 1.8s ease-in-out infinite; }
+  .tv-ping-b { left: 12%; top: 16%; animation-delay: 0.2s; }
+  .tv-ping-c { right: 12%; bottom: 18%; color: var(--amber); animation-delay: 0.9s; }
+  @keyframes tutPing { 0%, 100% { transform: scale(0.7) translateY(0); opacity: 0.35; } 50% { transform: scale(1.25) translateY(-5px); opacity: 1; } }
+  .tut-in .tut-vis-badge { animation-duration: 1.8s; }
+  .tutorial-dots { display: flex; justify-content: center; gap: 6px; }
+  .tutorial-dots i { width: 8px; height: 8px; border-radius: 50%; background: #2a2f37; display: block; cursor: pointer; touch-action: manipulation; transition: width 0.2s ease, background 0.2s ease; }
+  .tutorial-dots i.active { background: var(--green); box-shadow: 0 0 10px rgba(180, 240, 0, 0.6); width: 20px; border-radius: 999px; }
+  .tutorial-step-title { font-size: 18px; font-weight: 900; color: var(--green); line-height: 1.25; }
+  .tutorial-step-desc { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.5; }
+  .tutorial-actions { display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 8px; align-items: center; }
+  .tutorial-actions .btn-primary, .tutorial-actions .btn-secondary { min-height: 46px; font-size: 13.5px; padding: 0 10px; }
+  .tutorial-next { justify-self: stretch; }
+  .tutorial-skip, .tutorial-never { white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .tutorial-buddy, .tut-vis-badge, .tut-vis-ping, .tutorial-step-badge { animation: none; }
+  }
+  @media (max-width: 430px) and (min-height: 641px) {
+    .tutorial-card { gap: 8px; padding: 12px; }
+    .tutorial-card .lock-title { font-size: 16.5px; }
+    .tutorial-step-title { font-size: 16.5px; }
+    .tutorial-step-desc { font-size: 13px; }
+    .tutorial-actions .btn-primary, .tutorial-actions .btn-secondary { min-height: 44px; font-size: 12.5px; padding: 0 6px; }
+  }
+
+  /* --- 📱 폰(≤430px · 세로) 첫 화면 컴팩트: 헤더를 줄여 플레이·바람 카드가 첫 화면에 바로 보이게 --- */
+  @media (max-width: 430px) and (min-height: 641px) {
+    .wrap { gap: 8px; padding-top: 10px; }
+    .topbar { padding: 2px 0; }
+    .course-bar { padding: 8px 10px; gap: 6px; border-radius: 14px; }
+    .course-head { flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+    .course-head > div:first-child { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+    .course-head .plays-label { display: none; }
+    .course-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .course-head > div:last-child { flex-direction: row !important; align-items: center !important; justify-content: flex-end; gap: 6px !important; flex-wrap: nowrap; width: 100%; }
+    .course-badge { font-size: 10px; padding: 2px 7px; margin-top: 0; }
+    .pro-pill, .sync-pill { min-height: 34px; padding: 0 8px; font-size: 11px; }
+    .course-bar .find-btn { min-height: 42px; font-size: 13.5px; border-radius: 11px; }
+    .course-select { min-height: 42px; font-size: 14px; border-radius: 11px; }
+    .course-meta { font-size: 11px; line-height: 1.25; }
+    .voice-bar { flex-wrap: nowrap; gap: 6px; }
+    .voice-box .voice-btn, .voice-box .voice-toggle { flex: 1 1 0; min-width: 0; min-height: 42px; padding: 0 6px; font-size: 12.5px; border-radius: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .voice-box .voice-toggle { flex: 0 0 auto; }
+    .buddy-xs { width: 22px; height: 22px; }
+    /* 플레이 탭: 거리 → 추천 클럽 → 컴팩트 샷 기록 → 맨 아래 3D 위성 지도 */
+    .shot-tracker { padding: 10px; gap: 6px; }
+    .shot-clubs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+    .shot-club-chip { min-height: 40px; font-size: 12px; }
+    .shot-hint { font-size: 11px; line-height: 1.35; }
+    .shot-tracker .row-actions .btn-primary, .shot-tracker .row-actions .btn-secondary { min-height: 42px; font-size: 12.5px; }
+    #tab-green #map3dStage { height: 260px; }
+    /* 바람 히어로: 폰에서는 한 줄 정보 + 원형 레이더 카드 */
+    .wind-hero { grid-template-columns: minmax(0, 1fr) 136px; gap: 8px; }
+    .wh-wind { font-size: 14.5px; }
+    .wh-adj { font-size: 17px; }
+    .wh-rain { display: none; }
+    #windHero #radarView { max-width: 118px; }
+    .wind-hero-wx { font-size: 11px; }
+  }
+
+  /* --- 🕶 안경 컴팩트(≤759×640) v14 보정 --- */
+  @media (max-width: 759px) and (max-height: 640px) {
+    /* 플레이: 첫 화면은 거리+추천 클럽+샷 기록, 맨 아래로 내리면 3D 위성 지도(보기 전용)가 바로 보인다 */
+    #tab-green .course-map { display: flex; padding-top: 4px; gap: 4px; border-top: 1px solid var(--border); }
+    #tab-green .course-map-head, #tab-green .course-map-dist, #tab-green #mapLegend, #mapExploreBtnTop, #mapViewOnlyTag { display: none !important; }
+    #tab-green #map3dWrap { display: flex !important; gap: 4px; }
+    #tab-green #map3dWrap.hidden { display: none !important; }
+    #tab-green #courseMapSvg { display: block !important; }
+    #tab-green #courseMapSvg.hidden { display: none !important; }
+    #tab-green #map3dStage { height: 210px; border-radius: 12px; }
+    #tab-green .course-map-svg { max-width: 240px; }
+    #tab-wind #wxBox { display: none !important; }
+    #tab-green .map-explore-row { justify-content: center; gap: 6px; }
+    #tab-green .map-explore-btn { min-height: 32px; font-size: 11.5px; padding: 0 12px; border-radius: 10px; }
+    .club-rec-label { gap: 4px; }
+    .club-rec-label .plays-label { font-size: 9px; }
+    .buddy-sm { width: 18px; height: 18px; }
+    .buddy-xs { width: 20px; height: 20px; }
+    .topbar-right { gap: 4px; }
+    .tutorial-open-btn { min-width: 32px; min-height: 32px; font-size: 14px; border-radius: 9px; }
+    /* 바람: 히어로(풍향·풍속 + 보정 거리 + 원형 레이더 + 비/눈 확률·기온)가 첫 화면 맨 위 */
+    .wind-hero { grid-template-columns: minmax(0, 1fr) 128px; gap: 6px; }
+    .wind-hero-info { gap: 3px; }
+    .wh-wind { font-size: 13px; }
+    .wh-adj { font-size: 16.5px; padding: 4px 6px; border-radius: 9px; }
+    .wh-rain { font-size: 10px; padding: 2px 5px; border-radius: 8px; }
+    #tab-wind #windHero #radarBox { padding: 4px 5px; gap: 2px; border-radius: 12px; }
+    #tab-wind #windHero #radarBox > summary { min-height: 20px; font-size: 10px; }
+    #tab-wind #windHero #radarBox .radar-view { display: block; }
+    #windHero #radarView { max-width: 108px; }
+    .wind-hero-wx { font-size: 10px; }
+    /* 튜토리얼 모달 */
+    .tutorial-card { gap: 6px; padding: 8px 10px; max-width: 520px; }
+    .tutorial-buddy-wrap { width: 48px; height: 48px; }
+    .tutorial-buddy { width: 48px; height: 48px; border-radius: 14px; }
+    .tutorial-card .lock-title { font-size: 15px; }
+    .tutorial-step-badge { font-size: 10px; min-width: 34px; }
+    .tutorial-visual { min-height: 44px; padding: 4px 8px; }
+    .tut-vis-badge { font-size: 12.5px; padding: 5px 10px; }
+    .tutorial-step-title { font-size: 14.5px; }
+    .tutorial-step-desc { font-size: 11.5px; line-height: 1.4; }
+    .tutorial-actions .btn-primary, .tutorial-actions .btn-secondary { min-height: 38px; font-size: 11.5px; padding: 0 6px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1684,7 +1834,10 @@
       <div class="hole-par" id="holePar"></div>
       <button type="button" class="btn-icon" id="nextHole" data-i18n-aria="next_hole" aria-label="다음 홀">▶</button>
     </div>
-    <button type="button" class="unit-toggle" id="unitBtn">미터 (m)</button>
+    <div class="topbar-right">
+      <button type="button" class="btn-icon tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼">❓</button>
+      <button type="button" class="unit-toggle" id="unitBtn">미터 (m)</button>
+    </div>
   </div>
 
   <!-- 코스 선택 카테고리 -->
@@ -1720,6 +1873,7 @@
   <!-- v9: 🔊 5개 국어 음성 캐디 (현재 탭 핵심 정보 낭독 + 자동 읽기 토글) -->
   <div class="voice-box" id="voiceBox">
     <div class="voice-bar" id="voiceBar" role="group" data-i18n-aria="voice_bar_aria" aria-label="음성 캐디">
+      <span class="buddy-badge buddy-xs buddy-art" id="voiceBuddyBadge" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></span>
       <button type="button" class="voice-btn" id="voiceBtn" data-i18n="voice_btn" data-i18n-aria="voice_btn_aria" aria-label="음성 안내">🔊 음성 켜기</button>
       <button type="button" class="voice-btn voice-ask-btn" id="voiceAskBtn" data-i18n="voice_ask_btn" data-i18n-aria="voice_ask_aria" aria-label="말로 묻기 (음성 인식)">🎤 말로 묻기</button>
       <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" data-i18n-aria="voice_auto_label" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
@@ -1767,6 +1921,44 @@
       </div>
     </div>
 
+    <div class="club-rec-row" id="clubRecRow" style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
+      <div>
+        <div class="club-rec-label"><span class="buddy-badge buddy-sm buddy-art" id="playBuddyBadge" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></span><span class="plays-label" data-i18n="club_rec_label">추천 클럽 (체감 거리 기준)</span></div>
+        <div style="font-size:24px; font-weight:900; color:var(--cyan);" id="clubRec">--</div>
+      </div>
+      <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
+    </div>
+
+    <button type="button" class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
+    <div class="club-editor hidden" id="clubEditor">
+      <div class="status-line" data-i18n="club_editor_desc">클럽별 평균 비거리(m)를 조정하면 추천 클럽에 바로 반영돼요. (이 기기에 저장)</div>
+      <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
+      <button type="button" class="btn-small" id="clubResetBtn" style="width:100%;" data-i18n="club_reset">↺ 기본 비거리로 되돌리기</button>
+    </div>
+
+    <button type="button" class="suggest-btn hidden" id="suggestBtn" data-i18n="suggest_hole">GPS 추천 홀</button>
+
+    <!-- v10: 🏌️ 가민 스타일 원탭 연속 샷 기록 — 클럽을 누르면 시작, 다음 클럽(또는 홀아웃)을 누르면 직전 샷 거리·방향 기록 + 새 샷 시작 -->
+    <div class="shot-tracker" id="shotTracker">
+      <div class="shot-head">
+        <span class="shot-title" data-i18n="shot_title">🏌️ 연속 샷 기록 · 궤적</span>
+        <span class="shot-live" id="shotLive" aria-live="polite">현재 샷: --</span>
+      </div>
+      <div class="status-line shot-hint" id="shotHint" data-i18n="shot_hint">티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.</div>
+      <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_group_aria" aria-label="클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작"></div>
+      <div class="row-actions">
+        <button type="button" class="btn-secondary" id="shotFinishBtn" data-i18n="shot_finish_btn">🏁 홀아웃 / 샷 마감</button>
+        <button type="button" class="btn-secondary" id="shotResetBtn" data-i18n="shot_reset">↺ 이 홀 샷 기록 초기화</button>
+      </div>
+      <div class="status-line shot-status" id="shotStatus" aria-live="polite"></div>
+      <div class="shot-hole-list" id="shotHoleList"></div>
+      <details class="shot-stats-box" id="shotStatsBox">
+        <summary id="shotStatsSummary" data-i18n="shot_stats_summary">📊 내 클럽 평균 비거리</summary>
+        <div class="shot-stats-list" id="shotStatsList"></div>
+      </details>
+    </div>
+
+    <!-- v14: 맨 아래로 옮긴 3D 위성 지도(보기 전용) — 누르지 않아도 아래로 내리면 바로 보이고, 확대·회전은 🗺️ 지도 탐색 -->
     <!-- 실측 홀 코스 레이아웃 미니맵 (티 → 그린 방향이 위쪽) -->
     <div class="course-map" id="courseMap">
       <div class="course-map-head">
@@ -1846,43 +2038,6 @@
       <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#bef264; font-weight:800;">● 나</span> 내 위치</div>
     </div>
 
-    <div style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
-      <div>
-        <div class="plays-label" data-i18n="club_rec_label">추천 클럽 (체감 거리 기준)</div>
-        <div style="font-size:24px; font-weight:900; color:var(--cyan);" id="clubRec">--</div>
-      </div>
-      <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
-    </div>
-
-    <button type="button" class="btn-secondary" id="clubEditBtn">⚙️ 내 클럽 비거리 설정</button>
-    <div class="club-editor hidden" id="clubEditor">
-      <div class="status-line" data-i18n="club_editor_desc">클럽별 평균 비거리(m)를 조정하면 추천 클럽에 바로 반영돼요. (이 기기에 저장)</div>
-      <div id="clubRows" style="display:flex; flex-direction:column; gap:6px;"></div>
-      <button type="button" class="btn-small" id="clubResetBtn" style="width:100%;" data-i18n="club_reset">↺ 기본 비거리로 되돌리기</button>
-    </div>
-
-    <button type="button" class="suggest-btn hidden" id="suggestBtn" data-i18n="suggest_hole">GPS 추천 홀</button>
-
-    <!-- v10: 🏌️ 가민 스타일 원탭 연속 샷 기록 — 클럽을 누르면 시작, 다음 클럽(또는 홀아웃)을 누르면 직전 샷 거리·방향 기록 + 새 샷 시작 -->
-    <div class="shot-tracker" id="shotTracker">
-      <div class="shot-head">
-        <span class="shot-title" data-i18n="shot_title">🏌️ 연속 샷 기록 · 궤적</span>
-        <span class="shot-live" id="shotLive" aria-live="polite">현재 샷: --</span>
-      </div>
-      <div class="status-line shot-hint" id="shotHint" data-i18n="shot_hint">티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.</div>
-      <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_group_aria" aria-label="클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작"></div>
-      <div class="row-actions">
-        <button type="button" class="btn-secondary" id="shotFinishBtn" data-i18n="shot_finish_btn">🏁 홀아웃 / 샷 마감</button>
-        <button type="button" class="btn-secondary" id="shotResetBtn" data-i18n="shot_reset">↺ 이 홀 샷 기록 초기화</button>
-      </div>
-      <div class="status-line shot-status" id="shotStatus" aria-live="polite"></div>
-      <div class="shot-hole-list" id="shotHoleList"></div>
-      <details class="shot-stats-box" id="shotStatsBox">
-        <summary id="shotStatsSummary" data-i18n="shot_stats_summary">📊 내 클럽 평균 비거리</summary>
-        <div class="shot-stats-list" id="shotStatsList"></div>
-      </details>
-    </div>
-
     <div class="row-actions">
       <button type="button" class="btn-primary" id="gpsBtn">📍 GPS 거리 켜기</button>
       <button type="button" class="btn-secondary" id="markPinBtn" data-i18n="mark_pin">⛳ 현재 위치=핀 저장</button>
@@ -1904,10 +2059,43 @@
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">☕ Pro 월 $4.99 · 연 $29.99 · 7일 무료 체험</div>
       <button class="btn-primary" id="windLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
-    <!-- v13: 바람 탭 맨 위 한 줄 요약 — 보정 거리 + 5km 비구름 (안경 스크롤 0) -->
-    <div class="wind-glance" id="windGlance">
-      <div class="wg-line wg-adj" id="windAdjLine">🎯 바람 보정 — GPS를 켜면 거리를 계산해요</div>
-      <div class="wg-line wg-rain" id="windRainLine">🌧️ 5km 비구름: --</div>
+    <!-- v14: 🌬️ 바람 탭 첫 화면 히어로 — 풍향·풍속 + 바람 보정 거리 + 5km 비구름 레이더 카드(원형 레이더 · 비/눈 확률 · 기온) -->
+    <div class="wind-hero" id="windHero">
+      <div class="wind-hero-info" id="windHeroInfo">
+        <div class="wh-wind" id="windHeroWind">🌬 앞바람 3 m/s</div>
+        <div class="wg-line wg-adj wh-adj" id="windAdjLine">🎯 바람 보정 — GPS를 켜면 거리를 계산해요</div>
+        <div class="wg-line wg-rain wh-rain" id="windRainLine">🌧️ 5km 비구름: --</div>
+      </div>
+      <div class="wind-radar-card" id="windRadarCard">
+      <!-- v10: 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일 · 현재 골프장 좌표 중심) -->
+      <details class="radar-box" id="radarBox" open>
+        <summary id="radarSummary" data-i18n="radar_title">🌧️ 5km 비구름 레이더</summary>
+        <div class="radar-view" id="radarView" role="img" data-i18n-aria="radar_aria" aria-label="현재 위치 반경 5km 비구름 레이더 지도">
+          <div class="radar-tiles" id="radarTiles"></div>
+          <svg class="radar-deco" id="radarDeco" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="radarSweepGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#a3e635" stop-opacity="0.45"/>
+                <stop offset="1" stop-color="#a3e635" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#a3e635" stroke-opacity="0.22" stroke-width="0.7"/>
+            <circle cx="50" cy="50" r="31" fill="none" stroke="#a3e635" stroke-opacity="0.18" stroke-width="0.6"/>
+            <circle cx="50" cy="50" r="16" fill="none" stroke="#a3e635" stroke-opacity="0.16" stroke-width="0.6"/>
+            <line x1="50" y1="4" x2="50" y2="96" stroke="#a3e635" stroke-opacity="0.14" stroke-width="0.5"/>
+            <line x1="4" y1="50" x2="96" y2="50" stroke="#a3e635" stroke-opacity="0.14" stroke-width="0.5"/>
+            <g class="radar-sweep"><path d="M50 50 L50 4 A46 46 0 0 1 75.8 9.4 Z" fill="url(#radarSweepGrad)"/></g>
+          </svg>
+          <svg class="radar-overlay" viewBox="0 0 100 100" aria-hidden="true">
+            <circle id="radarCircle" cx="50" cy="50" r="39" fill="none" stroke="#b4f000" stroke-width="0.6" stroke-dasharray="2 1.6" stroke-opacity="0.9"/>
+            <circle cx="50" cy="50" r="1.5" fill="#b4f000"/>
+          </svg>
+        </div>
+        <div class="wind-hero-wx off" id="windHeroWx" aria-live="polite">🌡️ --°C · 🌧️❄️ 비/눈 --%</div>
+        <div class="status-line radar-status hidden" id="radarStatus" aria-live="polite"></div>
+        <div class="status-line radar-note" id="radarNote" data-i18n="radar_attrib">반경 5km · 지도 © OpenStreetMap · 레이더 RainViewer</div>
+      </details>
+      </div>
     </div>
     <!-- v9: 🌤️ Open-Meteo 실시간 바람 (GPS 좌표 기준 · 10분 캐시) -->
     <div class="live-wind-box" id="liveWindBox">
@@ -1944,19 +2132,6 @@
       맞바람 3 m/s: 비거리 약 +4% 더 길게 공략하세요.
     </div>
 
-    <!-- v10: 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일 · 현재 골프장 좌표 중심) -->
-    <details class="radar-box" id="radarBox" open>
-      <summary id="radarSummary" data-i18n="radar_title">🌧️ 5km 비구름 레이더</summary>
-      <div class="radar-view" id="radarView" role="img" data-i18n-aria="radar_aria" aria-label="현재 위치 반경 5km 비구름 레이더 지도">
-        <div class="radar-tiles" id="radarTiles"></div>
-        <svg class="radar-overlay" viewBox="0 0 100 100" aria-hidden="true">
-          <circle id="radarCircle" cx="50" cy="50" r="39" fill="none" stroke="#b4f000" stroke-width="0.6" stroke-dasharray="2 1.6" stroke-opacity="0.9"/>
-          <circle cx="50" cy="50" r="1.5" fill="#b4f000"/>
-        </svg>
-      </div>
-      <div class="status-line radar-status hidden" id="radarStatus" aria-live="polite"></div>
-      <div class="status-line radar-note" id="radarNote" data-i18n="radar_attrib">반경 5km · 지도 © OpenStreetMap · 레이더 RainViewer</div>
-    </details>
   </section>
 
   <!-- 퍼팅 라이 탭 -->
@@ -2307,7 +2482,7 @@
   <section class="card hidden" id="tab-profile">
     <div class="profile-card">
       <div class="profile-head">
-        <div class="profile-avatar" id="profileAvatar" role="img" data-i18n-aria="profile_avatar_aria" aria-label="프로필 아바타"><span id="profileAvatarText">골</span></div>
+        <div class="profile-avatar" id="profileAvatar" role="img" data-i18n-aria="profile_avatar_aria" aria-label="프로필 아바타"><span class="buddy-art buddy-fill" id="profileAvatarBuddy" data-buddy aria-hidden="true"></span><span id="profileAvatarText">골</span></div>
         <div class="profile-id">
           <div class="profile-name" id="profileNameText">골퍼</div>
           <div class="profile-tagline" id="profileTagline" data-i18n="profile_tagline">오늘의 골프 한마디</div>
@@ -2358,6 +2533,7 @@
 
       <div class="profile-actions">
         <button type="button" class="profile-sync-btn" id="profileSyncBtn" data-sync-open="" data-i18n="profile_sync_btn">☁️ 클라우드·동기화</button>
+        <button type="button" class="profile-sync-btn tutorial-reopen" id="profileTutorialBtn" data-tutorial-open data-focus-key="profile-tutorial-btn" data-i18n="tutorial_reopen_btn">❓ 튜토리얼 다시 보기</button>
         <div class="status-line profile-sync-desc" data-i18n="profile_sync_desc">폰↔안경 6자리 방 코드 실시간 동기화 · JSON 백업 · 클라우드 계정</div>
         <button type="button" class="btn-secondary goto-practice" id="profilePracticeBtn" data-goto-tab="practice" data-i18n="profile_practice_btn">🎯 라이 연습 (무료)</button>
       </div>
@@ -2399,6 +2575,32 @@
     </div>
     <div class="mapx-foot">
       <span class="mapx-compass-status off" id="mapxCompassStatus" aria-live="polite">나침반 꺼짐 — 켜면 현재 조준 방향과 핀 편차를 보여줘요</span>
+    </div>
+  </div>
+
+  <!-- v14: 🎓 첫 실행 4단계 인터랙티브 튜토리얼 모달 (AIMX 버디 마스코트 · 움직이는 시각 배지 · 건너뛰기/다음/다시 보지 않기) -->
+  <div class="modal tutorial-modal hidden" id="tutorialModal" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" data-step="1">
+    <div class="modal-card tutorial-card" id="tutorialCard">
+      <div class="tutorial-head">
+        <div class="tutorial-buddy-wrap">
+          <div class="tutorial-buddy buddy-art" id="tutorialBuddy" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></div>
+          <span class="tutorial-step-badge" id="tutorialStepBadge">1 / 4</span>
+        </div>
+        <div class="tutorial-head-text">
+          <div class="plays-label" id="tutorialKicker">AIMX 버디 · 퀵 투어</div>
+          <div class="lock-title" id="tutorialTitle">AIMX 버디와 30초 둘러보기</div>
+        </div>
+        <button class="btn-icon" id="tutorialCloseBtn" type="button" data-i18n-aria="tutorial_close_aria" aria-label="튜토리얼 닫기">✕</button>
+      </div>
+      <div class="tutorial-visual" id="tutorialVisual" aria-hidden="true"></div>
+      <div class="tutorial-dots" id="tutorialDots" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i></div>
+      <div class="tutorial-step-title" id="tutorialStepTitle">① 안경·폰 거리 &amp; 맨 아래 3D 지도</div>
+      <div class="tutorial-step-desc" id="tutorialStepDesc"></div>
+      <div class="tutorial-actions">
+        <button type="button" class="btn-secondary tutorial-skip" id="tutorialSkipBtn" data-i18n="tutorial_skip">건너뛰기</button>
+        <button type="button" class="btn-secondary tutorial-never" id="tutorialNeverBtn" data-i18n="tutorial_never">다시 보지 않기</button>
+        <button type="button" class="btn-primary tutorial-next" id="tutorialNextBtn" data-i18n="tutorial_next">다음 →</button>
+      </div>
     </div>
   </div>
 
@@ -2541,7 +2743,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v13</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v14</span>
       </div>
     </div>
   </div>
@@ -2815,6 +3017,34 @@
   const LANGS = ['ko', 'en', 'ja', 'zh', 'fr'];
   const I18N = {
     ko: {
+      buddy_alt: "AIMX 버디",
+      tutorial_btn_aria: "튜토리얼 다시 보기",
+      tutorial_reopen_btn: "❓ 튜토리얼 다시 보기",
+      tutorial_close_aria: "튜토리얼 닫기",
+      tutorial_kicker: "AIMX 버디 · 퀵 투어",
+      tutorial_title: "AIMX 버디와 30초 둘러보기",
+      tutorial_skip: "건너뛰기",
+      tutorial_next: "다음 →",
+      tutorial_done: "완료 ✓",
+      tutorial_never: "다시 보지 않기",
+      tutorial_s1_title: "① 안경·폰 거리 & 맨 아래 3D 지도",
+      tutorial_s1_desc: "홀 이동 ◀▶ 버튼으로 앞·중앙·뒤 거리와 추천 클럽을 바로 보고, 플레이 탭을 아래로 내리면 3D 위성 지도가 바로 보여요. 확대·회전이 필요할 때만 🗺️ 지도 탐색을 누르세요.",
+      tutorial_s1_vis: "🕶️ 150yd → 🛰 3D 지도",
+      tutorial_s2_title: "② 바람 보정 & 5km 비구름 레이더",
+      tutorial_s2_desc: "바람 탭을 열면 풍향·풍속, 바람 보정 거리(150yd → 158yd), 5km 비구름 레이더와 비·눈 확률·기온이 첫 화면에 바로 나와요.",
+      tutorial_s2_vis: "🌬 150yd → 158yd · 🌧️ 5km",
+      tutorial_s3_title: "③ 원탭 입체 퍼팅 라이",
+      tutorial_s3_desc: "퍼팅 탭 맨 위에서 오르막·평지·내리막, 경사, 거리를 한 번씩 누르면 AimPoint 방향과 입체 그린이 바로 나와요.",
+      tutorial_s3_vis: "⚡ 원탭 → 🥅 입체 그린",
+      tutorial_s4_title: "④ 스코어 & 통계",
+      tutorial_s4_desc: "홀 점수·퍼트·FIR/GIR를 한 번에 입력하고, 평균 타수·핸디캡·라운드 피드는 스코어·내 프로필 탭에서 확인하세요.",
+      tutorial_s4_vis: "📊 스코어 → 🏆 통계",
+      wind_hero_wind: "🌬 {dir} {s} m/s",
+      wind_hero_wx_need: "🌡️ --°C · 🌧️❄️ 비/눈 --%",
+      voice_front: "그린 앞 {dist}",
+      voice_back: "그린 뒤 {dist}",
+      voice_wind_line: "바람 {dir} {s} m/s",
+      voice_wind_adjusted: "바람 보정 거리 {dist}",
       mapx_open_btn: "🗺️ 지도 탐색",
       mapx_open_aria: "지도 탐색 열기 (확대·이동·회전)",
       mapx_viewonly_tag: "보기 전용 · 스크롤 엉킴 없음",
@@ -3529,6 +3759,34 @@
       pin_cleared: "{n}번 홀 수동 핀을 지우고 자동 그린 좌표로 되돌렸어요.",
     },
     en: {
+      buddy_alt: "AIMX Buddy",
+      tutorial_btn_aria: "Open the tutorial again",
+      tutorial_reopen_btn: "❓ Replay the tutorial",
+      tutorial_close_aria: "Close the tutorial",
+      tutorial_kicker: "AIMX BUDDY · QUICK TOUR",
+      tutorial_title: "30-second tour with AIMX Buddy",
+      tutorial_skip: "Skip",
+      tutorial_next: "Next →",
+      tutorial_done: "Done ✓",
+      tutorial_never: "Don't show again",
+      tutorial_s1_title: "① Glasses·phone distances & 3D map below",
+      tutorial_s1_desc: "Use ◀ ▶ to see front, center and back distances and the recommended club. Scroll down the play tab for the 3D satellite map — tap 🗺️ Map explore only when you want to zoom or rotate.",
+      tutorial_s1_vis: "🕶️ 150yd → 🛰 3D map",
+      tutorial_s2_title: "② Wind adjustment & 5 km rain radar",
+      tutorial_s2_desc: "Open the Wind tab for wind direction, speed, the wind-adjusted distance (150yd → 158yd), the 5 km rain radar plus rain/snow chance and temperature — right on the first screen.",
+      tutorial_s2_vis: "🌬 150yd → 158yd · 🌧️ 5km",
+      tutorial_s3_title: "③ One-tap 3D putting read",
+      tutorial_s3_desc: "At the top of the Putt tab, tap uphill/flat/downhill, the slope and the distance once — the AimPoint line and 3D green appear at once.",
+      tutorial_s3_vis: "⚡ One tap → 🥅 3D green",
+      tutorial_s4_title: "④ Score & stats",
+      tutorial_s4_desc: "Enter the hole score, putts and FIR/GIR in one go, then check your average, handicap and round feed in the Score and Profile tabs.",
+      tutorial_s4_vis: "📊 Score → 🏆 Stats",
+      wind_hero_wind: "🌬 {dir} {s} m/s",
+      wind_hero_wx_need: "🌡️ --°C · 🌧️❄️ rain/snow --%",
+      voice_front: "green front {dist}",
+      voice_back: "green back {dist}",
+      voice_wind_line: "wind {dir} {s} m/s",
+      voice_wind_adjusted: "wind-adjusted distance {dist}",
       mapx_open_btn: "🗺️ Explore map",
       mapx_open_aria: "Open map explorer (zoom, pan, rotate)",
       mapx_viewonly_tag: "View only · no scroll capture",
@@ -4243,6 +4501,34 @@
       pin_cleared: "Cleared the manual pin for hole {n} and restored auto green coordinates.",
     },
     ja: {
+      buddy_alt: "AIMXバディ",
+      tutorial_btn_aria: "チュートリアルをもう一度見る",
+      tutorial_reopen_btn: "❓ チュートリアルをもう一度",
+      tutorial_close_aria: "チュートリアルを閉じる",
+      tutorial_kicker: "AIMXバディ · クイックツアー",
+      tutorial_title: "AIMXバディと30秒ツアー",
+      tutorial_skip: "スキップ",
+      tutorial_next: "次へ →",
+      tutorial_done: "完了 ✓",
+      tutorial_never: "今後表示しない",
+      tutorial_s1_title: "① グラス・スマホの距離 & 一番下の3Dマップ",
+      tutorial_s1_desc: "◀▶ で前・中央・奥の距離とおすすめクラブを確認。プレイタブを下にスクロールすると3D衛星マップがすぐ見られます。拡大・回転は 🗺️ 地図探索 を押したときだけ。",
+      tutorial_s1_vis: "🕶️ 150yd → 🛰 3Dマップ",
+      tutorial_s2_title: "② 風補正 & 5km雨雲レーダー",
+      tutorial_s2_desc: "風タブを開くと、風向・風速、風補正距離(150yd → 158yd)、5km雨雲レーダーと雨・雪の確率・気温がすぐ表示されます。",
+      tutorial_s2_vis: "🌬 150yd → 158yd · 🌧️ 5km",
+      tutorial_s3_title: "③ ワンタップ立体パットライン",
+      tutorial_s3_desc: "パットタブの一番上で登り・平坦・下り、傾斜、距離をワンタップするだけで、AimPoint の方向と立体グリーンがすぐ表示されます。",
+      tutorial_s3_vis: "⚡ ワンタップ → 🥅 立体グリーン",
+      tutorial_s4_title: "④ スコア & 統計",
+      tutorial_s4_desc: "ホールのスコア・パット・FIR/GIR を一気に入力し、平均スコア・ハンディ・ラウンドフィードはスコア・プロフィールタブで確認できます。",
+      tutorial_s4_vis: "📊 スコア → 🏆 統計",
+      wind_hero_wind: "🌬 {dir} {s} m/s",
+      wind_hero_wx_need: "🌡️ --°C · 🌧️❄️ 雨/雪 --%",
+      voice_front: "グリーン前 {dist}",
+      voice_back: "グリーン奥 {dist}",
+      voice_wind_line: "風 {dir} {s} m/s",
+      voice_wind_adjusted: "風補正距離 {dist}",
       mapx_open_btn: "🗺️ 地図を探索",
       mapx_open_aria: "地図探索を開く（拡大・移動・回転）",
       mapx_viewonly_tag: "閲覧専用 · スクロール干渉なし",
@@ -4957,6 +5243,34 @@
       pin_cleared: "第{n}ホールの手動ピンを消して自動グリーン座標に戻しました。",
     },
     zh: {
+      buddy_alt: "AIMX 伙伴",
+      tutorial_btn_aria: "再次查看教程",
+      tutorial_reopen_btn: "❓ 重新查看教程",
+      tutorial_close_aria: "关闭教程",
+      tutorial_kicker: "AIMX 伙伴 · 快速导览",
+      tutorial_title: "和 AIMX 伙伴 30 秒快速了解",
+      tutorial_skip: "跳过",
+      tutorial_next: "下一步 →",
+      tutorial_done: "完成 ✓",
+      tutorial_never: "不再显示",
+      tutorial_s1_title: "① 眼镜·手机距离 & 最下方3D地图",
+      tutorial_s1_desc: "用 ◀▶ 查看前、中、后距离和推荐球杆。向下滚动“打球”页即可看到 3D 卫星地图，需要放大·旋转时再点 🗺️ 地图探索。",
+      tutorial_s1_vis: "🕶️ 150yd → 🛰 3D地图",
+      tutorial_s2_title: "② 风修正 & 5km雨云雷达",
+      tutorial_s2_desc: "打开“风”页即可看到风向、风速、风修正距离（150yd → 158yd）以及 5km 雨云雷达、雨雪概率和气温。",
+      tutorial_s2_vis: "🌬 150yd → 158yd · 🌧️ 5km",
+      tutorial_s3_title: "③ 一键立体推杆路线",
+      tutorial_s3_desc: "在“推杆”页顶部依次点选上坡/平地/下坡、坡度和距离，立即显示 AimPoint 方向和 3D 果岭。",
+      tutorial_s3_vis: "⚡ 一键 → 🥅 立体果岭",
+      tutorial_s4_title: "④ 记分 & 统计",
+      tutorial_s4_desc: "一次录入洞数得分、推杆和 FIR/GIR，在“记分·统计”和“我的”页查看平均杆数、差点和轮次动态。",
+      tutorial_s4_vis: "📊 记分 → 🏆 统计",
+      wind_hero_wind: "🌬 {dir} {s} m/s",
+      wind_hero_wx_need: "🌡️ --°C · 🌧️❄️ 雨/雪 --%",
+      voice_front: "果岭前 {dist}",
+      voice_back: "果岭后 {dist}",
+      voice_wind_line: "风 {dir} {s} m/s",
+      voice_wind_adjusted: "风修正距离 {dist}",
       mapx_open_btn: "🗺️ 地图探索",
       mapx_open_aria: "打开地图探索（缩放·移动·旋转）",
       mapx_viewonly_tag: "仅查看 · 不拦截滚动",
@@ -5671,6 +5985,34 @@
       pin_cleared: "已清除第 {n} 洞手动旗杆，恢复自动果岭坐标。",
     },
     fr: {
+      buddy_alt: "AIMX Buddy",
+      tutorial_btn_aria: "Revoir le tutoriel",
+      tutorial_reopen_btn: "❓ Revoir le tutoriel",
+      tutorial_close_aria: "Fermer le tutoriel",
+      tutorial_kicker: "AIMX BUDDY · VISITE RAPIDE",
+      tutorial_title: "30 secondes avec AIMX Buddy",
+      tutorial_skip: "Passer",
+      tutorial_next: "Suivant →",
+      tutorial_done: "Terminé ✓",
+      tutorial_never: "Ne plus afficher",
+      tutorial_s1_title: "① Distances lunettes·téléphone & carte 3D en bas",
+      tutorial_s1_desc: "Avec ◀ ▶, voyez les distances avant, centre et arrière et le club conseillé. Faites défiler l'onglet Jouer pour la carte satellite 3D — touchez 🗺️ Explorer la carte seulement pour zoomer ou pivoter.",
+      tutorial_s1_vis: "🕶️ 150yd → 🛰 carte 3D",
+      tutorial_s2_title: "② Ajustement au vent & radar de pluie 5 km",
+      tutorial_s2_desc: "Ouvrez l'onglet Vent : direction, vitesse, distance ajustée au vent (150yd → 158yd), radar de pluie 5 km, probabilité pluie/neige et température dès le premier écran.",
+      tutorial_s2_vis: "🌬 150yd → 158yd · 🌧️ 5km",
+      tutorial_s3_title: "③ Lecture de green 3D en un geste",
+      tutorial_s3_desc: "En haut de l'onglet Putt, touchez montée/plat/descente, la pente et la distance : la ligne AimPoint et le green 3D s'affichent aussitôt.",
+      tutorial_s3_vis: "⚡ Un geste → 🥅 green 3D",
+      tutorial_s4_title: "④ Score & statistiques",
+      tutorial_s4_desc: "Saisissez score, putts et FIR/GIR d'un coup, puis retrouvez moyenne, handicap et fil de parties dans les onglets Score et Profil.",
+      tutorial_s4_vis: "📊 Score → 🏆 Stats",
+      wind_hero_wind: "🌬 {dir} {s} m/s",
+      wind_hero_wx_need: "🌡️ --°C · 🌧️❄️ pluie/neige --%",
+      voice_front: "avant du green {dist}",
+      voice_back: "arrière du green {dist}",
+      voice_wind_line: "vent {dir} {s} m/s",
+      voice_wind_adjusted: "distance ajustée au vent {dist}",
       mapx_open_btn: "🗺️ Explorer la carte",
       mapx_open_aria: "Ouvrir l'exploration de la carte (zoom, déplacement, rotation)",
       mapx_viewonly_tag: "Lecture seule · sans capture du défilement",
@@ -6509,6 +6851,8 @@
     try { if (roundListOpen) renderRoundHistory(); } catch (_) {}
     try { renderStatsDash(); } catch (_) {}
     try { renderProfile(); } catch (_) {}
+    try { tutorialRender(); } catch (_) {}
+    try { updateWindHero(); } catch (_) {}
     try { renderStatToggles(hole, (function () { const hh = currentHoleObj(); return hh && hh.par ? hh.par : null; })()); } catch (_) {}
     try { updateMap3DToggleLabel(); } catch (_) {}
     try { updateCompassUI(); } catch (_) {}
@@ -7615,6 +7959,7 @@
     try { renderLiveWindStatus(); } catch (_) {}
     try { updateWindAdjLine(); } catch (_) {}
     try { updateWindRainLine(); } catch (_) {}
+    try { updateWindHero(); } catch (_) {}
   }
 
   function updatePuttUI() {
@@ -8229,23 +8574,34 @@
   function buildVoiceGreenText(withWind) {
     if (holeLockedNow()) return t('voice_locked', { n: hole });
     const md = measureDistances();
-    if (md.cd == null) return t('voice_need_gps');
     const cur = currentCourse;
     const h = currentHoleObj();
-    const parts = [];
-    if (withWind) parts.push(windDirWord(windDir) + ' ' + windSpeed + ' m/s');
+    const uw = unitWord();
+    const hasGps = !!(md && md.cd != null);
     let head = (cur && cur.unnumbered) ? t('nearest_green') : t('hole_title', { n: hole });
     if (h && h.par) head += ' ' + t('voice_par', { par: h.par });
-    parts.push(head);
-    const uw = unitWord();
-    parts.push(t('voice_green_center', { dist: fmt(md.cd) + uw }));
-    parts.push(t('voice_plays_like', { dist: fmt(md.cd * windFactor()) + uw }));
-    if (isPro()) {
-      const rec = recommendClub(md.cd * windFactor());
-      parts.push(t('voice_club_rec', { club: rec.name }));
-    } else {
-      parts.push(t('voice_club_pro'));
+    // 1) 홀 정보
+    const parts = [head];
+    // 2) 거리 — 그린 중앙 · 앞 · 뒤 (가장 먼저 또박또박)
+    if (hasGps) {
+      parts.push(t('voice_green_center', { dist: fmt(md.cd) + uw }));
+      if (md.fd != null) parts.push(t('voice_front', { dist: fmt(md.fd) + uw }));
+      if (md.bd != null) parts.push(t('voice_back', { dist: fmt(md.bd) + uw }));
     }
+    // 3) 바람 — 풍향·풍속(항상) + 바람 보정 거리(GPS 있을 때)
+    parts.push(t('voice_wind_line', { dir: windDirWord(windDir), s: windSpeed }));
+    if (hasGps) parts.push(t('voice_wind_adjusted', { dist: fmt(md.cd * windFactor()) + uw }));
+    // 4) 추천 클럽 (체감/바람 보정 거리 기준)
+    if (hasGps) {
+      if (isPro()) {
+        const rec = recommendClub(md.cd * windFactor());
+        parts.push(t('voice_club_rec', { club: rec.name }));
+      } else {
+        parts.push(t('voice_club_pro'));
+      }
+    }
+    // 5) GPS가 아직 없으면 거리 안내 문구로 마무리
+    if (!hasGps) parts.push(t('voice_need_gps'));
     return parts.join(voiceSep());
   }
   function buildVoiceText(tabName) {
@@ -8413,17 +8769,38 @@
     let text = '';
     try { text = buildVoiceText(); } catch (_) { text = ''; }
     if (!text) return false;
+    const seq = ++voiceSeq;
+    try { if (voiceStartTimer) { clearTimeout(voiceStartTimer); voiceStartTimer = null; } } catch (_) {}
+    const spokenUi = () => {
+      voiceSpokenOnce = true;
+      try { renderVoiceUI(); } catch (_) {}
+      setVoiceStatus('🔊 ' + text, 'ok');
+    };
     if (!speechSupported()) {
+      // speechSynthesis 미지원 → <audio> TTS 폴백 시도
+      stopVoiceAudio();
+      if (voiceAudioFallbackPlay(text, seq)) { spokenUi(); return true; }
       voiceLastError = 'unsupported';
       setVoiceStatus(t('voice_unsupported'), 'err');
       return false;
     }
-    const seq = ++voiceSeq;
+    let started = false;
+    let fellBack = false;
+    const startFallback = (why) => {
+      if (seq !== voiceSeq || started || fellBack) return false;
+      fellBack = true;
+      voiceLastError = why || 'no-start';
+      let ok = false;
+      try { ok = voiceAudioFallbackPlay(text, seq); } catch (_) { ok = false; }
+      if (ok) { spokenUi(); return true; }
+      return false;
+    };
     try {
       const synth = window.speechSynthesis;
       // 사용자 제스처 안에서 오디오 잠금 해제 (cancel → resume → 짧은 AudioContext 무음)
       unlockAudioForSpeech();
       hookVoiceEvents();
+      stopVoiceAudio();
       const u = new window.SpeechSynthesisUtterance(text);
       u.lang = SPEECH_LOCALE[lang] || 'ko-KR';
       const pv = pickVoice(u.lang);
@@ -8431,28 +8808,40 @@
       u.rate = 1.0;
       u.pitch = 1.0;
       try {
+        u.onstart = () => {
+          started = true;
+          if (voiceStartTimer) { try { clearTimeout(voiceStartTimer); } catch (_) {} voiceStartTimer = null; }
+        };
         u.onerror = (ev) => {
           const code = (ev && ev.error) ? String(ev.error) : '';
           if (code === 'interrupted' || code === 'canceled' || code === 'cancelled') return;
           if (seq !== voiceSeq) return;
           voiceLastError = code || 'error';
+          // onstart 전 오류 → <audio> TTS 폴백 시도, 폴백도 불가하면 기존 오류 안내
+          if (!started && startFallback(code || 'error')) return;
           setVoiceStatus(t('voice_error_hint') + (code ? ' (' + code + ')' : ''), 'err');
         };
-        u.onend = () => { if (voiceSpokenOnce) return; voiceSpokenOnce = true; try { renderVoiceUI(); } catch (_) {} };
+        u.onend = () => {
+          if (voiceStartTimer) { try { clearTimeout(voiceStartTimer); } catch (_) {} voiceStartTimer = null; }
+          if (!started && !fellBack) { if (startFallback('no-start')) return; }
+          if (voiceSpokenOnce) return; voiceSpokenOnce = true; try { renderVoiceUI(); } catch (_) {}
+        };
       } catch (_) {}
       synth.speak(u);
       voiceSpokenOnce = true;
       voiceLastError = '';
       try { renderVoiceUI(); } catch (_) {}
       setVoiceStatus('🔊 ' + text, 'ok');
+      // 600ms 안에 onstart 가 오지 않으면 무음으로 보고 <audio> TTS 폴백
+      voiceStartTimer = setTimeout(() => { voiceStartTimer = null; startFallback('no-start'); }, VOICE_START_TIMEOUT_MS);
       return true;
     } catch (_) {
+      if (startFallback('throw')) return true;
       voiceLastError = 'throw';
       setVoiceStatus(t('voice_error_hint'), 'err');
       return false;
     }
   }
-
   function scheduleVoiceAuto(delay) {
     if (!voiceAuto) return;
     try { if (voiceTimer) clearTimeout(voiceTimer); } catch (_) {}
@@ -8473,6 +8862,7 @@
     } else {
       try { if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; } } catch (_) {}
       try { if (speechSupported() && typeof window.speechSynthesis.cancel === 'function') window.speechSynthesis.cancel(); } catch (_) {}
+      try { if (voiceStartTimer) { clearTimeout(voiceStartTimer); voiceStartTimer = null; } } catch (_) {}
     }
   });
 
@@ -8731,6 +9121,7 @@
       if (box) box.classList.add('hidden');
       setWxText('wxMain', ''); setWxText('wxSoon', '');
       setWxText('wxWindMain', ''); setWxText('wxWindSoon', ''); setWxText('wxHours', ''); setWxText('wxWindAmt', '');
+      try { updateWindHero(); } catch (_) {}
       return;
     }
     const main = wxMainText(w), soon = wxSoonText(w), hours = wxHoursText(w), amt = wxAmtText(w);
@@ -8750,6 +9141,7 @@
       const b = $('wxHours'); if (b) b.classList.toggle('hidden', !hours);
       const c = $('wxWindAmt'); if (c) c.classList.toggle('hidden', !amt);
     }
+    try { updateWindHero(); } catch (_) {}
   }
 
   // ---------- 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일) ----------
@@ -9914,6 +10306,8 @@
     if (name === 'profile') activateTab('profile');
   }
   document.addEventListener('keydown', (e) => {
+    // v14: 튜토리얼 모달이 열려 있으면 탭 단축키를 막는다 (Esc·←/→ 는 v14 튜토리얼 전용 리스너가 처리)
+    if ($('tutorialModal') && !$('tutorialModal').classList.contains('hidden')) return;
     if ($('mapExplorer') && !$('mapExplorer').classList.contains('hidden')) {
       if (e.key === 'Escape') closeMapExplorer();
       return;
@@ -10386,7 +10780,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 13, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 14, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -11474,7 +11868,7 @@
     });
   }
   function anyModalOpen() {
-    return ['proModal', 'syncModal', 'mapExplorer'].some((id) => { const el = $(id); return el && !el.classList.contains('hidden'); });
+    return ['proModal', 'syncModal', 'mapExplorer', 'tutorialModal'].some((id) => { const el = $(id); return el && !el.classList.contains('hidden'); });
   }
   const SWIPE_ORDER = ['green', 'wind', 'putt', 'score', 'profile'];
   function swipeStep(dir) {
@@ -11648,7 +12042,7 @@
     const saved = store.get(MAP3D_ON_KEY);
     if (saved === '1') return true;
     if (saved === '0') return false;
-    return !isCompactView() && !isTinyView();
+    return !isTinyView(); // v14: 안경 컴팩트에서도 3D 위성 지도(맨 아래 보기 전용) 복원
   }
   function refreshMap3dModeFromStore() { const m = store.get(MAP3D_MODE_KEY); map3dMode = (m === 'vec') ? 'vec' : 'sat'; }
   function canLoadMapLibre() {
@@ -12458,6 +12852,7 @@
     try {
       if (document.body && document.body.classList && document.body.classList.contains('mapx-open')) return false;
       const el = document.querySelector(sel);
+      if (el && el.closest && el.closest('.hidden')) return false;
       if (!el || typeof el.focus !== 'function') return false;
       if (document.activeElement === el) return true;
       try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
@@ -12540,6 +12935,226 @@
       bottomTabFor: bottomTabFor, updateBottomNav: updateBottomNav, activeTab: activeTabName
     };
   } catch (_) {}
+
+  // ===================== v14: 🤖 AIMX 버디 캐릭터 · 🌬️ 바람 히어로 · 🎓 첫 실행 튜토리얼 =====================
+  // ---------- 🤖 AIMX 버디 캐릭터 (경량 WebP data URI 내장 → 온라인·오프라인·APK 어디서나 바로 표시) ----------
+  const AIMX_BUDDY_URI = 'data:image/webp;base64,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';
+  function applyBuddyArt() {
+    try {
+      const els = document.querySelectorAll('[data-buddy]');
+      for (let i = 0; i < els.length; i++) {
+        try { els[i].style.backgroundImage = 'url("' + AIMX_BUDDY_URI + '")'; } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  // ---------- 🌬️ 바람 탭 첫 화면 히어로: 풍향·풍속 + 비/눈 확률·기온 ----------
+  function updateWindHero() {
+    const wEl = $('windHeroWind');
+    if (wEl) wEl.textContent = t('wind_hero_wind', { dir: windDirWord(windDir), s: windSpeed });
+    const xEl = $('windHeroWx');
+    if (xEl) {
+      const w = liveWindFresh() ? liveWind : null;
+      if (w) { xEl.textContent = wxMainText(w); xEl.classList.remove('off'); }
+      else { xEl.textContent = t('wind_hero_wx_need'); xEl.classList.add('off'); }
+    }
+  }
+
+  // ---------- 🎓 첫 실행 4단계 인터랙티브 튜토리얼 모달 ----------
+  const TUTORIAL_SEEN_KEY = 'golf_tutorial_seen';
+  const TUTORIAL_TOTAL = 4;
+  let tutorialStep = 0;
+  let tutorialReturnFocus = null;
+  function tutorialIsOpen() { const m = $('tutorialModal'); return !!(m && !m.classList.contains('hidden')); }
+  function tutorialSeen() { try { return store.get(TUTORIAL_SEEN_KEY) === '1'; } catch (_) { return false; } }
+  function tutorialRender() {
+    const i = Math.max(0, Math.min(TUTORIAL_TOTAL - 1, tutorialStep));
+    const badge = $('tutorialStepBadge'); if (badge) badge.textContent = (i + 1) + ' / ' + TUTORIAL_TOTAL;
+    const tt = $('tutorialTitle'); if (tt) tt.textContent = t('tutorial_title');
+    const kk = $('tutorialKicker'); if (kk) kk.textContent = t('tutorial_kicker');
+    const st = $('tutorialStepTitle'); if (st) st.textContent = t('tutorial_s' + (i + 1) + '_title');
+    const sd = $('tutorialStepDesc'); if (sd) sd.textContent = t('tutorial_s' + (i + 1) + '_desc');
+    const vis = $('tutorialVisual');
+    if (vis) {
+      const vt = t('tutorial_s' + (i + 1) + '_vis');
+      try { vis.setAttribute('data-vis', vt); } catch (_) {}
+      vis.classList.remove('tut-vis-in');
+      void vis.offsetWidth;
+      vis.innerHTML = '<span class="tut-vis-badge">' + vt + '</span><span class="tut-vis-ping tv-ping-b" aria-hidden="true">✦</span><span class="tut-vis-ping tv-ping-c" aria-hidden="true">✦</span>';
+      try { vis.classList.add('tut-vis-in'); } catch (_) {}
+    }
+    const next = $('tutorialNextBtn'); if (next) next.textContent = (i >= TUTORIAL_TOTAL - 1) ? t('tutorial_done') : t('tutorial_next');
+    try {
+      const dots = document.querySelectorAll('#tutorialDots i');
+      for (let d = 0; d < dots.length; d++) dots[d].classList.toggle('active', d === i);
+    } catch (_) {}
+    try { const m = $('tutorialModal'); if (m) m.setAttribute('data-step', String(i + 1)); } catch (_) {}
+  }
+  function openTutorial(step) {
+    const m = $('tutorialModal'); if (!m) return false;
+    tutorialStep = (step == null) ? 0 : Math.max(0, Math.min(TUTORIAL_TOTAL - 1, step | 0));
+    try { tutorialReturnFocus = document.activeElement; } catch (_) { tutorialReturnFocus = null; }
+    tutorialRender();
+    m.classList.remove('hidden');
+    try { m.classList.remove('tut-in'); void m.offsetWidth; m.classList.add('tut-in'); } catch (_) {}
+    try { const nb = $('tutorialNextBtn'); if (nb && nb.focus) { try { nb.focus({ preventScroll: true }); } catch (_) { nb.focus(); } } } catch (_) {}
+    return true;
+  }
+  function markTutorialSeen() { try { store.set(TUTORIAL_SEEN_KEY, '1'); } catch (_) {} }
+  function closeTutorial(seen) {
+    const m = $('tutorialModal'); if (!m || m.classList.contains('hidden')) return false;
+    m.classList.add('hidden');
+    try { m.classList.remove('tut-in'); } catch (_) {}
+    if (seen !== false) markTutorialSeen();
+    try { if (tutorialReturnFocus && typeof tutorialReturnFocus.focus === 'function') tutorialReturnFocus.focus({ preventScroll: true }); } catch (_) {}
+    tutorialReturnFocus = null;
+    return true;
+  }
+  function tutorialNext() {
+    if (tutorialStep >= TUTORIAL_TOTAL - 1) return closeTutorial(true);
+    tutorialStep += 1; tutorialRender(); return true;
+  }
+  function tutorialPrev() {
+    if (tutorialStep > 0) { tutorialStep -= 1; tutorialRender(); }
+    return tutorialStep;
+  }
+  function maybeAutoOpenTutorial() {
+    try {
+      if (watchMode) return;
+      if (tutorialSeen()) return;
+      openTutorial(0);
+    } catch (_) {}
+  }
+  (function bindV14Tutorial() {
+    try {
+      const m = $('tutorialModal'); if (!m) return;
+      const nx = $('tutorialNextBtn'); if (nx) nx.addEventListener('click', () => { tutorialNext(); });
+      const sk = $('tutorialSkipBtn'); if (sk) sk.addEventListener('click', () => { closeTutorial(true); });
+      const nv = $('tutorialNeverBtn'); if (nv) nv.addEventListener('click', () => { closeTutorial(true); });
+      const cl = $('tutorialCloseBtn'); if (cl) cl.addEventListener('click', () => { closeTutorial(true); });
+      m.addEventListener('click', (e) => { if (e.target === m) closeTutorial(true); });
+      const dots = $('tutorialDots');
+      if (dots) dots.addEventListener('click', (e) => {
+        const d = e.target && e.target.closest ? e.target.closest('i') : null;
+        if (!d) return;
+        const idx = Array.prototype.indexOf.call(dots.children, d);
+        if (idx >= 0 && idx < TUTORIAL_TOTAL) { tutorialStep = idx; tutorialRender(); }
+      });
+      document.addEventListener('click', (e) => {
+        try {
+          const b = e.target && e.target.closest ? e.target.closest('[data-tutorial-open]') : null;
+          if (!b) return;
+          if (e.preventDefault) e.preventDefault();
+          openTutorial(0);
+        } catch (_) {}
+      });
+      // 키보드: Esc 닫기 · ←/→ 단계 이동 (튜토리얼이 열려 있을 때만)
+      document.addEventListener('keydown', (e) => {
+        try {
+          if (!tutorialIsOpen()) return;
+          if (e.key === 'Escape') { if (e.preventDefault) e.preventDefault(); closeTutorial(true); return; }
+          if (e.key === 'ArrowRight' || e.key === 'Right') { if (e.preventDefault) e.preventDefault(); tutorialNext(); return; }
+          if (e.key === 'ArrowLeft' || e.key === 'Left') { if (e.preventDefault) e.preventDefault(); tutorialPrev(); return; }
+        } catch (_) {}
+      });
+    } catch (_) {}
+  })();
+
+  // ===================== v14 steering: 🔊 음성 = 거리(앞·중앙·뒤) + 바람(풍향·풍속·보정 거리) + 추천 클럽 우선 · <audio> TTS 폴백 =====================
+  const VOICE_START_TIMEOUT_MS = 600;   // speak() 후 이 시간 안에 onstart 가 없으면 무음으로 보고 <audio> TTS 폴백
+  const VOICE_AUDIO_TTS_BASE = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob';
+  const VOICE_AUDIO_TTS_TL = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-CN', fr: 'fr' };
+  let voiceStartTimer = null;
+  let voiceAudioEl = null;
+  let voiceAudioChunks = [];
+  let voiceAudioPos = 0;
+
+  function voiceAudioTtsUrl(text, tl) {
+    return VOICE_AUDIO_TTS_BASE + '&tl=' + encodeURIComponent(tl || 'en') + '&q=' + encodeURIComponent(text);
+  }
+  function voiceSplitChunks(text, max) {
+    const out = [];
+    let s = String(text || '').trim();
+    const lim = max || 180;
+    while (s.length > lim) {
+      let cut = -1;
+      for (let i = Math.min(lim, s.length - 1); i > Math.floor(lim * 0.4); i--) {
+        const ch = s.charAt(i);
+        if (ch === '.' || ch === ',' || ch === '。' || ch === '、' || ch === '?' || ch === '!' || ch === ';') { cut = i + 1; break; }
+      }
+      if (cut < 0) cut = lim;
+      out.push(s.slice(0, cut).trim());
+      s = s.slice(cut).trim();
+    }
+    if (s) out.push(s);
+    return out;
+  }
+  function stopVoiceAudio() {
+    voiceAudioChunks = []; voiceAudioPos = 0;
+    try {
+      if (voiceAudioEl) {
+        voiceAudioEl.onended = null; voiceAudioEl.onerror = null;
+        try { voiceAudioEl.pause(); } catch (_) {}
+        voiceAudioEl = null;
+      }
+    } catch (_) {}
+  }
+  function voiceAudioCtor() {
+    try {
+      if (typeof window !== 'undefined' && window.Audio) return window.Audio;
+      if (typeof Audio !== 'undefined') return Audio;
+    } catch (_) {}
+    return null;
+  }
+  // speechSynthesis 가 무반응(또는 미지원·오류)일 때 <audio> 로 실제 음성을 재생하는 폴백
+  function voiceAudioFallbackPlay(text, seq) {
+    try {
+      const ACtor = voiceAudioCtor();
+      if (!ACtor) return false;
+      const tl = VOICE_AUDIO_TTS_TL[lang] || 'en';
+      const chunks = voiceSplitChunks(text, 180);
+      if (!chunks.length) return false;
+      stopVoiceAudio();
+      voiceAudioChunks = chunks; voiceAudioPos = 0;
+      voiceLastError = '';
+      const playNext = () => {
+        if (seq !== voiceSeq) return;
+        if (voiceAudioPos >= voiceAudioChunks.length) {
+          if (!voiceSpokenOnce) { voiceSpokenOnce = true; try { renderVoiceUI(); } catch (_) {} }
+          return;
+        }
+        const chunk = voiceAudioChunks[voiceAudioPos++];
+        const failAudio = () => {
+          if (seq !== voiceSeq) return;
+          voiceLastError = 'audio';
+          try { setVoiceStatus(t('voice_error_hint') + ' (audio)', 'err'); } catch (_) {}
+        };
+        try {
+          const a = new ACtor(voiceAudioTtsUrl(chunk, tl));
+          voiceAudioEl = a;
+          try { a.preload = 'auto'; } catch (_) {}
+          a.onended = () => { try { playNext(); } catch (_) {} };
+          a.onerror = failAudio;
+          const pr = (typeof a.play === 'function') ? a.play() : null;
+          if (pr && typeof pr.catch === 'function') pr.catch(failAudio);
+        } catch (_) { failAudio(); }
+      };
+      playNext();
+      voiceSpokenOnce = true;
+      try { renderVoiceUI(); } catch (_) {}
+      return true;
+    } catch (_) { return false; }
+  }
+
+  try {
+    window.__golfV14 = {
+      tutorial: { open: openTutorial, close: closeTutorial, next: tutorialNext, prev: tutorialPrev, step: function () { return tutorialStep; }, isOpen: tutorialIsOpen, seen: tutorialSeen, total: TUTORIAL_TOTAL, render: tutorialRender, key: TUTORIAL_SEEN_KEY },
+      buddy: { uri: function () { return AIMX_BUDDY_URI; }, apply: applyBuddyArt },
+      windHero: { update: updateWindHero },
+      voice: { build: buildVoiceText, speak: speakCurrentTab, startTimeoutMs: VOICE_START_TIMEOUT_MS, audioUrl: voiceAudioTtsUrl, split: voiceSplitChunks, stopAudio: stopVoiceAudio, audioEl: function () { return voiceAudioEl; }, startTimer: function () { return !!voiceStartTimer; } }
+    };
+  } catch (_) {}
+
   // 초기 렌더
   const langBar0 = $('langBar');
   if (langBar0) {
@@ -12610,6 +13225,10 @@
     } catch (_) {}
   }
   autoStartGps();
+  // v14 초기화: AIMX 버디 그림(data URI) · 바람 히어로 · 첫 실행 4단계 튜토리얼
+  try { applyBuddyArt(); } catch (_) {}
+  try { updateWindHero(); } catch (_) {}
+  try { maybeAutoOpenTutorial(); } catch (_) {}
 })();
 </script>
 </body>
