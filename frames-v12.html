@@ -50,19 +50,23 @@ function whenReady(id, fn) {
   }, 100);
 }
 document.getElementById('fgreen').src = BASE + '&f=g';
-whenReady('fgreen', function (w, d) {});
+whenReady('fgreen', function (w, d) {
+  setTimeout(function () { try { d.getElementById('map3dWrap').scrollIntoView({ block: 'start' }); w.scrollBy(0, -70); } catch (e) {} }, 2500);
+});
 document.getElementById('fputt').src = BASE + '&f=p';
 whenReady('fputt', function (w, d) {
   d.querySelector('.bnav-btn[data-btab="putt"]').click();
   d.querySelector('.aim-val-btn[data-aim="slope"][data-dir="1"]').click();
   d.querySelector('.aim-val-btn[data-aim="slope"][data-dir="1"]').click();
   d.querySelector('.aim-val-btn[data-aim="dist"][data-dir="1"]').click();
+  setTimeout(function () { try { d.getElementById('putt3dSvg').scrollIntoView({ block: 'start' }); w.scrollBy(0, -70); } catch (e) {} }, 400);
 });
 document.getElementById('fscore').src = BASE + '&f=s';
 whenReady('fscore', function (w, d) {
   d.querySelector('.bnav-btn[data-btab="score"]').click();
   d.querySelector('#firToggle').click();
   d.querySelector('#girToggle').click();
+  setTimeout(function () { try { d.getElementById('firToggle').scrollIntoView({ block: 'start' }); w.scrollBy(0, -260); } catch (e) {} }, 400);
 });
 document.getElementById('fstats').src = BASE + '&f=t';
 whenReady('fstats', function (w, d) {
@@ -70,8 +74,12 @@ whenReady('fstats', function (w, d) {
   setTimeout(function () { try { d.getElementById('statsDash').scrollIntoView(); } catch (e) {} }, 300);
 });
 document.getElementById('fprofile').src = BASE + '&f=u';
-whenReady('fprofile', function (w, d) { d.querySelector('.bnav-btn[data-btab="profile"]').click(); });
+whenReady('fprofile', function (w, d) {
+  d.querySelector('.bnav-btn[data-btab="profile"]').click();
+  setTimeout(function () { try { d.querySelector('#tab-profile .profile-head').scrollIntoView({ block: 'start' }); w.scrollBy(0, -70); } catch (e) {} }, 400);
+});
 document.getElementById('fglasses').src = 'index.html?owner=ERIN-PRO&v=12&lang=ko&cb=' + Date.now() + '&f=gl';
+whenReady('fglasses', function (w, d) { setTimeout(function () { try { d.getElementById('courseMap').scrollIntoView({ block: 'start' }); w.scrollBy(0, -8); } catch (e) {} }, 400); });
 document.getElementById('fdesk').src = BASE + '&f=d';
 </script>
 </body>
