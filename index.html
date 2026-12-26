@@ -1782,6 +1782,7 @@
       ['green', 'wind', 'putt'].forEach((t) => {
         $(`tab-${t}`).classList.toggle('hidden', t !== target);
       });
+      if (target !== 'putt' && gridOn) toggleGrid(); // 그린 라이 탭을 벗어나면 수평 그리드 자동 OFF
     });
   });
 
