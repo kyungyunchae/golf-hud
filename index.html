@@ -11185,7 +11185,7 @@
       map3d = new map3dLib.Map({
         container: box, style: map3dStyle(),
         center: [scene.pin.lon, scene.pin.lat], zoom: 16, pitch: MAP3D_PITCH, bearing: scene.bearing || 0,
-        attributionControl: true, antialias: true, fadeDuration: 0
+        attributionControl: true, antialias: true, fadeDuration: 0, preserveDrawingBuffer: true
       });
     } catch (e) { fallbackToSvg('init'); return false; }
     try { map3d.on('load', () => { map3dReady = true; map3dTileErrors = 0; try { addMap3dLayers(); } catch (_) {} try { applyMap3DScene(computeMap3dScene() || scene); } catch (_) {} try { setMap3dStatus(''); } catch (_) {} }); } catch (_) {}
@@ -11461,7 +11461,8 @@
         available: map3dAvailable, preferred: map3dPreferred, ready: function () { return map3dReady; },
         failed: function () { return map3dFailed; }, mode: function () { return map3dMode; },
         pitch: MAP3D_PITCH, ringDists: MAP3D_RING_DISTS, ringMeters: map3dRingMeters, load: loadMapLibre, init: initMap3D,
-        apply: applyMap3DScene, fail: fallbackToSvg, layerCount: function () { return map3dMarkers.length; }
+        apply: applyMap3DScene, fail: fallbackToSvg, layerCount: function () { return map3dMarkers.length; },
+        instance: function () { return map3d; }, repaint: function () { try { map3d && map3d.triggerRepaint(); } catch (_) {} }
       },
       compass: { fromEvent: headingFromOrientation, deviation: aimDeviation, text: aimDeviationText, setHeading: setCompassHeadingForTest, update: updateCompassUI, enable: enableCompass, on: function () { return compassOn; }, state: function () { return { on: compassOn, heading: compassHeading }; } },
       swipe: { step: swipeStep, start: onSwipeStart, end: onSwipeEnd, order: SWIPE_ORDER },

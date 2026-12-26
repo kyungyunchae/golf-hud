@@ -34,6 +34,12 @@ try {
   localStorage.setItem('golf_hole_shots_redwoods_1', JSON.stringify(SHOTS));
   localStorage.setItem('golf_hole', '1');
   localStorage.setItem('golf_course_sel', 'redwoods');
+  localStorage.setItem('golf_unit', 'm');
+  localStorage.setItem('golf_aim_slope', '3');
+  localStorage.setItem('golf_aim_dist', '2');
+  localStorage.setItem('golf_aim_elev', '1');
+  localStorage.setItem('golf_green_speed', 'med');
+  localStorage.setItem('golf_voice_auto', '0');
   localStorage.removeItem('golf_pro_unlock');
 } catch (e) {}
 var BASE = 'index.html?owner=ERIN-PRO&v=12&lang=ko&cb=' + Date.now();
@@ -56,7 +62,6 @@ whenReady('fgreen', function (w, d) {
 document.getElementById('fputt').src = BASE + '&f=p';
 whenReady('fputt', function (w, d) {
   d.querySelector('.bnav-btn[data-btab="putt"]').click();
-  d.querySelector('.aim-val-btn[data-aim="slope"][data-dir="1"]').click();
   d.querySelector('.aim-val-btn[data-aim="slope"][data-dir="1"]').click();
   d.querySelector('.aim-val-btn[data-aim="dist"][data-dir="1"]').click();
   setTimeout(function () { try { d.getElementById('putt3dSvg').scrollIntoView({ block: 'start' }); w.scrollBy(0, -70); } catch (e) {} }, 400);
