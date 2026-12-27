@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="19">
+<meta name="app-version" content="20">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -33,6 +33,8 @@
   button, select, summary, a, [role="button"] {
     cursor: pointer; -webkit-user-select: none; user-select: none;
   }
+  /* v20: 입력칸(패스코드·라이선스·메모)은 user-select / pointer-events 규칙에 절대 막히지 않는다 */
+  input, textarea { -webkit-user-select: text; user-select: text; pointer-events: auto; }
   html, body {
     margin: 0; padding: 0;
     background: var(--bg);
@@ -539,6 +541,11 @@
   .modal-input {
     min-height: 48px; border-radius: 12px; border: 1px solid var(--border); background: #0b0d10;
     color: var(--text); font-family: inherit; font-size: 16px; padding: 0 12px; width: 100%; min-width: 0;
+    -webkit-user-select: text; user-select: text; pointer-events: auto;
+  }
+  /* v20: 패스코드·라이선스 입력 폼 — 좁은 화면(≤430px)·큰 글씨에서도 입력칸이 0px 로 밀리지 않게 버튼을 아래 줄로 */
+  @media (max-width: 430px) {
+    .pro-form-row { grid-template-columns: minmax(0, 1fr); }
   }
   a.btn-secondary { color: var(--text); text-decoration: none; }
   a.btn-secondary.disabled { opacity: 0.5; pointer-events: none; }
@@ -2121,10 +2128,12 @@
   .ms-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(255, 184, 0, 0.12); border: 1px solid rgba(255, 184, 0, 0.55); color: #ffd98a; font-size: 11.5px; font-weight: 900; white-space: nowrap; }
   .ms-badge.live { border-style: dashed; }
 
-  /* 퍼팅 탭: 결과(요약 + 입체 그린) 먼저 → 조작 1세트 */
+  /* 퍼팅 탭 (v20): 맨 위 원탭 조작(#puttQuick) → 바로 아래 결과(요약 + 입체 그린) → 그 아래 보조 설정 1세트 */
   .putt-result { display: flex; flex-direction: column; gap: 4px; }
   .putt-result .aim-sentence { font-size: 34px; word-break: keep-all; }
   #puttQuickSummary { display: none; }
+  /* v20: 거리 / 좌우 경사 / 오르막·내리막 3칸 요약 카드(#puttSettingLine, 예전 #aimSummary)는 결과 문구와 위아래 중복이라 숨긴다 (DOM·값은 호환용으로 유지) */
+  #puttSettingLine { display: none !important; }
   .putt-result .putt3d-svg { max-height: 290px; }
   .putt-controls { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 10px; }
   .putt-setting-line { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -2686,6 +2695,15 @@
       <button class="btn-primary" id="puttLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
 
+    <!-- v20: ⚡ 맨 위 — 큰 원탭 조작 버튼 (탭 열자마자 오르막/평지/내리막 · 좌우 경사 · 거리 바로 누르기) -->
+    <div class="putt-quick" id="puttQuick" role="group" data-i18n-aria="pq_group_aria" aria-label="원탭 퍼팅 설정">
+      <div class="pq-summary" id="puttQuickSummary" aria-live="polite">⚡ 거의 직선 · 3m(3걸음) 세기로 · 평지</div>
+      <div class="pq-row" id="pqElevRow" role="group" data-i18n-aria="pq_elev_aria" aria-label="오르막·평지·내리막"></div>
+      <div class="pq-row" id="pqSlopeRow" role="group" data-i18n-aria="pq_slope_aria" aria-label="좌우 경사 1~3%"></div>
+      <div class="pq-row" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음)"></div>
+    </div>
+
+    <!-- v20: 바로 아래 — 퍼팅 결과 문구 + 입체 그린 궤적 그림 -->
     <div class="aim-panel putt-result" id="puttResult">
       <div class="aim-sentence" id="aimInstruction">평지 · 3m(3걸음) 세기로</div>
       <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지 · 스팀프10</div>
@@ -2762,22 +2780,14 @@
       <div class="view-hint" id="aimViewHint" data-i18n="aim_view_hint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
     </div>
 
-    <!-- v19: 조작은 아래 1세트만 — 현재 설정 요약 + 원탭 경사·거리·그린스피드 -->
+    <!-- v20: 그 아래 보조 설정 — 그린 스피드 · 수평 그리드 켜기/초기화 · 보조 센서 접기 -->
     <div class="putt-controls" id="puttControls">
-      <div class="putt-setting-line" id="puttSettingLine">
+      <div class="putt-setting-line" id="puttSettingLine" data-v20="aimSummary-hidden" style="display:none" aria-hidden="true">
         <span class="ps-item"><span class="ps-k" data-i18n="ps_dist">거리</span><span class="ps-v" id="aimDistVal">3걸음 (3m)</span></span>
         <span class="ps-item"><span class="ps-k" data-i18n="ps_slope">좌우 경사</span><span class="ps-v" id="aimSlopeVal">평지</span></span>
         <span class="ps-item"><span class="ps-k" data-i18n="ps_elev">오르막/내리막</span><span class="ps-v" id="aimElevVal">평지</span></span>
       </div>
       <div class="slope-feel" id="slopeFeel" data-i18n="slope_feel_guide" aria-live="polite">1%: 거의 평지(한쪽 발 살짝 무게) · 2%: 기울어짐 분명 · 3%: 가파름 | 보통 그린(스팀프10) 기준</div>
-    <!-- v13: ⚡ 원탭 퍼팅 설정 (오르막·평지·내리막 · 좌우 경사 1~3% · 거리) + 에이밍 한 줄 요약 — 스크롤 없이 첫 화면에서 바로 -->
-    <div class="putt-quick" id="puttQuick" role="group" data-i18n-aria="pq_group_aria" aria-label="원탭 퍼팅 설정">
-      <div class="pq-summary" id="puttQuickSummary" aria-live="polite">⚡ 거의 직선 · 3m(3걸음) 세기로 · 평지</div>
-      <div class="pq-row" id="pqElevRow" role="group" data-i18n-aria="pq_elev_aria" aria-label="오르막·평지·내리막"></div>
-      <div class="pq-row" id="pqSlopeRow" role="group" data-i18n-aria="pq_slope_aria" aria-label="좌우 경사 1~3%"></div>
-      <div class="pq-row" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음)"></div>
-    </div>
-
     <!-- 그린 스피드 (Stimp) 1-탭 선택: 느림 8 · 보통 10 · 빠름 12 -->
     <div class="green-speed" id="greenSpeedRow" role="group" data-i18n-aria="green_speed_aria" aria-label="그린 스피드">
       <span class="plays-label" data-i18n="green_speed_label">그린 스피드</span>
@@ -3201,7 +3211,7 @@
         <div class="form-block">
           <label class="plays-label" for="ownerCode" data-i18n="owner_label">오너 패스코드 (소유자 전용 · 즉시 Pro 열기)</label>
           <div class="pro-form-row">
-            <input type="password" id="ownerCode" class="modal-input" data-i18n-ph="owner_ph" placeholder="패스코드 입력" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
+            <input type="password" id="ownerCode" class="modal-input" data-pro-code-input="ownerCode" data-i18n-ph="owner_ph" placeholder="패스코드 입력" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" inputmode="text" enterkeyhint="done">
             <button class="btn-primary" id="ownerUnlock" type="button" data-i18n="owner_check">패스코드 확인</button>
           </div>
           <div class="status-line" id="ownerStatus"></div>
@@ -3209,7 +3219,7 @@
         <div class="form-block">
           <label class="plays-label" for="gumroadKey" data-i18n="gumroad_label">Gumroad 라이선스 키</label>
           <div class="pro-form-row">
-            <input type="text" id="gumroadKey" class="modal-input" data-i18n-ph="gumroad_ph" placeholder="라이선스 키 붙여넣기" autocomplete="off" spellcheck="false" enterkeyhint="done">
+            <input type="text" id="gumroadKey" class="modal-input" data-pro-code-input="gumroadKey" data-i18n-ph="gumroad_ph" placeholder="라이선스 키 붙여넣기" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="done">
             <button class="btn-primary" id="gumroadVerify" type="button" data-i18n="gumroad_check">확인</button>
           </div>
           <div class="status-line" id="gumroadStatus"></div>
@@ -3306,7 +3316,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v19</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v20</span>
       </div>
     </div>
   </div>
@@ -3383,7 +3393,7 @@
 
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼">❓ <span data-i18n="tutorial_reopen_btn">❓ 튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v19</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v20</span>
       </div>
     </div>
   </div>
@@ -3523,7 +3533,13 @@
     if (reason === 'live') $('ownerStatus').textContent = t('owner_status_live');
     if (reason === 'club') $('ownerStatus').textContent = t('owner_status_club');
     if (reason === 'practice') $('ownerStatus').textContent = t('owner_status_practice');
-    try { $('proClose').focus(); } catch (_) {}
+    // v20: 패스코드 입력칸이 열려 있으면 그 칸에 바로 포커스를 준다 (모달이 포커스를 뺏기지 않게 v13 복원도 가드됨)
+    try {
+      const oc = $('ownerCode');
+      const pf = $('proForms');
+      if (oc && pf && !pf.classList.contains('hidden')) oc.focus({ preventScroll: true });
+      else $('proClose').focus();
+    } catch (_) { try { $('proClose').focus(); } catch (_) {} }
   }
   function closeProModal() {
     $('proModal').classList.add('hidden');
@@ -12319,7 +12335,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 19, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 20, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -14417,6 +14433,35 @@
     } catch (_) {}
     return '';
   }
+  // v20: 입력칸(INPUT/TEXTAREA/SELECT/contenteditable) 판별 — 타이핑 중에는 어떤 포커스 복원도 개입하지 않는다.
+  function v13IsTextEntry(el) {
+    try {
+      if (!el || !el.tagName) return false;
+      const tag = String(el.tagName).toUpperCase();
+      if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+      if (tag === 'INPUT') {
+        const ty = String((el.getAttribute ? el.getAttribute('type') : '') || el.type || 'text').toLowerCase();
+        return !(ty === 'checkbox' || ty === 'radio' || ty === 'button' || ty === 'submit' || ty === 'file' || ty === 'range');
+      }
+      if (el.isContentEditable) return true;
+      if (el.getAttribute && el.getAttribute('contenteditable') !== null) {
+        const ce = String(el.getAttribute('contenteditable') || '').toLowerCase();
+        if (ce === '' || ce === 'true' || ce === 'plaintext-only') return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+  // v20: 지금 열려 있는 오버레이(모달 · 지도 탐색 · 튜토리얼 · 안경 HUD)
+  function v13OpenOverlay() {
+    try {
+      const ids = ['proModal', 'syncModal', 'settingsModal', 'mapExplorer', 'tutorialModal', 'ultraHud'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el && !el.classList.contains('hidden')) return el;
+      }
+    } catch (_) {}
+    return null;
+  }
   function v13RestoreFocus(sel) {
     if (!sel) return false;
     try {
@@ -14424,7 +14469,10 @@
       const el = document.querySelector(sel);
       if (el && el.closest && el.closest('.hidden')) return false;
       if (!el || typeof el.focus !== 'function') return false;
-      if (document.activeElement === el) return true;
+      const ae = document.activeElement;
+      if (ae === el) return true;
+      // v20: 입력칸에 포커스가 있으면 다른 곳으로 옮기지 않는다 (패스코드·라이선스·메모 타이핑 · 한글 IME 보호)
+      if (ae && v13IsTextEntry(ae)) return false;
       try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (_) {} }
       return true;
     } catch (_) { return false; }
@@ -14439,7 +14487,10 @@
     try {
       document.addEventListener('click', (e) => {
         try {
-          const tEl = e.target && e.target.closest ? e.target.closest('button, a, input, select, textarea, summary, [tabindex]') : null;
+          const tg = e.target;
+          // v20: 입력칸(INPUT/TEXTAREA/SELECT/contenteditable)을 누른 클릭은 '포커스 되돌리기'에서 제외 — 입력칸 터치·포커스를 절대 가로채지 않는다
+          if (v13IsTextEntry(tg)) { v13FocusLast = { sel: '', at: 0 }; return; }
+          const tEl = tg && tg.closest ? tg.closest('button, a, input, select, textarea, summary, [tabindex]') : null;
           const sel = v13FocusSelectorOf(tEl) || v13FocusSelectorOf(document.activeElement);
           v13FocusLast = { sel: sel || '', at: Date.now() };
         } catch (_) {}
@@ -14448,6 +14499,8 @@
         try {
           const f = v13FocusLast;
           if (!f || !f.sel || (Date.now() - f.at) > 1200) return;
+          // v20: 입력칸에 포커스가 있으면 클릭 직후에도 포커스를 건드리지 않는다
+          if (v13IsTextEntry(document.activeElement)) return;
           const run = () => { try { v13RestoreFocus(f.sel); } catch (_) {} };
           run();
           setTimeout(run, 0);
@@ -14459,6 +14512,7 @@
           const etg = e.target && e.target.tagName ? String(e.target.tagName).toUpperCase() : '';
           const ety = e.target && e.target.type ? String(e.target.type).toLowerCase() : '';
           if (etg === 'TEXTAREA' || (etg === 'INPUT' && ety !== 'checkbox' && ety !== 'radio')) return;
+          if (etg === 'SELECT' || v13IsTextEntry(e.target)) return; // v20: 셀렉트 · 입력칸 변경도 포커스를 건드리지 않는다
           const sel = v13FocusSelectorOf(e.target);
           if (!sel) return;
           const run = () => { try { v13RestoreFocus(sel); } catch (_) {} };
@@ -14468,11 +14522,33 @@
       document.addEventListener('keydown', (e) => {
         try {
           if (e.key !== 'Enter' && e.key !== ' ') return;
+          // v20: 입력칸에 타이핑 중이면(공백 · Enter · 한글 IME 조합) 포커스를 다시 잡지 않는다
+          if (v13IsTextEntry(document.activeElement)) return;
           const sel = v13FocusSelectorOf(document.activeElement);
           if (!sel) return;
           setTimeout(() => { try { v13RestoreFocus(sel); } catch (_) {} }, 0);
         } catch (_) {}
       });
+    } catch (_) {}
+  })();
+  // v20: 입력칸에 포커스가 잡히면(소프트 키보드가 올라오면) 입력칸이 키보드에 가리지 않게 화면 안으로 스크롤한다.
+  (function bindV20InputScroll() {
+    try {
+      const bring = (block) => {
+        try {
+          const ae = document.activeElement;
+          if (!v13IsTextEntry(ae) || typeof ae.scrollIntoView !== 'function') return;
+          ae.scrollIntoView({ block: block || 'nearest', inline: 'nearest' });
+        } catch (_) {}
+      };
+      document.addEventListener('focusin', (e) => {
+        try { if (!v13IsTextEntry(e.target)) return; } catch (_) { return; }
+        setTimeout(() => bring('nearest'), 80); setTimeout(() => bring('nearest'), 380);
+      });
+      if (window.visualViewport && window.visualViewport.addEventListener) {
+        // 소프트 키보드가 올라와 보이는 영역이 줄면 입력칸을 화면 가운데로
+        window.visualViewport.addEventListener('resize', () => { setTimeout(() => bring('center'), 60); });
+      }
     } catch (_) {}
   })();
   try {
@@ -15406,6 +15482,10 @@
         badge: function () { const b = $('demoBadge'); return !!(b && !b.classList.contains('hidden')); } },
       quickClub: { open: openQuickClubEditor, lastFocus: function () { return lastQuickClubFocus; } },
       clubGrid: function () { return $('clubGrid'); }
+    };
+    window.__golfV20 = {
+      puttLayout: { order: function () { return ['puttQuick', 'puttResult', 'putt3dSvg', 'greenSpeedRow', 'gridBtn']; } },
+      pro: { open: openProModal, close: closeProModal, verify: verifyOwner, isTextEntry: v13IsTextEntry, overlay: v13OpenOverlay, restoreFocus: v13RestoreFocus }
     };
     window.__golfV19 = {
       outdoor: { on: function () { return outdoorTheme; }, set: setOutdoorTheme, toggle: toggleOutdoorTheme, key: OUTDOOR_KEY },
