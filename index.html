@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Golf">
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -2063,21 +2063,256 @@
     .demo-badge { min-height: 20px; padding: 0 6px; font-size: 9.5px; }
   }
 
+  /* ===================== v19: 20장 리포트 반영 — 폰 메인 정돈 · AI 전략 캐디 · AI 라운드 분석 · 지도 배지 · 퍼팅 정리 · 야외 밝은 화면 ===================== */
+  .brand-golf { align-self: center; font-size: 10.5px; font-weight: 900; letter-spacing: 0.24em; color: var(--muted); margin-left: 2px; }
+  .outdoor-quick-btn { min-width: 44px; padding: 0 10px; font-size: 15px; letter-spacing: 0; }
+  .outdoor-quick-btn.on { background: var(--green); color: #0A0F0A; }
+  .settings-lang-row .lang-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .settings-lang-row .lang-btn { min-height: 38px; min-width: 40px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800; }
+  .settings-lang-row .lang-btn.active { background: rgba(155, 255, 0, 0.14); border-color: var(--green); color: var(--green); }
+
+  /* 폰 메인: 보정 거리 줄은 오른쪽 정렬, 추천 클럽 + 맞바람 2단 카드 */
+  .play-hero .hud-main { justify-content: flex-end !important; }
+  .play-hero .hud-main .plays-like { flex-direction: row; align-items: baseline; gap: 8px; }
+  .play-cards { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 8px; margin-top: 2px; }
+  .play-card { display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; padding: 10px 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.05); min-width: 0; }
+  #tab-green #clubRecRow { border-top: none !important; padding-top: 0 !important; display: flex !important; align-items: stretch !important; justify-content: flex-start !important; }
+  .club-rec-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; width: 100%; }
+  .club-card .club-rec-label { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .club-card .club-rec-label .plays-label { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .club-card #clubRec { font-size: 24px !important; font-weight: 900; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .club-card #clubSub { font-size: 11px; text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .club-card .quick-club-edit-btn { align-self: flex-start; margin-top: 2px; }
+  .wind-card-head { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .wind-card-ico { display: inline-flex; }
+  .wind-card-head .svg-ico { color: var(--green); width: 15px; height: 15px; }
+  .wind-card-head .plays-label { font-size: 10.5px; letter-spacing: 0.04em; }
+  .wind-card .hud-wind { font-size: 16px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wind-card-sub { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; word-break: keep-all; }
+
+  /* 🎯 AI 전략 캐디 */
+  .ai-strat { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 12px; }
+  .ai-strat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .ai-strat-title { font-size: 13px; font-weight: 800; color: var(--green); letter-spacing: -0.01em; }
+  .ai-strat-meta { font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .ai-strat-empty { margin: 0; }
+  .ai-strat-empty.hidden, .ai-strat-grid.hidden { display: none !important; }
+  .ai-strat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ai-card { display: flex; flex-direction: column; gap: 3px; border-radius: 14px; padding: 9px 11px; background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.05); min-width: 0; }
+  .ai-card.safe { border-left: 3px solid #34d399; }
+  .ai-card.attack { border-left: 3px solid #fb923c; }
+  .ai-card-head { font-size: 12px; font-weight: 900; white-space: nowrap; }
+  .ai-card.safe .ai-card-head { color: #4ade80; }
+  .ai-card.attack .ai-card-head { color: #fb923c; }
+  .ai-card-shots { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.35; word-break: keep-all; }
+  .ai-card-total { font-size: 12px; font-weight: 800; color: var(--cyan); }
+  .ai-card-desc { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.3; }
+
+  /* 지도 핀 배지(BACK / MID / FRONT) + 샷 배지 */
+  .map-pin-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 6px; }
+  .mp-badge { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; border-radius: 12px; background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.06); min-width: 0; }
+  .mp-k { font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--muted); }
+  .mp-v { font-size: 19px; font-weight: 900; line-height: 1.05; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .mp-badge.mp-mid { border-color: rgba(155, 255, 0, 0.45); background: rgba(155, 255, 0, 0.09); }
+  .mp-badge.mp-mid .mp-v { color: var(--green); font-size: 22px; }
+  .mp-x { font-size: 10px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .map-shot-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .map-shot-badges:empty { display: none; }
+  .ms-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: rgba(255, 184, 0, 0.12); border: 1px solid rgba(255, 184, 0, 0.55); color: #ffd98a; font-size: 11.5px; font-weight: 900; white-space: nowrap; }
+  .ms-badge.live { border-style: dashed; }
+
+  /* 퍼팅 탭: 결과(요약 + 입체 그린) 먼저 → 조작 1세트 */
+  .putt-result { display: flex; flex-direction: column; gap: 4px; }
+  .putt-result .aim-sentence { font-size: 34px; word-break: keep-all; }
+  #puttQuickSummary { display: none; }
+  .putt-result .putt3d-svg { max-height: 290px; }
+  .putt-controls { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); padding-top: 10px; }
+  .putt-setting-line { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ps-item { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 12px; background: var(--panel-2); border: 1px solid rgba(255, 255, 255, 0.05); min-width: 0; }
+  .ps-k { font-size: 10px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ps-v { font-size: 15px; font-weight: 900; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 스코어: 다음 홀 이동 · 자동 다음 홀 · AI 라운드 분석 */
+  .score-next-step { width: 100%; min-height: 48px; font-size: 15.5px; }
+  .score-next-step.hidden { display: none !important; }
+  .score-auto-next { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.08); background: var(--panel-2); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 800; align-self: flex-start; cursor: pointer; }
+  .score-auto-next.on { background: rgba(155, 255, 0, 0.14); border-color: var(--green); color: var(--green); }
+  .ai-round-card { display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; padding: 12px; background: var(--panel-2); }
+  .ai-round-head { display: flex; align-items: center; gap: 8px; }
+  .ai-round-body { display: flex; flex-direction: column; gap: 6px; }
+  .ai-round-line { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.35; }
+  .ai-round-empty { margin: 0; }
+  .ai-round-sub { font-size: 12.5px; font-weight: 900; color: var(--green); margin-top: 2px; }
+  .ai-round-tip { display: flex; gap: 6px; align-items: flex-start; font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.4; }
+  .ai-round-tip::before { content: '•'; color: var(--green); font-weight: 900; }
+
+  /* My 탭 정리 */
+  .profile-quick-btns { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .profile-quick-btns .btn-secondary { min-height: 46px; text-align: left; }
+  .glasses-steps { margin: 0; padding: 0 0 0 2px; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .glasses-steps li { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+
+  /* 안경 초간결 HUD (v19 구도: AIMX | H1·PAR4 / GREEN / PLAY / F·B / club·wind) */
+  .ultra-outdoor-btn { min-width: 48px; min-height: 44px; padding: 0 10px; border-radius: 12px; background: var(--panel-2); color: var(--text); border: none; font-size: 17px; font-family: inherit; cursor: pointer; }
+  .ultra-outdoor-btn.on { background: var(--green); color: #0A0F0A; }
+  .ultra-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end; }
+  .ultra-big { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+  .ultra-big .ultra-num { font-size: clamp(48px, 16vw, 130px); white-space: nowrap; }
+  .ultra-big.alt .ultra-num { color: var(--green); }
+  .ultra-big.alt .ultra-label { color: var(--green); }
+  .ultra-fb-row { display: flex; align-items: baseline; justify-content: center; gap: 10px; flex-wrap: wrap; }
+  .ultra-fb { display: inline-flex; align-items: baseline; gap: 6px; font-size: clamp(20px, 4vw, 34px); font-weight: 900; color: var(--text); }
+  .ultra-fb .ultra-fb-k { font-size: 0.62em; color: var(--muted); letter-spacing: 0.12em; }
+  .ultra-fb-sep { font-size: clamp(16px, 3vw, 26px); color: var(--muted); font-weight: 900; }
+  .ultra-bottom-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .ultra-sep-dot { color: var(--muted); font-weight: 900; }
+  @media (max-width: 759px) and (max-height: 640px) {
+    .ultra-main { gap: 6px; }
+    .ultra-big .ultra-num { font-size: clamp(44px, 14vh, 88px); white-space: nowrap; }
+    .ultra-fb { font-size: clamp(16px, 5vh, 26px); }
+  }
+
+  /* 폰(≤430) 메인 화면 정돈: 상단 배지·설명 줄이기 */
+  @media (max-width: 430px) and (min-height: 641px) {
+    .brand-bar { min-height: 22px; }
+    .course-head > div:last-child { flex-direction: row !important; align-items: center !important; justify-content: flex-end !important; flex-wrap: nowrap; gap: 4px !important; }
+    #courseBadge { display: none !important; }
+    #courseMeta { display: none !important; }
+    .pro-pill, .sync-pill { min-height: 28px !important; padding: 0 8px !important; font-size: 10.5px !important; border-radius: 999px; }
+    .course-head .plays-label { display: none; }
+    .course-name { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .course-bar { padding: 8px 10px; gap: 6px; }
+    .voice-bar { gap: 6px; flex-wrap: nowrap; }
+    #voiceBtn.voice-btn { flex: 1 1 auto; min-height: 54px; font-size: 17px; font-weight: 900; border-radius: 16px; background: var(--green); color: #0A0F0A; border: none; }
+    #voiceAskBtn { flex: 0 0 auto; min-height: 54px; border-radius: 16px; font-size: 13px; padding: 0 10px; }
+    #voiceAutoBtn { flex: 0 0 auto; min-height: 54px; border-radius: 16px; font-size: 12px; padding: 0 10px; }
+    .voice-bar .buddy-badge { display: none; }
+    .club-card .club-rec-label .buddy-badge { display: none; }
+    .club-card .club-rec-label .plays-label { font-size: 10px; letter-spacing: -0.02em; }
+    .play-hero { gap: 8px; }
+    .play-hero-head { gap: 6px; }
+    .play-hero-brand { font-size: 17px; }
+    .play-hero-hole { font-size: 12.5px; }
+    .play-hero .hud-main { padding-top: 8px; gap: 6px; }
+    .plays-val { font-size: 24px; }
+    #tab-green .fcb-num { font-size: 30px; }
+    #tab-green .fcb-center .fcb-num { font-size: 44px; }
+    #tab-green .fcb-label { font-size: 10px; letter-spacing: 0.08em; }
+    .ai-card-shots { font-size: 12px; }
+    .mp-v { font-size: 17px; }
+    .mp-badge.mp-mid .mp-v { font-size: 20px; }
+    .putt-result .aim-sentence { font-size: 28px; }
+    .ps-v { font-size: 13.5px; }
+  }
+  @media (max-width: 380px) and (min-height: 641px) {
+    .course-bar { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
+    .course-bar > .find-btn { font-size: 11px; padding: 0 4px; white-space: nowrap; }
+  }
+  @media (max-width: 370px) {
+    .ai-strat-grid { gap: 6px; }
+    .ai-card { padding: 8px 8px; }
+    .ai-card-shots { font-size: 11px; }
+    .play-cards { gap: 6px; }
+  }
+  /* 안경 컴팩트(≤759×640): AI 카드 숨김 + 핀 배지/카드 축소로 한 화면 HUD 유지 */
+  @media (max-width: 759px) and (max-height: 640px) {
+    .ai-strat { display: none !important; }
+    .play-cards { gap: 4px; }
+    .play-card { padding: 4px 6px; border-radius: 10px; gap: 1px; }
+    .wind-card .hud-wind { font-size: 11px; }
+    .wind-card-sub { display: none; }
+    .map-pin-strip { gap: 2px; }
+    .mp-badge { padding: 1px 2px; border-radius: 7px; }
+    .mp-k { font-size: 7px; }
+    .mp-v { font-size: 11px; }
+    .mp-badge.mp-mid .mp-v { font-size: 12px; }
+    .mp-x { font-size: 7.5px; }
+    .ms-badge { font-size: 9px; padding: 1px 5px; }
+    .putt-result .aim-sentence { font-size: 22px; }
+    .putt-controls { gap: 4px; padding-top: 4px; }
+    .ps-item { padding: 2px 5px; border-radius: 8px; }
+    .ps-k { font-size: 8px; }
+    .ps-v { font-size: 10.5px; }
+  }
+
+  /* ===================== v19: ☀️ 야외 밝은 화면 (body.theme-outdoor) ===================== */
+  body.theme-outdoor {
+    --bg: #F1F5EC;
+    --panel: #FFFFFF;
+    --panel-2: #E8EFE0;
+    --border: #C6D2BA;
+    --green: #1C6B00;
+    --cyan: #0E5230;
+    --amber: #985400;
+    --red: #B3261E;
+    --text: #0A0F0A;
+    --muted: #46543F;
+    background: var(--bg);
+    color: var(--text);
+  }
+  body.theme-outdoor .card, body.theme-outdoor .course-bar, body.theme-outdoor .modal-card { background: var(--panel); border-color: var(--border); }
+  body.theme-outdoor .bottom-nav { background: rgba(255, 255, 255, 0.98); border-top: 1px solid var(--border); }
+  body.theme-outdoor .bnav-btn.active { color: var(--green); background: var(--panel-2); }
+  body.theme-outdoor .tab.active { background: var(--panel-2); color: var(--green); }
+  body.theme-outdoor .ultra-hud { background: #FFFFFF; color: var(--text); }
+  body.theme-outdoor .ultra-exit, body.theme-outdoor .ultra-nav-btn, body.theme-outdoor .ultra-outdoor-btn { background: var(--panel-2); color: var(--text); }
+  body.theme-outdoor .btn-icon, body.theme-outdoor .hud-quick-btn { background: var(--panel-2); color: var(--text); }
+  body.theme-outdoor .btn-icon:active, body.theme-outdoor .quick-club-edit-btn:active { background: #D7E2CC; }
+  body.theme-outdoor .outdoor-quick-btn.on { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .btn-primary, body.theme-outdoor .find-btn { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .voice-btn { background: var(--panel-2); color: var(--text); }
+  body.theme-outdoor #voiceBtn { background: var(--green) !important; color: #FFFFFF !important; }
+  body.theme-outdoor .chip.active, body.theme-outdoor .pq-btn.active, body.theme-outdoor .speed-chip.active, body.theme-outdoor .goal-chip.active { background: rgba(28, 107, 0, 0.14); border-color: var(--green); color: var(--green); }
+  body.theme-outdoor .settings-switch.on { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .pro-pill.is-pro { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .demo-mode-btn { border-color: var(--green); color: var(--green); }
+  body.theme-outdoor .demo-mode-btn.on { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .course-select, body.theme-outdoor .course-select option, body.theme-outdoor .modal-input,
+  body.theme-outdoor .btn-secondary, body.theme-outdoor .btn-small, body.theme-outdoor .chip, body.theme-outdoor .voice-toggle,
+  body.theme-outdoor .unit-toggle, body.theme-outdoor .quick-btn, body.theme-outdoor .score-nine-cell, body.theme-outdoor .score-hole-box,
+  body.theme-outdoor .aim-row, body.theme-outdoor .shot-tracker, body.theme-outdoor .pq-btn, body.theme-outdoor .score-cell,
+  body.theme-outdoor .club-input, body.theme-outdoor .club-name-input, body.theme-outdoor .map-explore-btn, body.theme-outdoor .map3d-toggle,
+  body.theme-outdoor .compass-btn, body.theme-outdoor .score-nav-btn, body.theme-outdoor .pro-pill, body.theme-outdoor .sync-pill,
+  body.theme-outdoor .sync-toggle, body.theme-outdoor .sync-key, body.theme-outdoor .sync-dbox, body.theme-outdoor .radar-box,
+  body.theme-outdoor .wx-box, body.theme-outdoor .putt-quick, body.theme-outdoor .stat-toggle,
+  body.theme-outdoor .stats-card, body.theme-outdoor .stats-goal-card, body.theme-outdoor .stats-mini, body.theme-outdoor .stats-bar-card,
+  body.theme-outdoor .stats-handicap-card, body.theme-outdoor .stats-par-row, body.theme-outdoor .profile-stat, body.theme-outdoor .feed-card,
+  body.theme-outdoor .feed-body, body.theme-outdoor .round-entry, body.theme-outdoor .profile-sync-btn, body.theme-outdoor .level-meter,
+  body.theme-outdoor .practice-panel, body.theme-outdoor .practice-feedback, body.theme-outdoor .aim-val-btn, body.theme-outdoor .club-del-btn,
+  body.theme-outdoor .quick-club-edit-btn, body.theme-outdoor .mapx-btn, body.theme-outdoor .round-hole-chip, body.theme-outdoor .watch-room-tag,
+  body.theme-outdoor .play-card, body.theme-outdoor .ai-card, body.theme-outdoor .mp-badge, body.theme-outdoor .ai-round-card,
+  body.theme-outdoor .ps-item, body.theme-outdoor .score-auto-next {
+    background: var(--panel-2); color: var(--text); border-color: var(--border);
+  }
+  body.theme-outdoor .mp-badge.mp-mid, body.theme-outdoor .score-auto-next.on { background: rgba(28, 107, 0, 0.10); border-color: var(--green); }
+  body.theme-outdoor .lang-btn { background: transparent; border-color: transparent; color: var(--muted); }
+  body.theme-outdoor .lang-btn.active { background: rgba(28, 107, 0, 0.14); color: var(--green); }
+  body.theme-outdoor .settings-lang-row .lang-btn { background: var(--panel-2); border-color: var(--border); color: var(--muted); }
+  body.theme-outdoor .settings-lang-row .lang-btn.active { background: rgba(28, 107, 0, 0.14); border-color: var(--green); color: var(--green); }
+  body.theme-outdoor .map3d-shot-lbl, body.theme-outdoor .map3d-landing-lbl, body.theme-outdoor .map3d-ring-lbl,
+  body.theme-outdoor .map3d-pin-badge, body.theme-outdoor .map3d-compass-lbl, body.theme-outdoor .map3d-tee { background: rgba(255, 255, 255, 0.94); color: #0A0F0A; border-color: var(--green); }
+  body.theme-outdoor .map3d-pin-badge.mid { background: var(--green); color: #FFFFFF; }
+  body.theme-outdoor .wx-strip, body.theme-outdoor .mn-card { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+  body.theme-outdoor .modal { background: rgba(20, 30, 20, 0.45); }
+  body.theme-outdoor #mapManual text, body.theme-outdoor #mapManualTitle, body.theme-outdoor #mapManualSub { fill: #0A0F0A; }
+  body.theme-outdoor #courseMapSvg > rect { fill: #E9EFE2; stroke: #C6D2BA; }
+  body.theme-outdoor #mapLegend, body.theme-outdoor #mapMeLabel { color: var(--text); }
+  body.theme-outdoor .ms-badge { background: rgba(152, 84, 0, 0.10); color: #6B3B00; border-color: #985400; }
+  body.theme-outdoor .ai-card.safe .ai-card-head { color: #0B6B35; }
+  body.theme-outdoor .ai-card.attack .ai-card-head { color: #A34A00; }
+  body.theme-outdoor .wind-card-head .svg-ico { color: var(--green); }
+  /* v19: 3D 지도 거리 핀 배지 (BACK / MID / FRONT) */
+  .map3d-pin-badge { background: rgba(6, 8, 6, 0.86); border: 1px solid #f5f7f0; color: #f5f7f0; border-radius: 8px; padding: 1px 6px; font-size: 10.5px; font-weight: 900; white-space: nowrap; }
+  .map3d-pin-badge.mid { background: rgba(155, 255, 0, 0.92); border-color: #0A0F0A; color: #0A0F0A; }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="col-left">
   <div class="brand-bar" data-i18n-aria="app_name_aria" aria-label="앱 이름">
-    <span class="brand-ico" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="brand-name" data-i18n="brand">AIMX</span><span class="brand-sub" data-i18n="brand_sub">SMART GOLF HUD</span>
+    <span class="brand-ico" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 64 64" width="22" height="22" focusable="false" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M32 4v12M32 48v12M4 32h12M48 32h12" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M23 23l18 18M41 23L23 41" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span><span class="brand-name" data-i18n="brand">AIMX</span><span class="brand-sub" data-i18n="brand_sub">SMART GOLF HUD</span><span class="brand-golf">GOLF</span>
     <span class="brand-spacer"></span>
-    <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
-      <button type="button" data-focus-key="lang-ko" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
-      <button type="button" data-focus-key="lang-en" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English">EN</button>
-      <button type="button" data-focus-key="lang-ja" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語" title="日本語">日</button>
-      <button type="button" data-focus-key="lang-zh" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
-      <button type="button" data-focus-key="lang-fr" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
-    </div>
   </div>
   <!-- v11: 👀 관전 모드 배너 (?watch=<6자리 방 코드> 로 들어오면 표시) -->
   <div class="watch-banner hidden" id="watchBanner" role="status" aria-live="polite">
@@ -2098,6 +2333,7 @@
     <div class="topbar-right">
       <span class="tour-badge hidden" id="tourBadge" data-i18n="tour_badge">🏆 대회 모드</span>
       <button type="button" class="hud-quick-btn" id="hudToggleBtn" data-i18n-aria="hud_mode_aria" aria-label="안경 초간결 HUD 모드 켜기/끄기" aria-pressed="false">HUD</button>
+      <button type="button" class="hud-quick-btn outdoor-quick-btn" id="outdoorBtn" data-i18n-aria="outdoor_btn_aria" aria-label="야외 밝은 화면 모드 켜기/끄기" aria-pressed="false" title="☀️ 야외">☀️</button>
       <button type="button" class="btn-icon settings-open-btn" id="settingsBtn" data-i18n-aria="settings_aria" aria-label="설정 열기" title="설정"><svg class="svg-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.02a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.02a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"/></svg></button>
     </div>
   </div>
@@ -2167,10 +2403,6 @@
         <span class="play-hero-hole" id="playHoleMeta">HOLE 1 · PAR 4</span>
       </div>
     <div class="hud-main">
-      <div class="hud-wind">
-        <svg class="svg-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>
-        <span id="playWindText">--</span>
-      </div>
       <div class="hud-center-wrap">
         <span class="dist-big" id="centerDist">--</span><span class="dist-unit" id="distUnit">m</span>
       </div>
@@ -2196,40 +2428,53 @@
     </div>
     </div>
 
-    <div class="club-rec-row" id="clubRecRow" style="display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border); padding-top:12px; gap:8px;">
-      <div>
+    <div class="play-cards" id="playCards">
+    <div class="club-rec-row play-card club-card" id="clubRecRow">
+      <div class="club-rec-main">
         <div class="club-rec-label"><span class="buddy-badge buddy-sm buddy-art" id="playBuddyBadge" data-buddy role="img" data-i18n-aria="buddy_alt" aria-label="AIMX 버디"></span><span class="plays-label" data-i18n="club_rec_label">추천 클럽 (체감 거리 기준)</span></div>
-        <div style="font-size:24px; font-weight:900; color:var(--cyan);" id="clubRec">--</div>
-      </div>
-      <div class="club-rec-side">
-        <div class="status-line" style="text-align:right;" id="clubSub">표준 비거리 기준</div>
+        <div id="clubRec">--</div>
+        <div class="status-line" id="clubSub">표준 비거리 기준</div>
         <button type="button" class="quick-club-edit-btn" id="quickClubEditBtn" data-i18n="quick_club_edit" data-i18n-aria="quick_club_edit_aria" aria-label="클럽 비거리 추가·설정 열기">⚙️ 클럽 추가</button>
+      </div>
+    </div>
+    <div class="play-card wind-card" id="windCard">
+      <div class="wind-card-head">
+        <span class="wind-card-ico" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg></span>
+        <span class="plays-label" data-i18n="wind_card_label">바람</span>
+      </div>
+      <div class="hud-wind" id="heroWindLine">
+        <span id="playWindText">--</span>
+      </div>
+      <div class="wind-card-sub" id="windCardSub">--</div>
+    </div>
+    </div>
+
+    <!-- v19: 🎯 AI 전략 캐디 — 안전 공략 vs 공격 공략 -->
+    <div class="ai-strat" id="aiStrategy" aria-live="polite">
+      <div class="ai-strat-head">
+        <span class="ai-strat-title" data-i18n="ai_strat_title">🎯 AI 전략 캐디</span>
+        <span class="ai-strat-meta" id="aiStratMeta"></span>
+      </div>
+      <div class="status-line ai-strat-empty" id="aiStratEmpty"></div>
+      <div class="ai-strat-grid" id="aiStratGrid">
+        <div class="ai-card safe" id="aiSafeCard">
+          <div class="ai-card-head" data-i18n="ai_strat_safe">🟢 안전 공략</div>
+          <div class="ai-card-shots" id="aiSafeShots">--</div>
+          <div class="ai-card-total" id="aiSafeTotal"></div>
+          <div class="ai-card-desc" id="aiSafeDesc"></div>
+        </div>
+        <div class="ai-card attack" id="aiAttackCard">
+          <div class="ai-card-head" data-i18n="ai_strat_attack">🟠 공격 공략</div>
+          <div class="ai-card-shots" id="aiAttackShots">--</div>
+          <div class="ai-card-total" id="aiAttackTotal"></div>
+          <div class="ai-card-desc" id="aiAttackDesc"></div>
+        </div>
       </div>
     </div>
 
     <button type="button" class="suggest-btn hidden" id="suggestBtn" data-i18n="suggest_hole">GPS 추천 홀</button>
 
-    <!-- v10: 🏌️ 가민 스타일 원탭 연속 샷 기록 — 클럽을 누르면 시작, 다음 클럽(또는 홀아웃)을 누르면 직전 샷 거리·방향 기록 + 새 샷 시작 -->
-    <div class="shot-tracker" id="shotTracker">
-      <div class="shot-head">
-        <span class="shot-title" data-i18n="shot_title">🏌️ 연속 샷 기록 · 궤적</span>
-        <span class="shot-live" id="shotLive" aria-live="polite">현재 샷: --</span>
-      </div>
-      <div class="status-line shot-hint" id="shotHint" data-i18n="shot_hint">티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.</div>
-      <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_group_aria" aria-label="클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작"></div>
-      <div class="row-actions">
-        <button type="button" class="btn-secondary" id="shotFinishBtn" data-i18n="shot_finish_btn">🏁 홀아웃 / 샷 마감</button>
-        <button type="button" class="btn-secondary" id="shotResetBtn" data-i18n="shot_reset">↺ 이 홀 샷 기록 초기화</button>
-      </div>
-      <div class="status-line shot-status" id="shotStatus" aria-live="polite"></div>
-      <div class="shot-hole-list" id="shotHoleList"></div>
-      <details class="shot-stats-box" id="shotStatsBox">
-        <summary id="shotStatsSummary" data-i18n="shot_stats_summary">📊 내 클럽 평균 비거리</summary>
-        <div class="shot-stats-list" id="shotStatsList"></div>
-      </details>
-    </div>
-
-    <!-- v14: 맨 아래로 옮긴 3D 위성 지도(보기 전용) — 누르지 않아도 아래로 내리면 바로 보이고, 확대·회전은 🗺️ 지도 탐색 -->
+    <!-- v19: 3D 위성 지도(보기 전용)를 거리·추천 클럽·AI 공략 바로 아래로 — 누르지 않아도 바로 보이고, 확대·회전은 🗺️ 지도 탐색 -->
     <!-- 실측 홀 코스 레이아웃 미니맵 (티 → 그린 방향이 위쪽) -->
     <div class="course-map" id="courseMap">
       <div class="course-map-head">
@@ -2302,11 +2547,38 @@
           <text id="mapManualSub" x="160" y="180" text-anchor="middle" fill="#9aa398" font-size="10" font-weight="700">GPS를 켜면 코스 레이아웃을 그려요</text>
         </g>
       </svg>
+      <!-- v19: Garmin/18Birdies 스타일 BACK / MID(보정 + 추천 클럽) / FRONT 거리 핀 배지 + 샷 배지 -->
+      <div class="map-pin-strip" id="mapPinStrip" role="group" data-i18n-aria="ai_strat_title" aria-label="BACK · MID · FRONT 거리 배지">
+        <div class="mp-badge mp-back"><span class="mp-k" data-i18n="map_pin_back">BACK</span><span class="mp-v" id="mpBack">--</span></div>
+        <div class="mp-badge mp-mid"><span class="mp-k" data-i18n="map_pin_mid">MID</span><span class="mp-v" id="mpMid">--</span><span class="mp-x"><span id="mpMidPlay">--</span> · <span id="mpMidClub">--</span></span></div>
+        <div class="mp-badge mp-front"><span class="mp-k" data-i18n="map_pin_front">FRONT</span><span class="mp-v" id="mpFront">--</span></div>
+      </div>
+      <div class="map-shot-badges" id="mapShotBadges" aria-live="polite"></div>
       <div class="map-explore-row">
         <button type="button" class="map-explore-btn" id="mapExploreBtn" data-i18n="mapx_open_btn" data-i18n-aria="mapx_open_aria" aria-label="지도 탐색 열기 (확대·이동·회전)">🗺️ 지도 탐색</button>
         <span class="map-viewonly-tag" id="mapViewOnlyTag" data-i18n="mapx_viewonly_tag">보기 전용 · 스크롤 엉킴 없음</span>
       </div>
       <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#bef264; font-weight:800;">● 나</span> 내 위치</div>
+    </div>
+
+    <!-- v10: 🏌️ 가민 스타일 원탭 연속 샷 기록 (v19: 지도 아래로 이동) — 클럽을 누르면 시작, 다음 클럽(또는 홀아웃)을 누르면 직전 샷 거리·방향 기록 + 새 샷 시작 -->
+    <div class="shot-tracker" id="shotTracker">
+      <div class="shot-head">
+        <span class="shot-title" data-i18n="shot_title">🏌️ 연속 샷 기록 · 궤적</span>
+        <span class="shot-live" id="shotLive" aria-live="polite">현재 샷: --</span>
+      </div>
+      <div class="status-line shot-hint" id="shotHint" data-i18n="shot_hint">티에서 클럽을 누르면 1번 샷 시작! 공 위치에서 다음 클럽을 누르면 직전 샷의 거리·방향이 기록되고 새 샷이 시작돼요.</div>
+      <div class="shot-clubs" id="shotClubChips" role="group" data-i18n-aria="shot_club_group_aria" aria-label="클럽 선택 · 한 번 누르면 이 클럽으로 샷 시작"></div>
+      <div class="row-actions">
+        <button type="button" class="btn-secondary" id="shotFinishBtn" data-i18n="shot_finish_btn">🏁 홀아웃 / 샷 마감</button>
+        <button type="button" class="btn-secondary" id="shotResetBtn" data-i18n="shot_reset">↺ 이 홀 샷 기록 초기화</button>
+      </div>
+      <div class="status-line shot-status" id="shotStatus" aria-live="polite"></div>
+      <div class="shot-hole-list" id="shotHoleList"></div>
+      <details class="shot-stats-box" id="shotStatsBox">
+        <summary id="shotStatsSummary" data-i18n="shot_stats_summary">📊 내 클럽 평균 비거리</summary>
+        <div class="shot-stats-list" id="shotStatsList"></div>
+      </details>
     </div>
 
     <div class="row-actions">
@@ -2413,19 +2685,10 @@
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">무료 체험 1~5홀 · 7일 체험 | 폰 PRO 월 $2.99 | 안경 PREMIUM 월 $7.99 · 연 $59.99</div>
       <button class="btn-primary" id="puttLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock">🔓 Pro 잠금 해제</button>
     </div>
-    <!-- v13: ⚡ 원탭 퍼팅 설정 (오르막·평지·내리막 · 좌우 경사 1~3% · 거리) + 에이밍 한 줄 요약 — 스크롤 없이 첫 화면에서 바로 -->
-    <div class="putt-quick" id="puttQuick" role="group" data-i18n-aria="pq_group_aria" aria-label="원탭 퍼팅 설정">
-      <div class="pq-summary" id="puttQuickSummary" aria-live="polite">⚡ 거의 직선 · 3m(3걸음) 세기로 · 평지</div>
-      <div class="pq-row" id="pqElevRow" role="group" data-i18n-aria="pq_elev_aria" aria-label="오르막·평지·내리막"></div>
-      <div class="pq-row" id="pqSlopeRow" role="group" data-i18n-aria="pq_slope_aria" aria-label="좌우 경사 1~3%"></div>
-      <div class="pq-row" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음)"></div>
-    </div>
-    <div class="view-hint" id="aimViewHint" data-i18n="aim_view_hint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
 
-    <div class="aim-panel">
+    <div class="aim-panel putt-result" id="puttResult">
       <div class="aim-sentence" id="aimInstruction">평지 · 3m(3걸음) 세기로</div>
       <div class="aim-detail" id="aimDetail">평지 경사 · 3걸음 (3m) · 평지 · 스팀프10</div>
-      <div class="aim-accuracy" id="aimAccuracy" data-i18n="aim_accuracy">1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵</div>
       <svg class="aim-svg putt3d-svg" id="putt3dSvg" viewBox="0 0 320 210" role="img" data-i18n-aria="aim_svg_aria" aria-label="내 공 뒤에서 홀컵을 바라본 퍼팅 에이밍 가이드">
         <defs>
           <linearGradient id="puttSkyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -2495,7 +2758,24 @@
         <rect x="0" y="0" width="320" height="210" rx="14" fill="url(#puttVignette)" pointer-events="none"/>
       </svg>
       <div class="putt3d-cap" id="putt3dCap" data-i18n="putt3d_cap">🌿 경사 히트맵: 밝은 셀 = 내리막(공이 흐르는 쪽) · 물결 = 경사 흐름 · 네온 라임 = 브레이크 궤적</div>
+      <div class="aim-accuracy" id="aimAccuracy" data-i18n="aim_accuracy">1% 경사 · 10ft(3걸음) ≈ 1.2컵 휘어짐 (1컵 = 4.25in) · 경험식 기준 ±0.5컵</div>
+      <div class="view-hint" id="aimViewHint" data-i18n="aim_view_hint">👁 내 공 뒤에서 홀컵 바라보는 기준</div>
+    </div>
 
+    <!-- v19: 조작은 아래 1세트만 — 현재 설정 요약 + 원탭 경사·거리·그린스피드 -->
+    <div class="putt-controls" id="puttControls">
+      <div class="putt-setting-line" id="puttSettingLine">
+        <span class="ps-item"><span class="ps-k" data-i18n="ps_dist">거리</span><span class="ps-v" id="aimDistVal">3걸음 (3m)</span></span>
+        <span class="ps-item"><span class="ps-k" data-i18n="ps_slope">좌우 경사</span><span class="ps-v" id="aimSlopeVal">평지</span></span>
+        <span class="ps-item"><span class="ps-k" data-i18n="ps_elev">오르막/내리막</span><span class="ps-v" id="aimElevVal">평지</span></span>
+      </div>
+      <div class="slope-feel" id="slopeFeel" data-i18n="slope_feel_guide" aria-live="polite">1%: 거의 평지(한쪽 발 살짝 무게) · 2%: 기울어짐 분명 · 3%: 가파름 | 보통 그린(스팀프10) 기준</div>
+    <!-- v13: ⚡ 원탭 퍼팅 설정 (오르막·평지·내리막 · 좌우 경사 1~3% · 거리) + 에이밍 한 줄 요약 — 스크롤 없이 첫 화면에서 바로 -->
+    <div class="putt-quick" id="puttQuick" role="group" data-i18n-aria="pq_group_aria" aria-label="원탭 퍼팅 설정">
+      <div class="pq-summary" id="puttQuickSummary" aria-live="polite">⚡ 거의 직선 · 3m(3걸음) 세기로 · 평지</div>
+      <div class="pq-row" id="pqElevRow" role="group" data-i18n-aria="pq_elev_aria" aria-label="오르막·평지·내리막"></div>
+      <div class="pq-row" id="pqSlopeRow" role="group" data-i18n-aria="pq_slope_aria" aria-label="좌우 경사 1~3%"></div>
+      <div class="pq-row" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음)"></div>
     </div>
 
     <!-- 그린 스피드 (Stimp) 1-탭 선택: 느림 8 · 보통 10 · 빠름 12 -->
@@ -2507,25 +2787,6 @@
     </div>
     <div class="status-line green-speed-note" id="greenSpeedNote">보통 그린(스팀프10): 휘어짐 ×1.0 · 세기 0%</div>
 
-    <div class="aim-controls">
-      <div class="aim-row selected" id="aimRow0" data-row="0">
-        <button type="button" class="btn-icon" data-aim="dist" data-dir="-1" data-i18n-aria="aria_dist_dec" aria-label="거리 줄이기">◀</button>
-        <button type="button" class="aim-val-btn" data-aim="dist" data-dir="1" data-i18n-aria="aria_dist_next" aria-label="거리 다음 값"><span class="plays-label" data-i18n="putt_dist_label">거리 (탭해서 변경)</span><span class="aim-big" id="aimDistVal">3걸음 (3m)</span></button>
-        <button type="button" class="btn-icon" data-aim="dist" data-dir="1" data-i18n-aria="aria_dist_inc" aria-label="거리 늘리기">▶</button>
-      </div>
-      <div class="aim-row" id="aimRow1" data-row="1">
-        <button type="button" class="btn-icon" data-aim="slope" data-dir="-1" data-i18n-aria="aria_slope_dec" aria-label="좌우 경사 왼쪽">◀</button>
-        <button type="button" class="aim-val-btn" data-aim="slope" data-dir="1" data-i18n-aria="aria_slope_next" aria-label="좌우 경사 다음 값"><span class="plays-label" data-i18n="putt_slope_label">좌우 경사 (우 = 오른쪽으로 꺾임)</span><span class="aim-big" id="aimSlopeVal">평지</span></button>
-        <button type="button" class="btn-icon" data-aim="slope" data-dir="1" data-i18n-aria="aria_slope_inc" aria-label="좌우 경사 오른쪽">▶</button>
-      </div>
-      <div class="slope-feel" id="slopeFeel" data-i18n="slope_feel_guide" aria-live="polite">1%: 거의 평지(한쪽 발 살짝 무게) · 2%: 기울어짐 분명 · 3%: 가파름 | 보통 그린(스팀프10) 기준</div>
-      <div class="aim-row" id="aimRow2" data-row="2">
-        <button type="button" class="btn-icon" data-aim="elev" data-dir="-1" data-i18n-aria="aria_elev_prev" aria-label="오르막 내리막 이전 값">◀</button>
-        <button type="button" class="aim-val-btn" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값"><span class="plays-label" data-i18n="putt_elev_label">오르막 / 내리막</span><span class="aim-big" id="aimElevVal">평지</span></button>
-        <button type="button" class="btn-icon" data-aim="elev" data-dir="1" data-i18n-aria="aria_elev_next" aria-label="오르막 내리막 다음 값">▶</button>
-      </div>
-    </div>
-    <div class="status-line" id="aimKeyHint" data-i18n="aim_key_hint">방향키로 버튼 이동 · Enter로 선택 · 1~5 탭</div>
 
     <div class="row-actions">
       <button type="button" class="btn-secondary" id="gridBtn">📏 수평 그리드 켜기</button>
@@ -2567,6 +2828,7 @@
         <textarea id="puttNote" rows="2" data-i18n-ph="putt_note_ph" placeholder="예: 1% 경사 = 0.6컵, 내리막은 거리 20% 줄여 치기" style="width:100%; border-radius:12px; border:1px solid var(--border); background:#0b0d10; color:var(--text); padding:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
       </div>
     </details>
+    </div>
   </section>
 
   <!-- 라이 연습 탭 (누구나 무료) -->
@@ -2661,6 +2923,9 @@
         </div>
       </div>
     </div>
+      <!-- v19: 점수 입력 후 다음 홀로 자연스럽게 이동 (1탭 · 자동 옵션) -->
+      <button type="button" class="btn-primary score-next-step hidden" id="scoreNextStepBtn" data-i18n="score_next_hole_btn">다음 홀로 이동 →</button>
+      <button type="button" class="score-auto-next" id="scoreAutoNextBtn" role="switch" aria-checked="false" data-i18n="score_auto_next_off">자동 다음 홀 · 꺼짐</button>
       <!-- v12: FIR / GIR 원탭 토글 (라운드 저장에 함께 저장) -->
       <div class="shot-toggles" role="group" data-i18n-aria="stat_toggles_hint" aria-label="탭 한 번 = 성공(✓), 다시 탭 = 실패(✗) · 라운드 저장에 함께 기록돼요">
         <button type="button" class="stat-toggle" id="firToggle" aria-pressed="false" data-i18n-aria="fir_aria" aria-label="페어웨이 안착 토글">
@@ -2742,6 +3007,12 @@
       </div>
     </div>
 
+    <!-- v19: 🤖 AI 라운드 분석 — 오늘의 핵심 개선 포인트 · 다음 라운드 전략 -->
+    <div class="ai-round-card" id="roundAiCard">
+      <div class="ai-round-head"><span class="lock-title" style="font-size:19px;" data-i18n="ai_round_title">🤖 AI 라운드 분석</span></div>
+      <div class="ai-round-body" id="roundAiBody"></div>
+    </div>
+
     <div class="row-actions">
       <button type="button" class="btn-primary" id="scoreShareBtn" data-i18n="score_share">📤 친구에게 공유하기</button>
       <button type="button" class="btn-secondary" id="scoreResetBtn" data-i18n="score_reset">↺ 이 코스 기록 지우기</button>
@@ -2800,6 +3071,30 @@
         <div class="profile-home-title" data-i18n="profile_feed_title">라운드 피드</div>
         <div class="profile-feed" id="profileFeed"></div>
         <button type="button" class="btn-secondary" id="profileStatsBtn" data-goto-tab="score" data-i18n="profile_stats_btn">📊 통계 대시보드 보기</button>
+      </div>
+
+      <!-- v19: ⚙️ 바로가기 · 🤖 AI 라운드 분석 · 🕶 안경 연결 가이드 -->
+      <div class="profile-home-box profile-quick-box" id="profileQuickBox">
+        <div class="profile-home-title" data-i18n="my_quick_title">⚙️ 바로가기</div>
+        <div class="profile-quick-btns">
+          <button type="button" class="btn-secondary my-quick-btn" id="profileClubBtn" data-i18n="my_club_settings">⚙️ 내 클럽 비거리 설정</button>
+          <button type="button" class="btn-secondary my-quick-btn" id="profileSettingsBtn" data-i18n="my_settings_open">⚙️ 설정 열기 (언어·단위·야외 화면)</button>
+        </div>
+      </div>
+
+      <div class="profile-home-box profile-ai-box" id="profileAiCard">
+        <div class="ai-round-head"><span class="lock-title" style="font-size:19px;" data-i18n="ai_round_title">🤖 AI 라운드 분석</span></div>
+        <div class="ai-round-body" id="profileAiBody"></div>
+      </div>
+
+      <div class="profile-home-box profile-glasses-box" id="glassesGuide">
+        <div class="profile-home-title" data-i18n="my_glasses_title">🕶 안경 연결 가이드</div>
+        <ol class="glasses-steps">
+          <li data-i18n="my_glasses_step1">① 안경 브라우저에서 AIMX Golf 주소를 열어요</li>
+          <li data-i18n="my_glasses_step2">② 폰과 안경에 같은 6자리 방 코드를 넣고 ☁️ 연결하면 거리·점수가 실시간으로 맞춰져요</li>
+          <li data-i18n="my_glasses_step3">③ 안경에서는 HUD 버튼으로 초간결 화면, ☀️ 버튼으로 야외 밝은 화면을 켜요</li>
+        </ol>
+        <button type="button" class="btn-secondary my-quick-btn" id="profileSyncBtn2" data-sync-open="" data-i18n="my_glasses_link">☁️ 동기화·방 코드 열기</button>
       </div>
 
       <div class="profile-actions">
@@ -3011,7 +3306,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v18</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v19</span>
       </div>
     </div>
   </div>
@@ -3028,9 +3323,28 @@
         <button class="btn-icon" id="settingsClose" type="button" data-i18n-aria="settings_close_aria" aria-label="설정 닫기">✕</button>
       </div>
 
+      <div class="settings-row settings-lang-row" id="langRow">
+        <div class="settings-row-label" data-i18n="lang_label">언어</div>
+    <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
+          <button type="button" data-focus-key="lang-ko" class="lang-btn" data-lang="ko" aria-pressed="false" lang="ko" aria-label="한국어" title="한국어">한</button>
+          <button type="button" data-focus-key="lang-en" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English">EN</button>
+          <button type="button" data-focus-key="lang-ja" class="lang-btn" data-lang="ja" aria-pressed="false" lang="ja" aria-label="日本語" title="日本語">日</button>
+          <button type="button" data-focus-key="lang-zh" class="lang-btn" data-lang="zh" aria-pressed="false" lang="zh" aria-label="中文" title="中文">中</button>
+          <button type="button" data-focus-key="lang-fr" class="lang-btn" data-lang="fr" aria-pressed="false" lang="fr" aria-label="Français" title="Français">FR</button>
+    </div>
+      </div>
+
       <div class="settings-row">
         <div class="settings-row-label" data-i18n="settings_unit">거리 단위</div>
         <button type="button" class="unit-toggle" id="unitBtn">미터 (m)</button>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-text">
+          <div class="settings-row-label" data-i18n="outdoor_mode_title">☀️ 야외 밝은 화면</div>
+          <div class="status-line" data-i18n="outdoor_mode_desc">햇빛이 강한 필드에서도 잘 보이도록 흰 배경에 진한 글씨로 바꿔요.</div>
+        </div>
+        <button type="button" class="settings-switch" id="outdoorModeBtn" role="switch" aria-checked="false" data-i18n="outdoor_mode_off">꺼짐</button>
       </div>
 
       <div class="settings-row">
@@ -3069,37 +3383,46 @@
 
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼">❓ <span data-i18n="tutorial_reopen_btn">❓ 튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v18</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v19</span>
       </div>
     </div>
   </div>
 
-  <!-- v17: 🕶 안경 초간결 HUD 모드 — 홀·파 + 앞/중앙/뒤 초대형 거리 + 추천 클럽 + 바람만 화면 가득 -->
+  <!-- v19: 🕶 안경 초간결 HUD — AIMX | H1 · PAR 4 / GREEN · PLAY / F · B / club · wind -->
   <div class="ultra-hud hidden" id="ultraHud" role="dialog" aria-modal="true" aria-label="안경 초간결 HUD 모드">
     <div class="ultra-top">
       <span class="ultra-brand" data-i18n="brand">AIMX</span>
-      <span class="ultra-hole" id="ultraHoleMeta">HOLE 1 · PAR 4</span>
+      <span class="ultra-hole" id="ultraHoleMeta">H1 · PAR 4</span>
       <span class="tour-badge hidden" id="ultraTourBadge" data-i18n="tour_badge">🏆 대회 모드</span>
       <span class="demo-badge hidden" id="ultraDemoBadge">DEMO</span>
       <span class="ultra-spacer"></span>
+      <button type="button" class="ultra-outdoor-btn" id="ultraOutdoorBtn" data-i18n-aria="outdoor_btn_aria" aria-label="야외 밝은 화면 모드 켜기/끄기" aria-pressed="false">☀️</button>
       <button type="button" class="ultra-exit" id="ultraExitBtn">✕ <span data-i18n="hud_mode_exit">HUD 끄기</span></button>
     </div>
-    <div class="ultra-fcb">
-      <div class="ultra-cell"><div class="ultra-label" data-i18n="hud_front">FRONT</div><div class="ultra-num" id="ultraFront">--</div></div>
-      <div class="ultra-cell center"><div class="ultra-label" data-i18n="hud_center">CENTER</div><div class="ultra-num" id="ultraCenter">--</div></div>
-      <div class="ultra-cell"><div class="ultra-label" data-i18n="hud_back">BACK</div><div class="ultra-num" id="ultraBack">--</div></div>
+    <div class="ultra-main">
+      <div class="ultra-big">
+        <div class="ultra-label" data-i18n="hud_green">GREEN</div>
+        <div class="ultra-num" id="ultraCenter">--</div>
+      </div>
+      <div class="ultra-big alt">
+        <div class="ultra-label" data-i18n="hud_play">PLAY</div>
+        <div class="ultra-num" id="ultraAdj">--</div>
+      </div>
     </div>
-    <div class="ultra-club-row">
-      <span class="ultra-key" data-i18n="club_rec_short">추천 클럽</span>
+    <div class="ultra-fb-row">
+      <span class="ultra-fb"><span class="ultra-fb-k">F</span><span id="ultraFront">--</span></span>
+      <span class="ultra-fb-sep">·</span>
+      <span class="ultra-fb"><span class="ultra-fb-k">B</span><span id="ultraBack">--</span></span>
+      <span class="ultra-fb-sep">·</span>
+      <span class="ultra-unit" id="ultraUnit">m</span>
+    </div>
+    <div class="ultra-bottom-row">
       <span class="ultra-club" id="ultraClub">--</span>
-    </div>
-    <div class="ultra-cond-row">
+      <span class="ultra-sep-dot">·</span>
       <span class="ultra-wind" id="ultraWind">--</span>
-      <span class="ultra-adj" id="ultraAdj">--</span>
     </div>
     <div class="ultra-nav">
       <button type="button" class="ultra-nav-btn" id="ultraPrev" data-i18n-aria="prev_hole" aria-label="이전 홀">◀</button>
-      <span class="ultra-unit" id="ultraUnit">m</span>
       <button type="button" class="ultra-nav-btn" id="ultraNext" data-i18n-aria="next_hole" aria-label="다음 홀">▶</button>
     </div>
   </div>
@@ -4176,6 +4499,76 @@
       demo_badge: "DEMO",
       demo_status: "🎯 데모 모드 · 레드우즈 1번 홀 가상 GPS — 실제 GPS가 잡히면 자동으로 꺼져요",
       demo_pin_disabled: "🎯 데모 모드에서는 핀을 저장하지 않아요",
+      outdoor_mode_title: "☀️ 야외 밝은 화면",
+      outdoor_mode_desc: "햇빛이 강한 필드에서도 잘 보이도록 흰 배경에 진한 글씨로 바꿔요.",
+      outdoor_mode_off: "꺼짐",
+      outdoor_mode_on: "켜짐",
+      outdoor_btn_aria: "야외 밝은 화면 모드 켜기/끄기",
+      hud_green: "GREEN",
+      hud_play: "PLAY",
+      hud_hole_short: "H{n} · PAR {par}",
+      wind_card_label: "바람",
+      wind_card_head: "맞바람 · 거리 +{pct}% 길게",
+      wind_card_tail: "뒷바람 · 거리 -{pct}% 짧게",
+      wind_card_left: "좌측풍 · 오른쪽으로 {d} m",
+      wind_card_right: "우측풍 · 왼쪽으로 {d} m",
+      wind_card_tour: "🏆 대회 모드 · 바람 보정 꺼짐",
+      ai_strat_title: "🎯 AI 전략 캐디",
+      ai_strat_safe: "🟢 안전 공략",
+      ai_strat_attack: "🟠 공격 공략",
+      ai_strat_need_gps: "GPS를 켜면 홀 거리와 내 클럽 비거리로 두 가지 공략을 계산해요",
+      ai_strat_locked: "🔒 이 홀은 Pro 전용 — 공략은 1~5번 홀에서 무료로 보여요",
+      ai_strat_meta: "PAR {par} · {d} 기준",
+      ai_strat_safe_desc: "페어웨이를 지키고 그린을 {n}샷으로 공략",
+      ai_strat_attack_desc: "그린을 바로 노리는 장타 공략 ({n}샷)",
+      ai_strat_total: "합계 {d}",
+      ai_strat_rest: "그린까지 {r} 남음",
+      ai_strat_on_green: "그린 도달",
+      ai_round_title: "🤖 AI 라운드 분석",
+      ai_round_empty: "라운드를 저장하거나 스코어를 입력하면 AI가 오늘의 패턴과 개선 포인트를 분석해요.",
+      ai_round_today: "오늘 라운드 · {n}홀 입력 · {total}타 ({par})",
+      ai_round_putts: "퍼트 {p} · 3퍼트 {t}회 · 홀당 {avg}퍼트",
+      ai_round_fir_gir: "페어웨이 안착 {f} · 그린 적중 {g}",
+      ai_round_drive: "평균 드라이버 {d}",
+      ai_round_history: "지난 라운드 {n}개 · 평균 {avg}타 · 핸디캡 {h}",
+      ai_round_focus: "💡 오늘의 핵심 개선 포인트",
+      ai_round_next: "🧭 다음 라운드 전략",
+      ai_round_next_default: "그린 중앙을 노리는 안전 공략부터 시작해 보세요.",
+      ai_round_next_putt: "3걸음 이내 퍼트는 거리(세기)부터 맞추고, 라이 연습으로 1% 경사를 익혀 보세요.",
+      ai_round_next_tee: "티샷은 우드·유틸리티로 페어웨이를 지키고, 안전 공략 카드를 써 보세요.",
+      ai_tip_three_putt: "3퍼트 {n}회 — 3걸음 퍼팅의 세기부터 잡으면 1~2타를 줄일 수 있어요.",
+      ai_tip_putts_many: "퍼트 {n}개 — 홀당 {avg}개로 많아요. 첫 퍼트를 홀컵 30cm 안에 보내 보세요.",
+      ai_tip_gir_low: "그린 적중률 {p}% — 어프로치 클럽 비거리를 확인하고 그린 중앙을 노려 보세요.",
+      ai_tip_gir_ok: "그린 적중률 {p}% — 좋아요. 핀 위치를 보고 공격 공략도 시도해 보세요.",
+      ai_tip_fir_low: "페어웨이 안착률 {p}% — 티샷을 우드·유틸리티로 바꿔 안전 공략을 써 보세요.",
+      ai_tip_fir_ok: "페어웨이 안착률 {p}% — 티샷이 안정적이에요.",
+      ai_tip_drive: "평균 드라이버 {d} — AI 전략 캐디의 공격 공략에 이 비거리를 반영했어요.",
+      ai_tip_double: "더블 보기 이상 {n}홀 — 위험한 샷 대신 안전 공략으로 보기 범위를 지켜 보세요.",
+      ai_tip_birdie: "버디 {n}개 — 기회를 잘 살렸어요. 파 온 기회를 더 늘려 보세요.",
+      score_next_hole_btn: "다음 홀로 이동 →",
+      score_auto_next_off: "자동 다음 홀 · 꺼짐",
+      score_auto_next_on: "자동 다음 홀 · 켜짐",
+      voice_cmd_need_gps: "GPS가 없어서 거리와 클럽을 알려줄 수 없어요",
+      voice_cmd_distance: "그린 중앙 {center} · 앞 {front} · 뒤 {back} · 보정 {adj}",
+      voice_cmd_club: "추천 클럽은 {club} · 보정 거리 {d}",
+      voice_cmd_score: "{n}번 홀 {label} 기록 · {s}타 · 합계 {total}타",
+      voice_cmd_hole: "{n}번 홀 · Par {par}",
+      voice_cmd_unknown: "못 알아들었어요. 다음 홀, 버디 기록, 거리, 무슨 클럽처럼 말해 보세요",
+      my_quick_title: "⚙️ 바로가기",
+      my_club_settings: "⚙️ 내 클럽 비거리 설정",
+      my_settings_open: "⚙️ 설정 열기 (언어·단위·야외 화면)",
+      my_glasses_title: "🕶 안경 연결 가이드",
+      my_glasses_step1: "① 안경 브라우저에서 AIMX Golf 주소를 열어요",
+      my_glasses_step2: "② 폰과 안경에 같은 6자리 방 코드를 넣고 ☁️ 연결하면 거리·점수가 실시간으로 맞춰져요",
+      my_glasses_step3: "③ 안경에서는 HUD 버튼으로 초간결 화면, ☀️ 버튼으로 야외 밝은 화면을 켜요",
+      my_glasses_link: "☁️ 동기화·방 코드 열기",
+      map_pin_back: "BACK",
+      map_pin_mid: "MID",
+      map_pin_front: "FRONT",
+      map_pin_plays: "보정 {d}",
+      ps_dist: "거리",
+      ps_slope: "좌우 경사",
+      ps_elev: "오르막/내리막",
     },
     en: {
       tutorial_desc: "Play, Wind, Putt, Score — that's all four tabs.",
@@ -4975,6 +5368,76 @@
       demo_badge: "DEMO",
       demo_status: "🎯 Demo mode · virtual GPS at Redwoods hole 1 — turns off automatically when real GPS arrives",
       demo_pin_disabled: "Demo mode doesn't save pins",
+      outdoor_mode_title: "☀️ Outdoor bright screen",
+      outdoor_mode_desc: "Switches to a white background with dark text so it stays readable in bright sun.",
+      outdoor_mode_off: "Off",
+      outdoor_mode_on: "On",
+      outdoor_btn_aria: "Toggle outdoor bright screen mode",
+      hud_green: "GREEN",
+      hud_play: "PLAY",
+      hud_hole_short: "H{n} · PAR {par}",
+      wind_card_label: "Wind",
+      wind_card_head: "Headwind · play +{pct}% longer",
+      wind_card_tail: "Tailwind · play {pct}% shorter",
+      wind_card_left: "Left wind · {d} m to the right",
+      wind_card_right: "Right wind · {d} m to the left",
+      wind_card_tour: "🏆 Tournament · wind correction off",
+      ai_strat_title: "🎯 AI Strategy Caddie",
+      ai_strat_safe: "🟢 Safe play",
+      ai_strat_attack: "🟠 Attack",
+      ai_strat_need_gps: "Turn on GPS to get two hole plans from the remaining distance and your club yardages",
+      ai_strat_locked: "🔒 This hole is Pro only — plans are free on holes 1–5",
+      ai_strat_meta: "PAR {par} · from {d}",
+      ai_strat_safe_desc: "Fairway first, green in {n} shots",
+      ai_strat_attack_desc: "Go for the green in {n} shots",
+      ai_strat_total: "Total {d}",
+      ai_strat_rest: "{r} left to green",
+      ai_strat_on_green: "Reaches the green",
+      ai_round_title: "🤖 AI round analysis",
+      ai_round_empty: "Save a round or enter your scores and the AI will analyse your patterns and focus points.",
+      ai_round_today: "Today · {n} holes · {total} ({par})",
+      ai_round_putts: "Putts {p} · 3-putts {t} · {avg} per hole",
+      ai_round_fir_gir: "Fairways {f} · Greens {g}",
+      ai_round_drive: "Avg driver {d}",
+      ai_round_history: "Saved rounds {n} · avg {avg} · handicap {h}",
+      ai_round_focus: "💡 Today’s key focus",
+      ai_round_next: "🧭 Next round strategy",
+      ai_round_next_default: "Start with the safe plan aimed at the middle of the green.",
+      ai_round_next_putt: "For putts inside 3 paces, dial in speed first and practise 1% slopes in the lie trainer.",
+      ai_round_next_tee: "Use a wood or utility off the tee to find the fairway, and follow the safe plan card.",
+      ai_tip_three_putt: "3-putts {n} — fixing speed inside 3 paces can save 1–2 shots.",
+      ai_tip_putts_many: "Putts {n} — {avg} per hole is high. Try to leave the first putt within 30 cm of the cup.",
+      ai_tip_gir_low: "Greens in regulation {p}% — check your approach club distances and aim for the middle of the green.",
+      ai_tip_gir_ok: "Greens in regulation {p}% — nice. Use the pin position to try the attack plan.",
+      ai_tip_fir_low: "Fairways {p}% — switch the tee shot to a wood or utility and use the safe plan.",
+      ai_tip_fir_ok: "Fairways {p}% — your tee shots are steady.",
+      ai_tip_drive: "Avg driver {d} — the attack plan in the AI caddie uses this distance.",
+      ai_tip_double: "Double bogey or worse on {n} holes — use the safe plan to stay around bogey.",
+      ai_tip_birdie: "Birdies {n} — you took your chances. Keep creating more birdie looks.",
+      score_next_hole_btn: "Next hole →",
+      score_auto_next_off: "Auto next hole · Off",
+      score_auto_next_on: "Auto next hole · On",
+      voice_cmd_need_gps: "No GPS yet, so I can't give distance or club",
+      voice_cmd_distance: "Green {center} · front {front} · back {back} · plays {adj}",
+      voice_cmd_club: "I suggest the {club} for {d}",
+      voice_cmd_score: "Hole {n} {label} recorded · {s} strokes · total {total}",
+      voice_cmd_hole: "Hole {n} · Par {par}",
+      voice_cmd_unknown: "Didn't catch that. Try: next hole, record birdie, distance, which club",
+      my_quick_title: "⚙️ Shortcuts",
+      my_club_settings: "⚙️ My club distances",
+      my_settings_open: "⚙️ Settings (language · units · outdoor screen)",
+      my_glasses_title: "🕶 Glasses connection guide",
+      my_glasses_step1: "① Open the AIMX Golf address in the glasses browser",
+      my_glasses_step2: "② Enter the same 6-digit room code on phone and glasses, then tap ☁️ Connect to sync distance and scores live",
+      my_glasses_step3: "③ On the glasses, HUD turns on the ultra-compact screen and ☀️ turns on the bright outdoor screen",
+      my_glasses_link: "☁️ Open sync · room code",
+      map_pin_back: "BACK",
+      map_pin_mid: "MID",
+      map_pin_front: "FRONT",
+      map_pin_plays: "Plays {d}",
+      ps_dist: "Distance",
+      ps_slope: "Side slope",
+      ps_elev: "Uphill / downhill",
     },
     ja: {
       tutorial_desc: "プレイ・風・パット・スコアの4タブだけ。",
@@ -5774,6 +6237,76 @@
       demo_badge: "DEMO",
       demo_status: "🎯 デモモード・レッドウッズ1番ホールの仮想GPS — 実際のGPSを受信すると自動でオフになります",
       demo_pin_disabled: "デモモードではピンを保存しません",
+      outdoor_mode_title: "☀️ 屋外の明るい画面",
+      outdoor_mode_desc: "強い日差しのなかでも読みやすいよう、白背景に濃い文字へ切り替えます。",
+      outdoor_mode_off: "オフ",
+      outdoor_mode_on: "オン",
+      outdoor_btn_aria: "屋外の明るい画面モードを切り替え",
+      hud_green: "GREEN",
+      hud_play: "PLAY",
+      hud_hole_short: "H{n} · PAR {par}",
+      wind_card_label: "風",
+      wind_card_head: "向かい風 · {pct}% 長く",
+      wind_card_tail: "追い風 · {pct}% 短く",
+      wind_card_left: "左風 · 右へ {d} m",
+      wind_card_right: "右風 · 左へ {d} m",
+      wind_card_tour: "🏆 競技モード · 風補正オフ",
+      ai_strat_title: "🎯 AI戦略キャディ",
+      ai_strat_safe: "🟢 安全ルート",
+      ai_strat_attack: "🟠 攻撃ルート",
+      ai_strat_need_gps: "GPSをオンにすると、残り距離とマイクラブ飛距離から2つの攻略を計算します",
+      ai_strat_locked: "🔒 このホールはPro専用 — 攻略は1〜5番ホールで無料",
+      ai_strat_meta: "PAR {par} · {d} 基準",
+      ai_strat_safe_desc: "フェアウェイを守り{n}打でグリーンへ",
+      ai_strat_attack_desc: "グリーンを狙う飛距離重視（{n}打）",
+      ai_strat_total: "合計 {d}",
+      ai_strat_rest: "グリーンまで残り {r}",
+      ai_strat_on_green: "グリーン到達",
+      ai_round_title: "🤖 AIラウンド分析",
+      ai_round_empty: "ラウンドを保存するかスコアを入力すると、AIが今日の傾向と改善ポイントを分析します。",
+      ai_round_today: "今日 · {n}ホール入力 · {total}打 ({par})",
+      ai_round_putts: "パット {p} · 3パット {t}回 · 1ホール平均 {avg}",
+      ai_round_fir_gir: "FWキープ {f} · グリーン {g}",
+      ai_round_drive: "ドライバー平均 {d}",
+      ai_round_history: "過去ラウンド {n}回 · 平均 {avg} · ハンデ {h}",
+      ai_round_focus: "💡 今日の改善ポイント",
+      ai_round_next: "🧭 次回ラウンドの戦略",
+      ai_round_next_default: "まずはグリーン中央を狙う安全ルートから。",
+      ai_round_next_putt: "3歩以内のパットは強さを合わせ、ライ練習で1%の傾斜を体感しましょう。",
+      ai_round_next_tee: "ティーショットはウッド・ユーティリティでフェアウェイを守り、安全ルートを使って。",
+      ai_tip_three_putt: "3パット {n}回 — 3歩の距離感を直せば1〜2打縮まります。",
+      ai_tip_putts_many: "パット {n} — 1ホール{avg}は多いです。ファーストパットをカップ30cm以内へ。",
+      ai_tip_gir_low: "グリーンオン率 {p}% — アプローチの飛距離を確認し、グリーン中央を狙いましょう。",
+      ai_tip_gir_ok: "グリーンオン率 {p}% — 良好。ピン位置を見て攻撃ルートも試して。",
+      ai_tip_fir_low: "FWキープ率 {p}% — ティーショットをウッド・ユーティリティに変え安全ルートへ。",
+      ai_tip_fir_ok: "FWキープ率 {p}% — ティーショットが安定しています。",
+      ai_tip_drive: "ドライバー平均 {d} — AIキャディの攻撃ルートに反映済み。",
+      ai_tip_double: "ダブルボギー以上 {n}回 — 無理をせず安全ルートでボギー圏内へ。",
+      ai_tip_birdie: "バーディ {n}個 — チャンスを活かしました。パーオンの機会を増やしましょう。",
+      score_next_hole_btn: "次のホールへ →",
+      score_auto_next_off: "自動で次のホール · オフ",
+      score_auto_next_on: "自動で次のホール · オン",
+      voice_cmd_need_gps: "GPSがないため距離とクラブをお伝えできません",
+      voice_cmd_distance: "グリーン中央 {center} · 前 {front} · 後 {back} · 補正 {adj}",
+      voice_cmd_club: "おすすめは{club}、補正距離 {d}",
+      voice_cmd_score: "{n}番ホール {label} 記録 · {s}打 · 合計 {total}打",
+      voice_cmd_hole: "{n}番ホール · Par {par}",
+      voice_cmd_unknown: "聞き取れませんでした。「次のホール」「バーディ記録」「距離」「クラブ」などと話してください",
+      my_quick_title: "⚙️ ショートカット",
+      my_club_settings: "⚙️ マイクラブ飛距離設定",
+      my_settings_open: "⚙️ 設定を開く（言語・単位・屋外画面）",
+      my_glasses_title: "🕶 グラス接続ガイド",
+      my_glasses_step1: "① グラスのブラウザでAIMX Golfのアドレスを開く",
+      my_glasses_step2: "② スマホとグラスに同じ6桁ルームコードを入れて☁️接続すると、距離とスコアがリアルタイムで同期",
+      my_glasses_step3: "③ グラスではHUDボタンで超簡潔画面、☀️ボタンで屋外の明るい画面をオン",
+      my_glasses_link: "☁️ 同期・ルームコードを開く",
+      map_pin_back: "BACK",
+      map_pin_mid: "MID",
+      map_pin_front: "FRONT",
+      map_pin_plays: "補正 {d}",
+      ps_dist: "距離",
+      ps_slope: "左右傾斜",
+      ps_elev: "上り/下り",
     },
     zh: {
       tutorial_desc: "打球、风、推杆、记分——就这四个标签。",
@@ -6573,6 +7106,76 @@
       demo_badge: "DEMO",
       demo_status: "🎯 演示模式 · 红木球场第 1 洞虚拟 GPS — 收到真实 GPS 后自动关闭",
       demo_pin_disabled: "演示模式不会保存旗杆",
+      outdoor_mode_title: "☀️ 户外明亮屏幕",
+      outdoor_mode_desc: "在阳光强烈的球场上也清晰可见：切换为白底深色文字。",
+      outdoor_mode_off: "关闭",
+      outdoor_mode_on: "开启",
+      outdoor_btn_aria: "切换户外明亮屏幕模式",
+      hud_green: "GREEN",
+      hud_play: "PLAY",
+      hud_hole_short: "H{n} · PAR {par}",
+      wind_card_label: "风",
+      wind_card_head: "逆风 · 多打 {pct}%",
+      wind_card_tail: "顺风 · 少打 {pct}%",
+      wind_card_left: "左侧风 · 向右偏 {d} m",
+      wind_card_right: "右侧风 · 向左偏 {d} m",
+      wind_card_tour: "🏆 比赛模式 · 风修正关闭",
+      ai_strat_title: "🎯 AI 策略球童",
+      ai_strat_safe: "🟢 稳妥打法",
+      ai_strat_attack: "🟠 进攻打法",
+      ai_strat_need_gps: "开启 GPS 后，将根据剩余距离和你的球杆距离计算两种攻略",
+      ai_strat_locked: "🔒 本洞为 Pro 专享 — 1~5 洞可免费查看攻略",
+      ai_strat_meta: "PAR {par} · 按 {d}",
+      ai_strat_safe_desc: "先上球道，{n} 杆攻上果岭",
+      ai_strat_attack_desc: "直接进攻果岭 ({n} 杆)",
+      ai_strat_total: "合计 {d}",
+      ai_strat_rest: "距果岭还剩 {r}",
+      ai_strat_on_green: "到达果岭",
+      ai_round_title: "🤖 AI 回合分析",
+      ai_round_empty: "保存回合或输入成绩后，AI 会分析你今天的表现与改进点。",
+      ai_round_today: "今日 · 已输入 {n} 洞 · {total} 杆 ({par})",
+      ai_round_putts: "推杆 {p} · 三推 {t} 次 · 每洞 {avg}",
+      ai_round_fir_gir: "球道 {f} · 果岭 {g}",
+      ai_round_drive: "一号木平均 {d}",
+      ai_round_history: "已保存 {n} 场 · 平均 {avg} · 差点 {h}",
+      ai_round_focus: "💡 今日关键改进点",
+      ai_round_next: "🧭 下一场策略",
+      ai_round_next_default: "先用瞄准果岭中央的稳妥打法。",
+      ai_round_next_putt: "三歩以内的推杆先控制力度，再用推杆练习熟悉 1% 坡度。",
+      ai_round_next_tee: "开球改用木杆或铁木杆保球道，并按稳妥打法执行。",
+      ai_tip_three_putt: "三推 {n} 次 — 先练好三歩内的力度可省 1~2 杆。",
+      ai_tip_putts_many: "推杆 {n} 次 — 每洞 {avg} 次偏多，试着把第一推送到洞杯 30cm 内。",
+      ai_tip_gir_low: "标准杆上果岭率 {p}% — 核对攻果岭球杆距离，瞄准果岭中央。",
+      ai_tip_gir_ok: "标准杆上果岭率 {p}% — 不错，看看旗位也可以尝试进攻打法。",
+      ai_tip_fir_low: "球道率 {p}% — 开球改用木杆或铁木杆，采用稳妥打法。",
+      ai_tip_fir_ok: "球道率 {p}% — 开球很稳。",
+      ai_tip_drive: "一号木平均 {d} — 已用于 AI 策略球童的进攻打法。",
+      ai_tip_double: "双柏忌及以上 {n} 洞 — 别冒险，用稳妥打法守住柏忌范围。",
+      ai_tip_birdie: "小鸟 {n} 个 — 把握住了机会，争取更多标准杆上果岭。",
+      score_next_hole_btn: "前往下一洞 →",
+      score_auto_next_off: "自动下一洞 · 关闭",
+      score_auto_next_on: "自动下一洞 · 开启",
+      voice_cmd_need_gps: "没有 GPS，暂时无法提供距离和球杆",
+      voice_cmd_distance: "果岭中央 {center} · 前 {front} · 后 {back} · 修正 {adj}",
+      voice_cmd_club: "推荐 {club} · 修正距离 {d}",
+      voice_cmd_score: "第 {n} 洞 {label} 已记录 · {s} 杆 · 合计 {total} 杆",
+      voice_cmd_hole: "第 {n} 洞 · Par {par}",
+      voice_cmd_unknown: "没听清，可以试试说：下一洞、记录小鸟、距离、什么杆",
+      my_quick_title: "⚙️ 快捷入口",
+      my_club_settings: "⚙️ 我的球杆距离设置",
+      my_settings_open: "⚙️ 打开设置（语言·单位·户外屏幕）",
+      my_glasses_title: "🕶 眼镜连接指南",
+      my_glasses_step1: "① 在眼镜浏览器中打开 AIMX Golf 地址",
+      my_glasses_step2: "② 在手机和眼镜输入相同的 6 位房间码并点击 ☁️ 连接，距离和成绩实时同步",
+      my_glasses_step3: "③ 在眼镜上用 HUD 按钮开启超简屏幕，用 ☀️ 按钮开启户外明亮屏幕",
+      my_glasses_link: "☁️ 打开同步·房间码",
+      map_pin_back: "BACK",
+      map_pin_mid: "MID",
+      map_pin_front: "FRONT",
+      map_pin_plays: "修正 {d}",
+      ps_dist: "距离",
+      ps_slope: "左右坡度",
+      ps_elev: "上坡/下坡",
     },
     fr: {
       tutorial_desc: "Jeu, Vent, Putt, Score — quatre onglets, c'est tout.",
@@ -7372,6 +7975,76 @@
       demo_badge: "DEMO",
       demo_status: "🎯 Mode démo · GPS virtuel au trou 1 de Redwoods — s’arrête dès qu’un vrai GPS arrive",
       demo_pin_disabled: "Le mode démo n'enregistre pas de drapeau",
+      outdoor_mode_title: "☀️ Écran extérieur lumineux",
+      outdoor_mode_desc: "Passe sur fond blanc avec texte foncé pour rester lisible en plein soleil.",
+      outdoor_mode_off: "Désactivé",
+      outdoor_mode_on: "Activé",
+      outdoor_btn_aria: "Activer/désactiver le mode extérieur lumineux",
+      hud_green: "GREEN",
+      hud_play: "PLAY",
+      hud_hole_short: "H{n} · PAR {par}",
+      wind_card_label: "Vent",
+      wind_card_head: "Face au vent · {pct}% plus long",
+      wind_card_tail: "Vent arrière · {pct}% plus court",
+      wind_card_left: "Vent de gauche · {d} m à droite",
+      wind_card_right: "Vent de droite · {d} m à gauche",
+      wind_card_tour: "🏆 Mode tournoi · correction du vent coupée",
+      ai_strat_title: "🎯 Caddie stratégique IA",
+      ai_strat_safe: "🟢 Jeu sûr",
+      ai_strat_attack: "🟠 Jeu offensif",
+      ai_strat_need_gps: "Activez le GPS pour obtenir deux plans selon la distance et vos clubs",
+      ai_strat_locked: "🔒 Trou Pro — les plans sont gratuits sur les trous 1 à 5",
+      ai_strat_meta: "PAR {par} · sur {d}",
+      ai_strat_safe_desc: "Fairway d’abord, green en {n} coups",
+      ai_strat_attack_desc: "Attaque du green en {n} coups",
+      ai_strat_total: "Total {d}",
+      ai_strat_rest: "Reste {r} jusqu’au green",
+      ai_strat_on_green: "Atteint le green",
+      ai_round_title: "🤖 Analyse IA du parcours",
+      ai_round_empty: "Enregistrez un parcours ou saisissez vos scores : l’IA analysera vos tendances et points à améliorer.",
+      ai_round_today: "Aujourd’hui · {n} trous · {total} ({par})",
+      ai_round_putts: "Putts {p} · 3-putts {t} · {avg} par trou",
+      ai_round_fir_gir: "Fairways {f} · Greens {g}",
+      ai_round_drive: "Driver moyen {d}",
+      ai_round_history: "Parcours enregistrés {n} · moy. {avg} · index {h}",
+      ai_round_focus: "💡 Point clé du jour",
+      ai_round_next: "🧭 Stratégie du prochain parcours",
+      ai_round_next_default: "Commencez par le plan sûr visant le milieu du green.",
+      ai_round_next_putt: "Pour les putts de moins de 3 pas, réglez d’abord la vitesse et entraînez les pentes à 1 %.",
+      ai_round_next_tee: "Prenez un bois ou un utilitaire au départ pour trouver le fairway et suivez le plan sûr.",
+      ai_tip_three_putt: "3-putts {n} — régler la vitesse sous 3 pas peut vous faire gagner 1 à 2 coups.",
+      ai_tip_putts_many: "Putts {n} — {avg} par trou, c’est beaucoup : laissez le premier putt à moins de 30 cm du trou.",
+      ai_tip_gir_low: "Greens {p} % — vérifiez vos distances d’approche et visez le milieu du green.",
+      ai_tip_gir_ok: "Greens {p} % — bien : regardez le drapeau et tentez le plan offensif.",
+      ai_tip_fir_low: "Fairways {p} % — passez au bois ou à l’utilitaire et jouez le plan sûr.",
+      ai_tip_fir_ok: "Fairways {p} % — vos départs sont réguliers.",
+      ai_tip_drive: "Driver moyen {d} — le plan offensif du caddie IA utilise cette distance.",
+      ai_tip_double: "Double bogey ou pire sur {n} trous — jouez sûr pour rester dans le bogey.",
+      ai_tip_birdie: "Birdies {n} — vous avez saisi vos chances ; créez-vous plus d’occasions.",
+      score_next_hole_btn: "Trou suivant →",
+      score_auto_next_off: "Trou suivant auto · Non",
+      score_auto_next_on: "Trou suivant auto · Oui",
+      voice_cmd_need_gps: "Pas de GPS : impossible de donner la distance ou le club",
+      voice_cmd_distance: "Green {center} · avant {front} · arrière {back} · corrigé {adj}",
+      voice_cmd_club: "Je conseille le {club} pour {d}",
+      voice_cmd_score: "Trou {n} {label} noté · {s} coups · total {total}",
+      voice_cmd_hole: "Trou {n} · Par {par}",
+      voice_cmd_unknown: "Je n’ai pas compris. Dites : trou suivant, noter birdie, distance, quel club",
+      my_quick_title: "⚙️ Raccourcis",
+      my_club_settings: "⚙️ Mes distances de clubs",
+      my_settings_open: "⚙️ Ouvrir les réglages (langue · unités · plein soleil)",
+      my_glasses_title: "🕶 Guide de connexion aux lunettes",
+      my_glasses_step1: "① Ouvrez l’adresse AIMX Golf dans le navigateur des lunettes",
+      my_glasses_step2: "② Mettez le même code de salle à 6 chiffres sur le téléphone et les lunettes, puis ☁️ Connecter pour synchroniser distance et scores",
+      my_glasses_step3: "③ Sur les lunettes, HUD active l’écran ultra-compact et ☀️ l’écran extérieur lumineux",
+      my_glasses_link: "☁️ Ouvrir la synchro · code de salle",
+      map_pin_back: "BACK",
+      map_pin_mid: "MID",
+      map_pin_front: "FRONT",
+      map_pin_plays: "Corrigé {d}",
+      ps_dist: "Distance",
+      ps_slope: "Pente latérale",
+      ps_elev: "Montée / descente",
     }
   };
   const PUTT_UNITS = {
@@ -7500,7 +8173,7 @@
     try { renderProfile(); } catch (_) {}
     try { tutorialRender(); } catch (_) {}
     try { updateWindHero(); } catch (_) {}
-    try { applyTournamentUI(); renderPlayHeroMeta(); applyUltraHud(); renderClubPresets(); applyDemoUI(); } catch (_) {}
+    try { applyTournamentUI(); renderPlayHeroMeta(); applyUltraHud(); renderClubPresets(); applyDemoUI(); applyOutdoorUI(); updateWindCard(); renderAiStrategy(); renderAiRoundAnalysis(); } catch (_) {}
     try { renderStatToggles(hole, (function () { const hh = currentHoleObj(); return hh && hh.par ? hh.par : null; })()); } catch (_) {}
     try { updateMap3DToggleLabel(); } catch (_) {}
     try { updateCompassUI(); } catch (_) {}
@@ -7868,6 +8541,9 @@
       distT.textContent = t('map_dist_wait');
       distS.textContent = t('map_sub_gps_calc');
     }
+    // v19: BACK / MID(보정 + 추천 클럽) / FRONT 거리 핀 배지 + 샷 배지 (210m DR)
+    try { updateMapPinStrip(frame, h); } catch (_) {}
+    try { renderMapShotBadges(); } catch (_) {}
     // v10: 샷 궤적 — 시작점 ● → 도착점 ▶ 실선 + 라벨(DR 238yd · 우 24yd)
     try { drawShotTrail(frame, toSvg, shotClamp); } catch (_) {}
     if (legend && (holeShots.length || shotPending)) legend.textContent = t('map_legend_default') + ' · ' + t('map_legend_shots');
@@ -8573,6 +9249,8 @@
       $('playsLike').textContent = holeLockedNow() ? t('pro_locked_short') : '--';
       $('clubRec').textContent = isPro() ? '--' : t('pro_locked_short');
       $('clubSub').textContent = isPro() ? t('club_sub_after') : t('club_sub_pro');
+      try { updateWindCard(); } catch (_) {}
+      try { renderAiStrategy(); } catch (_) {}
       try { updateUltraHud(); } catch (_) {}
       return;
     }
@@ -8591,13 +9269,17 @@
     if (!isPro()) {
       $('clubRec').textContent = t('pro_locked_short');
       $('clubSub').textContent = t('club_sub_pro');
+      try { updateWindCard(); } catch (_) {}
+      try { renderAiStrategy(); } catch (_) {}
       try { updateUltraHud(); } catch (_) {}
       return;
     }
     const rec = recommendClub(cd * windFactor());
     $('clubRec').textContent = rec.name;
     $('clubSub').textContent = rec.sub;
-    try { updateUltraHud(); } catch (_) {}
+    try { updateWindCard(); } catch (_) {}
+      try { renderAiStrategy(); } catch (_) {}
+      try { updateUltraHud(); } catch (_) {}
   }
 
   function updateWindUI() {
@@ -8618,6 +9300,7 @@
       $('windSummary').textContent = t('wind_summary_right', { s: windSpeed, d: windSpeed * 2 });
     }
     updateDistances();
+    try { updateWindCard(); } catch (_) {}
     try { renderLiveWindStatus(); } catch (_) {}
     try { updateWindAdjLine(); } catch (_) {}
     try { updateWindRainLine(); } catch (_) {}
@@ -8702,7 +9385,7 @@
     try { renderPuttQuickUI(a); } catch (_) {}
   }
   function syncAimRow() {
-    [0, 1, 2].forEach((i) => $('aimRow' + i).classList.toggle('selected', i === aimRow));
+    [0, 1, 2].forEach((i) => { const r = $('aimRow' + i); if (r) r.classList.toggle('selected', i === aimRow); });
   }
   function adjustAim(row, dir) {
     if (row === 0 || row === 'dist') {
@@ -9064,6 +9747,11 @@
       } catch (_) {}
     }
     try { renderStatsDash(); } catch (_) {}
+    const nsb = $('scoreNextStepBtn');
+    if (nsb) { nsb.classList.toggle('hidden', !(recorded && !unnum)); nsb.textContent = t('score_next_hole_btn'); }
+    const san = $('scoreAutoNextBtn');
+    if (san) { san.classList.toggle('on', scoreAutoNext); san.setAttribute('aria-checked', scoreAutoNext ? 'true' : 'false'); san.textContent = scoreAutoNext ? t('score_auto_next_on') : t('score_auto_next_off'); }
+    try { renderAiRoundAnalysis(); } catch (_) {}
     const rb = $('scoreResetBtn');
     if (rb && Date.now() > scoreResetArmedUntil) rb.textContent = t('score_reset');
   }
@@ -9174,6 +9862,7 @@
     saveScores();
     setScoreStatus('');
     renderScore();
+    if (scoreAutoNext) { try { stepScoreHole(1); } catch (_) {} }
   }
   $('scoreStrokesMinus').addEventListener('click', () => adjustScore('s', -1));
   $('scoreStrokesPlus').addEventListener('click', () => adjustScore('s', 1));
@@ -9439,6 +10128,62 @@
     if (tab) { try { setTab(tab); } catch (_) {} }
     return tab;
   }
+
+  // ---------- v19: 🎤 음성 명령 확장 — 다음 홀 / 이전 홀 / 파·버디·보기 기록 / 몇 야드(거리) / 무슨 클럽 ----------
+  function voiceCommand(transcript) {
+    const raw = String(transcript || '').trim();
+    const s = raw.toLowerCase();
+    if (!s) return null;
+    const unnum = !!(currentCourse && currentCourse.unnumbered);
+    const holeName = (n) => { const p = holeParByNum(n); return { n: n, par: p == null ? '-' : p }; };
+    // 1) 다음 홀 / 이전 홀
+    if (/(다음\s*홀|다음홀|next\s*hole|next\s*洞|次のホール|下一洞|下一个洞|trou\s*suivant)/.test(s)) {
+      if (unnum) return { action: 'next_hole', reply: '' };
+      stepScoreHole(1);
+      const hp = holeName(hole);
+      return { action: 'next_hole', reply: t('voice_cmd_hole', hp) };
+    }
+    if (/(이전\s*홀|앞\s*홀|전\s*홀|previous\s*hole|prev(ious)?\s*hole|前のホール|上一洞|trou\s*pr[eé]c[eé]dent)/.test(s)) {
+      if (unnum) return { action: 'prev_hole', reply: '' };
+      stepScoreHole(-1);
+      const hp = holeName(hole);
+      return { action: 'prev_hole', reply: t('voice_cmd_hole', hp) };
+    }
+    // 2) 점수 기록 — 버디 / 파 / 보기 / 더블
+    const scoreCmd = (diff, labelKey) => {
+      if (unnum) return { action: 'score', reply: '' };
+      quickScoreByPar(diff);
+      const e = scoreEntry(hole);
+      const tot = scoreTotals(scoreHoleNumbers());
+      return { action: 'score', diff: diff, reply: t('voice_cmd_score', { n: hole, label: t(labelKey), s: e.recorded ? e.s : '-', total: tot.count ? tot.total : '-' }) };
+    };
+    if (/(버디|birdie|バーディ|小鸟|小鳥|oiselet)/.test(s)) return scoreCmd(-1, 'quick_birdie');
+    if (/(더블|double\s*bogey|ダブルボギー|双柏忌|double)/.test(s)) return scoreCmd(2, 'quick_double');
+    if (/(보기|bogey|ボギー|柏忌)/.test(s)) return scoreCmd(1, 'quick_bogey');
+    if (/(^|\s)파(\s|로|를|$|기록|입력)|파\s*기록|파로|record\s*par|make\s*par|\bpar\b|パー|标准杆|老鹰|柏忌/.test(s)) return scoreCmd(0, 'quick_par');
+    // 3) 거리 (몇 야드/미터)
+    if (/(몇\s*(야드|미터|미터|m|거리)|거리|how\s*far|distance|何ヤード|距離|多远|多少码|距离|combien\s*de\s*m)/.test(s)) {
+      if (holeLockedNow()) return { action: 'distance', reply: t('voice_locked', { n: hole }) };
+      let md = null;
+      try { md = measureDistances(); } catch (_) {}
+      if (!md || md.cd == null) return { action: 'distance', reply: t('voice_cmd_need_gps') };
+      const uw = unitWord();
+      return { action: 'distance', reply: t('voice_cmd_distance', {
+        center: fmt(md.cd) + uw, front: fmt(md.fd) + uw, back: fmt(md.bd) + uw, adj: fmt(md.cd * windFactor()) + uw }) };
+    }
+    // 4) 무슨 클럽
+    if (/(무슨\s*클럽|어떤\s*클럽|추천\s*클럽|클럽|which\s*club|what\s*club|クラブ|什么杆|哪支杆|quel\s*club)/.test(s)) {
+      if (holeLockedNow()) return { action: 'club', reply: t('voice_locked', { n: hole }) };
+      let md = null;
+      try { md = measureDistances(); } catch (_) {}
+      if (!md || md.cd == null) return { action: 'club', reply: t('voice_cmd_need_gps') };
+      if (!isPro()) return { action: 'club', reply: t('voice_club_pro') };
+      const adj = md.cd * windFactor();
+      const rec = recommendClub(adj);
+      return { action: 'club', reply: t('voice_cmd_club', { club: rec.name, d: fmt(adj) + unitWord() }) };
+    }
+    return null;
+  }
   function startVoiceAsk() {
     const Rec = speechRecogCtor();
     if (!Rec) {
@@ -9465,9 +10210,16 @@
             else if (r0.transcript != null) text = String(r0.transcript);
           } else if (ev && ev.transcript != null) text = String(ev.transcript);
           setVoiceStatus(t('voice_ask_heard', { text: text }), 'ok');
-          voiceAskTab(text);
+          // v19: 음성 명령 확장 (다음 홀/이전 홀/파·버디·보기 기록/거리/무슨 클럽) → 즉시 실행 + 음성 응답
+          let vcmd = null;
+          try { vcmd = voiceCommand(text); } catch (_) { vcmd = null; }
           try { if (voiceTimer) clearTimeout(voiceTimer); } catch (_) {}
-          voiceTimer = setTimeout(() => { voiceTimer = null; try { speakCurrentTab(); } catch (_) {} }, 80);
+          if (vcmd && vcmd.reply) {
+            try { speakVoiceText(vcmd.reply); } catch (_) {}
+          } else {
+            voiceAskTab(text);
+            voiceTimer = setTimeout(() => { voiceTimer = null; try { speakCurrentTab(); } catch (_) {} }, 80);
+          }
         } catch (_) {}
       };
       voiceRecog.onerror = (ev) => {
@@ -9493,14 +10245,18 @@
   }
 
   function speakCurrentTab() {
-    // v15: 클릭(사용자 제스처) 순간에 동기적으로 단일 voiceAudioEl 을 무음 WAV 로 unlock.
-    //      · speechSynthesis 경로: 아래 unlockAudioForSpeech() 가 unlockVoiceAudioEl() 를 동기 호출
-    //      · 미지원 경로: 아래에서 곧바로 unlockVoiceAudioEl() → 같은 호출 스택에서 TTS 재생
-    //      600ms 뒤 폴백에서도 새 Audio 를 만들지 않고 그 이미 unlock 된 엘리먼트의 src 만 바꿔 play() 한다.
-    // v16: speechSynthesis 가 한 번 실패하면(voiceSynthFailed) 다음 클릭부터는 speechSynthesis 를 건너뛰고
-    //      클릭과 같은 호출 스택에서 즉시 <audio> TTS 를 재생한다 (user activation 100% 유지 · 지연 0ms).
     let text = '';
     try { text = buildVoiceText(); } catch (_) { text = ''; }
+    if (!text) return false;
+    return speakVoiceText(text);
+  }
+  // v15: 클릭(사용자 제스처) 순간에 동기적으로 단일 voiceAudioEl 을 무음 WAV 로 unlock.
+  //      · speechSynthesis 경로: 아래 unlockAudioForSpeech() 가 unlockVoiceAudioEl() 를 동기 호출
+  //      · 미지원 경로: 아래에서 곧바로 unlockVoiceAudioEl() → 같은 호출 스택에서 TTS 재생
+  //      600ms 뒤 폴백에서도 새 Audio 를 만들지 않고 그 이미 unlock 된 엘리먼트의 src 만 바꿔 play() 한다.
+  // v16: speechSynthesis 가 한 번 실패하면(voiceSynthFailed) 다음 클릭부터는 speechSynthesis 를 건너뛰고
+  //      클릭과 같은 호출 스택에서 즉시 <audio> TTS 를 재생한다 (user activation 100% 유지 · 지연 0ms).
+  function speakVoiceText(text) {
     if (!text) return false;
     const seq = ++voiceSeq;
     try { if (voiceStartTimer) { clearTimeout(voiceStartTimer); voiceStartTimer = null; } } catch (_) {}
@@ -10255,6 +11011,7 @@
     if (rb && Date.now() > shotResetArmedUntil) rb.textContent = t('shot_reset');
     renderShotHoleList();
     renderShotStats();
+    try { renderAiRoundAnalysis(); } catch (_) {}
   }
   function refreshShotUI() {
     try { updateShotTrackerUI(); } catch (_) {}
@@ -11562,7 +12319,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 18, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 19, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -12636,6 +13393,7 @@
     const ph = $('profileHandicap'); if (ph) ph.textContent = st.handicap == null ? '--' : Number(st.handicap).toFixed(1);
     const pa = $('profileAvgScore'); if (pa) pa.textContent = st.avg == null ? '--' : String(st.avg);
     renderProfileFeed(st);
+    try { renderAiRoundAnalysis(); } catch (_) {}
   }
 
   // ---------- 하단 고정 탭바 · 가로 스와이프 ----------
@@ -12907,6 +13665,23 @@
       out['landing-line'].features.push({ type: 'Feature', properties: { layer: 'landing-line' }, geometry: { type: 'LineString', coordinates: ring } });
       out.labels.push({ kind: 'landing', lon: scene.landing.lon, lat: scene.landing.lat, text: '⛳ ' + scene.club.name + ' ' + fmt(scene.club.dist) + unit, cls: 'map3d-landing-lbl' });
     }
+    // v19: Garmin/18Birdies 스타일 거리 핀 배지 — BACK / MID(보정 + 추천 클럽) / FRONT
+    try {
+      const gh = scene.h;
+      const gd = gh ? greenDistances(from, gh) : null;
+      if (gd && gd.center != null) {
+        const toFrom = bearingBetween(pin.lat, pin.lon, from.lat, from.lon);
+        const fPt = (toFrom != null) ? destPoint(pin.lat, pin.lon, toFrom, Math.max(0, gd.center - gd.front)) : [pin.lat, pin.lon];
+        const bPt = (toFrom != null) ? destPoint(pin.lat, pin.lon, (toFrom + 180) % 360, Math.max(0, gd.back - gd.center)) : [pin.lat, pin.lon];
+        const dm = (m) => fmt(m) + unit;
+        const locked = holeLockedNow();
+        const adjD = gd.center * windFactor();
+        const midClub = (!locked && isPro()) ? recommendClub(adjD).name : '';
+        out.labels.push({ kind: 'pin-front', lon: fPt[1], lat: fPt[0], text: 'FRONT ' + dm(gd.front), cls: 'map3d-pin-badge front', anchor: 'right' });
+        out.labels.push({ kind: 'pin-back', lon: bPt[1], lat: bPt[0], text: 'BACK ' + dm(gd.back), cls: 'map3d-pin-badge back', anchor: 'left' });
+        out.labels.push({ kind: 'pin-mid', lon: pin.lon, lat: pin.lat, text: 'MID ' + dm(gd.center) + ' · ' + dm(adjD) + (midClub ? ' · ' + midClub : ''), cls: 'map3d-pin-badge mid', anchor: 'top' });
+      }
+    } catch (_) {}
     for (let i = 0; i < holeShots.length; i++) {
       const s = holeShots[i];
       const dir = shotDirText(s.side, s.d);
@@ -13066,7 +13841,7 @@
     if (scene.tee) addMap3dMarker(scene.tee.lon, scene.tee.lat, 'map3d-tee', 'TEE', 'center');
     addMap3dMarker(scene.pin.lon, scene.pin.lat, 'map3d-pin', '⛳', 'bottom');
     if (scene.me) addMap3dMarker(scene.me.lon, scene.me.lat, 'map3d-me', '', 'center');
-    fc.labels.forEach((l) => { addMap3dMarker(l.lon, l.lat, l.cls || 'map3d-shot-lbl', l.text, 'center'); });
+    fc.labels.forEach((l) => { addMap3dMarker(l.lon, l.lat, l.cls || 'map3d-shot-lbl', l.text, l.anchor || 'center'); });
   }
   function fitMap3dToScene(scene) {
     if (!map3d || !map3dReady) return;
@@ -13526,6 +14301,7 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'pq-btn';
+      b.setAttribute('class', 'pq-btn');
       for (const k in attrs) b.setAttribute(k, attrs[k]);
       b.textContent = label;
       return b;
@@ -14132,7 +14908,16 @@
     set('ultraWind', playWindLineText());
     set('ultraAdj', ($('playsLike') && $('playsLike').textContent) || '--');
     set('ultraUnit', unit);
-    set('ultraHoleMeta', playHoleMetaText());
+    set('ultraHoleMeta', playHudHoleText());
+  }
+  // v19: 초간결 HUD 홀 표기 — H{n} · PAR {par}
+  function playHudHoleText() {
+    const cur = currentCourse;
+    if (cur && cur.unnumbered) return t('nearest_green');
+    let h = null;
+    try { h = currentHoleObj(); } catch (_) {}
+    const par = (h && h.par) ? h.par : holeParByNum(hole);
+    return t('hud_hole_short', { n: hole, par: par == null ? '-' : par });
   }
   function applyUltraHud() {
     try { if (document.body && document.body.classList) document.body.classList.toggle('hud-ultra', ultraHud); } catch (_) {}
@@ -14291,6 +15076,280 @@
     return !!focusEl;
   }
 
+  // ---------- v19: ☀️ 야외 밝은 화면 · 맞바람 카드 · 🎯 AI 전략 캐디 · 🤖 AI 라운드 분석 · 다음 홀 이동 ----------
+  const OUTDOOR_KEY = 'golf_outdoor_theme';
+  const SCORE_AUTO_NEXT_KEY = 'golf_score_auto_next';
+  let outdoorTheme = store.get(OUTDOOR_KEY) === '1';
+  let scoreAutoNext = store.get(SCORE_AUTO_NEXT_KEY) === '1';
+
+  function applyOutdoorUI() {
+    try { if (document.body && document.body.classList) document.body.classList.toggle('theme-outdoor', outdoorTheme); } catch (_) {}
+    const sw = $('outdoorModeBtn');
+    if (sw) {
+      sw.classList.toggle('on', outdoorTheme);
+      sw.setAttribute('aria-checked', outdoorTheme ? 'true' : 'false');
+      sw.textContent = outdoorTheme ? t('outdoor_mode_on') : t('outdoor_mode_off');
+    }
+    const qb = $('outdoorBtn');
+    if (qb) { qb.classList.toggle('on', outdoorTheme); qb.setAttribute('aria-pressed', outdoorTheme ? 'true' : 'false'); }
+    const ub = $('ultraOutdoorBtn');
+    if (ub) { ub.classList.toggle('on', outdoorTheme); ub.setAttribute('aria-pressed', outdoorTheme ? 'true' : 'false'); }
+    try { const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', outdoorTheme ? '#F1F5EC' : '#0B0F10'); } catch (_) {}
+  }
+  function setOutdoorTheme(on) {
+    outdoorTheme = !!on;
+    store.set(OUTDOOR_KEY, outdoorTheme ? '1' : '0');
+    applyOutdoorUI();
+    return outdoorTheme;
+  }
+  function toggleOutdoorTheme() { return setOutdoorTheme(!outdoorTheme); }
+
+  function windCardSubText() {
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) return t('wind_card_tour');
+    const pct = Math.round(Math.abs(windFactor() - 1) * 100);
+    if (windDir === 'head') return t('wind_card_head', { pct: pct });
+    if (windDir === 'tail') return t('wind_card_tail', { pct: pct });
+    const d = Math.round(windSpeed * 2);
+    if (windDir === 'left') return t('wind_card_left', { d: d });
+    return t('wind_card_right', { d: d });
+  }
+  function updateWindCard() {
+    const el = $('windCardSub');
+    if (el) el.textContent = windCardSubText();
+  }
+
+  function aiClosestClub(list, target) {
+    let best = list[0], md = Infinity;
+    for (const c of list) { const df = Math.abs(Number(c.dist) - target); if (df < md) { md = df; best = c; } }
+    return best;
+  }
+  function planAiShots(remStart, policy) {
+    const all = clubs().filter((c) => Number(c.dist) > 0).sort((a, b) => Number(b.dist) - Number(a.dist));
+    const playable = all.filter((c) => c.id !== 'putter');
+    if (!playable.length) return { shots: [], total: 0, rest: remStart };
+    const longest = playable[0];
+    const shots = [];
+    let rem = remStart, guard = 0;
+    while (rem > 0.5 && shots.length < 5 && guard++ < 12) {
+      const prev = shots.length ? shots[shots.length - 1].id : null;
+      const noRepeat = playable.filter((c) => c.id !== prev);
+      const pool = noRepeat.length ? noRepeat : playable;
+      let club = null;
+      if (rem <= 25) {
+        club = aiClosestClub(all, rem);
+      } else if (rem <= longest.dist * 0.96) {
+        club = aiClosestClub(pool, rem);
+      } else if (policy === 'attack') {
+        club = pool[0];
+      } else {
+        const first = (shots.length === 0) ? pool.filter((c) => c.id !== 'driver') : pool;
+        const cand = first.length ? first : pool;
+        for (const c of cand) { if (rem - c.dist >= 80) { club = c; break; } }
+        if (!club) club = aiClosestClub(cand, rem);
+      }
+      shots.push({ id: club.id, name: club.name, dist: Number(club.dist) });
+      rem -= Number(club.dist);
+      if (rem <= 12) break; // 그린 도달
+    }
+    const total = shots.reduce((a, s) => a + s.dist, 0);
+    return { shots: shots, total: total, rest: Math.max(0, rem) };
+  }
+  function computeAiStrategy() {
+    let h = null; try { h = currentHoleObj(); } catch (_) {}
+    let par = (h && h.par) ? Number(h.par) : null;
+    if (par == null) { try { const p = holeParByNum(hole); par = p == null ? 4 : Number(p); } catch (_) { par = 4; } }
+    const out = { hasGps: false, locked: false, par: par, remaining: null, adj: null, safe: null, attack: null };
+    let locked = false; try { locked = holeLockedNow(); } catch (_) {}
+    if (locked) { out.locked = true; return out; }
+    let md = null; try { md = measureDistances(); } catch (_) {}
+    if (!md || md.cd == null) return out;
+    const adj = md.cd * windFactor();
+    out.hasGps = true; out.remaining = md.cd; out.adj = adj;
+    out.safe = planAiShots(adj, 'safe');
+    out.attack = planAiShots(adj, 'attack');
+    return out;
+  }
+  function aiShotsText(plan) {
+    if (!plan || !plan.shots || !plan.shots.length) return '--';
+    return plan.shots.map((s) => s.name + ' ' + fmt(s.dist) + unit).join(' → ');
+  }
+  function aiPlanTotalText(plan) {
+    if (!plan || !plan.shots || !plan.shots.length) return '';
+    return t('ai_strat_total', { d: fmt(plan.total) + unit }) + ' · ' + (plan.rest <= 12 ? t('ai_strat_on_green') : t('ai_strat_rest', { r: fmt(plan.rest) + unit }));
+  }
+  function renderAiStrategy() {
+    const box = $('aiStrategy');
+    if (!box) return;
+    const st = computeAiStrategy();
+    const emptyEl = $('aiStratEmpty'), grid = $('aiStratGrid'), meta = $('aiStratMeta');
+    if (meta) meta.textContent = (st.adj != null) ? t('ai_strat_meta', { par: st.par, d: fmt(st.adj) + unit }) : ('PAR ' + st.par);
+    if (!st.hasGps) {
+      if (emptyEl) { emptyEl.classList.remove('hidden'); emptyEl.textContent = st.locked ? t('ai_strat_locked') : t('ai_strat_need_gps'); }
+      if (grid) grid.classList.add('hidden');
+      return;
+    }
+    if (emptyEl) { emptyEl.classList.add('hidden'); emptyEl.textContent = ''; }
+    if (grid) grid.classList.remove('hidden');
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    set('aiSafeShots', aiShotsText(st.safe));
+    set('aiSafeTotal', aiPlanTotalText(st.safe));
+    set('aiSafeDesc', t('ai_strat_safe_desc', { n: st.safe.shots.length }));
+    set('aiAttackShots', aiShotsText(st.attack));
+    set('aiAttackTotal', aiPlanTotalText(st.attack));
+    set('aiAttackDesc', t('ai_strat_attack_desc', { n: st.attack.shots.length }));
+  }
+
+  function computeAiRoundAnalysis() {
+    let nums = [1];
+    try { ensureScoresLoaded(); nums = scoreHoleNumbers(); } catch (_) {}
+    const cur = { holes: 0, total: 0, par: 0, putts: 0, threePutts: 0, firH: 0, firT: 0, girH: 0, girT: 0, doublePlus: 0, birdies: 0 };
+    for (const n of nums) {
+      const e = scoreEntry(n);
+      if (!e || !e.recorded) continue;
+      cur.holes++;
+      cur.total += e.s;
+      if (e.par != null) cur.par += e.par;
+      cur.putts += e.p;
+      if (e.p >= 3) cur.threePutts++;
+      if (e.fir !== null && (e.par == null || e.par >= 4)) { cur.firT++; if (e.fir) cur.firH++; }
+      if (e.gir !== null) { cur.girT++; if (e.gir) cur.girH++; }
+      if (e.par != null) { const d = e.s - e.par; if (d >= 2) cur.doublePlus++; if (d <= -1) cur.birdies++; }
+    }
+    let rounds = []; try { rounds = loadRoundHistory(); } catch (_) {}
+    let st = null; try { st = computeRoundStats(rounds); } catch (_) {}
+    let driveAvg = null;
+    let shotUsed = 0;
+    try {
+      for (const k of Object.keys(shotStats || {})) {
+        const x = shotStats[k];
+        if (x && Number(x.count) > 0) shotUsed++;
+      }
+      const d = shotStats && shotStats.driver;
+      if (d && Number(d.count) > 0) driveAvg = Number(d.sum) / Number(d.count);
+    } catch (_) {}
+    const hasData = cur.holes > 0 || rounds.length > 0 || shotUsed > 0;
+    const tips = [];
+    if (cur.holes > 0) {
+      const avgP = Math.round(cur.putts / cur.holes * 10) / 10;
+      if (cur.threePutts >= 1) tips.push(t('ai_tip_three_putt', { n: cur.threePutts }));
+      else if (cur.putts > cur.holes * 2) tips.push(t('ai_tip_putts_many', { n: cur.putts, avg: avgP }));
+      if (cur.girT >= 1) { const p = Math.round(100 * cur.girH / cur.girT); tips.push(p < 45 ? t('ai_tip_gir_low', { p: p }) : t('ai_tip_gir_ok', { p: p })); }
+      if (cur.firT >= 1) { const p = Math.round(100 * cur.firH / cur.firT); tips.push(p < 50 ? t('ai_tip_fir_low', { p: p }) : t('ai_tip_fir_ok', { p: p })); }
+      if (cur.doublePlus >= 2) tips.push(t('ai_tip_double', { n: cur.doublePlus }));
+      if (cur.birdies >= 1) tips.push(t('ai_tip_birdie', { n: cur.birdies }));
+    }
+    if (driveAvg != null) tips.push(t('ai_tip_drive', { d: fmt(driveAvg) + unit }));
+    let next = '';
+    if (cur.holes > 0 && (cur.threePutts >= 1 || cur.putts > cur.holes * 2)) next = t('ai_round_next_putt');
+    else if (cur.holes > 0 && cur.firT >= 1 && (cur.firH / cur.firT) < 0.5) next = t('ai_round_next_tee');
+    else next = t('ai_round_next_default');
+    return { hasData: hasData, cur: cur, rounds: rounds.length, stats: st, driveAvg: driveAvg, tips: tips, next: next };
+  }
+  function aiRoundLines(a) {
+    const lines = [];
+    if (a.cur.holes > 0) {
+      const diff = a.cur.par ? (a.cur.total - a.cur.par) : 0;
+      const parTxt = a.cur.par ? (diff === 0 ? 'E' : (diff > 0 ? '+' + diff : String(diff))) : '-';
+      lines.push({ cls: 'ai-round-line', text: t('ai_round_today', { n: a.cur.holes, total: a.cur.total, par: parTxt }) });
+      lines.push({ cls: 'ai-round-line', text: t('ai_round_putts', { p: a.cur.putts, t: a.cur.threePutts, avg: Math.round(a.cur.putts / a.cur.holes * 10) / 10 }) });
+      if (a.cur.firT >= 1 || a.cur.girT >= 1) {
+        lines.push({ cls: 'ai-round-line', text: t('ai_round_fir_gir', {
+          f: a.cur.firT >= 1 ? Math.round(100 * a.cur.firH / a.cur.firT) + '%' : '--',
+          g: a.cur.girT >= 1 ? Math.round(100 * a.cur.girH / a.cur.girT) + '%' : '--' }) });
+      }
+    }
+    if (a.driveAvg != null) lines.push({ cls: 'ai-round-line', text: t('ai_round_drive', { d: fmt(a.driveAvg) + unit }) });
+    if (a.stats && a.stats.rounds > 0) {
+      lines.push({ cls: 'ai-round-line', text: t('ai_round_history', { n: a.stats.rounds, avg: a.stats.avg == null ? '--' : a.stats.avg, h: a.stats.handicap == null ? '--' : Number(a.stats.handicap).toFixed(1) }) });
+    }
+    return lines;
+  }
+  function fillAiRoundBody(box, a) {
+    if (!box) return;
+    box.innerHTML = '';
+    const add = (cls, text) => { const el = document.createElement('div'); el.className = cls; el.textContent = text; box.appendChild(el); return el; };
+    if (!a.hasData) {
+      add('status-line ai-round-empty', t('ai_round_empty'));
+      return;
+    }
+    for (const l of aiRoundLines(a)) add(l.cls, l.text);
+    if (a.tips.length) {
+      add('ai-round-sub', t('ai_round_focus'));
+      for (const tip of a.tips) add('ai-round-tip', tip);
+    }
+    add('ai-round-sub', t('ai_round_next'));
+    add('ai-round-tip', a.next);
+  }
+  function renderAiRoundAnalysis() {
+    const a = computeAiRoundAnalysis();
+    fillAiRoundBody($('roundAiBody'), a);
+    fillAiRoundBody($('profileAiBody'), a);
+  }
+  function setScoreAutoNext(on) {
+    scoreAutoNext = !!on;
+    store.set(SCORE_AUTO_NEXT_KEY, scoreAutoNext ? '1' : '0');
+    try { renderScore(); } catch (_) {}
+    return scoreAutoNext;
+  }
+  function toggleScoreAutoNext() { return setScoreAutoNext(!scoreAutoNext); }
+
+  // v19: Garmin/18Birdies 스타일 지도 배지 — BACK / MID(보정 + 추천 클럽) / FRONT · 샷 배지(210m DR)
+  function mapPinValues(h) {
+    let fd = null, cd = null, bd = null;
+    try {
+      if (currentPos && h) { const gd = greenDistances(currentPos, h); fd = gd.front; cd = gd.center; bd = gd.back; }
+      else if (h && h.tee) { const gd = greenDistances({ lat: h.tee[0], lon: h.tee[1] }, h); fd = gd.front; cd = gd.center; bd = gd.back; }
+    } catch (_) {}
+    return { fd: fd, cd: cd, bd: bd };
+  }
+  function updateMapPinStrip(frame, h) {
+    const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+    const g = mapPinValues(h);
+    const d = (m) => (m == null ? '--' : fmt(m) + unit);
+    set('mpFront', d(g.fd));
+    set('mpBack', d(g.bd));
+    set('mpMid', d(g.cd));
+    let locked = false; try { locked = holeLockedNow(); } catch (_) {}
+    if (g.cd == null) { set('mpMidPlay', t('map_pin_plays', { d: '--' })); set('mpMidClub', locked ? t('pro_locked_short') : '--'); return; }
+    const adj = g.cd * windFactor();
+    set('mpMidPlay', t('map_pin_plays', { d: fmt(adj) + unit }));
+    if (locked) { set('mpMidClub', t('pro_locked_short')); return; }
+    if (!isPro()) { set('mpMidClub', '--'); return; }
+    set('mpMidClub', recommendClub(adj).name);
+  }
+  function renderMapShotBadges() {
+    const box = $('mapShotBadges');
+    if (!box) return;
+    box.innerHTML = '';
+    try { ensureHoleShotsLoaded(); } catch (_) {}
+    const mk = (label, live) => {
+      const s = document.createElement('span');
+      s.className = 'ms-badge' + (live ? ' live' : '');
+      s.textContent = label;
+      box.appendChild(s);
+    };
+    for (let i = 0; i < holeShots.length; i++) {
+      const s = holeShots[i];
+      mk(fmt(s.d) + unit + ' ' + shotClubCode(s.club));
+    }
+    if (shotPending && currentPos) {
+      const d = haversine(shotPending.f[0], shotPending.f[1], currentPos.lat, currentPos.lon);
+      if (d >= SHOT_MIN_M) mk(fmt(d) + unit + ' ' + shotClubCode(shotPending.club) + ' …', true);
+    }
+  }
+
+  (function bindV19() {
+    try {
+      const ob = $('outdoorBtn'); if (ob) ob.addEventListener('click', () => { try { toggleOutdoorTheme(); } catch (_) {} });
+      const om = $('outdoorModeBtn'); if (om) om.addEventListener('click', () => { try { toggleOutdoorTheme(); } catch (_) {} });
+      const uo = $('ultraOutdoorBtn'); if (uo) uo.addEventListener('click', () => { try { toggleOutdoorTheme(); } catch (_) {} });
+      const ns = $('scoreNextStepBtn'); if (ns) ns.addEventListener('click', () => { try { stepScoreHole(1); } catch (_) {} });
+      const an = $('scoreAutoNextBtn'); if (an) an.addEventListener('click', () => { try { toggleScoreAutoNext(); } catch (_) {} });
+      const pc = $('profileClubBtn'); if (pc) pc.addEventListener('click', () => { try { openQuickClubEditor(); } catch (_) {} });
+      const ps = $('profileSettingsBtn'); if (ps) ps.addEventListener('click', () => { try { openSettingsModal(); } catch (_) {} });
+    } catch (_) {}
+  })();
+
   (function bindV18() {
     try {
       const db = $('demoModeBtn'); if (db) db.addEventListener('click', () => { try { toggleDemoMode(); } catch (_) {} });
@@ -14348,6 +15407,16 @@
       quickClub: { open: openQuickClubEditor, lastFocus: function () { return lastQuickClubFocus; } },
       clubGrid: function () { return $('clubGrid'); }
     };
+    window.__golfV19 = {
+      outdoor: { on: function () { return outdoorTheme; }, set: setOutdoorTheme, toggle: toggleOutdoorTheme, key: OUTDOOR_KEY },
+      aiStrat: { compute: computeAiStrategy, render: renderAiStrategy, plan: planAiShots },
+      aiRound: { compute: computeAiRoundAnalysis, render: renderAiRoundAnalysis },
+      scoreNext: { auto: function () { return scoreAutoNext; }, set: setScoreAutoNext, toggle: toggleScoreAutoNext, step: function () { stepScoreHole(1); } },
+      voiceCmd: voiceCommand,
+      hudText: playHudHoleText,
+      windCard: { sub: windCardSubText, update: updateWindCard },
+      mapBadges: { pins: updateMapPinStrip, shots: renderMapShotBadges }
+    };
     window.__golfV15 = {
       voice: {
         audioEl: function () { return voiceAudioEl; }, unlocked: function () { return voiceAudioUnlocked; },
@@ -14373,6 +15442,8 @@
   }
   applyI18nDom();
   try { applyUltraHud(); applyTournamentUI(); renderClubPresets(); applyDemoUI(); } catch (_) {}
+  try { applyOutdoorUI(); } catch (_) {}
+  try { updateWindCard(); } catch (_) {}
   bindGreenSpeedRow();
   $('findNearbyBtn').textContent = t('find_idle');
   $('puttStatus').textContent = t('putt_status_init');
