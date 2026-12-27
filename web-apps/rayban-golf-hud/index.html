@@ -2597,11 +2597,12 @@
   .strat-card.sel { opacity: 1; }
   .strat-card.a.sel { border-color: #7dd3fc; }
   .strat-card.b.sel { border-color: var(--green); }
-  .strat-card-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; }
+  .strat-card-head { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; flex-wrap: wrap; row-gap: 4px; }
+  .strat-card-head > span { white-space: nowrap; }
   .strat-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; font-size: 12px; font-weight: 900; color: #0A0F0A; }
   .strat-badge.a { background: #7dd3fc; }
   .strat-badge.b { background: var(--green); }
-  .strat-risk { margin-left: auto; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
+  .strat-risk { margin-left: auto; font-size: 10.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--border); white-space: nowrap; }
   .strat-risk.low { color: var(--green); border-color: rgba(183, 247, 85, 0.5); }
   .strat-risk.caution { color: var(--amber); border-color: var(--amber); }
   .strat-risk.high { color: var(--red); border-color: var(--red); }
