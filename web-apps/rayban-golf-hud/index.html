@@ -23793,8 +23793,6 @@
     el.classList.remove('hidden');
     if (typeof tournamentMode !== 'undefined' && tournamentMode) { setT(el, t('adjust_tour_line')); return; }
     if (holeLockedNow()) { setT(el, t('pro_locked_short')); return; }
-    var capA = null; try { capA = aiCapInfo(); } catch (_) {}
-    if (capA) { setT(el, t('adjust_none')); return; }
     const cd = md.cd, adj = playsLikeAdjusted(cd), wf = windFactor(), tf = tempFactor(), sd = slopeDeltaMeters();
     const parts = [];
     const du = (m) => fmt(Math.abs(m)) + unit;
