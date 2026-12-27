@@ -3360,6 +3360,7 @@
   // v18: 🎯 가상 코스 데모 모드 (opt-in) · ⚙️ 클럽 추가 바로가기
   let demoMode = false;       // 데모 모드 ON/OFF — 처음엔 꺼짐 (GPS 미연결 '--' 초기 상태 유지)
   let demoReturn = null;      // 데모 이전 코스·홀 복원용
+  let demoResumeGps = false;  // 데모 전에 실제 GPS 가 켜져 있었으면 데모 종료 시 다시 켠다
   let lastQuickClubFocus = '';
   const DEMO_POS = { lat: 49.16388, lon: -122.61626, acc: 5 }; // Redwoods Golf Course 1번 홀 티박스
   // ===== 반경 20km 주변 골프장 검색 상태 =====
@@ -10630,7 +10631,7 @@
   }
   function onPosition(pos) {
     // v18: 실제 GPS 수신 성공 → 데모 모드 자동 해제
-    if (demoMode) { demoMode = false; demoReturn = null; try { applyDemoUI(); } catch (_) {} }
+    if (demoMode) { demoMode = false; demoReturn = null; demoResumeGps = false; try { applyDemoUI(); } catch (_) {} }
     currentPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
     if (!findBusy) findNote = null;
     lastGeoError = null;
@@ -14232,6 +14233,7 @@
     if (on === demoMode) { applyDemoUI(); return demoMode; }
     if (on) {
       demoReturn = { courseSel: courseSel, hole: hole };
+      demoResumeGps = watchId != null;
       stopRealGpsWatch();
       demoMode = true;
       applyDemoUI();
@@ -14255,6 +14257,11 @@
     try { updateWindHero(); } catch (_) {}
     try { renderWeather(); } catch (_) {}
     try { refreshRadarUI(); } catch (_) {}
+    // 데모 전에 실제 GPS 를 쓰고 있었으면 데모 종료 후 실제 GPS 를 다시 켠다
+    if (demoResumeGps) {
+      demoResumeGps = false;
+      try { if (startGpsWatch()) $('gpsStatus').textContent = t('gps_locating'); } catch (_) {}
+    }
     return demoMode;
   }
   function toggleDemoMode() { return setDemoMode(!demoMode); }
