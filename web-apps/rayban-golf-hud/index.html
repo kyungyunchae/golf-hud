@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Caddie">
-<meta name="app-version" content="22">
+<meta name="app-version" content="23">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -2625,6 +2625,189 @@
   #mapStrat .ms-haz.bunker { fill: rgba(236, 175, 105, 0.55); stroke: #ECAF69; stroke-width: 1; }
   #mapStrat .ms-haz.water { fill: rgba(91, 155, 213, 0.5); stroke: #5B9BD5; stroke-width: 1; }
   #mapStrat .ms-haz.risk-high { stroke: #E2706B; stroke-width: 2; }
+
+  /* ===================== v23: GPS 출처 표시 · AI 제한 안내 · 퍼팅 측정기 메인 바 ===================== */
+  .gps-info { font-size: 10.5px; line-height: 1.3; font-weight: 700; border-radius: 9px; padding: 3px 8px; border: 1px solid var(--border); background: rgba(26,36,32,.65); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gps-info.real { color: var(--cyan); border-color: rgba(216,227,211,.28); }
+  .gps-info.demo { color: var(--amber); border-color: rgba(236,175,105,.45); background: rgba(236,175,105,.08); }
+  .gps-info.none { color: var(--muted); }
+  .aicap-note { font-size: 12px; line-height: 1.4; font-weight: 800; color: var(--amber); border: 1px solid rgba(236,175,105,.5); background: rgba(236,175,105,.1); border-radius: 12px; padding: 8px 10px; overflow-wrap: anywhere; }
+  .aicap-note.hidden { display: none; }
+  .putt-sensor-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 1px solid var(--border); background: rgba(26,36,32,.85); border-radius: 12px; padding: 8px 12px; margin-top: 8px; min-height: 44px; }
+  .putt-sensor-bar[data-state="measuring"], .putt-sensor-bar[data-state="done"] { border-color: rgba(183,247,85,.55); }
+  .putt-sensor-bar[data-state="denied"], .putt-sensor-bar[data-state="error"], .putt-sensor-bar[data-state="unsupported"] { border-color: rgba(236,175,105,.6); }
+  .sensor-main-btn { appearance: none; border: 1px solid rgba(183,247,85,.5); background: rgba(183,247,85,.1); color: var(--green); font-weight: 900; font-size: 14px; border-radius: 10px; padding: 8px 12px; min-height: 36px; white-space: nowrap; }
+  .sensor-main-btn.on { background: var(--green); color: #0b1206; }
+  .sensor-state-tag { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .sensor-state-tag.measuring, .sensor-state-tag.done { color: var(--green); }
+  .sensor-state-tag.denied, .sensor-state-tag.error, .sensor-state-tag.unsupported { color: var(--amber); }
+  .sensor-state-line { font-size: 11.5px; line-height: 1.35; font-weight: 700; color: var(--muted); overflow-wrap: anywhere; }
+  .sensor-state-line.measuring, .sensor-state-line.done { color: var(--green); }
+  .sensor-state-line.denied, .sensor-state-line.error, .sensor-state-line.unsupported { color: var(--amber); }
+  .sensor-detail { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 12px; border: 1px dashed var(--border); margin-top: 6px; }
+  .sensor-readings { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+  .sensor-actions { display: flex; gap: 6px; }
+  .sensor-actions button { flex: 1 1 0; min-height: 36px; font-size: 13px; padding: 6px 8px; }
+  .sensor-disclaimer { font-size: 11px; color: var(--amber); font-weight: 700; line-height: 1.3; }
+
+  /* ===================== v23 P1: 퍼팅 PUTTING GUIDE · 2D 포인트 큰 콜아웃 · 전략 통합 카드 · 레이더 기본 펼침 · 상단 1줄 ===================== */
+  .putt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .putt-guide-title { font-size: 15px; font-weight: 900; letter-spacing: 0.04em; color: var(--green); }
+  .putt-pred-badge { font-size: 11px; font-weight: 800; color: #0c1204; background: #ECAF69; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .putt-ctx-summary { font-size: 12px; font-weight: 800; color: var(--muted); text-align: left; padding: 2px 2px 0; line-height: 1.35; overflow-wrap: anywhere; }
+  /* 퍼팅 탭 중복 설명·범례 접기 (DOM 은 유지 — 접근성/테스트 텍스트 보존) */
+  #puttResult #aimDetail, #puttResult #aimAccuracy, #puttResult #aimViewHint, #puttResult #putt3dCap, #puttResult #puttTicksNote, #puttResult #puttLegend { display: none !important; }
+  #puttPinMark line { stroke-opacity: 0.9; }
+  #puttPinBox { filter: drop-shadow(0 3px 8px rgba(0,0,0,0.55)); }
+  #puttPinBig, #puttPinBigSub, #puttPinBigDist { pointer-events: none; }
+  .putt-pin-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .putt-pin-info { font-size: 12px; color: var(--muted); font-weight: 700; line-height: 1.35; }
+  .putt-pin-info.on { color: var(--green); font-weight: 800; }
+
+  /* AI 전략 통합 카드 — A = 라임(#B7F755), B = 오렌지(#ECAF69) */
+  .ai-plan .ai-strat-grid.plan-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .plan-card { appearance: none; display: flex; flex-direction: column; gap: 3px; align-items: stretch; text-align: left; width: 100%; min-width: 0; padding: 6px 7px 7px; border-radius: 14px; border: 1.5px solid var(--border); background: rgba(20,28,24,.92); color: var(--text); font-family: inherit; cursor: pointer; transition: border-color .12s, box-shadow .12s, opacity .12s; }
+  .plan-card.a { --pc: #B7F755; }
+  .plan-card.b { --pc: #ECAF69; }
+  .plan-card .plan-card-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
+  .plan-card .plan-title { font-size: 13.5px; font-weight: 900; color: var(--pc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .plan-card .plan-rec-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: transparent; border: 1.5px solid var(--pc); opacity: 0.35; }
+  .plan-card.rec .plan-rec-dot { background: var(--pc); opacity: 1; }
+  .plan-card .plan-mini { display: block; width: 100%; height: auto; aspect-ratio: 130 / 92; border-radius: 10px; background: #0d2118; }
+  .plan-card .plan-route { font-size: 17px; font-weight: 900; text-align: center; color: var(--text); letter-spacing: 0.01em; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plan-card .plan-row { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; border-top: 1px solid rgba(255,255,255,.06); padding-top: 3px; min-width: 0; }
+  .plan-card .plan-k { font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .plan-card .plan-v { font-size: 13px; font-weight: 900; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plan-card .plan-risk { font-size: 13px; font-weight: 900; white-space: nowrap; }
+  .plan-card .plan-risk.low { color: var(--green); }
+  .plan-card .plan-risk.caution { color: var(--amber); }
+  .plan-card .plan-risk.high { color: var(--red); }
+  .plan-card:not(.sel) { opacity: 0.62; }
+  .plan-card.sel { border-color: var(--pc); box-shadow: 0 0 0 1px var(--pc) inset; }
+  .plan-card.active-plan { box-shadow: 0 0 0 2px var(--pc) inset, 0 0 14px rgba(183,247,85,.12); opacity: 1; }
+  .plan-card.b.active-plan { box-shadow: 0 0 0 2px #ECAF69 inset, 0 0 14px rgba(236,175,105,.14); }
+  .plan-card:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .plan-reason { font-size: 12px; line-height: 1.35; font-weight: 800; color: var(--text); background: rgba(183,247,85,.06); border: 1px solid rgba(183,247,85,.22); border-radius: 10px; padding: 5px 8px; overflow-wrap: anywhere; }
+  .plan-reason[data-plan="B"] { background: rgba(236,175,105,.07); border-color: rgba(236,175,105,.32); }
+  .plan-note { font-size: 10.5px; line-height: 1.35; color: var(--muted); font-weight: 700; }
+  .v23-chips-compat { display: none !important; }
+  .v23-compat { display: none !important; }
+  .strat-hazard-line { font-size: 11.5px; font-weight: 800; color: var(--amber); line-height: 1.35; }
+  .strat-hazard-line:empty { display: none; }
+
+  /* 비구름 레이더 기본 펼침 */
+  #tab-wind .radar-box { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--border); background: rgba(16,22,20,.85); border-radius: 16px; padding: 10px 12px; }
+  #tab-wind .radar-box .radar-view { display: block; position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 1.5px solid rgba(183,247,85,.35); background: #0a0f0d; }
+  .radar-meta { font-size: 11.5px; line-height: 1.35; font-weight: 800; color: var(--cyan); }
+  .radar-meta:empty { display: none; }
+  .radar-legend-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+  .radar-legend-row .rlg { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .rlg-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+  .rlg-dot.g { background: #4ade80; } .rlg-dot.y { background: #facc15; } .rlg-dot.o { background: #fb923c; }
+  .rlg-txt { flex: 1 1 100%; }
+  @media (max-width: 759px) and (max-height: 640px) { #tab-wind #radarBox .radar-view, #tab-wind #radarNote { display: block; } }
+
+  /* 코스 1줄 압축 */
+  .course-head-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+  .course-change-btn { appearance: none; min-height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid rgba(183,247,85,.45); background: rgba(183,247,85,.1); color: var(--green); font-family: inherit; font-size: 12px; font-weight: 900; white-space: nowrap; cursor: pointer; }
+  .course-change-btn.open { background: var(--green); color: #0b1206; }
+  .course-bar.compact { padding: 6px 10px; gap: 0; }
+  .course-bar.compact .course-head { align-items: center; gap: 6px; flex-wrap: nowrap; }
+  .course-bar.compact .course-head > div:last-child { width: auto !important; flex: 0 0 auto !important; margin-left: auto; justify-content: flex-end !important; flex-direction: row !important; }
+  .course-bar.compact .course-head > div:first-child { flex: 1 1 auto !important; min-width: 0; overflow: hidden; }
+  .course-bar.compact .course-badge { display: none !important; }
+  .course-bar.compact .course-head > div:first-child { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+  .course-bar.compact .course-head .plays-label { display: none; }
+  .course-bar.compact .course-name { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .course-bar.compact .course-row, .course-bar.compact .course-meta, .course-bar.compact .nearby-list { display: none !important; }
+  /* 폰에서 중복 로고·코스명 정리 (play-hero-head 의 AIMX GOLF · 코스명은 코스 1줄과 겹침) */
+  @media (max-width: 760px) {
+    .play-hero-brand, .play-hero-golf, .play-hero-course { display: none !important; }
+    .play-hero-head { justify-content: flex-end; }
+  }
+  /* 320~390px 반응형 — 글자 잘림/겹침 방지 */
+  @media (max-width: 390px) {
+    .plan-card { padding: 7px 6px 8px; gap: 3px; }
+    .plan-card .plan-title { font-size: 12.5px; }
+    .plan-card .plan-route { font-size: 15px; }
+    .plan-card .plan-k { font-size: 11px; }
+    .plan-card .plan-v, .plan-card .plan-risk { font-size: 12px; }
+    .putt-guide-title { font-size: 14px; }
+    .putt-ctx-summary { font-size: 11.5px; }
+  }
+  @media (max-width: 340px) {
+    .plan-card { padding: 6px 5px 7px; }
+    .plan-card .plan-title { font-size: 11.5px; }
+    .plan-card .plan-route { font-size: 13.5px; }
+    .plan-card .plan-k { font-size: 10px; }
+    .plan-card .plan-v, .plan-card .plan-risk { font-size: 11px; }
+    .course-bar.compact .course-name { font-size: 13px; }
+    .putt-pred-badge { font-size: 10px; padding: 2px 7px; }
+  }
+
+  /* ===================== v23: 안경 HUD — 기본은 정보만 크게 · 메뉴 버튼으로만 탭/하단 4버튼 펼침 (시안 2) ===================== */
+  .ultra-hud { padding: 14px 18px; gap: 6px; }
+  .ultra-hud .ultra-tabs, .ultra-hud .ultra-actions { display: none; }
+  .ultra-hud.menu-open .ultra-tabs { display: flex; }
+  .ultra-hud.menu-open .ultra-actions { display: grid; }
+  .ultra-menu-btn { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 10px; border-radius: 12px; border: 1.5px solid #2a2a2a; background: #0c0c0c; color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+  .ultra-menu-btn.on { background: var(--green); border-color: var(--green); color: #0A0F0A; }
+  .ultra-menu-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .ultra-top { align-items: center; gap: 8px; }
+  .ultra-brand { font-size: 22px; letter-spacing: 0.12em; }
+  .ultra-hole { font-size: 16px; color: var(--muted); margin-left: 2px; }
+  .ultra-hud .ultra-cols { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 4px 12px; }
+  .ultra-hud .ultra-left { justify-content: flex-start; gap: 4px; }
+  .ultra-like-label { font-size: 15px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted); }
+  .ultra-hud .ultra-main .ultra-num { font-size: clamp(44px, 13.5vw, 92px); line-height: 1; color: var(--green); }
+  .ultra-main .ultra-unit-row { display: flex; align-items: baseline; gap: 8px; }
+  .ultra-main .ultra-unit-row .ultra-unit { display: none; } /* 거리 숫자에 단위가 함께 표시되므로 중복 단위 숨김 (DOM 유지) */
+  .ultra-hud .ultra-main .ultra-label { display: none; }
+  .ultra-hud .ultra-clubbadge { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 8px; border: none; background: transparent; padding: 0; border-radius: 0; }
+  .ultra-hud .ultra-club-code { font-size: clamp(24px, 6vw, 38px); color: #F0F4EF; }
+  .ultra-hud .ultra-club-name { font-size: 13px; }
+  .ultra-hud .ultra-bottom-row { flex-direction: row; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ultra-hud .ultra-wind { font-size: clamp(15px, 3.4vw, 21px); }
+  .ultra-hud .ultra-windcorr { font-size: clamp(11px, 2.5vw, 15px); }
+  .ultra-hud .ultra-fcb { flex-direction: row; gap: 16px; border-left: none; padding-left: 0; margin-top: auto; align-items: baseline; }
+  .ultra-hud .ultra-fcb-head { display: none; }
+  .ultra-hud .ultra-fcb-row { justify-content: flex-start; gap: 5px; max-width: none; }
+  .ultra-hud .ultra-fb-k { font-size: 15px; color: var(--muted); }
+  .ultra-hud .ultra-fb-v { font-size: clamp(20px, 4.6vw, 30px); }
+  .ultra-hud .ultra-right { justify-content: center; }
+  .ultra-hud .ultra-map { max-height: 300px; min-height: 120px; border: none; background: transparent; }
+
+  /* ===================== v23: Voice AI 캐디 패널 (로컬 규칙 엔진 · 마이크 3단계 · 지표 · 데이터) ===================== */
+  .vc-panel { margin-top: 4px; }
+  .vc-panel-body { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px 2px; }
+  .vc-engine-note { font-size: 11.5px; line-height: 1.4; color: var(--muted); font-weight: 700; }
+  .vc-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .vc-mic-label { font-size: 12.5px; font-weight: 900; color: var(--text); }
+  .vc-status-tag { font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--border); color: var(--muted); background: rgba(26,36,32,.8); white-space: nowrap; }
+  .vc-status-tag.listening { color: #0c1204; background: var(--green); border-color: var(--green); }
+  .vc-status-tag.thinking { color: #0c1204; background: var(--amber); border-color: var(--amber); }
+  .vc-status-tag.speaking { color: var(--green); border-color: var(--green); }
+  .vc-status-tag.error { color: var(--red); border-color: var(--red); }
+  .vc-btn { min-height: 34px; font-size: 12px; padding: 5px 9px; border-radius: 10px; flex: 1 1 auto; }
+  .vc-mic-status { font-size: 12px; font-weight: 800; color: var(--cyan); }
+  .vc-mic-note, .vc-glasses-note, .vc-metrics, .vc-data-status { font-size: 11px; line-height: 1.35; color: var(--muted); font-weight: 700; }
+  .vc-actions-row { gap: 5px; }
+  /* v23: 잠금/대회 모드/위치 제한처럼 긴 상태 문구가 추천 클럽 카드에 들어올 때 잘림 방지 */
+  #clubRec.tight { font-size: 15px !important; line-height: 1.25; letter-spacing: 0; white-space: normal; }
+  @media (max-width: 360px) { #clubRec.tight { font-size: 13.5px !important; } }
+  /* v23 마감: v22 대비 스크롤 높이 절감 — 폰 그린 탭 지도 SVG 살짝 낮춤 · 안내줄 타이트 */
+  @media (max-width: 430px) and (min-height: 641px) {
+    #tab-green #courseMapSvg { height: 176px; }
+  }
+  @media (max-width: 430px) and (max-height: 640px) {
+    #tab-green #courseMapSvg { height: 136px; }
+  }
+  @media (max-width: 430px) {
+    .plan-note { font-size: 10px; line-height: 1.25; }
+    .gps-info { padding: 1px 8px; font-size: 10px; }
+    #tab-green .ai-plan { padding-bottom: 8px; }
+    #tab-green #mapStratLegend { font-size: 9px; line-height: 1.2; padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
 </style>
 </head>
 <body>
@@ -2660,7 +2843,7 @@
   </div>
 
   <!-- 코스 선택 카테고리 -->
-  <section class="course-bar" data-i18n-aria="course_bar_aria" aria-label="코스 선택">
+  <section class="course-bar" id="courseBar" data-i18n-aria="course_bar_aria" aria-label="코스 선택">
     <div class="course-head">
       <div style="min-width:0;">
         <div class="plays-label" data-i18n="current_course">현재 코스</div>
@@ -2668,9 +2851,10 @@
       </div>
       <div class="course-head-actions">
         <div class="course-badge dim" id="courseBadge">GPS 자동</div>
+        <button type="button" class="course-change-btn" id="courseChangeBtn" aria-expanded="false" aria-controls="courseRowBox" data-i18n="course_change_btn">변경</button>
       </div>
     </div>
-    <div class="course-row">
+    <div class="course-row" id="courseRowBox">
       <select id="courseSelect" class="course-select" data-i18n-aria="course_select_aria" aria-label="골프장 선택"></select>
       <button type="button" class="find-ico-btn" id="findNearbyBtn" onclick="window.__golfAutoFind && window.__golfAutoFind()" data-i18n-aria="find_idle" aria-label="내 주변 골프장 자동 찾기" title="내 주변 골프장 자동 찾기"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></button>
     </div>
@@ -2698,6 +2882,28 @@
       <summary data-i18n="voice_more_summary">음성 설정</summary>
       <div class="voice-more-row">
         <button type="button" class="voice-toggle" id="voiceAutoBtn" role="switch" aria-checked="false" data-i18n-aria="voice_auto_label" aria-label="자동 읽기" data-i18n="voice_auto_off">자동 읽기 꺼짐</button>
+      </div>
+    </details>
+    <!-- v23: 🗣️ Voice AI 캐디 패널 — 로컬 규칙 엔진 안내 · 마이크 3단계/상태 · 지연/실패율 · 데이터 내보내기/초기화 -->
+    <details class="voice-more vc-panel" id="vcPanel">
+      <summary data-i18n="vc_summary">AI 캐디 · 마이크 · 데이터</summary>
+      <div class="vc-panel-body">
+        <div class="status-line vc-engine-note" id="vcEngineNote" data-i18n="vc_engine_note">로컬 11가지 상황별 규칙 기반 캐디예요 (자유 대화형 AI·인터넷 LLM 아님). 말이 부족하면 되물어요.</div>
+        <div class="vc-row">
+          <span class="vc-mic-label" id="vcMicLabel">스마트폰 마이크</span>
+          <span class="vc-status-tag idle" id="vcStatusTag" data-state="idle" aria-live="polite">대기</span>
+          <button type="button" class="btn-secondary vc-btn" id="vcMicSwitchBtn">마이크 전환</button>
+        </div>
+        <div class="status-line vc-mic-status" id="vcMicStatus" data-state="idle" aria-live="polite">스마트폰 마이크 — 대기</div>
+        <div class="status-line vc-mic-note" id="vcMicNote">자동 전환 미지원 — 버튼으로 직접 바꿀 수 있어요</div>
+        <div class="status-line vc-glasses-note" id="vcGlassesNote">안경 마이크는 Meta 공식 조건이 필요해요 (v131+ · 개발자 인증 · 개발자 모드)</div>
+        <div class="status-line vc-metrics" id="vcMetrics">아직 기록된 응답이 없어요</div>
+        <div class="vc-row vc-actions-row">
+          <button type="button" class="btn-secondary vc-btn" id="vcExportBtn">내 캐디 데이터 내보내기</button>
+          <button type="button" class="btn-secondary vc-btn" id="vcResetBtn">내 캐디 데이터 초기화</button>
+          <button type="button" class="btn-secondary vc-btn" id="vcCtxBtn">대화 문맥 지우기</button>
+        </div>
+        <div class="status-line vc-data-status" id="vcDataStatus" aria-live="polite"></div>
       </div>
     </details>
     <div class="status-line voice-status hidden" id="voiceStatus" aria-live="polite"></div>
@@ -2730,6 +2936,8 @@
       </div>
       <!-- v21: 오프코스 대기 / 보정 안내 줄 (슬로프 + 바람 보정을 분리 표시) -->
       <div class="offcourse-note hidden" id="offCourseNote" aria-live="polite"></div>
+      <!-- v23: 코스 밖/홀 불일치 AI 추천 제한 안내 -->
+      <div class="aicap-note hidden" id="aiCapNote" aria-live="polite"></div>
     <div class="hud-main">
       <div class="hud-center-wrap">
         <span class="dist-big" id="centerDist">--</span><span class="dist-unit" id="distUnit">m</span>
@@ -2868,49 +3076,48 @@
       <div class="course-map-legend" id="mapLegend">TEE → 페어웨이 방향 점선 → 실제 그린 윤곽 · F(앞) C(중앙) B(뒤) · <span style="color:#bef264; font-weight:800;">● 나</span> 내 위치</div>
     </div>
 
-    <!-- v19: 🎯 AI 전략 캐디 — 안전 공략 vs 공격 공략 -->
-    <div class="ai-strat" id="aiStrategy" aria-live="polite">
+    <!-- v23: 🎯 AI 전략 캐디 — 통합 카드 A(안전·라임 #B7F755) / B(공격·오렌지 #ECAF69) · 카드를 누르면 그 전략이 활성화 -->
+    <div class="ai-strat ai-plan" id="aiStrategy" aria-live="polite">
       <div class="ai-strat-head">
         <span class="ai-strat-title" data-i18n="ai_strat_title"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>AI 전략 캐디</span>
         <span class="ai-strat-meta" id="aiStratMeta"></span>
       </div>
       <div class="status-line ai-strat-empty" id="aiStratEmpty"></div>
-      <div class="ai-strat-grid" id="aiStratGrid">
-        <div class="ai-card safe" id="aiSafeCard">
-          <div class="ai-card-head" data-i18n="ai_strat_safe"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span>안전 공략</div>
-          <div class="ai-card-shots" id="aiSafeShots">--</div>
-          <div class="ai-card-total" id="aiSafeTotal"></div>
-          <div class="ai-card-desc" id="aiSafeDesc"></div>
-        </div>
-        <div class="ai-card attack" id="aiAttackCard">
-          <div class="ai-card-head" data-i18n="ai_strat_attack"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>공격 공략</div>
-          <div class="ai-card-shots" id="aiAttackShots">--</div>
-          <div class="ai-card-total" id="aiAttackTotal"></div>
-          <div class="ai-card-desc" id="aiAttackDesc"></div>
-        </div>
+      <div class="ai-strat-grid plan-cards" id="aiStratGrid">
+        <button type="button" class="plan-card a sel rec" id="stratCardA" data-strat="A" aria-pressed="true">
+          <div class="plan-card-head"><span class="plan-title" id="stratTitleA" data-i18n="strat_head_a">A · 안전 공략</span><span class="plan-rec-dot" aria-hidden="true"></span></div>
+          <svg class="plan-mini" id="stratMiniA" viewBox="0 0 130 150" role="img" aria-label="전략 A 미니홀 — 궤적·탄착 분산·해저드"></svg>
+          <div class="plan-route" id="stratRouteA">--</div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_first">첫 샷</span><span class="plan-v" id="stratFirstA">--</span></div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_rest">남은 거리</span><span class="plan-v" id="stratRestA">--</span></div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_risk">위험도</span><span class="plan-risk low" id="stratRiskA" data-level="low">--</span></div>
+        </button>
+        <button type="button" class="plan-card b" id="stratCardB" data-strat="B" aria-pressed="false">
+          <div class="plan-card-head"><span class="plan-title" id="stratTitleB" data-i18n="strat_head_b">B · 공격 공략</span><span class="plan-rec-dot" aria-hidden="true"></span></div>
+          <svg class="plan-mini" id="stratMiniB" viewBox="0 0 130 150" role="img" aria-label="전략 B 미니홀 — 궤적·탄착 분산·해저드"></svg>
+          <div class="plan-route" id="stratRouteB">--</div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_first">첫 샷</span><span class="plan-v" id="stratFirstB">--</span></div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_rest">남은 거리</span><span class="plan-v" id="stratRestB">--</span></div>
+          <div class="plan-row"><span class="plan-k" data-i18n="strat_row_risk">위험도</span><span class="plan-risk low" id="stratRiskB" data-level="low">--</span></div>
+        </button>
       </div>
-      <!-- v22: 전략 A(안전) vs B(공격) — 미니홀 위 궤적·탄착 분산 타원·해저드 위험·2타째·예상 스코어 비교 -->
       <div class="strat-viz hidden" id="stratViz">
-        <div class="strat-chips" id="stratChips" role="tablist" aria-label="전략 선택">
+        <!-- v22 호환: 전략 칩(시각적으로는 카드가 토글 · 칩은 숨김 유지) -->
+        <div class="strat-chips v23-chips-compat" id="stratChips" role="tablist" aria-label="전략 선택">
           <button type="button" class="chip strat-chip" data-strat="A" role="tab" aria-selected="false" data-i18n="strat_chip_a">전략 A · 안전</button>
           <button type="button" class="chip strat-chip" data-strat="B" role="tab" aria-selected="false" data-i18n="strat_chip_b">전략 B · 공격</button>
           <button type="button" class="chip strat-chip active" data-strat="both" role="tab" aria-selected="true" data-i18n="strat_chip_both">A vs B 비교</button>
         </div>
-        <div class="strat-cards" id="stratCards">
-          <div class="strat-card a sel" id="stratCardA">
-            <div class="strat-card-head"><span class="strat-badge a">A</span><span data-i18n="ai_strat_safe">안전 공략</span><span class="strat-risk" id="stratRiskA">--</span></div>
-            <div class="strat-line" id="stratShotsA">--</div>
-            <div class="strat-line" id="stratNextA">--</div>
-            <div class="strat-line" id="stratExpA">--</div>
-          </div>
-          <div class="strat-card b sel" id="stratCardB">
-            <div class="strat-card-head"><span class="strat-badge b">B</span><span data-i18n="ai_strat_attack">공격 공략</span><span class="strat-risk" id="stratRiskB">--</span></div>
-            <div class="strat-line" id="stratShotsB">--</div>
-            <div class="strat-line" id="stratNextB">--</div>
-            <div class="strat-line" id="stratExpB">--</div>
-          </div>
-        </div>
+        <div class="plan-reason" id="planReason" aria-live="polite"></div>
         <div class="strat-hazard-line" id="stratHazardLine"></div>
+        <div class="plan-note" id="planNote" data-i18n="strat_note">해저드 위치는 홀 번호 기반 가상 개념도 · 위험도는 추정 수준 (확률·타수 아님)</div>
+      </div>
+      <!-- v23: 예전 카드·문구 호환용(화면에 보이지 않음) — 다른 기능이 참조 -->
+      <div class="v23-compat" aria-hidden="true">
+        <div class="ai-card safe" id="aiSafeCard"><span id="aiSafeShots">--</span><span id="aiSafeTotal"></span><span id="aiSafeDesc"></span></div>
+        <div class="ai-card attack" id="aiAttackCard"><span id="aiAttackShots">--</span><span id="aiAttackTotal"></span><span id="aiAttackDesc"></span></div>
+        <span id="stratShotsA">--</span><span id="stratNextA">--</span><span id="stratExpA">--</span><span id="stratExpEstA">--</span>
+        <span id="stratShotsB">--</span><span id="stratNextB">--</span><span id="stratExpB">--</span><span id="stratExpEstB">--</span>
       </div>
     </div>
 
@@ -2941,6 +3148,8 @@
     <div class="status-line" id="gpsStatus">
       GPS를 켜면 근처 골프장의 그린 좌표를 자동으로 찾아 거리를 계산해요. 그린에서 '현재 위치=핀 저장'을 누르면 수동 핀도 저장돼요.
     </div>
+    <!-- v23: GPS 출처(데모 가상 GPS / 실제 GPS) · 정확도 · 측정 시각 · 데이터 출처 -->
+    <div class="gps-info none" id="gpsInfo" data-mode="none" aria-live="polite">GPS 꺼짐 — 위치 없음</div>
     <div class="status-line hidden" id="overrideRow">
       <button type="button" class="link-btn" id="resetPinBtn" data-i18n="reset_pin">↺ 이 홀 수동 핀 지우고 자동 좌표로</button>
     </div>
@@ -2986,13 +3195,11 @@
     <div class="status-line" id="windSummary">
       맞바람 3 m/s: 비거리 약 +4% 더 길게 공략하세요.
     </div>
-    <!-- v21: 상세 기상 · 5km 비구름 레이더 (기본 접힘) -->
-    <details class="wind-detail" id="windDetail">
-      <summary data-i18n="wind_detail_summary">상세 기상 · 5km 비구름 레이더</summary>
-      <div class="wind-detail-body">
+    <!-- v23: 🌧️ 5km 비구름 레이더 — 바람 탭에서 버튼 클릭 없이 기본 펼침 (관측/예보 시각·출처·범례·상태) -->
       <div class="wind-radar-card" id="windRadarCard">
       <!-- v10: 🌧️ 반경 5km 비구름 레이더 (RainViewer 최신 프레임 + OpenStreetMap 타일 · 현재 골프장 좌표 중심) -->
-      <details class="radar-box" id="radarBox" open>
+    <details class="radar-box" id="radarBox" open>
+      <!-- v23: 레이더 메타 — 관측/예보 시각 · 출처 · 범례 -->
         <summary id="radarSummary" data-i18n="radar_title"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg></span>5km 비구름 레이더</summary>
         <div class="radar-view" id="radarView" role="img" data-i18n-aria="radar_aria" aria-label="현재 위치 반경 5km 비구름 레이더 지도">
           <div class="radar-tiles" id="radarTiles"></div>
@@ -3017,9 +3224,20 @@
         </div>
         <div class="wind-hero-wx off" id="windHeroWx" aria-live="polite"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg></span>--°C · <span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg></span><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg></span>비/눈 --%</div>
         <div class="status-line radar-status hidden" id="radarStatus" aria-live="polite"></div>
+        <!-- v23: 레이더 관측/예보 시각 · 출처 · 강도 범례 -->
+        <div class="radar-meta" id="radarMeta" aria-live="polite"></div>
+        <div class="radar-legend-row" id="radarLegendRow">
+          <span class="rlg"><i class="rlg-dot g"></i>약함</span><span class="rlg"><i class="rlg-dot y"></i>보통</span><span class="rlg"><i class="rlg-dot o"></i>강함</span>
+          <span class="rlg-txt" data-i18n="radar_meta_legend">비구름 강도: 초록 약함 → 노랑 → 주황 강함</span>
+        </div>
         <div class="status-line radar-note" id="radarNote" data-i18n="radar_attrib">반경 5km · 지도 © OpenStreetMap · 레이더 RainViewer</div>
       </details>
-      </div>
+    </div>
+
+    <!-- v21: 상세 기상 (기본 접힘 — 기온·비/눈 확률·2시간 강수 예고) -->
+    <details class="wind-detail" id="windDetail">
+      <summary data-i18n="wind_detail_summary">상세 기상</summary>
+      <div class="wind-detail-body">
     </div>
     <!-- v9: 🌤️ Open-Meteo 실시간 바람 (GPS 좌표 기준 · 10분 캐시) -->
     <div class="live-wind-box" id="liveWindBox">
@@ -3048,6 +3266,11 @@
 
     <!-- v21: 결과 카드 — 상단 2단(에이밍 방향 | 추천 세기) + 문장 + 입체 그린 + 두 선 범례 -->
     <div class="aim-panel putt-result" id="puttResult">
+      <!-- v23: PUTTING GUIDE 헤더 + 입력 기반 예측 배지 -->
+      <div class="putt-head" id="puttHead">
+        <span class="putt-guide-title" data-i18n="putt_guide_title">PUTTING GUIDE</span>
+        <span class="putt-pred-badge" data-i18n="putt_pred_badge">입력 기반 예측</span>
+      </div>
       <div class="putt-split" id="puttSplit">
         <div class="putt-split-cell aim-cell">
           <div class="ps-k" data-i18n="putt_aim_label">에이밍 방향</div>
@@ -3136,8 +3359,34 @@
           <line id="puttPinX2" x1="165" y1="115" x2="155" y2="125" stroke="#0A0F0A" stroke-width="1.4"/>
           <text id="puttPinLbl" x="169" y="118" fill="#ECAF69" font-size="10" font-weight="800">PIN</text>
         </g>
+        <!-- v23: 선택 포인트 밝은 원형 마커 + 큰 콜아웃 라벨 (홀컵/경로를 가리지 않게 자동 배치) -->
+        <g id="puttPinCallout" class="hidden" aria-hidden="true">
+          <line id="puttPinLeader" x1="0" y1="0" x2="0" y2="0" stroke="#B7F755" stroke-width="1.6" opacity="0.9"/>
+          <circle id="puttPinHalo" cx="0" cy="0" r="12" fill="rgba(183,247,85,0.22)"/>
+          <circle id="puttPinRing" cx="0" cy="0" r="8.2" fill="none" stroke="#B7F755" stroke-width="2.4"/>
+          <rect id="puttPinBox" x="0" y="0" width="142" height="54" rx="11" fill="#0E2218" stroke="#B7F755" stroke-width="2.2"/>
+          <text id="puttPinBig" x="0" y="0" text-anchor="middle" fill="#B7F755" font-size="19" font-weight="900">2.4컵</text>
+          <text id="puttPinBigSub" x="0" y="0" text-anchor="middle" fill="#F0F4EF" font-size="11.5" font-weight="800">홀컵 오른쪽 26cm</text>
+          <text id="puttPinBigDist" x="0" y="0" text-anchor="middle" fill="#9FAC9F" font-size="8" font-weight="700">공→포인트 1.7m · 포인트→홀 1.2m</text>
+        </g>
         <rect x="0" y="0" width="320" height="210" rx="14" fill="url(#puttVignette)" pointer-events="none"/>
       </svg>
+      <!-- v23: 📐 퍼팅 측정기(기울기 센서) —퍼팅 메인 화면에서 바로 켜고 끄기 -->
+      <div class="putt-sensor-bar" id="puttSensorBar" data-state="off" role="group" aria-label="퍼팅 측정기">
+        <button type="button" class="sensor-main-btn" id="sensorMainBtn" aria-pressed="false">측정기 켜기</button>
+        <span class="sensor-state-tag off" id="sensorStateTag" data-state="off" aria-live="polite">센서 미연결</span>
+      </div>
+      <div class="sensor-state-line off" id="sensorState" data-state="off" aria-live="polite">센서 꺼짐 — 측정기 켜기를 누르면 폰 기울기를 읽어요 (참고용)</div>
+      <div class="sensor-detail" id="sensorDetail">
+        <div class="sensor-readings" id="sensorReadings" data-sensor="0">센서 측정값: -- · 직접 입력 경사: 0.0% / 평지</div>
+        <div class="sensor-actions">
+          <button type="button" class="btn-secondary sensor-zero-btn" id="sensorZeroBtn" disabled>영점</button>
+          <button type="button" class="btn-primary sensor-apply-btn" id="sensorApplyBtn" disabled>이 값 반영</button>
+        </div>
+        <div class="sensor-disclaimer" id="sensorDisclaimer">스마트폰 기울기 센서 참고용 (실제 그린 경사 측정기 아님)</div>
+      </div>
+      <!-- v23: 퍼팅 요약 한 줄 — 거리 · 보폭 · 높낮이 · 스팀프 (값은 renderPuttQuickUI 가 실시간 계산) -->
+      <div class="putt-ctx-summary" id="puttCtxSummary">거리 3걸음 · 보폭 80cm · 평지 · 스팀프 10</div>
       <div class="putt-legend" id="puttLegend">
         <span class="pl-item"><span class="pl-line pl-path" aria-hidden="true"></span><span data-i18n="putt_legend_path">굵은 라임 곡선 = 예상 공의 이동 경로</span></span>
         <span class="pl-item"><span class="pl-line pl-aim" aria-hidden="true"></span><span data-i18n="putt_legend_aim">얇은 회색 점선 = 처음 에이밍 방향</span></span>
@@ -3628,7 +3877,7 @@
     <div class="modal-card fb-card">
       <div class="modal-head">
         <div>
-          <div class="plays-label" id="fbKicker">AIMX v22 · BETA</div>
+          <div class="plays-label" id="fbKicker">AIMX v23 · BETA</div>
           <div class="lock-title" id="fbTitle" data-i18n="fb_title">베타 피드백</div>
         </div>
         <button class="btn-icon" id="fbClose" type="button" data-i18n-aria="fb_close_aria" aria-label="피드백 닫기"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button>
@@ -3856,7 +4105,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v22</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v23</span>
       </div>
     </div>
   </div>
@@ -3946,20 +4195,21 @@
 
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span data-i18n="tutorial_reopen_btn"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v22</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v23</span>
       </div>
     </div>
   </div>
 
-  <!-- v22: 🕶 안경 2단 좌우 HUD (600×600) — 순수 검정 배경(#000)·광학 배경 투명 / 왼쪽: 보정 거리·F/C/B·바람 / 오른쪽: 추천 클럽 배지·홀 미니맵 / 하단: 조작 4버튼 -->
+  <!-- v22: 🕶 안경 2단 좌우 HUD (600×600) — v23: 기본은 순수 HUD 정보만 크게 · 탭/하단 4버튼은 메뉴 버튼으로만 펼침 -->
   <div class="ultra-hud hidden" id="ultraHud" role="dialog" aria-modal="true" aria-label="안경 초간결 HUD 모드">
     <div class="ultra-top">
       <span class="ultra-brand" data-i18n="brand">AIMX</span>
-      <span class="ultra-hole" id="ultraHoleMeta">H1 · PAR 4</span>
+      <span class="ultra-spacer"></span>
       <span class="tour-badge hidden" id="ultraTourBadge" data-i18n="tour_badge"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>대회 모드</span>
       <span class="demo-badge hidden" id="ultraDemoBadge">DEMO</span>
-      <span class="ultra-spacer"></span>
+      <span class="ultra-hole" id="ultraHoleMeta">H1 · PAR 4</span>
       <button type="button" class="ultra-outdoor-btn" id="ultraOutdoorBtn" data-i18n-aria="outdoor_btn_aria" aria-label="야외 밝은 화면 모드 켜기/끄기" aria-pressed="false"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span></button>
+      <button type="button" class="ultra-menu-btn" id="ultraMenuBtn" aria-expanded="false" aria-controls="ultraTabs ultraActions" data-i18n-aria="uhud_menu_aria" aria-label="HUD 메뉴 열기/닫기 (탭 · 조작 버튼)"><svg class="svg-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><span class="ultra-menu-lbl" data-i18n="uhud_menu">메뉴</span></button>
     </div>
     <div class="ultra-tabs" id="ultraTabs" role="tablist" aria-label="안경 상단 탭">
       <button type="button" class="ultra-tab active" data-utab="green" role="tab" aria-selected="true" data-i18n="uhud_tab_play">플레이</button>
@@ -3971,25 +4221,25 @@
     <div class="ultra-cols" id="ultraCols">
       <div class="ultra-col ultra-left">
         <div class="ultra-main">
+          <div class="ultra-like-label">PLAYS LIKE</div>
           <div class="ultra-num" id="ultraAdj">--</div>
-          <div class="ultra-label" data-i18n="plays_like_short">보정 거리</div>
+          <div class="ultra-unit-row"><span class="ultra-unit" id="ultraUnit">m</span><span class="ultra-label" data-i18n="plays_like_short">보정 거리</span></div>
         </div>
-        <div class="ultra-fcb">
-          <div class="ultra-fcb-head"><span data-i18n="hud_fcb_head">그린</span><span class="ultra-unit" id="ultraUnit">m</span></div>
-          <div class="ultra-fcb-row"><span class="ultra-fb-k">Front</span><span class="ultra-fb-v" id="ultraFront">--</span></div>
-          <div class="ultra-fcb-row"><span class="ultra-fb-k">Center</span><span class="ultra-fb-v" id="ultraCenter">--</span></div>
-          <div class="ultra-fcb-row"><span class="ultra-fb-k">Back</span><span class="ultra-fb-v" id="ultraBack">--</span></div>
+        <div class="ultra-clubbadge" id="ultraClubBadge">
+          <span class="ultra-club-code" id="ultraClubCode">--</span>
+          <span class="ultra-club-name" id="ultraClub">--</span>
         </div>
         <div class="ultra-bottom-row">
           <span class="ultra-wind" id="ultraWind">--</span>
           <span class="ultra-windcorr" id="ultraWindCorr"></span>
         </div>
+        <div class="ultra-fcb" id="ultraFcb">
+          <div class="ultra-fcb-row"><span class="ultra-fb-k">F</span><span class="ultra-fb-v" id="ultraFront">--</span></div>
+          <div class="ultra-fcb-row"><span class="ultra-fb-k">C</span><span class="ultra-fb-v" id="ultraCenter">--</span></div>
+          <div class="ultra-fcb-row"><span class="ultra-fb-k">B</span><span class="ultra-fb-v" id="ultraBack">--</span></div>
+        </div>
       </div>
       <div class="ultra-col ultra-right">
-        <div class="ultra-clubbadge" id="ultraClubBadge">
-          <span class="ultra-club-code" id="ultraClubCode">--</span>
-          <span class="ultra-club-name" id="ultraClub">--</span>
-        </div>
         <svg class="ultra-map" id="ultraMap" viewBox="0 0 180 150" role="img" data-i18n-aria="uhud_map_aria" aria-label="홀 미니맵 — 티에서 그린까지"></svg>
       </div>
     </div>
@@ -9177,7 +9427,7 @@
       fb_need_rating: "만족도를 1~5에서 먼저 골라 주세요",
       fb_close_aria: "피드백 닫기",
       fb_preview_label: "전달용 내용 미리보기",
-      fb_fmt_head: "[AIMX v22 베타 피드백]",
+      fb_fmt_head: "[AIMX v23 베타 피드백]",
       fb_fmt_rating: "만족도: {stars} ({r}/5)",
       fb_fmt_device: "사용 기기: {dev}",
       fb_fmt_opinion: "개선 의견: {text}",
@@ -9257,7 +9507,7 @@
       fb_need_rating: "Pick a satisfaction score from 1 to 5 first",
       fb_close_aria: "Close feedback",
       fb_preview_label: "Message preview",
-      fb_fmt_head: "[AIMX v22 Beta Feedback]",
+      fb_fmt_head: "[AIMX v23 Beta Feedback]",
       fb_fmt_rating: "Satisfaction: {stars} ({r}/5)",
       fb_fmt_device: "Device: {dev}",
       fb_fmt_opinion: "Feedback: {text}",
@@ -9337,7 +9587,7 @@
       fb_need_rating: "先に満足度を 1〜5 から選んでください",
       fb_close_aria: "フィードバックを閉じる",
       fb_preview_label: "送信用の内容プレビュー",
-      fb_fmt_head: "[AIMX v22 ベータフィードバック]",
+      fb_fmt_head: "[AIMX v23 ベータフィードバック]",
       fb_fmt_rating: "満足度: {stars} ({r}/5)",
       fb_fmt_device: "使用デバイス: {dev}",
       fb_fmt_opinion: "改善のご意見: {text}",
@@ -9417,7 +9667,7 @@
       fb_need_rating: "请先选择 1~5 的满意度",
       fb_close_aria: "关闭反馈",
       fb_preview_label: "发送内容预览",
-      fb_fmt_head: "【AIMX v22 测试反馈】",
+      fb_fmt_head: "【AIMX v23 测试反馈】",
       fb_fmt_rating: "满意度：{stars}（{r}/5）",
       fb_fmt_device: "使用设备：{dev}",
       fb_fmt_opinion: "改进意见：{text}",
@@ -9497,7 +9747,7 @@
       fb_need_rating: "Choisissez d’abord une satisfaction de 1 à 5",
       fb_close_aria: "Fermer le retour",
       fb_preview_label: "Aperçu du message",
-      fb_fmt_head: "[AIMX v22 — Retour bêta]",
+      fb_fmt_head: "[AIMX v23 — Retour bêta]",
       fb_fmt_rating: "Satisfaction : {stars} ({r}/5)",
       fb_fmt_device: "Appareil : {dev}",
       fb_fmt_opinion: "Retour : {text}",
@@ -9660,6 +9910,835 @@
     },
   };
   Object.keys(I18N_V22B).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V22B[lg]); });
+  // ===== v23 i18n (GPS 출처·AI 제한·대회 모드·측정기·퍼팅 가이드·전략 A/B·레이더·개인 AI·Voice 캐디) =====
+  const I18N_V23 = {
+    ko: {
+      gpsinfo_none: "GPS 꺼짐 — 위치 없음 · GPS 거리 켜기를 누르면 실제 GPS로 측정해요",
+      gpsinfo_real: "실제 GPS · 정확도 ±{acc}m · {age} · {src}",
+      gpsinfo_demo: "데모 가상 GPS(실제 측정 아님) · {where} · {src}",
+      gpsinfo_where_hole: "{course} {n}번 홀 티 좌표",
+      gpsinfo_where_green: "{course} 가장 가까운 그린",
+      gpsinfo_src_builtin: "내장 코스 좌표(OpenStreetMap 실측)",
+      gpsinfo_src_live: "OSM 현장 검색 코스",
+      gpsinfo_src_manual: "수동 핀",
+      gpsinfo_src_none: "코스 데이터 없음",
+      gpsinfo_age_now: "방금 측정",
+      gpsinfo_age_sec: "{n}초 전 측정",
+      gpsinfo_age_min: "{n}분 전 측정",
+      demo_status_v23: "데모 모드 · {where} 가상 GPS (실제 GPS 측정 아님) — 실제 GPS가 잡히면 자동으로 꺼져요",
+      aicap_off: "코스 밖 · 위치가 코스에서 {km}km 떨어져 있어 AI 추천(추천 클럽·공략 전략·예상 타수)을 제한했어요. GPS를 다시 확인하거나 코스를 선택하세요.",
+      aicap_gap: "선택한 {n}번 홀과 현재 위치가 {m}m 이상 떨어져 있어 AI 추천을 제한했어요. 홀을 바꾸거나 GPS 추천 홀을 눌러 주세요.",
+      aicap_club_short: "위치 확인 필요",
+      aicap_sub_off: "코스 밖 — AI 추천 제한",
+      aicap_sub_gap: "선택 홀과 거리 큼 — AI 추천 제한",
+      tour_club_hidden: "대회 모드 · 숨김",
+      tour_club_sub: "대회 모드에서는 추천 클럽을 숨겨요",
+      tour_strat_empty: "대회 모드 — 추천 클럽 · AI 공략 전략 · 예상 타수를 모두 숨겼어요 (GPS 직선 거리만 표시)",
+      tour_voice_club: "대회 모드라 추천 클럽은 안내하지 않아요",
+      tour_voice_putt: "대회 모드, AimPoint 보조 없음, {dist} 세기",
+      tour_mode_desc: "바람·경사·기온 보정과 퍼팅 AimPoint 보조, 추천 클럽, AI 공략 전략·예상 타수를 모두 끄고 순수 GPS 직선 거리만 표시해요.",
+      tour_putt_notice: "대회 모드 — AimPoint 보조·경사 보정을 숨겼어요 (직선 거리만 표시)",
+      tour_hud_hidden: "숨김",
+      tour_map_club_hidden: "숨김",
+      sensor_main_on: "측정기 켜기",
+      sensor_main_off: "측정기 끄기",
+      sensor_tag_off: "센서 미연결",
+      sensor_tag_connecting: "권한 확인 중…",
+      sensor_tag_wait: "연결됨 · 기울기 값 대기 중…",
+      sensor_tag_measuring: "측정 중",
+      sensor_tag_done: "측정 완료",
+      sensor_tag_denied: "권한 오류",
+      sensor_tag_unsupported: "센서 미지원",
+      sensor_tag_error: "센서 오류",
+      sensor_state_off: "센서 꺼짐 — 측정기 켜기를 누르면 폰 기울기를 읽어요 (참고용)",
+      sensor_state_connecting: "센서 권한을 확인하는 중…",
+      sensor_state_wait: "센서 연결됨 · 측정 중… 폰을 그린에 대고 기다려 주세요 (첫 값이 들어오면 영점을 잡아요)",
+      sensor_state_measuring: "측정 중 · 좌우 {lr}% · 오르막/내리막 {ud}% (참고값)",
+      sensor_state_done: "측정 완료 · 좌우 {lr}% · {ud} — AimPoint에 반영했어요",
+      sensor_state_denied: "권한 오류 — 모션 센서 권한이 거부됐어요. 브라우저 설정에서 허용한 뒤 다시 눌러 주세요.",
+      sensor_state_unsupported: "미지원 — 이 기기·브라우저는 기울기 센서를 지원하지 않아요. 경사는 아래 버튼으로 직접 넣어 주세요.",
+      sensor_state_error: "센서 오류 — 기울기 값을 받지 못했어요. 잠시 후 다시 시도해 주세요.",
+      sensor_disclaimer: "스마트폰 기울기 센서 참고용 (실제 그린 경사 측정기 아님)",
+      sensor_src_sensor: "센서 측정값",
+      sensor_src_manual: "직접 입력",
+      sensor_src_none: "측정값 없음",
+      sensor_lines: "센서 측정값: {sensor} · 직접 입력 경사: {manual}",
+      sensor_val_wait: "-- (측정 중)",
+      sensor_apply_now: "이 값 반영",
+      sensor_zero_btn: "영점",
+      sensor_ud_up: "오르막 {v}%",
+      sensor_ud_down: "내리막 {v}%",
+      sensor_ud_flat: "평지",
+      sensor_off_btn: "측정기 끄기",
+      sensor_on_btn: "측정기 켜기",
+      putt_guide_title: "PUTTING GUIDE",
+      putt_pred_badge: "입력 기반 예측",
+      putt_ctx_summary: "거리 {dist} · 보폭 {step}cm · {elev} · 스팀프 {stimp}",
+      putt_strength_sub: "평지 환산",
+      putt_pin_big_right: "오른쪽 {cups}컵",
+      putt_pin_big_left: "왼쪽 {cups}컵",
+      putt_pin_big_center: "정면",
+      putt_pin_big_sub_right: "홀컵 오른쪽 {cm}cm",
+      putt_pin_big_sub_left: "홀컵 왼쪽 {cm}cm",
+      putt_pin_big_sub_center: "홀컵 정면 라인",
+      putt_pin_callout_dist: "공→포인트 {d1}m · 포인트→홀 {d2}m",
+      strat_head_a: "A · 안전 공략",
+      strat_head_b: "B · 공격 공략",
+      strat_route: "{c1} → {c2}",
+      strat_row_first: "첫 샷",
+      strat_row_rest: "남은 거리",
+      strat_row_risk: "위험도",
+      strat_risk_low: "낮음",
+      strat_risk_caution: "보통",
+      strat_risk_high: "높음",
+      strat_reason_a: "페어웨이 가운데를 노려 미스해도 그린 앞에서 2타를 마무리하는 안전한 길",
+      strat_reason_b: "가장 멀리 보내 남은 거리를 줄이되 해저드 옆 분산을 감수하는 공격적인 길",
+      strat_reason_a_personal: "내 {club} 평균 {avg}{unit}·편차 ±{sd}{unit} 반영 — 페어웨이 가운데 안전 공략",
+      strat_reason_b_personal: "내 {club} 평균 {avg}{unit}·편차 ±{sd}{unit}·{dir} 미스 {pct}% 반영 — 거리 우선 공격 공략",
+      strat_reason_general: "추천: {r} (기록 부족 — 일반 추정치)",
+      strat_note: "해저드 위치는 홀 번호 기반 가상 개념도 · 위험도는 추정 수준 (확률·타수 아님)",
+      strat_exp_est: "추정 {label} (경험식·확정 아님)",
+      strat_legend: "A(안전) 점선 · B(공격) 실선 · 타원 = 탄착 분산 · 벌커/워터 = 가상 위험 지점",
+      radar_meta_obs: "관측 {time}",
+      radar_meta_fc: "예보 {time}",
+      radar_meta_src: "출처 RainViewer · 지도 © OpenStreetMap",
+      radar_meta_legend: "비구름 강도: 초록 약함 → 노랑 → 주황 강함",
+      radar_offtab_note: "레이더는 바람 탭을 볼 때만 갱신해요",
+      course_change_btn: "변경",
+      course_compact_aria: "코스 선택 열기/접기",
+      pai_insufficient: "내 기록 부족 — 일반 추정치로 안내 (클럽 2회·라운드 1회 이상 기록하면 맞춤 반영)",
+      pai_miss_left: "왼쪽",
+      pai_miss_right: "오른쪽",
+      pai_miss_straight: "중앙",
+      pai_club_line: "{club}: 평균 {avg}{unit} · 편차 ±{sd}{unit} · 범위 {lo}~{hi}{unit} · 미스 {dir} {pct}%",
+      pai_recent_line: "최근 라운드 — GIR {gir} · FIR {fir} · 홀당 퍼트 {pph}",
+      pai_data_general: "일반 추정치",
+      pai_data_personal: "내 기록 기반",
+      vc_engine_note: "로컬 11가지 상황별 규칙 기반 캐디예요 (자유 대화형 AI·인터넷 LLM 아님). 말이 부족하면 되물어요.",
+      vc_summary: "AI 캐디 · 마이크 · 데이터",
+      vc_sit_tee: "티샷 — {club} {dist}{unit} 기준으로 페어웨이 가운데를 노리세요. {wind}",
+      vc_sit_fairway: "페어웨이 {dist}{unit} — {club} 추천, 그린 가운데를 목표로 치세요. {wind}",
+      vc_sit_rough: "러프 {dist}{unit} — 러프는 비거리가 10~15% 줄어요. 클럽을 한 단계 크게 잡고 그린 가운데로.",
+      vc_sit_bunker_green: "벙커 탈출 — {club}로 클럽을 열고 모래 뒤를 먼저 쳐서 볼을 빼내세요.",
+      vc_sit_bunker_fairway: "페어웨이 벙커 — 탈출 우선, 클럽을 한 단계 크게 잡고 페어웨이로 빠른 탈출.",
+      vc_sit_bunker_ask: "벙커 모래가 단단한지 푹신한지 알려 주세요 — 모르면 추측하지 않을게요. 단단하면 클럽을 덜 열고(열림 45°), 푹신하면 많이 열고(60°) 뒤를 쳐요.",
+      vc_sit_bunker_hard: "단단한 모래 — 클럽 열림 45°로 페이스를 세워 볼 뒤 2cm를 정확히 치세요.",
+      vc_sit_bunker_soft: "푹신한 모래 — 클럽을 60° 열고 볼 뒤 5cm를 지나치듯 크게 스윙하세요.",
+      vc_sit_approach: "그린 주변 어프로치 — {club}로 그린 중앙에 굴려 올리는 안전한 칩샷을 추천해요.",
+      vc_sit_wedge: "{dist}{unit} 웨지 — {club} 추천, 핀은 {pin} 기준으로 그린 가운데를 노리세요.",
+      vc_sit_wedge_ask: "남은 거리가 몇 야드인지 알려 주세요 (30~100yd). 그 사이면 웨지 클럽을 골라 드릴게요.",
+      vc_sit_uphill: "오르막 — 한 클럽 크게 잡거나 스윙을 10% 길게. 보정 거리 {adj}{unit} 기준.",
+      vc_sit_downhill: "내리막 — 한 클럽 작게 잡고 스윙을 10% 짧게. 보정 거리 {adj}{unit} 기준.",
+      vc_sit_slope_left: "왼쪽이 높은 경사 — 공은 오른쪽으로 흐르니 그린 왼쪽을 넉넉히 남기고 오른쪽을 조준하세요.",
+      vc_sit_slope_right: "오른쪽이 높은 경사 — 공은 왼쪽으로 흐르니 오른쪽을 조준하세요.",
+      vc_sit_slope_ask: "어느 쪽이 높은지 알려 주세요 — 왼쪽이 높은지, 오른쪽이 높은지.",
+      vc_sit_wind: "바람 {dir} {s} m/s — 보정 거리 {adj}{unit} 기준으로 클럽을 골랐어요. {club}",
+      vc_sit_wind_ask: "풍속이 아직 0이에요 — 바람 탭에서 풍속·풍향을 먼저 맞춰 주세요.",
+      vc_sit_putt: "퍼팅 — {dist} 세기로 {dir} 조준이에요. {elev}",
+      vc_sit_putt_ask: "핀이 앞·중앙·뒤 어디인지 알려 주세요 — 퍼팅 세기를 더 정확히 잡아 드릴게요.",
+      vc_sit_hazard: "해저드·OB — 해저드를 넘기기보다 안전하게 피해 페어웨이 한쪽을 노리고, 클럽을 한 단계 작게 잡으세요.",
+      vc_lie_bunker: "벙커",
+      vc_lie_rough: "러프",
+      vc_lie_fairway: "페어웨이",
+      vc_lie_green: "그린 주변",
+      vc_pin_front: "앞핀",
+      vc_pin_center: "중앙",
+      vc_pin_back: "뒤핀",
+      vc_pin_ask: "핀이 앞·중앙·뒤 어디인지 알려 주세요.",
+      vc_pin_set: "알았어요, {pin} 기준으로 다시 볼게요.",
+      vc_sand_set: "알았어요, {sand} 모래 기준으로 다시 볼게요.",
+      vc_ctx_cleared: "대화 문맥을 지웠어요. 새 질문을 해 주세요.",
+      vc_cannot_answer: "그건 제가 아는 정보가 없어서 추측하지 않을게요. 홀 거리·클럽·핀 위치·바람·벙커 모래 상태 중 하나를 알려 주세요.",
+      vc_need_gps: "GPS 거리 정보가 없어요 — 먼저 GPS를 켜거나 데모 보기를 켜 주세요.",
+      vc_metrics_line: "응답 {n}회 · 평균 {ms}ms · 실패 {fail}회 ({rate}%)",
+      vc_metrics_none: "아직 기록된 응답이 없어요",
+      vc_mic_glasses: "안경 웹앱 마이크",
+      vc_mic_bt: "블루투스 HFP/이어폰",
+      vc_mic_phone: "스마트폰 마이크",
+      vc_mic_switch: "마이크 전환",
+      vc_mic_auto_off: "자동 전환 미지원 — 버튼으로 직접 바꿀 수 있어요",
+      vc_mic_auto_on: "자동 선택됨",
+      vc_mic_glasses_note: "안경 마이크는 Meta 공식 조건이 필요해요 (v131+ · 개발자 인증 · 개발자 모드)",
+      vc_status_idle: "대기",
+      vc_status_listening: "듣는 중",
+      vc_status_thinking: "처리 중",
+      vc_status_speaking: "응답 중",
+      vc_status_error: "오류",
+      vc_data_export: "내 캐디 데이터 내보내기",
+      vc_data_reset: "내 캐디 데이터 초기화",
+      vc_data_exported: "캐디 데이터를 내보냈어요 ({n}개 항목)",
+      vc_data_reset_done: "캐디 학습 데이터를 초기화했어요",
+      vc_data_reset_armed: "한 번 더 누르면 초기화해요 (취소하려면 다른 곳을 누르세요)",
+      vc_ctx_reset: "대화 문맥 지우기",
+      ai_plan_rec_prefix: "추천: {r}",
+      uhud_menu: "메뉴",
+      uhud_menu_aria: "HUD 메뉴 열기/닫기 (탭 · 조작 버튼)",
+      uhud_menu_hint: "추가 메뉴는 필요할 때만 전환",
+      club_sub_avg_sd: "실제 평균 {d} · 편차 ±{sd}",
+      club_sub_avg_sd_short: "실제 평균 {d}",
+    },
+    en: {
+      gpsinfo_none: "GPS off — no location · tap Turn on GPS distance to measure with real GPS",
+      gpsinfo_real: "Real GPS · ±{acc} m accuracy · {age} · {src}",
+      gpsinfo_demo: "Demo virtual GPS (not a real fix) · {where} · {src}",
+      gpsinfo_where_hole: "{course} hole {n} tee coordinate",
+      gpsinfo_where_green: "{course} nearest green",
+      gpsinfo_src_builtin: "built-in course coords (OpenStreetMap survey)",
+      gpsinfo_src_live: "OSM on-course search",
+      gpsinfo_src_manual: "manual pin",
+      gpsinfo_src_none: "no course data",
+      gpsinfo_age_now: "just now",
+      gpsinfo_age_sec: "{n}s ago",
+      gpsinfo_age_min: "{n} min ago",
+      demo_status_v23: "Demo mode · {where} virtual GPS (not a real GPS fix) — switches off automatically when real GPS arrives",
+      aicap_off: "Off course · you are {km} km from the course, so AI recommendations (club · strategy · expected score) are limited. Check GPS or pick a course.",
+      aicap_gap: "You are more than {m} m from selected hole {n}, so AI recommendations are limited. Change the hole or tap the GPS suggested hole.",
+      aicap_club_short: "Check location",
+      aicap_sub_off: "Off course — AI recommendations limited",
+      aicap_sub_gap: "Far from selected hole — AI recommendations limited",
+      tour_club_hidden: "Tournament · hidden",
+      tour_club_sub: "Recommended club is hidden in tournament mode",
+      tour_strat_empty: "Tournament mode — club recommendations, AI strategy and expected score are all hidden (straight GPS distance only)",
+      tour_voice_club: "No club recommendation in tournament mode",
+      tour_voice_putt: "Tournament mode, no AimPoint assist, {dist} pace",
+      tour_mode_desc: "Turns off wind/slope/temperature adjustment, AimPoint putting assist, recommended club, AI strategy and expected score — pure straight GPS distance only.",
+      tour_putt_notice: "Tournament mode — AimPoint assist and slope adjustment hidden (straight distance only)",
+      tour_hud_hidden: "hidden",
+      tour_map_club_hidden: "hidden",
+      sensor_main_on: "Start meter",
+      sensor_main_off: "Stop meter",
+      sensor_tag_off: "Sensor not connected",
+      sensor_tag_connecting: "Checking permission…",
+      sensor_tag_wait: "Connected · waiting for tilt…",
+      sensor_tag_measuring: "Measuring",
+      sensor_tag_done: "Measured",
+      sensor_tag_denied: "Permission error",
+      sensor_tag_unsupported: "Not supported",
+      sensor_tag_error: "Sensor error",
+      sensor_state_off: "Sensor off — tap Start meter to read your phone tilt (reference only)",
+      sensor_state_connecting: "Checking motion sensor permission…",
+      sensor_state_wait: "Sensor connected · measuring… hold the phone flat on the green (first reading sets zero)",
+      sensor_state_measuring: "Measuring · side {lr}% · uphill/downhill {ud}% (reference)",
+      sensor_state_done: "Measured · side {lr}% · {ud} — applied to AimPoint",
+      sensor_state_denied: "Permission error — motion sensor permission was denied. Allow it in browser settings and try again.",
+      sensor_state_unsupported: "Not supported — this device/browser has no tilt sensor. Enter the slope with the buttons below.",
+      sensor_state_error: "Sensor error — no tilt reading received. Try again shortly.",
+      sensor_disclaimer: "Phone tilt sensor for reference only (not a real green slope meter)",
+      sensor_src_sensor: "sensor value",
+      sensor_src_manual: "manual input",
+      sensor_src_none: "no reading",
+      sensor_lines: "Sensor value: {sensor} · Manual slope: {manual}",
+      sensor_val_wait: "-- (measuring)",
+      sensor_apply_now: "Apply value",
+      sensor_zero_btn: "Zero",
+      sensor_ud_up: "uphill {v}%",
+      sensor_ud_down: "downhill {v}%",
+      sensor_ud_flat: "flat",
+      sensor_off_btn: "Stop meter",
+      sensor_on_btn: "Start meter",
+      putt_guide_title: "PUTTING GUIDE",
+      putt_pred_badge: "Input-based estimate",
+      putt_ctx_summary: "Distance {dist} · step {step} cm · {elev} · stimp {stimp}",
+      putt_strength_sub: "Flat equiv.",
+      putt_pin_big_right: "Right {cups} cup",
+      putt_pin_big_left: "Left {cups} cup",
+      putt_pin_big_center: "Straight",
+      putt_pin_big_sub_right: "{cm} cm right of cup",
+      putt_pin_big_sub_left: "{cm} cm left of cup",
+      putt_pin_big_sub_center: "Straight at the cup",
+      putt_pin_callout_dist: "Ball→point {d1} m · point→hole {d2} m",
+      strat_head_a: "A · Safe plan",
+      strat_head_b: "B · Attack plan",
+      strat_route: "{c1} → {c2}",
+      strat_row_first: "First shot",
+      strat_row_rest: "Left",
+      strat_row_risk: "Risk",
+      strat_risk_low: "Low",
+      strat_risk_caution: "Medium",
+      strat_risk_high: "High",
+      strat_reason_a: "Aim the middle of the fairway — even a miss leaves a short 2nd shot in front of the green",
+      strat_reason_b: "Hit it far to shorten the approach, accepting dispersion next to the hazard",
+      strat_reason_a_personal: "Your {club} avg {avg}{unit} · spread ±{sd}{unit} — safe line down the middle",
+      strat_reason_b_personal: "Your {club} avg {avg}{unit} · spread ±{sd}{unit} · {dir} miss {pct}% — distance-first attack",
+      strat_reason_general: "Suggested: {r} (little data — general estimate)",
+      strat_note: "Hazard spots are virtual, based on hole number · risk is an estimated level (not a % or stroke count)",
+      strat_exp_est: "Est. {label} (rule-of-thumb, not certain)",
+      strat_legend: "A (safe) dashed · B (attack) solid · ellipse = landing spread · sand/water = virtual hazards",
+      radar_meta_obs: "Observed {time}",
+      radar_meta_fc: "Forecast {time}",
+      radar_meta_src: "Source RainViewer · map © OpenStreetMap",
+      radar_meta_legend: "Rain intensity: green light → yellow → orange heavy",
+      radar_offtab_note: "The radar refreshes only while the Wind tab is open",
+      course_change_btn: "Change",
+      course_compact_aria: "Open/close course picker",
+      pai_insufficient: "Not enough data — general estimate (record 2+ shots per club or 1 round for personal fit)",
+      pai_miss_left: "left",
+      pai_miss_right: "right",
+      pai_miss_straight: "center",
+      pai_club_line: "{club}: avg {avg}{unit} · spread ±{sd}{unit} · range {lo}–{hi}{unit} · miss {dir} {pct}%",
+      pai_recent_line: "Recent round — GIR {gir} · FIR {fir} · putts/hole {pph}",
+      pai_data_general: "general estimate",
+      pai_data_personal: "from my records",
+      vc_engine_note: "Local rule-based caddie with 11 situations (not a free-form AI or internet LLM). It asks back when info is missing.",
+      vc_summary: "AI caddie · mic · data",
+      vc_sit_tee: "Tee shot — aim the middle of the fairway with {club} ({dist}{unit}). {wind}",
+      vc_sit_fairway: "Fairway {dist}{unit} — {club} suggested, aim the center of the green. {wind}",
+      vc_sit_rough: "Rough {dist}{unit} — rough costs 10–15% distance. Take one more club and aim the middle.",
+      vc_sit_bunker_green: "Bunker escape — open the {club} and hit the sand behind the ball to get out.",
+      vc_sit_bunker_fairway: "Fairway bunker — escape first, one extra club, back to the fairway.",
+      vc_sit_bunker_ask: "Is the bunker sand firm or soft? I won't guess. Firm: square face (45°), soft: open to 60° and splash behind the ball.",
+      vc_sit_bunker_hard: "Firm sand — 45° open face, strike 2 cm behind the ball.",
+      vc_sit_bunker_soft: "Soft sand — open the face to 60°, splash 5 cm behind the ball and finish high.",
+      vc_sit_approach: "Green-side approach — {club} and a safe bump-and-run to the middle of the green.",
+      vc_sit_wedge: "{dist}{unit} wedge — {club} suggested, aim the middle with the pin {pin}.",
+      vc_sit_wedge_ask: "How far is left in yards (30–100 yd)? I'll pick a wedge in that range.",
+      vc_sit_uphill: "Uphill — one more club or 10% longer swing. Adjusted distance {adj}{unit}.",
+      vc_sit_downhill: "Downhill — one less club or 10% shorter swing. Adjusted distance {adj}{unit}.",
+      vc_sit_slope_left: "Left side higher — the ball breaks right; aim right and leave room on the left.",
+      vc_sit_slope_right: "Right side higher — the ball breaks left; aim right.",
+      vc_sit_slope_ask: "Which side is higher — left or right?",
+      vc_sit_wind: "Wind {dir} {s} m/s — club picked for adjusted {adj}{unit}. {club}",
+      vc_sit_wind_ask: "Wind speed is still 0 — set speed and direction in the Wind tab first.",
+      vc_sit_putt: "Putting — {dist} pace, aim {dir}. {elev}",
+      vc_sit_putt_ask: "Is the pin front, center or back? I'll tune the pace.",
+      vc_sit_hazard: "Hazard/OB — don't carry it; play safe to one side of the fairway with one less club.",
+      vc_lie_bunker: "bunker",
+      vc_lie_rough: "rough",
+      vc_lie_fairway: "fairway",
+      vc_lie_green: "green-side",
+      vc_pin_front: "front pin",
+      vc_pin_center: "center",
+      vc_pin_back: "back pin",
+      vc_pin_ask: "Is the pin front, center, or back?",
+      vc_pin_set: "Got it — checking again with the {pin}.",
+      vc_sand_set: "Got it — {sand} sand.",
+      vc_ctx_cleared: "Conversation context cleared. Ask a new question.",
+      vc_cannot_answer: "I don't have that information, so I won't guess. Tell me distance, club, pin position, wind, or bunker sand.",
+      vc_need_gps: "No GPS distance yet — turn on GPS or demo view first.",
+      vc_metrics_line: "{n} replies · avg {ms} ms · {fail} failed ({rate}%)",
+      vc_metrics_none: "No replies recorded yet",
+      vc_mic_glasses: "Glasses web-app mic",
+      vc_mic_bt: "Bluetooth HFP / headset",
+      vc_mic_phone: "Phone mic",
+      vc_mic_switch: "Switch mic",
+      vc_mic_auto_off: "Auto-switch unsupported — switch manually",
+      vc_mic_auto_on: "Auto selected",
+      vc_mic_glasses_note: "Glasses mic needs Meta official conditions (v131+ · developer certificate · developer mode)",
+      vc_status_idle: "Idle",
+      vc_status_listening: "Listening",
+      vc_status_thinking: "Thinking",
+      vc_status_speaking: "Speaking",
+      vc_status_error: "Error",
+      vc_data_export: "Export my caddie data",
+      vc_data_reset: "Reset my caddie data",
+      vc_data_exported: "Exported caddie data ({n} keys)",
+      vc_data_reset_done: "Caddie learning data reset",
+      vc_data_reset_armed: "Press again to reset (tap elsewhere to cancel)",
+      vc_ctx_reset: "Clear conversation context",
+      ai_plan_rec_prefix: "Suggested: {r}",
+      uhud_menu: "Menu",
+      uhud_menu_aria: "Open/close HUD menu (tabs · buttons)",
+      uhud_menu_hint: "Open extra menus only when needed",
+      club_sub_avg_sd: "Real avg {d} · spread ±{sd}",
+      club_sub_avg_sd_short: "Real avg {d}",
+    },
+    ja: {
+      gpsinfo_none: "GPS オフ — 位置なし · GPS距離をオンにすると実測します",
+      gpsinfo_real: "実測GPS · 精度 ±{acc}m · {age} · {src}",
+      gpsinfo_demo: "デモ仮想GPS（実測ではありません） · {where} · {src}",
+      gpsinfo_where_hole: "{course} {n}番ホール ティー座標",
+      gpsinfo_where_green: "{course} 最寄りグリーン",
+      gpsinfo_src_builtin: "内蔵コース座標(OpenStreetMap実測)",
+      gpsinfo_src_live: "OSM現地検索コース",
+      gpsinfo_src_manual: "手動ピン",
+      gpsinfo_src_none: "コースデータなし",
+      gpsinfo_age_now: "たった今",
+      gpsinfo_age_sec: "{n}秒前",
+      gpsinfo_age_min: "{n}分前",
+      demo_status_v23: "デモモード · {where} 仮想GPS（実測ではありません）— 実GPSが入ると自動でオフ",
+      aicap_off: "コース外 · コースから {km}km 離れているため AI 推奨（クラブ・戦略・予想スコア）を制限しました。GPS確認かコース選択を。",
+      aicap_gap: "選択した {n}番ホールから {m}m 以上離れているため AI 推奨を制限しました。ホールを変えるかGPS推奨ホールを押してください。",
+      aicap_club_short: "位置確認が必要",
+      aicap_sub_off: "コース外 — AI推奨制限",
+      aicap_sub_gap: "選択ホールと距離大 — AI推奨制限",
+      tour_club_hidden: "競技モード · 非表示",
+      tour_club_sub: "競技モードではクラブ推奨を表示しません",
+      tour_strat_empty: "競技モード — クラブ推奨・AI戦略・予想スコアをすべて非表示（GPS直線距離のみ）",
+      tour_voice_club: "競技モードではクラブ推奨を案内しません",
+      tour_voice_putt: "競技モード、AimPoint補助なし、{dist} の強さ",
+      tour_mode_desc: "風・傾斜・気温補正、パットのAimPoint補助、クラブ推奨、AI戦略・予想スコアをすべてオフにし、GPS直線距離のみ表示します。",
+      tour_putt_notice: "競技モード — AimPoint補助・傾斜補正を非表示（直線距離のみ）",
+      tour_hud_hidden: "非表示",
+      tour_map_club_hidden: "非表示",
+      sensor_main_on: "計測器オン",
+      sensor_main_off: "計測器オフ",
+      sensor_tag_off: "センサー未接続",
+      sensor_tag_connecting: "許可確認中…",
+      sensor_tag_wait: "接続 · 傾き待ち…",
+      sensor_tag_measuring: "計測中",
+      sensor_tag_done: "計測完了",
+      sensor_tag_denied: "許可エラー",
+      sensor_tag_unsupported: "未対応",
+      sensor_tag_error: "センサーエラー",
+      sensor_state_off: "センサーオフ — 「計測器オン」でスマホの傾きを読みます（参考値）",
+      sensor_state_connecting: "モーションセンサーの許可を確認中…",
+      sensor_state_wait: "センサー接続 · 計測中… スマホをグリーンに平らに置いて待ってください（最初の値でゼロ点を取ります）",
+      sensor_state_measuring: "計測中 · 左右 {lr}% · 上り/下り {ud}%（参考値）",
+      sensor_state_done: "計測完了 · 左右 {lr}% · {ud} — AimPointに反映しました",
+      sensor_state_denied: "許可エラー — モーションセンサーの許可が拒否されました。設定で許可して再度押してください。",
+      sensor_state_unsupported: "未対応 — この端末・ブラウザで傾きセンサーは使えません。下のボタンで傾斜を直接入れてください。",
+      sensor_state_error: "センサーエラー — 傾きを取得できません。しばらくして再試行してください。",
+      sensor_disclaimer: "スマホの傾きセンサーは参考用（実際のグリーン傾斜計ではありません）",
+      sensor_src_sensor: "センサー計測値",
+      sensor_src_manual: "手動入力",
+      sensor_src_none: "計測値なし",
+      sensor_lines: "センサー値: {sensor} · 手動入力の傾斜: {manual}",
+      sensor_val_wait: "-- (計測中)",
+      sensor_apply_now: "この値を反映",
+      sensor_zero_btn: "ゼロ点",
+      sensor_ud_up: "上り {v}%",
+      sensor_ud_down: "下り {v}%",
+      sensor_ud_flat: "平ら",
+      sensor_off_btn: "計測器オフ",
+      sensor_on_btn: "計測器オン",
+      putt_guide_title: "PUTTING GUIDE",
+      putt_pred_badge: "入力ベース予測",
+      putt_ctx_summary: "距離 {dist} · 歩幅 {step}cm · {elev} · スティンプ {stimp}",
+      putt_strength_sub: "平地換算",
+      putt_pin_big_right: "右 {cups}カップ",
+      putt_pin_big_left: "左 {cups}カップ",
+      putt_pin_big_center: "正面",
+      putt_pin_big_sub_right: "カップ右 {cm}cm",
+      putt_pin_big_sub_left: "カップ左 {cm}cm",
+      putt_pin_big_sub_center: "カップ正面ライン",
+      putt_pin_callout_dist: "ボール→点 {d1}m · 点→ホール {d2}m",
+      strat_head_a: "A · 安全プラン",
+      strat_head_b: "B · 攻撃プラン",
+      strat_route: "{c1} → {c2}",
+      strat_row_first: "1打目",
+      strat_row_rest: "残り",
+      strat_row_risk: "リスク",
+      strat_risk_low: "低い",
+      strat_risk_caution: "中",
+      strat_risk_high: "高い",
+      strat_reason_a: "フェアウェイ中央を狙い、外れてもグリーン手前で2打目を終える安全なルート",
+      strat_reason_b: "距離を稼いで残りを短くするが、ハザード横の分散を受け入れる攻撃ルート",
+      strat_reason_a_personal: "自分の{club}平均 {avg}{unit}・ばらつき ±{sd}{unit} を反映 — フェアウェイ中央の安全ライン",
+      strat_reason_b_personal: "自分の{club}平均 {avg}{unit}・ばらつき ±{sd}{unit}・{dir}ミス {pct}% を反映 — 距離優先",
+      strat_reason_general: "おすすめ: {r}（記録不足 — 一般推定値）",
+      strat_note: "ハザード位置はホール番号ベースの仮想概念図 · リスクは推定レベル（確率・打数ではありません）",
+      strat_exp_est: "推定 {label}（経験式・確定ではありません）",
+      strat_legend: "A(安全) 破線 · B(攻撃) 実線 · 楕円＝着弾分散 · 砂/水＝仮想ハザード",
+      radar_meta_obs: "観測 {time}",
+      radar_meta_fc: "予報 {time}",
+      radar_meta_src: "出典 RainViewer · 地図 © OpenStreetMap",
+      radar_meta_legend: "雨雲強度: 緑 弱 → 黄 → 橙 強",
+      radar_offtab_note: "レーダーは風タブを開いている間だけ更新します",
+      course_change_btn: "変更",
+      course_compact_aria: "コース選択を開く/閉じる",
+      pai_insufficient: "記録不足 — 一般推定値（クラブ2回・ラウンド1回以上で個別反映）",
+      pai_miss_left: "左",
+      pai_miss_right: "右",
+      pai_miss_straight: "中央",
+      pai_club_line: "{club}: 平均 {avg}{unit} · ばらつき ±{sd}{unit} · 範囲 {lo}~{hi}{unit} · ミス {dir} {pct}%",
+      pai_recent_line: "最近のラウンド — GIR {gir} · FIR {fir} · ホールあたりパット {pph}",
+      pai_data_general: "一般推定値",
+      pai_data_personal: "自分の記録ベース",
+      vc_engine_note: "ローカル11状況のルールベースキャディです（自由対話AI・ネットLLMではありません）。情報が足りなければ聞き返します。",
+      vc_summary: "AIキャディ · マイク · データ",
+      vc_sit_tee: "ティーショット — {club} {dist}{unit} でフェアウェイ中央へ。{wind}",
+      vc_sit_fairway: "フェアウェイ {dist}{unit} — {club} 推奨、グリーン中央を狙って。{wind}",
+      vc_sit_rough: "ラフ {dist}{unit} — ラフは10〜15%距離が落ちます。クラブを1つ上げて中央へ。",
+      vc_sit_bunker_green: "バンカー脱出 — {club} を開き、ボール後ろの砂を打って出します。",
+      vc_sit_bunker_fairway: "フェアウェイバンカー — まず脱出、クラブ1つ上げてフェアウェイへ。",
+      vc_sit_bunker_ask: "バンカーの砂は硬いですか、柔らかいですか？ 推測はしません。硬い＝45°、柔らかい＝60°で後ろを打ちます。",
+      vc_sit_bunker_hard: "硬い砂 — フェース45°でボールの2cm後ろを打ちます。",
+      vc_sit_bunker_soft: "柔らかい砂 — 60°開いてボールの5cm後ろを大きめに振ります。",
+      vc_sit_approach: "グリーン周りアプローチ — {club} でグリーン中央へ転がす安全なチップ。",
+      vc_sit_wedge: "{dist}{unit} ウェッジ — {club} 推奨、ピンは{pin}基準でグリーン中央へ。",
+      vc_sit_wedge_ask: "残りは何ヤードですか（30〜100yd）？ その範囲ならウェッジを選びます。",
+      vc_sit_uphill: "上り — クラブ1つ上げるかスイング10%長く。補正距離 {adj}{unit} 基準。",
+      vc_sit_downhill: "下り — クラブ1つ下げるかスイング10%短く。補正距離 {adj}{unit} 基準。",
+      vc_sit_slope_left: "左が高い傾斜 — ボールは右へ流れるので右を狙い、左に余裕を。",
+      vc_sit_slope_right: "右が高い傾斜 — ボールは左へ流れるので右を狙って。",
+      vc_sit_slope_ask: "どちらが高いですか — 左ですか、右ですか？",
+      vc_sit_wind: "風 {dir} {s} m/s — 補正距離 {adj}{unit} でクラブを選びました。{club}",
+      vc_sit_wind_ask: "風速がまだ0です — 風タブで風速・風向を合わせてください。",
+      vc_sit_putt: "パット — {dist} の強さで {dir} 狙い。{elev}",
+      vc_sit_putt_ask: "ピンは手前・中央・奥のどれですか？ 強さを調整します。",
+      vc_sit_hazard: "ハザード・OB — 越えるより安全に片側を狙い、クラブを1つ下げて。",
+      vc_lie_bunker: "バンカー",
+      vc_lie_rough: "ラフ",
+      vc_lie_fairway: "フェアウェイ",
+      vc_lie_green: "グリーン周り",
+      vc_pin_front: "手前ピン",
+      vc_pin_center: "中央",
+      vc_pin_back: "奥ピン",
+      vc_pin_ask: "ピンは手前・中央・奥のどれですか？",
+      vc_pin_set: "了解、{pin} 基準で見直します。",
+      vc_sand_set: "了解、{sand} の砂で見直します。",
+      vc_ctx_cleared: "会話の文脈をクリアしました。新しい質問をどうぞ。",
+      vc_cannot_answer: "その情報はないので推測しません。距離・クラブ・ピン位置・風・バンカーの砂のどれかを教えてください。",
+      vc_need_gps: "GPS距離がありません — 先にGPSかデモ表示をオンにしてください。",
+      vc_metrics_line: "応答 {n}回 · 平均 {ms}ms · 失敗 {fail}回 ({rate}%)",
+      vc_metrics_none: "まだ記録された応答はありません",
+      vc_mic_glasses: "グラスWebアプリのマイク",
+      vc_mic_bt: "Bluetooth HFP/イヤホン",
+      vc_mic_phone: "スマホのマイク",
+      vc_mic_switch: "マイク切替",
+      vc_mic_auto_off: "自動切替は非対応 — ボタンで手動切替",
+      vc_mic_auto_on: "自動選択",
+      vc_mic_glasses_note: "グラスのマイクはMeta公式条件が必要です（v131+ · 開発者認証 · 開発者モード）",
+      vc_status_idle: "待機",
+      vc_status_listening: "聞き取り中",
+      vc_status_thinking: "処理中",
+      vc_status_speaking: "応答中",
+      vc_status_error: "エラー",
+      vc_data_export: "キャディデータを書き出す",
+      vc_data_reset: "キャディデータを初期化",
+      vc_data_exported: "キャディデータを書き出しました（{n}項目）",
+      vc_data_reset_done: "キャディ学習データを初期化しました",
+      vc_data_reset_armed: "もう一度押すと初期化（他을押すとキャンセル）",
+      vc_ctx_reset: "会話の文脈をクリア",
+      ai_plan_rec_prefix: "おすすめ: {r}",
+      uhud_menu: "メニュー",
+      uhud_menu_aria: "HUDメニューを開く/閉じる（タブ・操作ボタン）",
+      uhud_menu_hint: "追加メニューは必要な時だけ表示",
+      club_sub_avg_sd: "実測平均 {d} · ばらつき ±{sd}",
+      club_sub_avg_sd_short: "実測平均 {d}",
+    },
+    zh: {
+      gpsinfo_none: "GPS 关闭 — 无位置 · 打开 GPS 距离即可实测",
+      gpsinfo_real: "实测 GPS · 精度 ±{acc}m · {age} · {src}",
+      gpsinfo_demo: "演示虚拟 GPS（非实测） · {where} · {src}",
+      gpsinfo_where_hole: "{course} 第 {n} 洞发球台坐标",
+      gpsinfo_where_green: "{course} 最近果岭",
+      gpsinfo_src_builtin: "内置球场坐标(OpenStreetMap 实测)",
+      gpsinfo_src_live: "OSM 现场搜索球场",
+      gpsinfo_src_manual: "手动旗位",
+      gpsinfo_src_none: "无球场数据",
+      gpsinfo_age_now: "刚刚",
+      gpsinfo_age_sec: "{n}秒前",
+      gpsinfo_age_min: "{n}分钟前",
+      demo_status_v23: "演示模式 · {where} 虚拟 GPS（非实测）— 收到真实 GPS 时自动关闭",
+      aicap_off: "球场外 · 距离球场 {km}km，已限制 AI 建议（球杆·策略·预计杆数）。请检查 GPS 或选择球场。",
+      aicap_gap: "距所选第 {n} 洞超过 {m}m，已限制 AI 建议。请更换球洞或点击 GPS 推荐洞。",
+      aicap_club_short: "需确认位置",
+      aicap_sub_off: "球场外 — AI 建议受限",
+      aicap_sub_gap: "距所选洞较远 — AI 建议受限",
+      tour_club_hidden: "比赛模式 · 隐藏",
+      tour_club_sub: "比赛模式下隐藏推荐球杆",
+      tour_strat_empty: "比赛模式 — 已隐藏推荐球杆·AI 策略·预计杆数（仅显示 GPS 直线距离）",
+      tour_voice_club: "比赛模式不播报推荐球杆",
+      tour_voice_putt: "比赛模式，无 AimPoint 辅助，{dist} 力度",
+      tour_mode_desc: "关闭风·坡度·气温修正、推杆 AimPoint 辅助、推荐球杆、AI 策略与预计杆数，仅显示 GPS 直线距离。",
+      tour_putt_notice: "比赛模式 — 已隐藏 AimPoint 辅助与坡度修正（仅直线距离）",
+      tour_hud_hidden: "隐藏",
+      tour_map_club_hidden: "隐藏",
+      sensor_main_on: "开启测量仪",
+      sensor_main_off: "关闭测量仪",
+      sensor_tag_off: "传感器未连接",
+      sensor_tag_connecting: "检查权限中…",
+      sensor_tag_wait: "已连接 · 等待倾角…",
+      sensor_tag_measuring: "测量中",
+      sensor_tag_done: "测量完成",
+      sensor_tag_denied: "权限错误",
+      sensor_tag_unsupported: "不支持传感器",
+      sensor_tag_error: "传感器错误",
+      sensor_state_off: "传感器关闭 — 点击开启测量仪读取手机倾角（仅供参考）",
+      sensor_state_connecting: "正在检查运动传感器权限…",
+      sensor_state_wait: "传感器已连接 · 测量中… 把手机平放在果岭上（首个读数设为归零点）",
+      sensor_state_measuring: "测量中 · 左右 {lr}% · 上/下坡 {ud}%（参考值）",
+      sensor_state_done: "测量完成 · 左右 {lr}% · {ud} — 已应用到 AimPoint",
+      sensor_state_denied: "权限错误 — 运动传感器权限被拒绝。请在浏览器设置中允许后重试。",
+      sensor_state_unsupported: "不支持 — 此设备/浏览器无倾角传感器。请用下方按钮手动输入坡度。",
+      sensor_state_error: "传感器错误 — 未收到倾角值。请稍后重试。",
+      sensor_disclaimer: "手机倾角传感器仅供参考（非真实果岭坡度仪）",
+      sensor_src_sensor: "传感器测量值",
+      sensor_src_manual: "手动输入",
+      sensor_src_none: "无测量值",
+      sensor_lines: "传感器值: {sensor} · 手动输入坡度: {manual}",
+      sensor_val_wait: "-- (测量中)",
+      sensor_apply_now: "应用该值",
+      sensor_zero_btn: "归零",
+      sensor_ud_up: "上坡 {v}%",
+      sensor_ud_down: "下坡 {v}%",
+      sensor_ud_flat: "平地",
+      sensor_off_btn: "关闭测量仪",
+      sensor_on_btn: "开启测量仪",
+      putt_guide_title: "PUTTING GUIDE",
+      putt_pred_badge: "基于输入预测",
+      putt_ctx_summary: "距离 {dist} · 步幅 {step}cm · {elev} · 果岭速度 {stimp}",
+      putt_strength_sub: "平地换算",
+      putt_pin_big_right: "右 {cups}杯",
+      putt_pin_big_left: "左 {cups}杯",
+      putt_pin_big_center: "正对",
+      putt_pin_big_sub_right: "洞右 {cm}cm",
+      putt_pin_big_sub_left: "洞左 {cm}cm",
+      putt_pin_big_sub_center: "正对球洞线",
+      putt_pin_callout_dist: "球→点 {d1}m · 点→洞 {d2}m",
+      strat_head_a: "A · 安全策略",
+      strat_head_b: "B · 进攻策略",
+      strat_route: "{c1} → {c2}",
+      strat_row_first: "第一杆",
+      strat_row_rest: "剩余",
+      strat_row_risk: "风险",
+      strat_risk_low: "低",
+      strat_risk_caution: "中",
+      strat_risk_high: "高",
+      strat_reason_a: "瞄准球道中央，即使失误也能在果岭前用第二杆收尾的安全路线",
+      strat_reason_b: "尽量打远缩短剩余距离，但接受障碍旁落点分散的进攻路线",
+      strat_reason_a_personal: "结合我的{club}平均 {avg}{unit}·波动 ±{sd}{unit} — 球道中央安全路线",
+      strat_reason_b_personal: "结合我的{club}平均 {avg}{unit}·波动 ±{sd}{unit}·{dir}失误 {pct}% — 距离优先",
+      strat_reason_general: "推荐：{r}（记录不足 — 一般估算）",
+      strat_note: "障碍位置为按洞号生成的虚拟示意图 · 风险为估算等级（非概率或杆数）",
+      strat_exp_est: "估算 {label}（经验式·非确定）",
+      strat_legend: "A(安全) 虚线 · B(进攻) 实线 · 椭圆=落点分散 · 沙/水=虚拟障碍",
+      radar_meta_obs: "观测 {time}",
+      radar_meta_fc: "预报 {time}",
+      radar_meta_src: "来源 RainViewer · 地图 © OpenStreetMap",
+      radar_meta_legend: "雨云强度：绿 弱 → 黄 → 橙 强",
+      radar_offtab_note: "雷达仅在打开风力标签时刷新",
+      course_change_btn: "更改",
+      course_compact_aria: "展开/收起球场选择",
+      pai_insufficient: "记录不足 — 使用一般估算（每支球杆2次或1轮以上后个性化）",
+      pai_miss_left: "左",
+      pai_miss_right: "右",
+      pai_miss_straight: "中",
+      pai_club_line: "{club}: 平均 {avg}{unit} · 波动 ±{sd}{unit} · 范围 {lo}~{hi}{unit} · 失误 {dir} {pct}%",
+      pai_recent_line: "最近一轮 — GIR {gir} · FIR {fir} · 每洞推杆 {pph}",
+      pai_data_general: "一般估算",
+      pai_data_personal: "基于我的记录",
+      vc_engine_note: "本地 11 种情境规则型球童（非自由对话 AI、非联网 LLM）。信息不足时会反问。",
+      vc_summary: "AI 球童 · 麦克风 · 数据",
+      vc_sit_tee: "开球 — 用 {club} {dist}{unit} 瞄准球道中央。{wind}",
+      vc_sit_fairway: "球道 {dist}{unit} — 推荐 {club}，瞄准果岭中央。{wind}",
+      vc_sit_rough: "长草 {dist}{unit} — 长草损失 10~15% 距离。加大一号杆瞄准中央。",
+      vc_sit_bunker_green: "沙坑脱困 — 打开 {club}，先打沙再带出球。",
+      vc_sit_bunker_fairway: "球道沙坑 — 先脱困，加大一号杆回球道。",
+      vc_sit_bunker_ask: "沙坑的沙是硬还是松软？我不会猜。硬：杆面45°；松软：60°打身后。",
+      vc_sit_bunker_hard: "硬沙 — 杆面45°，打球后2cm。",
+      vc_sit_bunker_soft: "松软沙 — 打开60°，从球后5cm大力掠过。",
+      vc_sit_approach: "果岭边切球 — 用 {club} 安全滚上果岭中央。",
+      vc_sit_wedge: "{dist}{unit} 挖起杆 — 推荐 {club}，以{pin}为准瞄准中央。",
+      vc_sit_wedge_ask: "还剩多少码（30~100yd）？我帮你选挖起杆。",
+      vc_sit_uphill: "上坡 — 加大一号杆或挥杆加长10%。修正距离 {adj}{unit}。",
+      vc_sit_downhill: "下坡 — 减小一号杆或挥杆缩短10%。修正距离 {adj}{unit}。",
+      vc_sit_slope_left: "左侧高 — 球向右流，瞄准右侧并给左侧留余量。",
+      vc_sit_slope_right: "右侧高 — 球向左流，瞄准右侧。",
+      vc_sit_slope_ask: "哪一侧高 — 左还是右？",
+      vc_sit_wind: "风 {dir} {s} m/s — 按修正距离 {adj}{unit} 选杆。{club}",
+      vc_sit_wind_ask: "风速还是 0 — 请先在风力标签设置风速和风向。",
+      vc_sit_putt: "推杆 — 力度 {dist}，瞄准 {dir}。{elev}",
+      vc_sit_putt_ask: "旗位是前·中·后哪里？我帮你调力度。",
+      vc_sit_hazard: "障碍/OB — 不要硬越，安全打向一侧并减一号杆。",
+      vc_lie_bunker: "沙坑",
+      vc_lie_rough: "长草",
+      vc_lie_fairway: "球道",
+      vc_lie_green: "果岭边",
+      vc_pin_front: "前旗",
+      vc_pin_center: "中央",
+      vc_pin_back: "后旗",
+      vc_pin_ask: "旗位是前·中·后哪里？",
+      vc_pin_set: "好的，按{pin}重新看。",
+      vc_sand_set: "好的，按{sand}沙重新看。",
+      vc_ctx_cleared: "已清除对话上下文。请提出新问题。",
+      vc_cannot_answer: "我没有那方面信息，不会猜测。请告诉我距离、球杆、旗位、风或沙况之一。",
+      vc_need_gps: "没有 GPS 距离 — 请先打开 GPS 或演示。",
+      vc_metrics_line: "响应 {n}次 · 平均 {ms}ms · 失败 {fail}次 ({rate}%)",
+      vc_metrics_none: "还没有记录的响应",
+      vc_mic_glasses: "眼镜 Web 应用麦克风",
+      vc_mic_bt: "蓝牙 HFP/耳机",
+      vc_mic_phone: "手机麦克风",
+      vc_mic_switch: "切换麦克风",
+      vc_mic_auto_off: "不支持自动切换 — 可手动切换",
+      vc_mic_auto_on: "已自动选择",
+      vc_mic_glasses_note: "眼镜麦克风需 Meta 官方条件（v131+ · 开发者认证 · 开发者模式）",
+      vc_status_idle: "待机",
+      vc_status_listening: "聆听中",
+      vc_status_thinking: "处理中",
+      vc_status_speaking: "应答中",
+      vc_status_error: "错误",
+      vc_data_export: "导出球童数据",
+      vc_data_reset: "重置球童数据",
+      vc_data_exported: "已导出球童数据（{n}项）",
+      vc_data_reset_done: "已重置球童学习数据",
+      vc_data_reset_armed: "再按一次即重置（点其他处取消）",
+      vc_ctx_reset: "清除对话上下文",
+      ai_plan_rec_prefix: "推荐：{r}",
+      uhud_menu: "菜单",
+      uhud_menu_aria: "打开/关闭 HUD 菜单（标签·按钮）",
+      uhud_menu_hint: "需要时再展开额外菜单",
+      club_sub_avg_sd: "实测平均 {d} · 波动 ±{sd}",
+      club_sub_avg_sd_short: "实测平均 {d}",
+    },
+    fr: {
+      gpsinfo_none: "GPS éteint — aucune position · activez Distance GPS pour mesurer",
+      gpsinfo_real: "GPS réel · précision ±{acc} m · {age} · {src}",
+      gpsinfo_demo: "GPS virtuel démo (pas une mesure réelle) · {where} · {src}",
+      gpsinfo_where_hole: "{course} coordonnée du départ du trou {n}",
+      gpsinfo_where_green: "{course} green le plus proche",
+      gpsinfo_src_builtin: "coordonnées intégrées (relevé OpenStreetMap)",
+      gpsinfo_src_live: "recherche OSM sur place",
+      gpsinfo_src_manual: "drapeau manuel",
+      gpsinfo_src_none: "aucune donnée de parcours",
+      gpsinfo_age_now: "à l'instant",
+      gpsinfo_age_sec: "il y a {n}s",
+      gpsinfo_age_min: "il y a {n} min",
+      demo_status_v23: "Mode démo · {where} GPS virtuel (pas un GPS réel) — s'éteint dès qu'un vrai GPS arrive",
+      aicap_off: "Hors parcours · vous êtes à {km} km du parcours, les recommandations IA (club · stratégie · score attendu) sont limitées.",
+      aicap_gap: "Vous êtes à plus de {m} m du trou {n} sélectionné, recommandations IA limitées. Changez de trou ou touchez le trou suggéré.",
+      aicap_club_short: "Vérifier la position",
+      aicap_sub_off: "Hors parcours — reco IA limitée",
+      aicap_sub_gap: "Loin du trou choisi — reco IA limitée",
+      tour_club_hidden: "Tournoi · masqué",
+      tour_club_sub: "Club recommandé masqué en mode tournoi",
+      tour_strat_empty: "Mode tournoi — club recommandé, stratégie IA et score attendu masqués (distance GPS droite uniquement)",
+      tour_voice_club: "Pas de club recommandé en mode tournoi",
+      tour_voice_putt: "Mode tournoi, sans aide AimPoint, force {dist}",
+      tour_mode_desc: "Coupe l'ajustement vent/pente/température, l'aide AimPoint, le club recommandé, la stratégie IA et le score attendu — distance GPS droite uniquement.",
+      tour_putt_notice: "Mode tournoi — aide AimPoint et ajustement masqués (distance droite uniquement)",
+      tour_hud_hidden: "masqué",
+      tour_map_club_hidden: "masqué",
+      sensor_main_on: "Démarrer le niveau",
+      sensor_main_off: "Arrêter le niveau",
+      sensor_tag_off: "Capteur non connecté",
+      sensor_tag_connecting: "Vérification permission…",
+      sensor_tag_wait: "Connecté · attente de l'inclinaison…",
+      sensor_tag_measuring: "Mesure en cours",
+      sensor_tag_done: "Mesure terminée",
+      sensor_tag_denied: "Erreur de permission",
+      sensor_tag_unsupported: "Non pris en charge",
+      sensor_tag_error: "Erreur capteur",
+      sensor_state_off: "Capteur éteint — touchez Démarrer le niveau pour lire l'inclinaison du téléphone (référence)",
+      sensor_state_connecting: "Vérification de la permission du capteur de mouvement…",
+      sensor_state_wait: "Capteur connecté · mesure… posez le téléphone à plat sur le green (la 1re valeur règle le zéro)",
+      sensor_state_measuring: "Mesure · côté {lr} % · montée/descente {ud} % (référence)",
+      sensor_state_done: "Mesuré · côté {lr} % · {ud} — appliqué à AimPoint",
+      sensor_state_denied: "Erreur de permission — capteur de mouvement refusé. Autorisez dans les réglages puis réessayez.",
+      sensor_state_unsupported: "Non pris en charge — pas de capteur d'inclinaison ici. Entrez la pente avec les boutons ci-dessous.",
+      sensor_state_error: "Erreur capteur — aucune valeur reçue. Réessayez plus tard.",
+      sensor_disclaimer: "Capteur d'inclinaison du téléphone à titre indicatif (pas un inclinomètre de green)",
+      sensor_src_sensor: "valeur capteur",
+      sensor_src_manual: "saisie manuelle",
+      sensor_src_none: "aucune mesure",
+      sensor_lines: "Capteur : {sensor} · Pente manuelle : {manual}",
+      sensor_val_wait: "-- (mesure)",
+      sensor_apply_now: "Appliquer",
+      sensor_zero_btn: "Zéro",
+      sensor_ud_up: "montée {v} %",
+      sensor_ud_down: "descente {v} %",
+      sensor_ud_flat: "plat",
+      sensor_off_btn: "Arrêter le niveau",
+      sensor_on_btn: "Démarrer le niveau",
+      putt_guide_title: "PUTTING GUIDE",
+      putt_pred_badge: "Estimation par saisie",
+      putt_ctx_summary: "Distance {dist} · pas {step} cm · {elev} · stimp {stimp}",
+      putt_strength_sub: "Équiv. plat",
+      putt_pin_big_right: "Droite {cups} tasse",
+      putt_pin_big_left: "Gauche {cups} tasse",
+      putt_pin_big_center: "Droit",
+      putt_pin_big_sub_right: "{cm} cm à droite du trou",
+      putt_pin_big_sub_left: "{cm} cm à gauche du trou",
+      putt_pin_big_sub_center: "Ligne droite vers le trou",
+      putt_pin_callout_dist: "Balle→point {d1} m · point→trou {d2} m",
+      strat_head_a: "A · Plan sûr",
+      strat_head_b: "B · Plan offensif",
+      strat_route: "{c1} → {c2}",
+      strat_row_first: "1er coup",
+      strat_row_rest: "Reste",
+      strat_row_risk: "Risque",
+      strat_risk_low: "Faible",
+      strat_risk_caution: "Moyen",
+      strat_risk_high: "Élevé",
+      strat_reason_a: "Viser le milieu du fairway — même raté, il reste un 2e coup court devant le green",
+      strat_reason_b: "Envoyer loin pour raccourcir l'approche, en acceptant la dispersion près de l'obstacle",
+      strat_reason_a_personal: "Votre {club} moy. {avg}{unit} · écart ±{sd}{unit} — ligne sûre au milieu",
+      strat_reason_b_personal: "Votre {club} moy. {avg}{unit} · écart ±{sd}{unit} · raté {dir} {pct}% — attaque distance",
+      strat_reason_general: "Conseillé : {r} (peu de données — estimation générale)",
+      strat_note: "Obstacles virtuels d'après le n° de trou · risque = niveau estimé (pas de % ni de score)",
+      strat_exp_est: "Est. {label} (empirique, non garanti)",
+      strat_legend: "A (sûr) pointillé · B (attaque) plein · ellipse = dispersion · sable/eau = obstacles virtuels",
+      radar_meta_obs: "Observé {time}",
+      radar_meta_fc: "Prévision {time}",
+      radar_meta_src: "Source RainViewer · carte © OpenStreetMap",
+      radar_meta_legend: "Intensité pluie : vert faible → jaune → orange fort",
+      radar_offtab_note: "Le radar ne s'actualise que dans l'onglet Vent",
+      course_change_btn: "Changer",
+      course_compact_aria: "Ouvrir/fermer le choix du parcours",
+      pai_insufficient: "Peu de données — estimation générale (2 coups par club ou 1 tour pour un suivi perso)",
+      pai_miss_left: "gauche",
+      pai_miss_right: "droite",
+      pai_miss_straight: "centre",
+      pai_club_line: "{club} : moy. {avg}{unit} · écart ±{sd}{unit} · plage {lo}~{hi}{unit} · raté {dir} {pct}%",
+      pai_recent_line: "Dernier tour — GIR {gir} · FIR {fir} · putts/trou {pph}",
+      pai_data_general: "estimation générale",
+      pai_data_personal: "mes données",
+      vc_engine_note: "Caddie local à règles, 11 situations (pas une IA conversationnelle ni un LLM en ligne). Il redemande si une info manque.",
+      vc_summary: "Caddie IA · micro · données",
+      vc_sit_tee: "Départ — visez le milieu du fairway avec {club} ({dist}{unit}). {wind}",
+      vc_sit_fairway: "Fairway {dist}{unit} — {club} conseillé, visez le centre du green. {wind}",
+      vc_sit_rough: "Rough {dist}{unit} — le rough coûte 10–15 %. Prenez un club de plus, visez le centre.",
+      vc_sit_bunker_green: "Sortie de bunker — ouvrez le {club} et frappez le sable derrière la balle.",
+      vc_sit_bunker_fairway: "Bunker de fairway — sortez d'abord, un club de plus, retour au fairway.",
+      vc_sit_bunker_ask: "Le sable est-il dur ou meuble ? Je ne devine pas. Dur : 45° ; meuble : 60° derrière la balle.",
+      vc_sit_bunker_hard: "Sable dur — face à 45°, frappez 2 cm derrière la balle.",
+      vc_sit_bunker_soft: "Sable meuble — ouvrez à 60°, passez 5 cm derrière la balle.",
+      vc_sit_approach: "Approche autour du green — {club}, roulez en sécurité vers le centre.",
+      vc_sit_wedge: "{dist}{unit} wedge — {club} conseillé, visez le centre, drapeau {pin}.",
+      vc_sit_wedge_ask: "Combien de yards reste-t-il (30–100 yd) ? Je choisis un wedge.",
+      vc_sit_uphill: "Montée — un club de plus ou 10 % de swing en plus. Distance ajustée {adj}{unit}.",
+      vc_sit_downhill: "Descente — un club de moins ou 10 % de swing en moins. Distance ajustée {adj}{unit}.",
+      vc_sit_slope_left: "Côté gauche plus haut — la balle part à droite ; visez à droite, laissez de la marge à gauche.",
+      vc_sit_slope_right: "Côté droit plus haut — la balle part à gauche ; visez à droite.",
+      vc_sit_slope_ask: "Quel côté est plus haut — gauche ou droite ?",
+      vc_sit_wind: "Vent {dir} {s} m/s — club choisi pour {adj}{unit} ajusté. {club}",
+      vc_sit_wind_ask: "La vitesse du vent est encore 0 — réglez-la dans l'onglet Vent.",
+      vc_sit_putt: "Putting — force {dist}, visez {dir}. {elev}",
+      vc_sit_putt_ask: "Le drapeau est-il devant, au centre ou derrière ? J'ajuste la force.",
+      vc_sit_hazard: "Obstacle/OB — ne forcez pas, jouez sûr d'un côté avec un club de moins.",
+      vc_lie_bunker: "bunker",
+      vc_lie_rough: "rough",
+      vc_lie_fairway: "fairway",
+      vc_lie_green: "bord du green",
+      vc_pin_front: "drapeau devant",
+      vc_pin_center: "centre",
+      vc_pin_back: "drapeau derrière",
+      vc_pin_ask: "Le drapeau est-il devant, au centre ou derrière ?",
+      vc_pin_set: "Compris — je revois avec {pin}.",
+      vc_sand_set: "Compris — sable {sand}.",
+      vc_ctx_cleared: "Contexte effacé. Posez une nouvelle question.",
+      vc_cannot_answer: "Je n'ai pas cette info, je ne vais pas deviner. Dites-moi distance, club, drapeau, vent ou sable.",
+      vc_need_gps: "Pas de distance GPS — activez GPS ou la démo d'abord.",
+      vc_metrics_line: "{n} réponses · moy {ms} ms · {fail} échecs ({rate}%)",
+      vc_metrics_none: "Aucune réponse enregistrée",
+      vc_mic_glasses: "Micro de l'app lunettes",
+      vc_mic_bt: "Bluetooth HFP / casque",
+      vc_mic_phone: "Micro du téléphone",
+      vc_mic_switch: "Changer de micro",
+      vc_mic_auto_off: "Auto non pris en charge — changez manuellement",
+      vc_mic_auto_on: "Sélection auto",
+      vc_mic_glasses_note: "Le micro lunettes exige les conditions Meta (v131+ · certificat développeur · mode développeur)",
+      vc_status_idle: "Inactif",
+      vc_status_listening: "Écoute",
+      vc_status_thinking: "Traitement",
+      vc_status_speaking: "Réponse",
+      vc_status_error: "Erreur",
+      vc_data_export: "Exporter mes données caddie",
+      vc_data_reset: "Réinitialiser mes données caddie",
+      vc_data_exported: "Données caddie exportées ({n} clés)",
+      vc_data_reset_done: "Données d'apprentissage réinitialisées",
+      vc_data_reset_armed: "Appuyez encore pour réinitialiser (touchez ailleurs pour annuler)",
+      vc_ctx_reset: "Effacer le contexte",
+      ai_plan_rec_prefix: "Conseillé : {r}",
+      uhud_menu: "Menu",
+      uhud_menu_aria: "Ouvrir/fermer le menu HUD (onglets · boutons)",
+      uhud_menu_hint: "N’ouvrir les menus supplémentaires qu’au besoin",
+      club_sub_avg_sd: "Moy. réelle {d} · écart ±{sd}",
+      club_sub_avg_sd_short: "Moy. réelle {d}",
+    },
+  };
+  Object.keys(I18N_V23).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V23[lg]); });
   const PUTT_UNITS = {
     ko: [["1걸음 (1m)", "1m(1걸음)"], ["2걸음 (2m)", "2m(2걸음)"], ["3걸음 (3m)", "3m(3걸음)"], ["5걸음 (4.5m)", "4.5m(5걸음)"], ["8걸음 (7.5m)", "7.5m(8걸음)"]],
     en: [["3ft (1 pace)", "1 pace"], ["6ft (2 paces)", "2 paces"], ["10ft (3 paces)", "3 paces"], ["15ft (5 paces)", "5 paces"], ["25ft (8 paces)", "8 paces"]],
@@ -9875,15 +10954,20 @@
     try { setT($('gpsBtn'), watchId != null ? t('gps_btn_on') : t('gps_btn')); } catch (_) {}
     try {
       setT($('gpsStatus'), currentPos
-        ? (demoMode ? t('demo_status') : t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel())
+        ? (demoMode ? t('demo_status_v23', { where: gpsWhereText() }) : t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel())
         : t('gps_status_init'));
     } catch (_) {}
+    try { updateGpsInfo(); } catch (_) {}
+    try { renderSensorUI(); } catch (_) {}
+    try { updateAiCapNote(aiCapInfo()); } catch (_) {}
+    try { renderAiStrategy(); } catch (_) {}
     try { $('puttStatus').textContent = t('putt_status_init'); } catch (_) {}
     try { $('ownerStatus').textContent = ''; $('gumroadStatus').textContent = ''; } catch (_) {}
     try { setScoreStatus(''); } catch (_) {}
     try { if (!$('clubEditor').classList.contains('hidden')) renderClubEditor(); } catch (_) {}
     try { renderScore(); } catch (_) {}
     try { renderVoiceUI(); } catch (_) {}
+    try { renderVcPanel(); } catch (_) {}
     try { renderLiveWindStatus(); } catch (_) {}
     try { renderShotClubChips(); } catch (_) {}
     try { updateShotTrackerUI(); } catch (_) {}
@@ -9998,7 +11082,14 @@
       if (diff < minDiff) { minDiff = diff; best = c; }
     }
     const disp = unit === 'yd' ? `${Math.round(best.dist * 1.09361)}yd` : `${Math.round(best.dist)}m`;
-    const sub = best.shotAvg ? t('club_sub_avg', { d: disp }) : t('club_sub_dist', { d: disp });
+    let sub = best.shotAvg ? t('club_sub_avg', { d: disp }) : t('club_sub_dist', { d: disp });
+    if (best.shotAvg) {
+      const pp = (typeof personalClubProfile === 'function') ? personalClubProfile(best.id) : null;
+      if (pp && pp.sd != null) {
+        const sdDisp = unit === 'yd' ? `${Math.round(pp.sd * 1.09361)}yd` : `${Math.round(pp.sd)}m`;
+        sub = t('club_sub_avg_sd', { d: disp, sd: sdDisp });
+      }
+    }
     return { name: best.name, sub: sub, id: best.id, code: clubBadgeCode(best.id, best.name), avg: !!best.shotAvg };
   }
 
@@ -10879,10 +11970,25 @@
     return `${base} · ${src}${isPro() ? '' : t('meta_free_suffix')}`;
   }
 
+  let courseExpanded = false; // v23: 코스가 정해지면 1줄로 접고 '변경' 버튼으로 펼침
+  function applyCourseCompact() {
+    const compact = !!currentCourse && !courseExpanded;
+    try { if (document.body && document.body.classList) document.body.classList.toggle('course-compact', compact); } catch (_) {}
+    const bar = $('courseBar'); if (bar) bar.classList.toggle('compact', compact);
+    const btn = $('courseChangeBtn');
+    if (btn) { btn.setAttribute('aria-expanded', courseExpanded ? 'true' : 'false'); btn.classList.toggle('open', courseExpanded); }
+  }
+  function toggleCourseExpanded(force) {
+    courseExpanded = (force === undefined) ? !courseExpanded : !!force;
+    applyCourseCompact();
+    return courseExpanded;
+  }
   function renderCourseUI() {
+    try { if (demoMode) demoSyncPosition(); } catch (_) {}
     renderProState();
     const d = resolveCourse();
     const cur = d.course;
+    try { applyCourseCompact(); } catch (_) {}
     let fallbackName = t('course_waiting');
     if (courseSel === 'manual') fallbackName = t('course_manual');
     else if (courseSel === 'live') fallbackName = liveTarget ? liveTarget.name : ((liveLoading || nearbyLoading) ? t('fallback_near_finding') : t('fallback_near_my'));
@@ -11047,6 +12153,105 @@
     if (m == null || m <= OFF_COURSE_M) return null;
     return { m: m, km: m / 1000 };
   }
+
+  // ===== v23: 🧪 데모 가상 GPS 동기화 · GPS 출처/정확도/시각 표시 · 코스 밖/홀 불일치 AI 추천 제한 =====
+  let lastGpsAt = 0;          // 마지막 위치 측정(또는 데모 좌표 갱신) 시각
+  let gpsFixKind = 'none';    // 'demo' | 'real' | 'none'
+  const HOLE_GAP_M = 300;     // 선택 홀 구간(티→그린)에서 이 거리보다 멀면 위치 불일치로 보고 AI 추천 제한
+  function demoHolePoint(h) {
+    if (!h) return null;
+    if (h.tee && h.tee.length === 2 && isFinite(h.tee[0]) && isFinite(h.tee[1])) return { lat: h.tee[0], lon: h.tee[1] };
+    if (h.c && h.c.length === 2 && isFinite(h.c[0]) && isFinite(h.c[1])) return { lat: h.c[0], lon: h.c[1] };
+    return null;
+  }
+  // 데모 모드에서 홀/코스가 바뀔 때마다 가상 GPS 를 그 홀의 티 좌표로 즉시 옮긴다 (4번 홀 1,280yd 같은 허수 거리 방지)
+  function demoSyncPosition() {
+    if (!demoMode) return false;
+    const cur = currentCourse || offCourseRefCourse();
+    const h = currentHoleObj() || (cur && cur.holes && cur.holes[0]);
+    const p = demoHolePoint(h);
+    if (!p) return false;
+    const moved = !currentPos || Math.abs(currentPos.lat - p.lat) > 1e-7 || Math.abs(currentPos.lon - p.lon) > 1e-7;
+    currentPos = { lat: p.lat, lon: p.lon, acc: DEMO_POS.acc };
+    gpsFixKind = 'demo';
+    lastGpsAt = Date.now();
+    if (moved) { try { updateGpsInfo(); } catch (_) {} }
+    return moved;
+  }
+  function gpsAgeText() {
+    if (!lastGpsAt) return t('gpsinfo_age_now');
+    const s = Math.max(0, Math.round((Date.now() - lastGpsAt) / 1000));
+    if (s < 10) return t('gpsinfo_age_now');
+    if (s < 60) return t('gpsinfo_age_sec', { n: s });
+    return t('gpsinfo_age_min', { n: Math.floor(s / 60) });
+  }
+  function gpsSourceLabel() {
+    const cur = currentCourse;
+    if (cur && cur.live) return t('gpsinfo_src_live');
+    if (cur) return t('gpsinfo_src_builtin');
+    if (courseSel === 'manual') return t('gpsinfo_src_manual');
+    return t('gpsinfo_src_none');
+  }
+  function gpsWhereText() {
+    const cur = currentCourse || offCourseRefCourse();
+    const name = cur ? cur.name : t('course_waiting');
+    if (cur && cur.unnumbered) return t('gpsinfo_where_green', { course: name });
+    return t('gpsinfo_where_hole', { course: name, n: hole });
+  }
+  // GPS 출처 상태 — 데모 가상 GPS 와 실제 GPS 측정값을 절대 같은 문구로 표시하지 않는다
+  function gpsInfoState() {
+    if (!currentPos) return { mode: 'none', kind: 'none', source: gpsSourceLabel(), acc: null, at: lastGpsAt, label: t('gpsinfo_none') };
+    if (demoMode || gpsFixKind === 'demo') return { mode: 'demo', kind: 'demo', source: gpsSourceLabel(), acc: DEMO_POS.acc, at: lastGpsAt, where: gpsWhereText(), virtual: true, label: t('gpsinfo_demo', { where: gpsWhereText(), src: gpsSourceLabel() }) };
+    return { mode: 'real', kind: 'real', source: gpsSourceLabel(), acc: Math.round(currentPos.acc || 0), at: lastGpsAt, age: gpsAgeText(), virtual: false, label: t('gpsinfo_real', { acc: Math.round(currentPos.acc || 0), age: gpsAgeText(), src: gpsSourceLabel() }) };
+  }
+  function updateGpsInfo() {
+    const st = gpsInfoState();
+    const el = $('gpsInfo');
+    if (el) {
+      el.className = 'gps-info ' + st.mode;
+      try { el.setAttribute('title', txt); } catch (_) {}
+      el.setAttribute('data-mode', st.mode);
+      el.setAttribute('data-source', st.source);
+      el.setAttribute('data-acc', st.acc == null ? '' : String(st.acc));
+      el.setAttribute('data-at', st.at ? String(st.at) : '');
+      setT(el, st.label);
+    }
+    return st;
+  }
+  function holeGapInfo() {
+    if (demoMode || !currentPos) return null;
+    const cur = currentCourse;
+    if (!cur || cur.unnumbered || cur.live) return null;
+    const h = currentHoleObj();
+    if (!h || !h.c) return null;
+    const dGreen = haversine(currentPos.lat, currentPos.lon, h.c[0], h.c[1]);
+    const dTee = (h.tee && h.tee.length === 2) ? haversine(currentPos.lat, currentPos.lon, h.tee[0], h.tee[1]) : Infinity;
+    const dSeg = (h.tee && h.tee.length === 2) ? segDistance(currentPos, h.tee, h.c) : dGreen;
+    if (dGreen <= HOLE_GAP_M || dTee <= HOLE_GAP_M || dSeg <= HOLE_GAP_M) return null;
+    return { m: Math.round(Math.min(dGreen, dTee, dSeg)) };
+  }
+  function aiCapInfo() {
+    const off = offCourseInfo();
+    if (off) return { kind: 'off', km: off.km, m: Math.round(off.m), text: t('aicap_off', { km: off.km.toFixed(1) }) };
+    const gap = holeGapInfo();
+    if (gap) return { kind: 'gap', m: gap.m, text: t('aicap_gap', { n: hole, m: gap.m }) };
+    return null;
+  }
+  function aiRecommendAllowed() {
+    try {
+      if (typeof tournamentMode !== 'undefined' && tournamentMode) return false;
+      if (holeLockedNow()) return false;
+      if (aiCapInfo()) return false;
+    } catch (_) {}
+    return true;
+  }
+  function updateAiCapNote(cap) {
+    const el = $('aiCapNote');
+    if (!el) return;
+    if (!cap) { el.classList.add('hidden'); el.textContent = ''; return; }
+    el.classList.remove('hidden');
+    setT(el, '\ue000alert\ue001' + cap.text);
+  }
   function slopeHole() { return offCourseInfo() ? offCourseRefHole() : currentHoleObj(); }
   function slopeStartPoint() {
     if (!currentPos) return null;   // GPS 전에는 고저차 계산 안 함 (거리도 없음)
@@ -11205,6 +12410,7 @@
       setT($('playsLike'), holeLockedNow() ? t('pro_locked_short') : '--');
       setT($('clubRec'), holeLockedNow() ? t('pro_locked_short') : '--');
       $('clubSub').textContent = holeLockedNow() ? t('club_sub_pro') : t('club_sub_after');
+      try { updateAiCapNote(aiCapInfo()); } catch (_) {}
       try { updateWindCard(); } catch (_) {}
       try { renderAiStrategy(); } catch (_) {}
       try { updateUltraHud(); } catch (_) {}
@@ -11225,14 +12431,41 @@
     if (holeLockedNow()) {
       setT($('clubRec'), t('pro_locked_short'));
       $('clubSub').textContent = t('club_sub_pro');
+      try { $('clubRec').classList.add('tight'); } catch (_) {}
+      try { updateAiCapNote(null); } catch (_) {}
       try { updateWindCard(); } catch (_) {}
       try { renderAiStrategy(); } catch (_) {}
       try { updateUltraHud(); } catch (_) {}
       return;
     }
+    // v23: 대회 모드 — 추천 클럽 · AI 전략 · 예상 타수 숨김
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) {
+      setT($('clubRec'), t('tour_club_hidden'));
+      $('clubSub').textContent = t('tour_club_sub');
+      try { $('clubRec').classList.add('tight'); } catch (_) {}
+      try { updateAiCapNote(null); } catch (_) {}
+      try { updateWindCard(); } catch (_) {}
+      try { renderAiStrategy(); } catch (_) {}
+      try { updateUltraHud(); } catch (_) {}
+      return;
+    }
+    // v23: 실제 GPS 가 코스 밖(>800m) 이거나 선택한 홀과 멀리 떨어져 있으면 AI 추천을 제한하고 안내한다
+    const capNow = aiCapInfo();
+    if (capNow) {
+      setT($('clubRec'), t('aicap_club_short'));
+      $('clubSub').textContent = t(capNow.kind === 'off' ? 'aicap_sub_off' : 'aicap_sub_gap');
+      try { $('clubRec').classList.add('tight'); } catch (_) {}
+      try { updateAiCapNote(capNow); } catch (_) {}
+      try { updateWindCard(); } catch (_) {}
+      try { renderAiStrategy(); } catch (_) {}
+      try { updateUltraHud(); } catch (_) {}
+      return;
+    }
+    try { updateAiCapNote(null); } catch (_) {}
     const rec = recommendClub(playsLikeAdjusted(cd));
     $('clubRec').textContent = rec.name;
     $('clubSub').textContent = rec.sub;
+    try { $('clubRec').classList.remove('tight'); } catch (_) {}
     try { updateWindCard(); } catch (_) {}
     try { renderAiStrategy(); } catch (_) {}
     try { updateUltraHud(); } catch (_) {}
@@ -11958,10 +13191,11 @@
         }
       }
     }
-    // 4) 추천 클럽 (체감/보정 거리 기준) — v22: 1~4번 홀 무료 (잠긴 홀은 위에서 voice_locked 로 끝남)
+    // 4) 추천 클럽 (체감/보정 거리 기준) — v22: 1~4번 홀 무료 · v23: 대회 모드/코스 밖 제한
     if (hasGps) {
-      const rec = recommendClub(playsLikeAdjusted(md.cd));
-      parts.push(t('voice_club_rec', { club: rec.name }));
+      if (typeof tournamentMode !== 'undefined' && tournamentMode) parts.push(t('tour_voice_club'));
+      else if (aiCapInfo()) parts.push(aiCapInfo().text);
+      else { const rec = recommendClub(playsLikeAdjusted(md.cd)); parts.push(t('voice_club_rec', { club: rec.name })); }
     }
     // 5) GPS가 아직 없으면 거리 안내 문구로 마무리
     if (!hasGps) parts.push(t('voice_need_gps'));
@@ -11972,6 +13206,7 @@
     if (tab === 'putt') {
       if (puttLockedNow()) return t('voice_locked', { n: hole });
       const a = computeAim();
+      if (typeof tournamentMode !== 'undefined' && tournamentMode) return t('tour_voice_putt', { dist: puttVoiceDist(a.speedFt) });
       const dirText = a.aimDir === 'left' ? t('aim_dir_left', { cups: a.cups }) : (a.aimDir === 'right' ? t('aim_dir_right', { cups: a.cups }) : t('aim_dir_straight'));
       return t('voice_putt', { dir: dirText, dist: puttVoiceDist(a.speedFt) });
     }
@@ -12154,6 +13389,8 @@
     // 4) 무슨 클럽
     if (/(무슨\s*클럽|어떤\s*클럽|추천\s*클럽|클럽|which\s*club|what\s*club|クラブ|什么杆|哪支杆|quel\s*club)/.test(s)) {
       if (holeLockedNow()) return { action: 'club', reply: t('voice_locked', { n: hole }) };
+      if (typeof tournamentMode !== 'undefined' && tournamentMode) return { action: 'club', reply: t('tour_voice_club') };
+      const capC = aiCapInfo(); if (capC) return { action: 'club', reply: capC.text };
       let md = null;
       try { md = measureDistances(); } catch (_) {}
       if (!md || md.cd == null) return { action: 'club', reply: t('voice_cmd_need_gps') };
@@ -12163,6 +13400,326 @@
     }
     return null;
   }
+  // ===== v23: 🗣️ 실시간 Voice AI Caddie — 로컬 11가지 상황별 규칙 엔진 (자유 대화형 LLM 아님) =====
+  //   상황: tee · fairway · rough · bunker · approach · wedge · elev(오르막/내리막) · slope(좌우 경사) · wind · putt · hazard/OB
+  //   연속 대화 문맥(vcCtx) 유지 + 부족한 정보 되묻기(추측 금지) + 지연/실패율 기록 + 마이크 3단계 전환
+  const VC_CTX_KEY = 'golf_vc_ctx';
+  const VC_METRICS_KEY = 'golf_vc_metrics';
+  const VC_MIC_KEY = 'golf_vc_mic';
+  const VC_MIC_TIERS = ['glasses', 'bt', 'phone'];
+  const VC_SITUATIONS = ['tee', 'fairway', 'rough', 'bunker', 'approach', 'wedge', 'elev', 'slope', 'wind', 'putt', 'hazard'];
+  let vcCtx = { hole: null, course: '', lastSit: '', lastText: '', pin: '', sand: '', lie: '', ask: '', updatedAt: 0 };
+  let vcMetrics = { n: 0, sumMs: 0, fail: 0, last: [] };
+  let vcMicTier = (function () { try { const s0 = store.get(VC_MIC_KEY); return VC_MIC_TIERS.indexOf(s0) >= 0 ? s0 : 'phone'; } catch (_) { return 'phone'; } })();
+  let vcMicAuto = false, vcMicNote = '', vcMicDevices = [];
+  let vcStatus = 'idle'; // idle | listening | thinking | speaking | error
+  let voiceAskStartedAt = 0;
+
+  function vcLoadCtx() { try { const j = JSON.parse(store.get(VC_CTX_KEY) || 'null'); if (j && typeof j === 'object') vcCtx = Object.assign(vcCtx, j); } catch (_) {} return vcCtx; }
+  function vcSaveCtx() { try { store.set(VC_CTX_KEY, JSON.stringify(vcCtx)); } catch (_) {} }
+  function vcClearCtx() { vcCtx = { hole: hole, course: (currentCourse && currentCourse.id) || '', lastSit: '', lastText: '', pin: '', sand: '', lie: '', ask: '', updatedAt: 0 }; vcSaveCtx(); try { renderVcPanel(); } catch (_) {} return true; }
+  function vcContextHole() {
+    const cid = (currentCourse && currentCourse.id) || courseSel || '';
+    if (vcCtx.hole !== hole || vcCtx.course !== cid) { vcCtx.hole = hole; vcCtx.course = cid; vcCtx.lastSit = ''; vcCtx.ask = ''; vcCtx.pin = ''; vcCtx.sand = ''; vcCtx.lie = ''; }
+  }
+  function vcLoadMetrics() { try { const j = JSON.parse(store.get(VC_METRICS_KEY) || 'null'); if (j && typeof j === 'object') vcMetrics = Object.assign({ n: 0, sumMs: 0, fail: 0, last: [] }, j); } catch (_) {} return vcMetrics; }
+  function vcSaveMetrics() { try { store.set(VC_METRICS_KEY, JSON.stringify({ n: vcMetrics.n || 0, sumMs: vcMetrics.sumMs || 0, fail: vcMetrics.fail || 0, last: (vcMetrics.last || []).slice(-30) })); } catch (_) {} }
+  function vcRecordMetric(ms, ok, sit) {
+    vcMetrics.n = Number(vcMetrics.n || 0) + 1;
+    if (ok) { if (ms != null && isFinite(ms)) vcMetrics.sumMs = Number(vcMetrics.sumMs || 0) + Number(ms); }
+    else vcMetrics.fail = Number(vcMetrics.fail || 0) + 1;
+    vcMetrics.last = (vcMetrics.last || []).concat([{ ms: ms == null ? null : Math.round(ms), ok: !!ok, sit: sit || '', at: Date.now() }]).slice(-30);
+    vcSaveMetrics();
+    try { renderVcPanel(); } catch (_) {}
+    return vcMetrics;
+  }
+  function vcMetricsSummary() {
+    const n = Number(vcMetrics.n || 0);
+    if (!n) return { n: 0, avgMs: null, fail: 0, rate: 0, text: t('vc_metrics_none') };
+    const fail = Number(vcMetrics.fail || 0);
+    const okN = Math.max(1, n - fail);
+    const avg = Math.round(Number(vcMetrics.sumMs || 0) / okN);
+    const rate = Math.round(100 * fail / n);
+    return { n: n, avgMs: avg, fail: fail, rate: rate, text: t('vc_metrics_line', { n: n, ms: avg, fail: fail, rate: rate }) };
+  }
+
+  // ---------- 마이크 3단계: ① 안경 웹앱 getUserMedia({audio:true}) → ② 블루투스 HFP/이어폰 → ③ 스마트폰 마이크 ----------
+  function vcIsGlassesUA() { try { return /ray-?ban|meta|glasses|smart\s*glasses/i.test(String(navigator.userAgent || '')); } catch (_) { return false; } }
+  function vcMicLabel(tier) { return t(tier === 'glasses' ? 'vc_mic_glasses' : (tier === 'bt' ? 'vc_mic_bt' : 'vc_mic_phone')); }
+  async function vcProbeMicTiers() {
+    const out = { glasses: false, bt: false, phone: true, auto: 'phone', devices: [], note: t('vc_mic_auto_off') };
+    try {
+      const md = navigator && navigator.mediaDevices;
+      if (!md || typeof md.getUserMedia !== 'function') { out.note = t('vc_mic_auto_off'); return out; }
+      let devs = [];
+      if (typeof md.enumerateDevices === 'function') { try { devs = await md.enumerateDevices(); } catch (_) { devs = []; } }
+      out.devices = (devs || []).filter((d) => d && d.kind === 'audioinput').map((d) => String(d.label || ''));
+      if (vcIsGlassesUA()) {
+        try {
+          const st0 = await md.getUserMedia({ audio: true });
+          if (st0 && st0.getTracks) st0.getTracks().forEach((tr) => { try { tr.stop(); } catch (_) {} });
+          out.glasses = true;
+        } catch (_) { out.glasses = false; }
+      }
+      out.bt = (out.devices || []).some((lb) => /bluetooth|headset|airpods|buds|hfp|hands[- ]?free|이어폰|헤드셋|イヤホン|耳机|casque/i.test(lb));
+      out.auto = out.glasses ? 'glasses' : (out.bt ? 'bt' : 'phone');
+      out.note = t('vc_mic_auto_on');
+      return out;
+    } catch (_) { out.note = t('vc_mic_auto_off'); return out; }
+  }
+  async function vcInitMic() {
+    try {
+      const pr = await vcProbeMicTiers();
+      vcMicDevices = pr.devices || [];
+      const manual = (function () { try { return store.get('golf_vc_mic_manual') === '1'; } catch (_) { return false; } })();
+      if (!manual && pr.auto) vcMicTier = pr.auto;
+      vcMicAuto = !manual && !!pr.auto;
+      vcMicNote = pr.note || '';
+      renderVcPanel();
+    } catch (_) {}
+    return vcMicTier;
+  }
+  function vcSetMicTier(tier, manual) {
+    if (VC_MIC_TIERS.indexOf(tier) < 0) return vcMicTier;
+    vcMicTier = tier;
+    try { store.set(VC_MIC_KEY, tier); if (manual) store.set('golf_vc_mic_manual', '1'); } catch (_) {}
+    if (manual) { vcMicAuto = false; vcMicNote = t('vc_mic_auto_off'); }
+    try { renderVcPanel(); } catch (_) {}
+    return vcMicTier;
+  }
+  function vcCycleMic() { const i = VC_MIC_TIERS.indexOf(vcMicTier); return vcSetMicTier(VC_MIC_TIERS[(i + 1) % VC_MIC_TIERS.length], true); }
+  function vcSetStatus(st, msg) {
+    vcStatus = st;
+    const el = $('vcStatusTag');
+    if (el) { el.setAttribute('data-state', st); el.className = 'vc-status-tag ' + st; setT(el, t('vc_status_' + st)); }
+    const ns = $('vcMicStatus');
+    if (ns) { ns.textContent = msg || (vcMicLabel(vcMicTier) + ' — ' + t('vc_status_' + st)); ns.setAttribute('data-state', st); }
+    return vcStatus;
+  }
+  function voiceAfterSpeakReset() {
+    if (typeof setTimeout !== 'function') return;
+    try { setTimeout(() => { if (vcStatus === 'speaking') vcSetStatus('idle'); }, 6000); } catch (_) {}
+  }
+
+  // ---------- 개인 학습 데이터 백업/내보내기/초기화 ----------
+  function vcDataKeys() {
+    const keys = [VC_CTX_KEY, VC_METRICS_KEY, VC_MIC_KEY, SHOT_STATS_KEY, 'golf_putt_log', 'golf_round_history', 'golf_feedback_log', 'golf_elev_cache'];
+    try {
+      if (typeof localStorage !== 'undefined' && typeof localStorage.key === 'function') {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && (k.indexOf('golf_score_') === 0 || k.indexOf('golf_hole_shots_') === 0 || k.indexOf('golf_shot_pending_') === 0)) keys.push(k);
+        }
+      }
+    } catch (_) {}
+    return keys;
+  }
+  function vcDataExport() {
+    const out = { app: 'golf-hud', version: 23, exportedAt: new Date().toISOString(), keys: {} };
+    for (const k of vcDataKeys()) { try { const v = store.get(k); if (v != null) out.keys[k] = v; } catch (_) {} }
+    return out;
+  }
+  async function vcDataExportCopy() {
+    const obj = vcDataExport();
+    const text = JSON.stringify(obj, null, 2);
+    let ok = false;
+    try { ok = await copyShareText(text); } catch (_) { ok = false; }
+    const n = Object.keys(obj.keys).length;
+    try { setT($('vcDataStatus'), t('vc_data_exported', { n: n })); } catch (_) {}
+    return { ok: !!ok, n: n, text: text };
+  }
+  let vcResetArmedUntil = 0;
+  function vcDataReset(force) {
+    const now = Date.now();
+    if (!force && vcResetArmedUntil < now) { vcResetArmedUntil = now + 5000; try { setT($('vcDataStatus'), t('vc_data_reset_armed')); } catch (_) {} return false; }
+    vcResetArmedUntil = 0;
+    for (const k of vcDataKeys()) { try { store.remove(k); } catch (_) {} }
+    vcMetrics = { n: 0, sumMs: 0, fail: 0, last: [] };
+    vcCtx = { hole: hole, course: (currentCourse && currentCourse.id) || '', lastSit: '', lastText: '', pin: '', sand: '', lie: '', ask: '', updatedAt: 0 };
+    try { shotStats = loadShotStats(); } catch (_) {}
+    try { puttLog = []; } catch (_) {}
+    try { setT($('vcDataStatus'), t('vc_data_reset_done')); } catch (_) {}
+    try { renderVcPanel(); } catch (_) {}
+    return true;
+  }
+  function renderVcPanel() {
+    const m = vcMetricsSummary();
+    const me = $('vcMetrics'); if (me) setT(me, m.text);
+    const ml = $('vcMicLabel'); if (ml) setT(ml, vcMicLabel(vcMicTier) + (vcMicAuto ? ' · ' + t('vc_mic_auto_on') : ''));
+    const mn = $('vcMicNote'); if (mn) setT(mn, vcMicNote || t('vc_mic_auto_off'));
+    const gl = $('vcGlassesNote'); if (gl) setT(gl, t('vc_mic_glasses_note'));
+    const note = $('vcEngineNote'); if (note) setT(note, t('vc_engine_note'));
+    const sw = $('vcMicSwitchBtn'); if (sw) setT(sw, t('vc_mic_switch'));
+    const ex = $('vcExportBtn'); if (ex) setT(ex, t('vc_data_export'));
+    const rs = $('vcResetBtn'); if (rs) setT(rs, t('vc_data_reset'));
+    const cc = $('vcCtxBtn'); if (cc) setT(cc, t('vc_ctx_reset'));
+    const stt = $('vcStatusTag'); if (stt) { stt.setAttribute('data-state', vcStatus); stt.className = 'vc-status-tag ' + vcStatus; setT(stt, t('vc_status_' + vcStatus)); }
+  }
+
+  // ---------- 상황 감지 (11가지) + 되묻기 + 문맥 유지 ----------
+  function vcNumFromText(raw) {
+    const m = String(raw || '').match(/(\d+(?:\.\d+)?)\s*(야드|yd|yard|ヤード|码|碼|미터|メートル|米|m\b)/i);
+    if (!m) return null;
+    let v = Number(m[1]);
+    if (!isFinite(v)) return null;
+    const u = m[2].toLowerCase();
+    if (/야드|yd|yard|ヤード|码|碼/.test(u)) v = v * 0.9144;
+    return Math.round(v * 10) / 10;
+  }
+  function vcDetectPin(s) {
+    if (!/(핀|pin|旗|drapeau|ピン)/.test(s)) return '';
+    if (/(뒤|back|後|后|奥|derri)/.test(s)) return 'back';
+    if (/(앞|front|手前|前|devant)/.test(s)) return 'front';
+    if (/(중앙|가운데|센터|center|centre|中央)/.test(s)) return 'center';
+    return '';
+  }
+  function vcDetectSituation(s, raw) {
+    if (/(해저드|워터\s*해저드|워터|ob\b|out\s*of\s*bounds|hazard|water\s*hazard|ハザード|水障|障碍|ob线)/.test(s)) return { sit: 'hazard' };
+    if (/(벙커|모래|sand|bunker|バンカー|沙坑|sable)/.test(s)) return { sit: 'bunker' };
+    if (/(어프로치|그린\s*주변|그린\s*옆|칩샷|칩\s*샷|chip|approach|アプローチ|切杆|approche)/.test(s)) return { sit: 'approach' };
+    if (/(웨지|wedge|ウェッジ|挖起杆|30\s*야드|50\s*야드|70\s*야드|90\s*야드)/.test(s)) return { sit: 'wedge' };
+    if (/(러프|rough|ラフ|长草|長草)/.test(s)) return { sit: 'rough' };
+    if (/(페어웨이|fairway|フェアウェイ|球道)/.test(s)) return { sit: 'fairway' };
+    if (/(티샷|티에서|첫\s*샷|드라이버|tee\s*shot|driver|ティー|开球|開球|premier\s*coup|départ)/.test(s)) return { sit: 'tee' };
+    if (/(오르막|업힐|uphill|上り|上坡|montée)/.test(s)) return { sit: 'elev', dir: 'up' };
+    if (/(내리막|다운힐|downhill|下り|下坡|descente)/.test(s)) return { sit: 'elev', dir: 'down' };
+    if (/(왼쪽|좌|left|左|gauche).{0,10}(높|高|high|haut)|(높|高|high).{0,10}(왼쪽|좌|left|左)/.test(s)) return { sit: 'slope', side: 'left' };
+    if (/(오른쪽|우|right|右|droite).{0,10}(높|高|high|haut)|(높|高|high).{0,10}(오른쪽|우|right|右)/.test(s)) return { sit: 'slope', side: 'right' };
+    if (/(경사|slope|傾斜|坡|pente)/.test(s)) return { sit: 'slope', side: '' };
+    if (/(바람|풍속|풍향|wind|風|风|vent)/.test(s)) return { sit: 'wind' };
+    if (/(퍼트|퍼팅|putt|パット|推杆|putting)/.test(s)) return { sit: 'putt' };
+    const nm = vcNumFromText(raw);
+    if (nm != null && nm >= 27 && nm <= 105) return { sit: 'wedge' };
+    return { sit: '' };
+  }
+  function vcPlanSnapshot() {
+    let md = null; try { md = measureDistances(); } catch (_) {}
+    const hasGps = !!(md && md.cd != null);
+    const adj = hasGps ? playsLikeAdjusted(md.cd) : null;
+    let rec = null;
+    try { if (hasGps && aiRecommendAllowed()) rec = recommendClub(adj); } catch (_) {}
+    const windTxt = (windSpeed > 0) ? t('voice_wind_line', { dir: windDirWord(windDir), s: windSpeed }) : '';
+    return { md: md, hasGps: hasGps, adj: adj, rec: rec, windTxt: windTxt };
+  }
+  function vcSituationReply(sit, s, raw, det) {
+    const snap = vcPlanSnapshot();
+    const d = det || {};
+    const um = unitWord();
+    // 대회 모드: 추천 클럽 · 공략 · 보정 안내 차단 (직선 거리만)
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) {
+      return t('tour_voice_club') + (snap.hasGps ? ' · ' + t('voice_green_center', { dist: fmt(snap.md.cd) + um }) : '');
+    }
+    const clubName = snap.rec ? snap.rec.name : '';
+    if (sit === 'tee' || sit === 'fairway' || sit === 'rough' || sit === 'approach') {
+      if (!snap.hasGps) return t('vc_need_gps');
+      if (sit === 'tee') return t('vc_sit_tee', { club: clubName || '--', dist: fmt(snap.adj), unit: um, wind: snap.windTxt });
+      if (sit === 'fairway') return t('vc_sit_fairway', { club: clubName || '--', dist: fmt(snap.adj), unit: um, wind: snap.windTxt });
+      if (sit === 'rough') return t('vc_sit_rough', { dist: fmt(snap.adj), unit: um });
+      return t('vc_sit_approach', { club: clubName || t('club_wedge52') });
+    }
+    if (sit === 'bunker') {
+      if (!vcCtx.sand) { vcCtx.ask = 'sand'; vcSaveCtx(); return t('vc_sit_bunker_ask'); }
+      const nearGreen = !!(snap.hasGps && snap.md && snap.md.cd != null && snap.md.cd <= 45);
+      if (nearGreen && snap.md.cd > 15) return vcCtx.sand === 'hard' ? t('vc_sit_bunker_hard') : t('vc_sit_bunker_soft');
+      return t('vc_sit_bunker_fairway') + ' ' + (vcCtx.sand === 'hard' ? t('vc_sit_bunker_hard') : t('vc_sit_bunker_soft'));
+    }
+    if (sit === 'wedge') {
+      let dm = d.distM != null ? d.distM : vcNumFromText(raw);
+      if (dm == null && snap.hasGps) dm = snap.md.cd;
+      if (dm == null || dm < 27 || dm > 105) { vcCtx.ask = 'wedgedist'; vcSaveCtx(); return t('vc_sit_wedge_ask'); }
+      const pinTxt = vcCtx.pin ? t('vc_pin_' + vcCtx.pin) : t('vc_pin_center');
+      let recW = null;
+      try { recW = recommendClub(dm); } catch (_) { recW = null; }
+      const cl = (recW && recW.name) || (dm <= 45 ? t('club_wedge56') : t('club_wedge52'));
+      return t('vc_sit_wedge', { dist: fmt(dm), unit: um, club: cl, pin: pinTxt });
+    }
+    if (sit === 'elev') {
+      if (!snap.hasGps) return t('vc_need_gps');
+      const adjTxt = fmt(snap.adj) + um;
+      return t(d.dir === 'down' ? 'vc_sit_downhill' : 'vc_sit_uphill', { adj: adjTxt });
+    }
+    if (sit === 'slope') {
+      if (!d.side) { vcCtx.ask = 'slope'; vcSaveCtx(); return t('vc_sit_slope_ask'); }
+      return t(d.side === 'left' ? 'vc_sit_slope_left' : 'vc_sit_slope_right');
+    }
+    if (sit === 'wind') {
+      if (!(windSpeed > 0)) { vcCtx.ask = 'wind'; vcSaveCtx(); return t('vc_sit_wind_ask'); }
+      if (!snap.hasGps) return t('vc_need_gps');
+      return t('vc_sit_wind', { dir: windDirWord(windDir), s: windSpeed, adj: fmt(snap.adj) + um, club: clubName ? t('voice_club_rec', { club: clubName }) : '' });
+    }
+    if (sit === 'putt') {
+      if (puttLockedNow()) return t('voice_locked', { n: hole });
+      let a = null; try { a = computeAim(); } catch (_) {}
+      if (!a) return t('vc_need_gps');
+      const dirTxt = a.aimDir === 'left' ? t('aim_dir_left', { cups: a.cups }) : (a.aimDir === 'right' ? t('aim_dir_right', { cups: a.cups }) : t('aim_dir_straight'));
+      let rep0 = t('vc_sit_putt', { dist: puttVoiceDist(a.speedFt), dir: dirTxt, elev: a.elevText });
+      if (!vcCtx.pin) { vcCtx.ask = 'pin'; vcSaveCtx(); rep0 += ' ' + t('vc_pin_ask'); }
+      return rep0;
+    }
+    if (sit === 'hazard') return t('vc_sit_hazard');
+    return t('vc_cannot_answer');
+  }
+  // 음성 인식 결과 → 문맥 후속 질문 → 기존 명령 → 11상황 엔진 → 추측 금지(되묻기)
+  function voiceCaddie(text, startedAt) {
+    const raw = String(text || '').trim();
+    const s = raw.toLowerCase();
+    if (!s) return null;
+    vcContextHole();
+    const pinSet = vcDetectPin(s);
+    const sandSet = /(단단|딱딱|hard|硬|固い|dur)/.test(s) ? 'hard' : (/(푹신|부드|soft|软|軟|souple)/.test(s) ? 'soft' : null);
+    const numAns = vcNumFromText(raw);
+    let followKind = '', followVal = '';
+    if (pinSet) { followKind = 'pin'; followVal = pinSet; vcCtx.pin = pinSet; }
+    else if (sandSet) { followKind = 'sand'; followVal = sandSet; vcCtx.sand = sandSet; }
+    else if (vcCtx.ask === 'slope' && /(왼|좌|left|左|gauche)/.test(s)) { followKind = 'slope'; followVal = 'left'; }
+    else if (vcCtx.ask === 'slope' && /(오른|우|right|右|droite)/.test(s)) { followKind = 'slope'; followVal = 'right'; }
+    else if (vcCtx.ask === 'wedgedist' && numAns != null) { followKind = 'wedgedist'; followVal = numAns; }
+    else if (vcCtx.ask === 'wind' && /(바람|풍속|풍향|wind|風|风|vent)/.test(s)) { followKind = ''; }
+    if (followKind === 'pin' || followKind === 'sand') {
+      vcCtx.ask = '';
+      vcSaveCtx();
+      const pre = followKind === 'pin' ? t('vc_pin_set', { pin: t('vc_pin_' + followVal) }) : t('vc_sand_set', { sand: t('vc_sand_' + followVal) });
+      const sit0 = vcCtx.lastSit || '';
+      if (sit0) {
+        const rep2 = vcSituationReply(sit0, s, raw, {});
+        if (rep2) return { action: 'vc_followup', situation: sit0, reply: pre + ' ' + rep2, context: true };
+      }
+      return { action: 'vc_followup', reply: pre, context: true };
+    }
+    if (followKind === 'slope' || followKind === 'wedgedist') {
+      vcCtx.ask = '';
+      vcSaveCtx();
+      const rep3 = followKind === 'slope' ? vcSituationReply('slope', s, raw, { side: followVal }) : vcSituationReply('wedge', s, raw, { distM: followVal });
+      return { action: 'vc_followup', situation: followKind === 'slope' ? 'slope' : 'wedge', reply: rep3, context: true };
+    }
+    // 기존 음성 명령 (다음 홀 · 이전 홀 · 점수 · 거리 · 무슨 클럽)
+    let cmd = null;
+    try { cmd = voiceCommand(raw); } catch (_) { cmd = null; }
+    if (cmd && cmd.reply) return Object.assign({ situation: 'command' }, cmd);
+    // 11가지 상황별 전략 엔진
+    const det = (vcCtx.ask === 'wedgedist' && numAns != null) ? { sit: 'wedge', distM: numAns } : vcDetectSituation(s, raw);
+    if (det.sit) {
+      vcCtx.lastSit = det.sit;
+      if (det.sit === 'bunker' || det.sit === 'rough' || det.sit === 'fairway') vcCtx.lie = det.sit;
+      vcCtx.lastText = raw; vcCtx.updatedAt = Date.now();
+      const reply = vcSituationReply(det.sit, s, raw, det);
+      vcSaveCtx();
+      return { action: 'vc_' + det.sit, situation: det.sit, reply: reply };
+    }
+    // 모르는 질문 — 추측하지 않고 되묻는다
+    return { action: 'vc_unknown', situation: 'unknown', reply: t('vc_cannot_answer') };
+  }
+  (function bindVcPanel() {
+    try {
+      const b = $('vcMicSwitchBtn'); if (b && b.addEventListener) b.addEventListener('click', () => { try { vcCycleMic(); } catch (_) {} });
+      const e1 = $('vcExportBtn'); if (e1 && e1.addEventListener) e1.addEventListener('click', () => { try { vcDataExportCopy(); } catch (_) {} });
+      const r1 = $('vcResetBtn'); if (r1 && r1.addEventListener) r1.addEventListener('click', () => { try { vcDataReset(false); } catch (_) {} });
+      const c1 = $('vcCtxBtn'); if (c1 && c1.addEventListener) c1.addEventListener('click', () => { try { vcClearCtx(); setT($('vcDataStatus'), t('vc_ctx_cleared')); } catch (_) {} });
+      const pn = $('vcPanel'); if (pn && pn.addEventListener) pn.addEventListener('toggle', () => { try { if (pn.open) vcInitMic(); } catch (_) {} });
+      const ds = $('vcPanel'); if (ds) ds.addEventListener('click', () => { try { vcResetArmedUntil = 0; } catch (_) {} });
+    } catch (_) {}
+  })();
+
   function startVoiceAsk() {
     const Rec = speechRecogCtor();
     if (!Rec) {
@@ -12189,29 +13746,40 @@
             else if (r0.transcript != null) text = String(r0.transcript);
           } else if (ev && ev.transcript != null) text = String(ev.transcript);
           setVoiceStatus(t('voice_ask_heard', { text: text }), 'ok');
-          // v19: 음성 명령 확장 (다음 홀/이전 홀/파·버디·보기 기록/거리/무슨 클럽) → 즉시 실행 + 음성 응답
+          try { vcSetStatus('thinking'); } catch (_) {}
+          // v23: 로컬 11상황 Voice AI 캐디 (문맥 유지·되묻기) — 기존 명령(홀 이동·점수·거리·클럽)도 안에서 처리
           let vcmd = null;
-          try { vcmd = voiceCommand(text); } catch (_) { vcmd = null; }
+          try { vcmd = voiceCaddie(text, voiceAskStartedAt); } catch (_) { vcmd = null; }
           try { if (voiceTimer) clearTimeout(voiceTimer); } catch (_) {}
           if (vcmd && vcmd.reply) {
-            try { speakVoiceText(vcmd.reply); } catch (_) {}
+            const thinkMs = voiceAskStartedAt ? (Date.now() - voiceAskStartedAt) : null;
+            let okSp = false;
+            try { okSp = speakVoiceText(vcmd.reply); } catch (_) { okSp = false; }
+            try { vcSetStatus(okSp ? 'speaking' : 'error'); } catch (_) {}
+            try { vcRecordMetric(thinkMs, !!okSp, vcmd.situation || vcmd.action || ''); } catch (_) {}
+            try { voiceAfterSpeakReset(); } catch (_) {}
           } else {
             voiceAskTab(text);
             voiceTimer = setTimeout(() => { voiceTimer = null; try { speakCurrentTab(); } catch (_) {} }, 80);
+            try { vcRecordMetric(voiceAskStartedAt ? (Date.now() - voiceAskStartedAt) : null, true, 'tab'); } catch (_) {}
           }
         } catch (_) {}
       };
       voiceRecog.onerror = (ev) => {
         const code = (ev && ev.error) ? String(ev.error) : '';
+        try { vcSetStatus('error'); vcRecordMetric(null, false, 'recog_' + (code || 'error')); } catch (_) {}
         if (code === 'not-allowed' || code === 'service-not-allowed') {
           setVoiceStatus(t('voice_ask_denied') + (code ? ' (' + code + ')' : ''), 'err');
           return;
         }
         setVoiceStatus(t('voice_ask_error') + (code ? ' (' + code + ')' : ''), 'err');
       };
-      voiceRecog.onend = () => { voiceListening = false; voiceRecog = null; try { renderVoiceUI(); } catch (_) {} };
+      voiceRecog.onend = () => { voiceListening = false; voiceRecog = null; try { renderVoiceUI(); } catch (_) {} try { if (vcStatus !== 'speaking') vcSetStatus('idle'); } catch (_) {} };
       voiceListening = true;
+      voiceAskStartedAt = Date.now();
       try { renderVoiceUI(); } catch (_) {}
+      try { vcSetStatus('listening'); } catch (_) {}
+      try { vcInitMic(); } catch (_) {}
       setVoiceStatus(t('voice_ask_listening_msg'), '');
       voiceRecog.start();
       return true;
@@ -12632,7 +14200,7 @@
   const RADAR_CACHE_MS = 5 * 60 * 1000;
   const RADAR_REFETCH_M = 500;
   const EARTH_M_PER_TILE_Z0 = 40075016.686;
-  let radarInfo = null;              // { host, path, frameTime, at, lat, lon }
+  let radarInfo = null;              // { host, path, frameTime, obsTime, fcTime, at, lat, lon }
   let radarPos = null;
   let radarFetching = false;
   let radarSeq = 0;
@@ -12733,16 +14301,36 @@
     const view = $('radarView');
     if (view) { view.setAttribute('data-zoom', String(z)); view.setAttribute('data-radar-zoom', String(rz)); }
   }
+  function renderRadarMeta() {
+    const el = $('radarMeta');
+    if (!el) return;
+    if (!radarInfo) { el.textContent = ''; el.setAttribute('data-ready', '0'); return; }
+    const bits = [];
+    if (radarInfo.obsTime) bits.push(t('radar_meta_obs', { time: fmtClockHM(radarInfo.obsTime) }));
+    if (radarInfo.fcTime) bits.push(t('radar_meta_fc', { time: fmtClockHM(radarInfo.fcTime) }));
+    bits.push(t('radar_meta_src'));
+    el.textContent = bits.join(' · ');
+    el.setAttribute('data-ready', '1');
+    el.setAttribute('data-obs', radarInfo.obsTime ? String(radarInfo.obsTime) : '');
+    el.setAttribute('data-fc', radarInfo.fcTime ? String(radarInfo.fcTime) : '');
+    el.setAttribute('data-frame', String(radarInfo.frameTime || ''));
+  }
+  function radarTabActive() {
+    try { return activeTabName() === 'wind'; } catch (_) { return false; }
+  }
   function refreshRadarUI() {
     if (radarFresh() && radarInfo) {
+      renderRadarMeta();
       setRadarStatus(t('radar_updated', { time: fmtClockHM(radarInfo.frameTime) }), 'ok');
       return;
     }
     if (!currentPos) { setRadarStatus(t('radar_need_gps'), ''); return; }
     if (radarFailedAt && (Date.now() - radarFailedAt) < 120000) { setRadarStatus(t('radar_failed'), 'err'); return; }
-    setRadarStatus(t('radar_loading'), '');
+    setRadarStatus(radarTabActive() ? t('radar_loading') : t('radar_offtab_note'), '');
   }
-  function maybeFetchRadar(pos) {
+  function maybeFetchRadar(pos, force) {
+    // v23: 바람 탭을 보고 있을 때만 레이더를 갱신한다 (다른 탭에서 불필요한 갱신 중단)
+    if (!force && !radarTabActive()) { try { refreshRadarUI(); } catch (_) {} return; }
     if (!pos || typeof fetch !== 'function') { try { refreshRadarUI(); } catch (_) {} return; }
     const now = Date.now();
     const far = !radarPos || haversine(pos.lat, pos.lon, radarPos.lat, radarPos.lon) > RADAR_REFETCH_M;
@@ -12766,10 +14354,13 @@
         const host = (data && data.host) ? String(data.host) : 'https://tilecache.rainviewer.com';
         if (!frame || !frame.path) throw new Error('no radar frame');
         if (seq !== radarSeq) return;
-        radarInfo = { host: host.replace(/\/+$/, ''), path: String(frame.path), frameTime: Number(frame.time) || Math.floor(Date.now() / 1000), at: Date.now(), lat: pos.lat, lon: pos.lon };
+        const obsTime = past.length ? Number(past[past.length - 1].time) || null : null;
+        const fcTime = nowcast.length ? Number(nowcast[0].time) || null : null;
+        radarInfo = { host: host.replace(/\/+$/, ''), path: String(frame.path), frameTime: Number(frame.time) || Math.floor(Date.now() / 1000), obsTime: obsTime, fcTime: fcTime, at: Date.now(), lat: pos.lat, lon: pos.lon };
         radarPos = { lat: pos.lat, lon: pos.lon };
         radarFailedAt = 0;
         renderRadarTiles();
+        renderRadarMeta();
         setRadarStatus(t('radar_updated', { time: fmtClockHM(radarInfo.frameTime) }), 'ok');
       } catch (_) {
         if (seq === radarSeq) { radarFailedAt = Date.now(); radarFetching = false; setRadarStatus(t('radar_failed'), 'err'); }
@@ -12861,12 +14452,23 @@
     if (ad <= tol) return t('shot_dir_center');
     return side > 0 ? t('shot_dir_right', { d: fmt(ad) + unit }) : t('shot_dir_left', { d: fmt(ad) + unit });
   }
-  function accumulateShotStat(clubId, d) {
+  function accumulateShotStat(clubId, d, side) {
     const st = (shotStats[clubId] && typeof shotStats[clubId] === 'object') ? shotStats[clubId] : { sum: 0, count: 0, best: 0 };
-    st.sum = Number(st.sum || 0) + d;
+    const dv = Number(d) || 0;
+    st.sum = Number(st.sum || 0) + dv;
+    st.sum2 = Number(st.sum2 || 0) + dv * dv;      // v23: 편차(표준편차) 계산용
     st.count = Number(st.count || 0) + 1;
-    st.best = Math.max(Number(st.best || 0), d);
-    st.last = d;
+    st.best = Math.max(Number(st.best || 0), dv);
+    st.min = st.min == null ? dv : Math.min(Number(st.min), dv);
+    st.last = dv;
+    // v23: 미스 방향 — 홀 기준선에서 좌(-)/우(+) 로 벗어난 거리 (side 는 미터, + 가 오른쪽 · shotDirection 규약)
+    if (side != null && isFinite(Number(side))) {
+      const tol = Math.max(SHOT_MIN_M, dv * SHOT_CENTER_TOL);
+      if (Math.abs(Number(side)) <= tol) st.c = Number(st.c || 0) + 1;
+      else if (Number(side) > 0) st.r = Number(st.r || 0) + 1;
+      else st.l = Number(st.l || 0) + 1;
+    }
+    st.recent = (Array.isArray(st.recent) ? st.recent : []).concat([Math.round(dv * 10) / 10]).slice(-5);
     st.updatedAt = Date.now();
     shotStats[clubId] = st;
     store.set(SHOT_STATS_KEY, JSON.stringify(shotStats));
@@ -12887,7 +14489,7 @@
     const rec = buildShotRecord(shotPending.club, shotPending.f, [currentPos.lat, currentPos.lon]);
     holeShots.push(rec);
     saveHoleShots();
-    const st = accumulateShotStat(shotPending.club, rec.d);
+    const st = accumulateShotStat(shotPending.club, rec.d, rec.side);
     return { rec: rec, st: st };
   }
   function renderShotClubChips() {
@@ -13197,8 +14799,11 @@
     updateDistances();
     try { renderScore(); } catch (_) {}
     if (currentPos) {
-      $('gpsStatus').textContent = t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel();
+      $('gpsStatus').textContent = demoMode
+        ? t('demo_status_v23', { where: gpsWhereText() })
+        : t('gps_connected', { acc: Math.round(currentPos.acc || 0) }) + ' · ' + gpsCourseLabel();
     }
+    try { updateGpsInfo(); } catch (_) {}
   }
 
   // Tabs — 잠긴 탭(5~18번 홀)도 누르면 그 탭으로 그대로 전환되어 잠금 안내(큰 '🔓 Pro 잠금 해제' 버튼)를 보여 준다.
@@ -13219,7 +14824,7 @@
     if (target === 'score') { renderScore(); try { renderStatsDash(); } catch (_) {} }
     if (target === 'profile') { try { renderProfile(); } catch (_) {} }
     if (target === 'green') { try { updateMap3D(); } catch (_) {} }
-    if (target === 'wind') { try { if (currentPos) maybeFetchRadar(currentPos); else refreshRadarUI(); } catch (_) {} }
+    if (target === 'wind') { try { if (currentPos) maybeFetchRadar(currentPos, true); else refreshRadarUI(); } catch (_) {} }
     if (target !== 'putt' && gridOn) toggleGrid(); // 그린 라이 탭을 벗어나면 수평 그리드 자동 OFF
     try { updateUltraHud(); } catch (_) {}
     try { renderLiveWindStatus(); } catch (_) {}
@@ -13236,6 +14841,7 @@
   buildCourseSelect();
   $('courseSelect').addEventListener('change', (e) => {
     courseSel = e.target.value;
+    try { courseExpanded = false; } catch (_) {}
     if (!COURSE_ORDER.includes(courseSel)) courseSel = 'auto';
     let blockedLive = false;
     if (courseSel === 'live' && !isPro()) {
@@ -13373,6 +14979,7 @@
     // v18: 실제 GPS 수신 성공 → 데모 모드 자동 해제
     if (demoMode) { demoMode = false; demoReturn = null; demoResumeGps = false; try { applyDemoUI(); } catch (_) {} }
     currentPos = { lat: pos.coords.latitude, lon: pos.coords.longitude, acc: pos.coords.accuracy };
+    gpsFixKind = 'real'; lastGpsAt = Date.now();
     try { sleepLastPosAt = Date.now(); } catch (_) {}
     if (!findBusy) findNote = null;
     lastGeoError = null;
@@ -13402,6 +15009,7 @@
     try { updateShotTrackerUI(); } catch (_) {}
     try { maybeFetchLiveWind(currentPos); } catch (_) {}
     try { maybeFetchRadar(currentPos); } catch (_) {}
+    try { updateGpsInfo(); } catch (_) {}
   }
 
   $('gpsBtn').addEventListener('click', () => {
@@ -13608,105 +15216,211 @@
     });
   });
 
-  // Putting sensor & manual
+  // Putting sensor & manual — v23: 퍼팅 메인 화면 측정기(기울기 센서) · 상태 구분 · 센서값/직접 입력 구분
   let lastOrient = null;   // 마지막 모션 센서 원본 각도 (영점 캘리브레이션용)
   let pendingZero = false; // 센서 값이 아직 없을 때 첫 값이 들어오면 영점으로 맞춘다
+  let sensorState = 'off'; // off | connecting | wait | measuring | done | denied | unsupported | error
+  let sensorMeasured = null; // 마지막 센서 측정 { lr, ud } (%) — 직접 입력과 구분해 표시
+  let manualLr = 0, manualUd = 0; // 사용자가 직접 입력한 경사 (센서 측정값과 별도 표시)
+  let sensorLastUpdated = 0;
+  let sensorMeasureTimer = null;
+  let sensorSupportTimer = null;
+  const SENSOR_MEASURE_MS = 1200; // 첫 값 후 이 시간 동안 측정 → 측정 완료 표시
+  const SENSOR_SUPPORT_WAIT_MS = 2500; // 켠 뒤 이 시간 안에 기울기 값이 안 오면 '미지원' 안내
+
+  function sensorSupported() {
+    try { return (typeof DeviceOrientationEvent !== 'undefined') || (typeof window !== 'undefined' && ('DeviceOrientationEvent' in window)); } catch (_) { return false; }
+  }
+  function sensorUdText(v) {
+    v = Number(v) || 0;
+    if (v >= 0.8) return t('sensor_ud_up', { v: v.toFixed(1) });
+    if (v <= -0.8) return t('sensor_ud_down', { v: Math.abs(v).toFixed(1) });
+    return t('sensor_ud_flat');
+  }
+  function sensorTagText() {
+    return ({ off: 'sensor_tag_off', connecting: 'sensor_tag_connecting', wait: 'sensor_tag_wait', measuring: 'sensor_tag_measuring', done: 'sensor_tag_done', denied: 'sensor_tag_denied', unsupported: 'sensor_tag_unsupported', error: 'sensor_tag_error' })[sensorState] || 'sensor_tag_off';
+  }
+  function sensorStateText() {
+    if (sensorState === 'off') return t('sensor_state_off');
+    if (sensorState === 'connecting') return t('sensor_state_connecting');
+    if (sensorState === 'wait') return t('sensor_state_wait');
+    if (sensorState === 'measuring') return t('sensor_state_measuring', { lr: lrSlope.toFixed(1), ud: udSlope.toFixed(1) });
+    if (sensorState === 'done') return t('sensor_state_done', { lr: lrSlope.toFixed(1), ud: sensorUdText(udSlope) });
+    if (sensorState === 'denied') return t('sensor_state_denied');
+    if (sensorState === 'unsupported') return t('sensor_state_unsupported');
+    return t('sensor_state_error');
+  }
+  function renderSensorUI() {
+    const st = sensorState;
+    const bar = $('puttSensorBar');
+    if (bar) { bar.setAttribute('data-state', st); }
+    const mb = $('sensorMainBtn');
+    if (mb) {
+      setT(mb, (sensorActive ? '\ue000ruler\ue001' + t('sensor_main_off') : '\ue000ruler\ue001' + t('sensor_main_on')));
+      mb.classList.toggle('on', sensorActive);
+      mb.setAttribute('aria-pressed', sensorActive ? 'true' : 'false');
+    }
+    const sb = $('sensorBtn');
+    if (sb) setT(sb, sensorActive ? t('sensor_working') : t('sensor_on'));
+    const tag = $('sensorStateTag');
+    if (tag) { setT(tag, t(sensorTagText())); tag.setAttribute('data-state', st); tag.className = 'sensor-state-tag ' + st; }
+    const sEl = $('sensorState');
+    if (sEl) { setT(sEl, sensorStateText()); sEl.setAttribute('data-state', st); sEl.className = 'sensor-state-line ' + st; }
+    const rd = $('sensorReadings');
+    if (rd) {
+      const sensorTxt = sensorMeasured ? (sensorMeasured.lr.toFixed(1) + '% / ' + sensorUdText(sensorMeasured.ud)) : t('sensor_val_wait');
+      const manualTxt = manualLr.toFixed(1) + '% / ' + sensorUdText(manualUd);
+      setT(rd, t('sensor_lines', { sensor: sensorTxt, manual: manualTxt }));
+      rd.setAttribute('data-sensor', sensorMeasured ? '1' : '0');
+    }
+    const ap = $('sensorApplyBtn'); if (ap) ap.disabled = !(sensorState === 'measuring' || sensorState === 'done');
+    const zr = $('sensorZeroBtn'); if (zr) zr.disabled = !sensorActive;
+    try { updatePuttUI(); } catch (_) {}
+  }
+  function setSensorState(s) { sensorState = s; try { renderSensorUI(); } catch (_) {} }
+  function sensorStartMeasureWindow() {
+    if (sensorMeasureTimer) { try { clearTimeout(sensorMeasureTimer); } catch (_) {} }
+    sensorMeasureTimer = setTimeout(() => {
+      sensorMeasureTimer = null;
+      if (!sensorActive) return;
+      if (sensorMeasured) { sensorState = 'done'; try { renderSensorUI(); } catch (_) {} }
+    }, SENSOR_MEASURE_MS);
+  }
   function onOrient(e) {
     if (e.beta == null || e.gamma == null) return;
+    if (sensorSupportTimer) { try { clearTimeout(sensorSupportTimer); } catch (_) {} sensorSupportTimer = null; }
     lastOrient = { beta: e.beta, gamma: e.gamma };
+    if (!sensorActive) return;
     if (pendingZero) {
       // 원터치 영점: 지금 기기가 놓인 자세를 0% 기준으로 저장
       baseBeta = e.beta; baseGamma = e.gamma;
       pendingZero = false;
       lrSlope = 0; udSlope = 0;
-      updatePuttUI();
-      setT($('puttStatus'), t('putt_zeroed_now'));
+      sensorMeasured = { lr: 0, ud: 0 };
+      sensorLastUpdated = Date.now();
+      try { updatePuttUI(); } catch (_) {}
+      try { setT($('puttStatus'), t('putt_zeroed_now')); } catch (_) {}
+      setSensorState('measuring');
+      try { sensorStartMeasureWindow(); } catch (_) {}
       return;
     }
     const dBeta = e.beta - baseBeta;
     const dGamma = e.gamma - baseGamma;
     udSlope = Math.tan(dBeta * Math.PI / 180) * 100;
     lrSlope = Math.tan(dGamma * Math.PI / 180) * 100;
-    updatePuttUI();
+    sensorMeasured = { lr: lrSlope, ud: udSlope };
+    sensorLastUpdated = Date.now();
+    if (sensorState === 'wait' || sensorState === 'connecting') sensorState = 'measuring';
+    try { updatePuttUI(); } catch (_) {}
+    try { sensorStartMeasureWindow(); } catch (_) {}
+    try { renderSensorUI(); } catch (_) {}
   }
-
+  function sensorArmSupportTimer() {
+    if (sensorSupportTimer) { try { clearTimeout(sensorSupportTimer); } catch (_) {} }
+    if (typeof setTimeout !== 'function') return;
+    sensorSupportTimer = setTimeout(() => {
+      sensorSupportTimer = null;
+      if (sensorActive && !sensorMeasured) {
+        // 켠 뒤 한동안 기울기 값이 오지 않음 → 센서 미지원/오류로 안내하고 끈다
+        try { window.removeEventListener('deviceorientation', onOrient); } catch (_) {}
+        sensorActive = false; pendingZero = false; sensorState = 'unsupported';
+        try { renderSensorUI(); } catch (_) {}
+        try { setT($('puttStatus'), t('sensor_state_unsupported')); } catch (_) {}
+      }
+    }, SENSOR_SUPPORT_WAIT_MS);
+  }
   async function startSensor() {
     if (sensorActive) return true;
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      try {
-        const res = await DeviceOrientationEvent.requestPermission();
+    setSensorState('connecting');
+    try {
+      const DOE = (typeof DeviceOrientationEvent !== 'undefined') ? DeviceOrientationEvent : (typeof window !== 'undefined' ? window.DeviceOrientationEvent : null);
+      if (DOE && typeof DOE.requestPermission === 'function') {
+        let res = '';
+        try { res = await DOE.requestPermission(); } catch (_) { res = 'denied'; }
         if (res !== 'granted') {
-          $('puttStatus').textContent = t('sensor_denied');
+          setSensorState('denied');
+          try { setT($('puttStatus'), t('sensor_denied')); } catch (_) {}
           return false;
         }
-      } catch (_) {}
-    }
-    window.addEventListener('deviceorientation', onOrient);
+      }
+    } catch (_) { setSensorState('error'); return false; }
+    try { window.addEventListener('deviceorientation', onOrient); } catch (_) { setSensorState('unsupported'); return false; }
     sensorActive = true;
-    setT($('sensorBtn'), t('sensor_working'));
+    sensorMeasured = null;
+    pendingZero = true; // 첫 값이 들어오면 그 자세를 영점(0%)으로
+    setSensorState('wait');
+    sensorArmSupportTimer();
+    try { setT($('puttStatus'), t('sensor_on_hint')); } catch (_) {}
     return true;
   }
-
-  $('sensorBtn').addEventListener('click', async () => {
-    if (sensorActive) {
-      window.removeEventListener('deviceorientation', onOrient);
-      sensorActive = false;
-      pendingZero = false;
-      setT($('sensorBtn'), t('sensor_on'));
-      $('puttStatus').textContent = t('sensor_off_status');
-      return;
-    }
-    const ok = await startSensor();
-    if (!ok) return;
-    setT($('puttStatus'), t('sensor_on_hint'));
-  });
-
-  // 🎯 원터치 영점 맞추기: 지금 기기 자세를 0% 기준으로 저장 (센서가 꺼져 있으면 자동으로 켬)
-  $('calibrateBtn').addEventListener('click', async () => {
-    if (!sensorActive) {
-      const ok = await startSensor();
-      if (!ok) return;
-    }
-    if (lastOrient) {
-      baseBeta = lastOrient.beta; baseGamma = lastOrient.gamma;
-      pendingZero = false;
-      lrSlope = 0; udSlope = 0;
-      updatePuttUI();
-      setT($('puttStatus'), t('sensor_calibrated', { b: lastOrient.beta.toFixed(0), g: lastOrient.gamma.toFixed(0) }));
-    } else {
-      pendingZero = true;
-      $('puttStatus').textContent = t('sensor_calib_wait');
-    }
-  });
-
-  // 📐 측정 경사를 AimPoint 값(좌우 경사·오르막/내리막)에 바로 반영
-  $('applySlopeBtn').addEventListener('click', () => {
-    const slopeStep = Math.max(-3, Math.min(3, -Math.round(lrSlope))); // v17: 센서 gamma + = 오른쪽이 낮음(좌 높음) → slope 음수
+  function stopSensor() {
+    try { window.removeEventListener('deviceorientation', onOrient); } catch (_) {}
+    sensorActive = false;
+    pendingZero = false;
+    if (sensorMeasureTimer) { try { clearTimeout(sensorMeasureTimer); } catch (_) {} sensorMeasureTimer = null; }
+    if (sensorSupportTimer) { try { clearTimeout(sensorSupportTimer); } catch (_) {} sensorSupportTimer = null; }
+    sensorState = 'off';
+    try { renderSensorUI(); } catch (_) {}
+    try { setT($('puttStatus'), t('sensor_off_status')); } catch (_) {}
+    return true;
+  }
+  async function toggleSensor() {
+    if (sensorActive) return stopSensor();
+    return await startSensor();
+  }
+  function applySensorSlope() {
+    if (!sensorActive || !sensorMeasured) return false;
+    const slopeStep = Math.max(-3, Math.min(3, -Math.round(lrSlope))); // gamma + = 좌 높음 → slope 음수
     puttSlopeIdx = Math.max(0, Math.min(PUTT_SLOPES.length - 1, slopeStep + 3));
     puttFlow = puttSlopeIdx > 3 ? 'left' : (puttSlopeIdx < 3 ? 'right' : 'none');
     puttPct = Math.min(3, Math.max(1, Math.abs(puttSlopeIdx - 3) || 1));
     try { store.set('golf_putt_flow', puttFlow); store.set('golf_putt_pct', String(puttPct)); } catch (_) {}
     const elev = udSlope >= 0.8 ? 'uphill' : (udSlope <= -0.8 ? 'downhill' : 'flat');
     puttElevIdx = Math.max(0, PUTT_ELEVS.indexOf(elev));
-    store.set('golf_aim_slope', String(puttSlopeIdx));
-    store.set('golf_aim_elev', String(puttElevIdx));
+    try { store.set('golf_aim_slope', String(puttSlopeIdx)); store.set('golf_aim_elev', String(puttElevIdx)); } catch (_) {}
+    sensorState = 'done';
     renderAimUI();
-    const a = computeAim();
-    const udText = udSlope > 0.8 ? t('uphill_n', { v: udSlope.toFixed(1) }) : (udSlope < -0.8 ? t('downhill_n', { v: Math.abs(udSlope).toFixed(1) }) : t('flat'));
-    setT($('puttStatus'), t('sensor_applied', { lr: lrSlope.toFixed(1), ud: udText, sentence: a.sentence }));
-  });
-
-  $('resetSlopeBtn').addEventListener('click', () => {
-    lrSlope = 0; udSlope = 0;
-    updatePuttUI();
-    setT($('puttStatus'), t('sensor_reset_zero')); 
-  });
-
+    renderSensorUI();
+    const udText = sensorUdText(udSlope);
+    try { setT($('puttStatus'), t('sensor_applied', { lr: lrSlope.toFixed(1), ud: udText, sentence: computeAim().sentence })); } catch (_) {}
+    return true;
+  }
+  function zeroSensor() {
+    if (!sensorActive) return false;
+    if (lastOrient) {
+      baseBeta = lastOrient.beta; baseGamma = lastOrient.gamma;
+      pendingZero = false;
+      lrSlope = 0; udSlope = 0; sensorMeasured = { lr: 0, ud: 0 };
+      updatePuttUI();
+      setSensorState('measuring');
+      try { setT($('puttStatus'), t('sensor_calibrated', { b: lastOrient.beta.toFixed(0), g: lastOrient.gamma.toFixed(0) })); } catch (_) {}
+      try { sensorStartMeasureWindow(); } catch (_) {}
+    } else {
+      pendingZero = true;
+      try { setT($('puttStatus'), t('sensor_calib_wait')); } catch (_) {}
+    }
+    return true;
+  }
+  function bindSensorBtn(id, fn) {
+    const b = $(id);
+    if (b && b.addEventListener) b.addEventListener('click', (e) => {
+      try { if (e.preventDefault) e.preventDefault(); } catch (_) {}
+      try { fn(); } catch (_) {}
+    });
+  }
+  bindSensorBtn('sensorBtn', () => { toggleSensor(); });
+  bindSensorBtn('sensorMainBtn', () => { toggleSensor(); });
+  bindSensorBtn('sensorZeroBtn', () => { zeroSensor(); });
+  bindSensorBtn('sensorApplyBtn', () => { applySensorSlope(); });
+  bindSensorBtn('applySlopeBtn', () => { applySensorSlope(); });
+  bindSensorBtn('calibrateBtn', () => { (async () => { if (!sensorActive) { const ok = await startSensor(); if (!ok) return; } zeroSensor(); })(); });
+  bindSensorBtn('resetSlopeBtn', () => { lrSlope = 0; udSlope = 0; manualLr = 0; manualUd = 0; sensorMeasured = null; updatePuttUI(); renderSensorUI(); try { setT($('puttStatus'), t('sensor_reset_zero')); } catch (_) {} });
   document.querySelectorAll('#manualSlope .chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      if (chip.dataset.lr) lrSlope += Number(chip.dataset.lr) * 1.6;
-      if (chip.dataset.ud) udSlope += Number(chip.dataset.ud) * 1.5;
+      if (chip.dataset.lr) { lrSlope += Number(chip.dataset.lr) * 1.6; manualLr += Number(chip.dataset.lr) * 1.6; }
+      if (chip.dataset.ud) { udSlope += Number(chip.dataset.ud) * 1.5; manualUd += Number(chip.dataset.ud) * 1.5; }
       updatePuttUI();
+      try { renderSensorUI(); } catch (_) {}
     });
   });
 
@@ -14322,7 +16036,7 @@
   function exportBackupObject() {
     const data = {};
     listGolfKeys().forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
-    return { app: 'golf-hud', appName: 'AIMX Golf', version: 22, exportedAt: new Date().toISOString(), data: data };
+    return { app: 'golf-hud', appName: 'AIMX Golf', version: 23, exportedAt: new Date().toISOString(), data: data };
   }
   function exportBackupText() { return JSON.stringify(exportBackupObject(), null, 2); }
   function syncDownloadBackup() {
@@ -15645,7 +17359,7 @@
     if (bearing == null) bearing = bearingBetween(from.lat, from.lon, pin.lat, pin.lon) || 0;
     const distToPin = haversine(from.lat, from.lon, pin.lat, pin.lon);
     let club = null, landing = null;
-    if (!holeLockedNow()) {
+    if (!holeLockedNow() && !(typeof tournamentMode !== 'undefined' && tournamentMode) && !aiCapInfo()) {
       const rec = recommendClub(playsLikeAdjusted(distToPin));
       const cl = clubs().find((c) => c.name === rec.name);
       if (cl) {
@@ -16395,6 +18109,8 @@
   }
   function renderPuttQuickUI(a) {
     const aim = a || computeAim();
+    const cs = $('puttCtxSummary');
+    if (cs) setT(cs, t('putt_ctx_summary', { dist: t('step_n', { n: aim.n }), step: String(stepCm), elev: aim.tournament ? t('tour_hud_hidden') : aim.elevText, stimp: String(aim.stimp) }));
     const s = $('puttQuickSummary');
     if (s) {
       if (aim.tournament) setT(s, t('tour_putt_notice'));
@@ -16501,6 +18217,7 @@
     const info = $('puttPinInfo');
     const rst = $('puttPinResetBtn');
     const svg = $('putt3dSvg');
+    const call = $('puttPinCallout');
     const a = aim || computeAim();
     const geo = puttCurveGeom(a);
     const totalM = Math.max(0.3, a.n * stepCm / 100);
@@ -16508,34 +18225,74 @@
     if (!puttPin) {
       puttPinInfo = null;
       if (mark) mark.classList.add('hidden');
+      if (call) call.classList.add('hidden');
       if (rst) rst.classList.add('hidden');
-      if (svg) { try { svg.setAttribute('data-pin', '0'); svg.removeAttribute('data-pin-x'); svg.removeAttribute('data-pin-y'); } catch (_) {} }
+      if (svg) { try { svg.setAttribute('data-pin', '0'); svg.removeAttribute('data-pin-x'); svg.removeAttribute('data-pin-y'); svg.removeAttribute('data-pin-big'); svg.removeAttribute('data-pin-box-x'); svg.removeAttribute('data-pin-box-y'); } catch (_) {} }
       if (info) { info.classList.remove('on'); setT(info, t('putt_pin_hint')); }
       return null;
     }
     const x = puttPin.x, y = puttPin.y;
-    const d1 = Math.hypot(x - geo.p0.x, y - geo.p0.y) / pxPerM;   // 공 → 핀
-    const d2 = Math.hypot(x - geo.p3.x, y - geo.p3.y) / pxPerM;   // 핀 → 홀컵
+    const d1 = Math.hypot(x - geo.p0.x, y - geo.p0.y) / pxPerM;   // 공 → 포인트
+    const d2 = Math.hypot(x - geo.p3.x, y - geo.p3.y) / pxPerM;   // 포인트 → 홀컵
     const dxm = (x - geo.p3.x) / pxPerM;                          // 홀컵 기준 좌우 오프셋(m) (+ 오른쪽)
     const cm = Math.max(0, Math.round(Math.abs(dxm) * 100));
     const cups = Math.round(Math.abs(dxm) / 0.108 * 10) / 10;
+    const side = Math.abs(dxm) < 0.03 ? 'center' : (dxm > 0 ? 'right' : 'left');
     const dirTxt = Math.abs(dxm) < 0.03 ? t('putt_pin_center') : (dxm > 0 ? t('putt_pin_right', { cm: cm, cups: cups }) : t('putt_pin_left', { cm: cm, cups: cups }));
     const setA = (id, k, v) => { const el = $(id); if (el) el.setAttribute(k, String(v)); };
+    // 밝은 원형 마커 + 링 강조
     setA('puttPinLine1', 'x2', x.toFixed(1)); setA('puttPinLine1', 'y2', y.toFixed(1));
     setA('puttPinLine2', 'x1', x.toFixed(1)); setA('puttPinLine2', 'y1', y.toFixed(1));
     setA('puttPinDot', 'cx', x.toFixed(1)); setA('puttPinDot', 'cy', y.toFixed(1));
+    setA('puttPinDot', 'r', '7');
+    setA('puttPinHalo', 'cx', x.toFixed(1)); setA('puttPinHalo', 'cy', y.toFixed(1));
+    setA('puttPinRing', 'cx', x.toFixed(1)); setA('puttPinRing', 'cy', y.toFixed(1));
     setA('puttPinX1', 'x1', (x - 5.4).toFixed(1)); setA('puttPinX1', 'y1', (y - 5.4).toFixed(1)); setA('puttPinX1', 'x2', (x + 5.4).toFixed(1)); setA('puttPinX1', 'y2', (y + 5.4).toFixed(1));
     setA('puttPinX2', 'x1', (x + 5.4).toFixed(1)); setA('puttPinX2', 'y1', (y - 5.4).toFixed(1)); setA('puttPinX2', 'x2', (x - 5.4).toFixed(1)); setA('puttPinX2', 'y2', (y + 5.4).toFixed(1));
+    // 콜아웃 텍스트 (큰 라벨: "오른쪽 2.4컵" / "홀컵 오른쪽 26cm" / 공→포인트 · 포인트→홀)
+    const bigKey = side === 'center' ? 'putt_pin_big_center' : (side === 'right' ? 'putt_pin_big_right' : 'putt_pin_big_left');
+    const subKey = side === 'center' ? 'putt_pin_big_sub_center' : (side === 'right' ? 'putt_pin_big_sub_right' : 'putt_pin_big_sub_left');
+    const bigTxt = t(bigKey, { cups: cups });
+    const subTxt = t(subKey, { cm: cm });
+    const distTxt = t('putt_pin_callout_dist', { d1: Math.round(d1 * 10) / 10, d2: Math.round(d2 * 10) / 10 });
     setA('puttPinLbl', 'x', Math.min(300, x + 9).toFixed(1)); setA('puttPinLbl', 'y', (y - 2).toFixed(1));
     if (mark) mark.classList.remove('hidden');
+    if (call) call.classList.remove('hidden');
     if (rst) rst.classList.remove('hidden');
-    puttPinInfo = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, distBallM: Math.round(d1 * 10) / 10, distHoleM: Math.round(d2 * 10) / 10, offsetCm: cm, cups: cups, side: Math.abs(dxm) < 0.03 ? 'center' : (dxm > 0 ? 'right' : 'left'), dirText: dirTxt };
+    // 콜아웃 박스 자동 위치 — 홀컵(160,54 r~20) · 내 공(160,172 r~14) · 마커를 가리지 않는 가장 가까운 자리 (6px 격자 탐색)
+    const BW = 142, BH = 54;
+    const cup = { x: 160, y: 54 }, ball = { x: 160, y: 172 };
+    const ov = (rx, ry, cx, cy, rr) => (rx < cx + rr && rx + BW > cx - rr && ry < cy + rr && ry + BH > cy - rr);
+    let best = null;
+    for (let gy = 4; gy <= 210 - BH - 4; gy += 6) {
+      for (let gx = 4; gx <= 320 - BW - 4; gx += 6) {
+        const pen = (ov(gx, gy, cup.x, cup.y, 22) ? 1 : 0) + (ov(gx, gy, ball.x, ball.y, 16) ? 1 : 0) + (ov(gx, gy, x, y, 10) ? 1 : 0);
+        const ddx = (gx + BW / 2) - x, ddy = (gy + BH / 2) - y;
+        const sc = pen * 100000 + Math.hypot(ddx, ddy);
+        if (!best || sc < best.sc) best = { x: gx, y: gy, sc: sc };
+      }
+    }
+    let bx = best ? best.x : 4, by = best ? best.y : 4;
+    setA('puttPinBox', 'x', bx.toFixed(1)); setA('puttPinBox', 'y', by.toFixed(1));
+    setA('puttPinBig', 'x', (bx + BW / 2).toFixed(1)); setA('puttPinBig', 'y', (by + 23).toFixed(1));
+    setA('puttPinBigSub', 'x', (bx + BW / 2).toFixed(1)); setA('puttPinBigSub', 'y', (by + 39).toFixed(1));
+    setA('puttPinBigDist', 'x', (bx + BW / 2).toFixed(1)); setA('puttPinBigDist', 'y', (by + 50).toFixed(1));
+    const pBig = $('puttPinBig'); if (pBig) pBig.textContent = bigTxt;
+    const pSub = $('puttPinBigSub'); if (pSub) pSub.textContent = subTxt;
+    const pDist = $('puttPinBigDist'); if (pDist) pDist.textContent = distTxt;
+    // 리더선: 마커 → 콜아웃 가장자리
+    const lx2 = Math.max(bx, Math.min(bx + BW, x)) >= x ? bx : bx + BW;
+    const ly2 = Math.max(by, Math.min(by + BH, y));
+    setA('puttPinLeader', 'x1', x.toFixed(1)); setA('puttPinLeader', 'y1', y.toFixed(1));
+    setA('puttPinLeader', 'x2', (x < 160 ? bx : bx + BW).toFixed(1)); setA('puttPinLeader', 'y2', ly2.toFixed(1));
+    puttPinInfo = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, distBallM: Math.round(d1 * 10) / 10, distHoleM: Math.round(d2 * 10) / 10, offsetCm: cm, cups: cups, side: side, dirText: dirTxt, bigText: bigTxt, bigSub: subTxt, box: { x: bx, y: by, w: BW, h: BH } };
     if (info) { info.classList.add('on'); setT(info, t('putt_pin_info', { d1: puttPinInfo.distBallM, d2: puttPinInfo.distHoleM, dir: dirTxt })); }
     if (svg) {
       try {
         svg.setAttribute('data-pin', '1'); svg.setAttribute('data-pin-x', String(puttPinInfo.x)); svg.setAttribute('data-pin-y', String(puttPinInfo.y));
         svg.setAttribute('data-pin-d1', String(puttPinInfo.distBallM)); svg.setAttribute('data-pin-d2', String(puttPinInfo.distHoleM));
         svg.setAttribute('data-pin-cups', String(puttPinInfo.cups)); svg.setAttribute('data-pin-side', puttPinInfo.side);
+        svg.setAttribute('data-pin-big', bigTxt); svg.setAttribute('data-pin-box-x', String(Math.round(bx))); svg.setAttribute('data-pin-box-y', String(Math.round(by)));
       } catch (_) {}
     }
     return puttPinInfo;
@@ -17220,7 +18977,17 @@
   }
   // ===== v22: 안경 2단 좌우 HUD 보조 (미니맵 · 바람 보정 수치 · 모드 선택) =====
   const ULTRA_MODES = ['green', 'wind', 'putt'];
+  let ultraMenuOpen = false; // v23: 안경 HUD 기본 화면은 정보만 — 탭·하단 버튼은 메뉴 버튼으로만 펼친다
   let ultraMapInfo = { points: 0, tee: false, green: false, me: false, fairway: 0, bunkers: 0, center: null, labels: [] };
+  function setUltraMenu(open) {
+    ultraMenuOpen = !!open;
+    const ov = $('ultraHud');
+    if (ov) ov.classList.toggle('menu-open', ultraMenuOpen);
+    const mb = $('ultraMenuBtn');
+    if (mb) { mb.setAttribute('aria-expanded', ultraMenuOpen ? 'true' : 'false'); mb.classList.toggle('on', ultraMenuOpen); }
+    return ultraMenuOpen;
+  }
+  function toggleUltraMenu() { return setUltraMenu(!ultraMenuOpen); }
   function ultraWindCorrText(cd) {
     if (typeof tournamentMode !== 'undefined' && tournamentMode) return t('hud_wind_corr_tour');
     if (cd == null) return '';
@@ -17240,6 +19007,7 @@
     const i = ULTRA_MODES.indexOf(tabNow);
     const next = ULTRA_MODES[(i + 1) % ULTRA_MODES.length];
     try { setTab(next); } catch (_) {}
+    try { setUltraMenu(false); } catch (_) {}
     return next;
   }
   // 홀 미니맵: 페어웨이(티→그린 통로) · 그린 윤곽 · 깃발 · 티 · 벙커 2 · 내 공(ME) — "랜드마크"
@@ -17264,7 +19032,7 @@
     }
     let me = null;
     try {
-      if (currentPos && !demoMode) {
+      if (currentPos) {
         const ml = frame.toLocal(currentPos.lat, currentPos.lon);
         const lim = Math.max(Math.abs(frame.tee ? frame.tee.y : 0) * 1.35, 120);
         if (Math.hypot(ml.x, ml.y) <= lim * 1.6) {
@@ -17355,8 +19123,10 @@
     set('ultraClub', ($('clubRec') && $('clubRec').textContent) || '--');
     let recCode = '--';
     try {
-      if (!holeLockedNow() && md.cd != null) { const rc = recommendClub(playsLikeAdjusted(md.cd)); recCode = rc.code || '--'; }
+      if (typeof tournamentMode !== 'undefined' && tournamentMode) recCode = t('tour_hud_hidden');
       else if (holeLockedNow()) recCode = 'PRO';
+      else if (aiCapInfo()) recCode = t('aicap_club_short');
+      else if (md.cd != null) { const rc = recommendClub(playsLikeAdjusted(md.cd)); recCode = rc.code || '--'; }
     } catch (_) {}
     set('ultraClubCode', recCode);
     set('ultraWind', playWindLineText());
@@ -17402,6 +19172,7 @@
     try { if (document.body && document.body.classList) document.body.classList.toggle('hud-ultra', ultraHud); } catch (_) {}
     const ov = $('ultraHud');
     if (ov) ov.classList.toggle('hidden', !ultraHud);
+    try { setUltraMenu(false); } catch (_) {}
     const b = $('hudToggleBtn');
     if (b) { b.classList.toggle('on', ultraHud); b.setAttribute('aria-pressed', ultraHud ? 'true' : 'false'); }
     const s = $('hudModeBtn');
@@ -17440,8 +19211,14 @@
     store.set(TOUR_MODE_KEY, tournamentMode ? '1' : '0');
     applyTournamentUI();
     try { updateWindUI(); } catch (_) {}
+    try { updateDistances(); } catch (_) {}
+    try { updateGpsInfo(); } catch (_) {}
     try { renderAimUI(); } catch (_) {}
     try { renderPuttGreen3D(); } catch (_) {}
+    try { renderAiStrategy(); } catch (_) {}
+    try { renderCourseMap(); } catch (_) {}
+    try { updateUltraHud(); } catch (_) {}
+    try { renderVoiceUI(); } catch (_) {}
     return tournamentMode;
   }
   function toggleTournamentMode() { return setTournamentMode(!tournamentMode); }
@@ -17473,6 +19250,7 @@
   }
   function applyDemoPosition() {
     currentPos = { lat: DEMO_POS.lat, lon: DEMO_POS.lon, acc: DEMO_POS.acc };
+    gpsFixKind = 'demo'; lastGpsAt = Date.now();
     lastGeoError = null;
     if (!findBusy) findNote = null;
     courseSel = 'auto';
@@ -17491,6 +19269,7 @@
     try { updateWindHero(); } catch (_) {}
     try { maybeFetchLiveWind(currentPos); } catch (_) {}
     try { maybeFetchRadar(currentPos); } catch (_) {}
+    try { updateGpsInfo(); } catch (_) {}
   }
   function setDemoMode(on) {
     on = !!on;
@@ -17510,6 +19289,7 @@
     applyDemoUI();
     currentPos = null;
     detectedId = null;
+    gpsFixKind = 'none'; lastGpsAt = 0;
     try { applySuggestion(false); } catch (_) {}
     if (ret) {
       if (COURSE_ORDER.includes(ret.courseSel)) { courseSel = ret.courseSel; store.set('golf_course_sel', courseSel); }
@@ -17521,6 +19301,7 @@
     try { updateWindHero(); } catch (_) {}
     try { renderWeather(); } catch (_) {}
     try { refreshRadarUI(); } catch (_) {}
+    try { updateGpsInfo(); } catch (_) {}
     // 데모 전에 실제 GPS 를 쓰고 있었으면 데모 종료 후 실제 GPS 를 다시 켠다
     if (demoResumeGps) {
       demoResumeGps = false;
@@ -17670,8 +19451,11 @@
   }
   function computeStratPlans() {
     const out = { ok: false };
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) { out.tour = true; stratInfo = out; return out; }
     let locked = false; try { locked = holeLockedNow(); } catch (_) {}
-    if (locked) return out;
+    if (locked) { out.locked = true; stratInfo = out; return out; }
+    const capS = aiCapInfo();
+    if (capS) { out.capped = true; out.cap = capS; stratInfo = out; return out; }
     let md = null; try { md = measureDistances(); } catch (_) {}
     if (!md || md.cd == null) return out;
     const adj = playsLikeAdjusted(md.cd);
@@ -17739,14 +19523,82 @@
     stratInfo = out;
     return out;
   }
-  function stratRiskText(r) {
-    const key = r.level === 'high' ? 'strat_risk_high' : (r.level === 'caution' ? 'strat_risk_caution' : 'strat_risk_low');
-    return t(key, { p: r.pct });
+  function stratRiskLevelKey(level) { return level === 'high' ? 'strat_risk_high' : (level === 'caution' ? 'strat_risk_caution' : 'strat_risk_low'); }
+  function stratClubCodeOf(o) {
+    if (!o) return '--';
+    const code = (typeof SHOT_CLUB_CODES !== 'undefined') ? SHOT_CLUB_CODES[o.id] : '';
+    if (code) return code;
+    const nm = String(o.name || '').replace(/\s+/g, ' ').trim();
+    return nm ? nm.slice(0, 4) : shotClubCode(o.id); // 내 클럽(커스텀)은 이름 사용
+  }
+  function stratRouteText(s) {
+    const first = s && s.shots && s.shots[0];
+    const c1 = stratClubCodeOf(first);
+    let c2 = '';
+    if (s && s.nextClub) c2 = stratClubCodeOf(s.nextClub);
+    else if (s && s.shots && s.shots[1]) c2 = stratClubCodeOf(s.shots[1]);
+    return c2 ? t('strat_route', { c1: c1, c2: c2 }) : c1;
+  }
+  function stratRecKey(P) {
+    if (!P || !P.ok) return 'A';
+    const w = { low: 0, caution: 1, high: 2 };
+    const a = w[P.A.risk.level] || 0, b = w[P.B.risk.level] || 0;
+    return b < a ? 'B' : 'A';
+  }
+  function stratReasonText(P, key) {
+    try {
+      if (typeof personalReasonForPlan === 'function') { const pr = personalReasonForPlan(P, key); if (pr) return pr; }
+    } catch (_) {}
+    return t(key === 'B' ? 'strat_reason_b' : 'strat_reason_a');
+  }
+  // v23: 카드 안 미니홀 SVG — 궤적(점선 A / 실선 B) · 착지점 · 분산 타원 · 가상 해저드 · 그린/깃발
+  function renderPlanMini(svg, key, P) {
+    if (!svg || !P || !P.ok) return;
+    const s = P[key]; if (!s) return;
+    const W = 130, H = 92, cx = W / 2, top = 17, bot = 82;
+    const teeY = Number(P.teeY) || -1;
+    const total = Math.abs(teeY) || 1;
+    const yOf = (m) => top + (bot - top) * (Math.abs(m) / total);
+    let maxLat = 24;
+    for (const hz of (P.hazards || [])) maxLat = Math.max(maxLat, Math.abs(hz.x) + hz.r + 4);
+    maxLat = Math.max(maxLat, (s.dispLat || 0) * 1.25 + 4);
+    const xOf = (xm) => cx + (xm / maxLat) * (W / 2 - 8);
+    const col = key === 'B' ? '#ECAF69' : '#B7F755';
+    const out = [];
+    out.push('<rect x="0.5" y="0.5" width="129" height="91" rx="10" fill="#0d2118" stroke="#23402f"/>');
+    const yT = yOf(teeY), yG = yOf(0), midY = (yT + yG) / 2, sway = 10;
+    out.push('<path d="M ' + (cx - 9).toFixed(1) + ' ' + yT.toFixed(1) + ' C ' + (cx - 9 - sway).toFixed(1) + ' ' + (yT - (yT - midY) * 0.45).toFixed(1) + ', ' + (cx - 8 + sway).toFixed(1) + ' ' + (midY + 12).toFixed(1) + ', ' + (cx - 14).toFixed(1) + ' ' + (yG + 6).toFixed(1) +
+      ' L ' + (cx + 14).toFixed(1) + ' ' + (yG + 6).toFixed(1) + ' C ' + (cx + 8 + sway).toFixed(1) + ' ' + (midY + 12).toFixed(1) + ', ' + (cx + 9 - sway).toFixed(1) + ' ' + (yT - (yT - midY) * 0.45).toFixed(1) + ', ' + (cx + 9).toFixed(1) + ' ' + yT.toFixed(1) + ' Z" fill="#2c6a42" stroke="#3f8a57" stroke-width="0.8"/>');
+    out.push('<ellipse cx="' + cx.toFixed(1) + '" cy="' + (yG - 1).toFixed(1) + '" rx="19" ry="6.2" fill="#58b073" stroke="#8fd6a0" stroke-width="0.8"/>');
+    out.push('<line x1="' + cx.toFixed(1) + '" y1="' + (yG - 1).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + (yG - 12).toFixed(1) + '" stroke="#F0F4EF" stroke-width="1.6"/>');
+    out.push('<path d="M ' + cx.toFixed(1) + ' ' + (yG - 12).toFixed(1) + ' l 11 3.5 -11 3.5 z" fill="#F0F4EF"/>');
+    for (const hz of (P.hazards || [])) {
+      const hx = xOf(hz.x), hy = yOf(hz.y);
+      const rx = Math.max(5, (hz.r / maxLat) * (W / 2 - 8));
+      const ry = Math.max(3.2, rx * 0.62);
+      out.push('<ellipse cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="' + (hz.kind === 'water' ? '#4b86b8' : '#d9b87e') + '" stroke="' + (hz.kind === 'water' ? '#7fb6e0' : '#e6c893') + '" stroke-width="0.7" opacity="0.88"/>');
+    }
+    const fl = s.firstLanding || { frac: 0.62 };
+    const landY = yOf(teeY * (1 - fl.frac));
+    const bow = key === 'B' ? 12 : -9;
+    const lx = cx + (key === 'B' ? 4 : -4);
+    out.push('<path d="M ' + cx.toFixed(1) + ' ' + (yT - 3).toFixed(1) + ' Q ' + (cx + bow).toFixed(1) + ' ' + ((yT + landY) / 2).toFixed(1) + ' ' + lx.toFixed(1) + ' ' + landY.toFixed(1) + ' Q ' + (cx - bow * 0.7).toFixed(1) + ' ' + ((landY + yG) / 2).toFixed(1) + ' ' + cx.toFixed(1) + ' ' + (yG + 2).toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round"' + (key === 'A' ? ' stroke-dasharray="1 5.5"' : '') + '/>');
+    const erx = Math.max(6, ((s.dispLat || 8) / maxLat) * (W / 2 - 8));
+    const ery = Math.max(4, ((s.dispLong || 6) / total) * (bot - top));
+    out.push('<ellipse cx="' + lx.toFixed(1) + '" cy="' + landY.toFixed(1) + '" rx="' + erx.toFixed(1) + '" ry="' + ery.toFixed(1) + '" fill="' + col + '" fill-opacity="0.16" stroke="' + col + '" stroke-opacity="0.7" stroke-width="1"/>');
+    out.push('<circle cx="' + lx.toFixed(1) + '" cy="' + landY.toFixed(1) + '" r="3.6" fill="' + col + '"/>');
+    out.push('<circle cx="' + cx.toFixed(1) + '" cy="' + (yT - 3).toFixed(1) + '" r="4" fill="#F0F4EF"/>');
+    try {
+      svg.innerHTML = out.join('');
+      svg.setAttribute('data-plan', key);
+      svg.setAttribute('data-landing-frac', String(fl.frac));
+      svg.setAttribute('data-hazards', String((P.hazards || []).length));
+    } catch (_) {}
   }
   function renderStratUI(st) {
     const box = $('stratViz');
     if (!box) return;
-    const P = st && st.hasGps ? st.plans : null;
+    const P = (st && st.hasGps) ? st.plans : null;
     const show = !!(P && P.ok);
     box.classList.toggle('hidden', !show);
     const legend = $('mapStratLegend');
@@ -17758,25 +19610,48 @@
         b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     } catch (_) {}
+    const recKey = stratRecKey(P);
     const set = (id, v) => { const el = $(id); if (el) setT(el, v); };
-    const fill = (key) => {
+    const activeKey = stratMode === 'both' ? recKey : stratMode;
+    ['A', 'B'].forEach((key) => {
       const s = P[key]; if (!s) return;
-      const s1 = s.shots[0];
-      set('stratRisk' + key, stratRiskText(s.risk));
-      const re = $('stratRisk' + key);
-      if (re) { re.className = 'strat-risk ' + s.risk.level; re.setAttribute('data-level', s.risk.level); re.setAttribute('data-pct', String(s.risk.pct)); }
+      const s1 = s.shots[0] || null;
+      const card = $('stratCard' + key);
+      const on = stratMode === 'both' || stratMode === key;
+      if (card) {
+        card.classList.toggle('sel', on);
+        card.classList.toggle('rec', key === recKey);
+        card.classList.toggle('active-plan', stratMode === key || (stratMode === 'both' && key === recKey));
+        card.setAttribute('aria-pressed', stratMode === key ? 'true' : 'false');
+        card.setAttribute('data-active', (stratMode === key || (stratMode === 'both' && key === recKey)) ? '1' : '0');
+        card.setAttribute('data-risk', s.risk.level);
+      }
+      set('stratTitle' + key, t(key === 'A' ? 'strat_head_a' : 'strat_head_b'));
+      set('stratRoute' + key, stratRouteText(s));
+      set('stratFirst' + key, s1 ? (fmt(s1.dist) + unit) : '--');
+      set('stratRest' + key, s.firstLanding ? (fmt(s.firstLanding.restM) + unit) : '--');
+      const rk = $('stratRisk' + key);
+      if (rk) { setT(rk, t(stratRiskLevelKey(s.risk.level))); rk.className = 'plan-risk ' + s.risk.level; rk.setAttribute('data-level', s.risk.level); }
+      try { renderPlanMini($('stratMini' + key), key, P); } catch (_) {}
+      // v19/v22 호환(숨김): 예전 카드 문구
       set('stratShots' + key, s1 ? t('strat_shot1', { club: s1.name, d: fmt(s1.dist) + unit, rest: fmt(s.firstLanding.restM) + unit }) : '--');
       set('stratNext' + key, s.nextClub ? t('strat_next', { club: s.nextClub.name, d: fmt(s.nextClub.dist) + unit }) : t('ai_strat_on_green'));
       set('stratExp' + key, t('strat_exp', { exp: String(s.expected.strokes), label: t(s.expected.labelKey) }));
-      const card = $('stratCard' + key); if (card) card.classList.toggle('sel', stratMode === key || stratMode === 'both');
-    };
-    fill('A'); fill('B');
+      set('stratExpEst' + key, t('strat_exp_est', { label: t(s.expected.labelKey) }));
+    });
+    const rs = $('planReason');
+    if (rs) {
+      rs.setAttribute('data-plan', activeKey);
+      setT(rs, '\ue000zap\ue001' + t('ai_plan_rec_prefix', { r: t(activeKey === 'B' ? 'strat_head_b' : 'strat_head_a') }) + ' ' + stratReasonText(P, activeKey));
+    }
     const hzText = (s) => s.risk.kind ? t('strat_hazard_line', { kind: t(s.risk.kind === 'water' ? 'strat_hazard_water' : 'strat_hazard_bunker'), dist: String(s.risk.distM != null ? s.risk.distM : 0), lat: String(s.dispLat) }) : '';
     const line = $('stratHazardLine');
     if (line) {
       if (stratMode === 'both') setT(line, hzText(P.A) + (hzText(P.A) && hzText(P.B) ? '  |  ' : '') + hzText(P.B));
       else setT(line, hzText(P[stratMode]));
     }
+    const note = $('planNote'); if (note) setT(note, t('strat_note'));
+    return P;
   }
   function renderMapStrategy(frame, toSvg, h, scale) {
     const g = $('mapStrat');
@@ -17856,6 +19731,15 @@
         if (!b) return;
         try { setStratMode(b.getAttribute('data-strat')); } catch (_) {}
       });
+      // v23: 전략 A/B 카드 클릭 → 그 전략 활성화(미니홀·남은 거리·추천·지도 연동). 활성 카드를 다시 누르면 A vs B 비교
+      const pgrid = $('aiStratGrid');
+      if (pgrid && pgrid.addEventListener) pgrid.addEventListener('click', (e) => {
+        const b = e.target && e.target.closest ? e.target.closest('.plan-card') : null;
+        if (!b) return;
+        const k = b.getAttribute('data-strat');
+        if (k !== 'A' && k !== 'B') return;
+        try { setStratMode(stratSavedMode() === k ? 'both' : k); } catch (_) {}
+      });
     } catch (_) {}
   })();
 
@@ -17863,17 +19747,74 @@
     let h = null; try { h = currentHoleObj(); } catch (_) {}
     let par = (h && h.par) ? Number(h.par) : null;
     if (par == null) { try { const p = holeParByNum(hole); par = p == null ? 4 : Number(p); } catch (_) { par = 4; } }
-    const out = { hasGps: false, locked: false, par: par, remaining: null, adj: null, safe: null, attack: null };
+    const out = { hasGps: false, locked: false, tour: false, capped: false, par: par, remaining: null, adj: null, safe: null, attack: null };
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) { out.tour = true; return out; }
     let locked = false; try { locked = holeLockedNow(); } catch (_) {}
     if (locked) { out.locked = true; return out; }
     let md = null; try { md = measureDistances(); } catch (_) {}
     if (!md || md.cd == null) return out;
+    const capA = aiCapInfo();
+    if (capA) { out.capped = true; out.cap = capA; out.remaining = md.cd; out.adj = playsLikeAdjusted(md.cd); return out; }
     const adj = playsLikeAdjusted(md.cd);
     out.hasGps = true; out.remaining = md.cd; out.adj = adj;
     out.safe = planAiShots(adj, 'safe');
     out.attack = planAiShots(adj, 'attack');
     try { out.plans = computeStratPlans(); } catch (_) { out.plans = { ok: false }; }
     return out;
+  }
+  // ===== v23: 🧠 개인 맞춤 AI 코스 매니지먼트 — 클럽별 편차(표준편차/범위) · 미스 방향 · 최근 라운드 성공률 =====
+  function personalClubProfile(id) {
+    const st = (shotStats && shotStats[id]) ? shotStats[id] : null;
+    const n = st ? Number(st.count) || 0 : 0;
+    if (!st || n < 2 || !isFinite(Number(st.sum))) return null;
+    const avg = Number(st.sum) / n;
+    let sd = null;
+    if (st.sum2 != null && isFinite(Number(st.sum2))) { const v = Math.max(0, Number(st.sum2) / n - avg * avg); sd = Math.sqrt(v); }
+    else if (isFinite(Number(st.best)) && isFinite(Number(st.min))) sd = Math.abs(Number(st.best) - Number(st.min)) / 2;
+    const l = Number(st.l || 0), r = Number(st.r || 0), c = Number(st.c || 0);
+    const dirN = l + r + c;
+    let missDir = null, missPct = 0;
+    if (dirN > 0) {
+      if (l >= r && l >= c && l > 0) { missDir = 'left'; missPct = Math.round(100 * l / dirN); }
+      else if (r > l && r >= c) { missDir = 'right'; missPct = Math.round(100 * r / dirN); }
+      else { missDir = 'center'; missPct = Math.round(100 * c / dirN); }
+    }
+    const lo = isFinite(Number(st.min)) ? Number(st.min) : (avg - (sd || 0));
+    const hi = isFinite(Number(st.best)) ? Number(st.best) : (avg + (sd || 0));
+    return { id: id, n: n, avg: avg, sd: sd, lo: lo, hi: hi, missDir: missDir, missPct: missPct, left: l, right: r, center: c };
+  }
+  function recentRoundProfile() {
+    try {
+      ensureScoresLoaded();
+      const a = computeAiRoundAnalysis();
+      const cur = (a && a.cur) || {};
+      const girPct = cur.girT >= 1 ? Math.round(100 * cur.girH / cur.girT) : null;
+      const firPct = cur.firT >= 1 ? Math.round(100 * cur.firH / cur.firT) : null;
+      const pph = cur.holes >= 1 ? Math.round(cur.putts / cur.holes * 10) / 10 : null;
+      let plog = []; try { plog = loadPuttLog(); } catch (_) { plog = []; }
+      const prec = (plog || []).slice(-30);
+      const okN = prec.filter((r0) => r0 && r0.result === 'ok').length;
+      const puttPct = prec.length >= 3 ? Math.round(100 * okN / prec.length) : null;
+      return { holes: cur.holes || 0, girPct: girPct, firPct: firPct, puttsPerHole: pph, puttPct: puttPct, puttN: prec.length };
+    } catch (_) { return { holes: 0, girPct: null, firPct: null, puttsPerHole: null, puttPct: null, puttN: 0 }; }
+  }
+  function personalProfile() {
+    const cp = {};
+    let anyClub = false;
+    try { for (const k of Object.keys(shotStats || {})) { const p = personalClubProfile(k); cp[k] = p; if (p) anyClub = true; } } catch (_) {}
+    const recent = recentRoundProfile();
+    const enough = anyClub || recent.holes > 0;
+    return { enough: enough, clubs: cp, recent: recent, insufficientNote: t('pai_insufficient') };
+  }
+  // 전략 추천 이유에 개인 기록(평균·편차·미스 방향)을 반영 — 기록이 부족하면 '' (호출부가 일반 추정치 문구 사용)
+  function personalReasonForPlan(P, key) {
+    if (!P || !P.ok) return '';
+    const s = P[key]; if (!s || !s.shots || !s.shots.length) return '';
+    const first = s.shots[0];
+    const p = personalClubProfile(first.id);
+    if (!p) return '';
+    const dirTxt = p.missDir === 'left' ? t('pai_miss_left') : (p.missDir === 'right' ? t('pai_miss_right') : t('pai_miss_straight'));
+    return t(key === 'B' ? 'strat_reason_b_personal' : 'strat_reason_a_personal', { club: first.name, avg: fmt(p.avg), sd: p.sd == null ? '--' : fmt(p.sd), unit: unit, dir: dirTxt, pct: p.missPct });
   }
   function aiShotsText(plan) {
     if (!plan || !plan.shots || !plan.shots.length) return '--';
@@ -17889,14 +19830,19 @@
     const st = computeAiStrategy();
     const emptyEl = $('aiStratEmpty'), grid = $('aiStratGrid'), meta = $('aiStratMeta');
     if (meta) meta.textContent = (st.adj != null) ? t('ai_strat_meta', { par: st.par, d: fmt(st.adj) + unit }) : ('PAR ' + st.par);
-    if (!st.hasGps) {
-      if (emptyEl) { emptyEl.classList.remove('hidden'); setT(emptyEl, st.locked ? t('ai_strat_locked') : t('ai_strat_need_gps')); }
+    const planOk = !!(st.hasGps && st.plans && st.plans.ok);
+    if (!st.hasGps || !planOk) {
+      if (emptyEl) {
+        emptyEl.classList.remove('hidden');
+        setT(emptyEl, st.tour ? t('tour_strat_empty') : (st.capped ? st.cap.text : (st.locked ? t('ai_strat_locked') : t('ai_strat_need_gps'))));
+      }
       if (grid) grid.classList.add('hidden');
       try { renderStratUI(st); } catch (_) {}
       return;
     }
     if (emptyEl) { emptyEl.classList.add('hidden'); emptyEl.textContent = ''; }
     if (grid) grid.classList.remove('hidden');
+    // v19/v20/v21 호환(숨김): 예전 두 줄 요약 값
     const set = (id, v) => { const el = $(id); if (el) setT(el, v); };
     set('aiSafeShots', aiShotsText(st.safe));
     set('aiSafeTotal', aiPlanTotalText(st.safe));
@@ -17906,7 +19852,6 @@
     set('aiAttackDesc', t('ai_strat_attack_desc', { n: st.attack.shots.length }));
     try { renderStratUI(st); } catch (_) {}
   }
-
   function computeAiRoundAnalysis() {
     let nums = [1];
     try { ensureScoresLoaded(); nums = scoreHoleNumbers(); } catch (_) {}
@@ -18038,6 +19983,8 @@
     const adj = playsLikeAdjusted(g.cd);
     set('mpMidPlay', t('map_pin_plays', { d: fmt(adj) + unit }));
     if (locked) { set('mpMidClub', t('pro_locked_short')); return; }
+    if (typeof tournamentMode !== 'undefined' && tournamentMode) { set('mpMidClub', t('tour_map_club_hidden')); return; }
+    if (aiCapInfo()) { set('mpMidClub', t('aicap_club_short')); return; }
     set('mpMidClub', recommendClub(adj).name);
   }
   function renderMapShotBadges() {
@@ -18076,6 +20023,7 @@
   (function bindV18() {
     try {
       const db = $('demoModeBtn'); if (db) db.addEventListener('click', () => { try { toggleDemoMode(); } catch (_) {} });
+      const cb = $('courseChangeBtn'); if (cb) cb.addEventListener('click', () => { try { toggleCourseExpanded(); } catch (_) {} });
       const qc = $('quickClubEditBtn'); if (qc) qc.addEventListener('click', () => { try { openQuickClubEditor(); } catch (_) {} });
     } catch (_) {}
   })();
@@ -18149,7 +20097,7 @@
   }
   function sleepRefreshTick() {
     if (sleepActive) return;
-    try { if (currentPos) { maybeFetchLiveWind(currentPos); maybeFetchRadar(currentPos); } } catch (_) {}
+    try { if (currentPos) { maybeFetchLiveWind(currentPos); if (radarTabActive()) maybeFetchRadar(currentPos, true); } } catch (_) {}
   }
   function sleepStartRefresh() {
     if (sleepRefreshTimer) return;
@@ -18178,7 +20126,7 @@
 
   // ===== v22: 💬 베타 테스트 피드백 — 만족도 1~5 · 사용 기기(폰/안경/워치) · 개선 의견 → 원탭 복사/공유 + 로컬 기록 =====
   const FEEDBACK_LOG_KEY = 'golf_feedback_log';
-  const FB_VERSION = '22';
+  const FB_VERSION = '23';
   const FB_STAR = String.fromCharCode(0x2605);      // filled star
   const FB_STAR_OFF = String.fromCharCode(0x2606);  // empty star
   let fbRating = 0;
@@ -18312,8 +20260,10 @@
       const cpy = $('fbCopyBtn'); if (cpy) cpy.addEventListener('click', () => { try { feedbackCopy(); } catch (_) {} });
       const shr = $('fbShareBtn'); if (shr) shr.addEventListener('click', () => { try { feedbackShare(); } catch (_) {} });
       // 안경 HUD 상단 탭 · 하단 선택 버튼
-      const ut = $('ultraTabs'); if (ut) ut.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('.ultra-tab') : null; if (b) { const nm = b.getAttribute('data-utab'); if (nm) { try { setTab(nm); } catch (_) {} } } });
+      const ut = $('ultraTabs'); if (ut) ut.addEventListener('click', (e) => { const b = e.target && e.target.closest ? e.target.closest('.ultra-tab') : null; if (b) { const nm = b.getAttribute('data-utab'); if (nm) { try { setTab(nm); } catch (_) {} try { setUltraMenu(false); } catch (_) {} } } });
       const us = $('ultraSelect'); if (us) us.addEventListener('click', () => { try { ultraSelectCycle(); } catch (_) {} });
+      // v23: 메뉴 버튼 토글 — 안경 기본 화면에서 탭·하단 버튼을 숨겼다가 필요할 때만 펼친다
+      const umb = $('ultraMenuBtn'); if (umb) umb.addEventListener('click', (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (_) {} try { toggleUltraMenu(); } catch (_) {} });
     } catch (_) {}
   })();
 
@@ -18359,7 +20309,7 @@
       tutorial: { go: tutorialGo, slide: function () { return tutorialSlide; }, autoOpen: maybeAutoOpenTutorial }
     };
     window.__golfV22 = {
-      version: 22,
+      version: 23,
       free: { maxHole: function () { return FREE_MAX_HOLE; }, puttMaxHole: function () { return FREE_PUTT_MAX_HOLE; }, holeLocked: holeLockedNow, puttLocked: puttLockedNow },
       temp: { factor: tempFactor, pct: tempAdjustPct, current: currentTempC, baseC: TEMP_BASE_C, rate: TEMP_RATE_PER_C },
       clubs: { avg: clubShotAverage, badge: clubBadgeCode, rec: recommendClub, effDist: clubEffDist, key: SHOT_STATS_KEY },
@@ -18386,6 +20336,34 @@
       strat: {
         compute: computeStratPlans, mode: stratSavedMode, setMode: setStratMode, key: STRAT_MODE_KEY, disp: CLUB_DISP,
         hazards: holeHazardsLocal, map3dPreferred: map3dPreferred, shapes: function () { return stratShapeCount; }, info: function () { return stratInfo; }
+      }
+    };
+    window.__golfV23 = {
+      version: 23,
+      gps: { info: gpsInfoState, update: updateGpsInfo, demo: { sync: demoSyncPosition, point: demoHolePoint }, gap: holeGapInfo, cap: aiCapInfo, holeGapM: HOLE_GAP_M },
+      ai: { allowed: aiRecommendAllowed, cap: aiCapInfo },
+      sensor: {
+        state: function () { return sensorState; }, active: function () { return sensorActive; }, measured: function () { return sensorMeasured; },
+        toggle: toggleSensor, start: startSensor, stop: stopSensor, apply: applySensorSlope, zero: zeroSensor,
+        stateText: sensorStateText, tagText: function () { return t(sensorTagText()); }, udText: sensorUdText, disclaimer: function () { return t('sensor_disclaimer'); }
+      },
+      putt: {
+        info: function () { return puttPinInfo; },
+        callout: function () { const el = $('puttPinBox'); return el ? { x: Number(el.getAttribute('x')), y: Number(el.getAttribute('y')), big: ($('puttPinBig') && $('puttPinBig').textContent) || '' } : null; },
+        ctx: function () { return $('puttCtxSummary') ? $('puttCtxSummary').textContent : ''; }
+      },
+      strat: { mode: stratSavedMode, setMode: setStratMode, rec: stratRecKey, reason: stratReasonText, route: stratRouteText, mini: renderPlanMini, plan: computeStratPlans },
+      radar: { tabActive: radarTabActive, meta: renderRadarMeta, fresh: radarFresh, info: function () { return radarInfo; }, fetch: maybeFetchRadar },
+      course: { expanded: function () { return courseExpanded; }, toggle: toggleCourseExpanded, compact: function () { return !!(document.body && document.body.classList && document.body.classList.contains('course-compact')); } },
+      hud: { menu: setUltraMenu, menuOpen: function () { return ultraMenuOpen; }, toggleMenu: toggleUltraMenu },
+      personal: { profile: personalProfile, club: personalClubProfile, recent: recentRoundProfile, reason: personalReasonForPlan },
+      voice: {
+        ask: voiceCaddie, detect: vcDetectSituation, reply: vcSituationReply, ctx: function () { return vcCtx; }, clearCtx: vcClearCtx,
+        metrics: vcMetricsSummary, recordMetric: vcRecordMetric, resetMetrics: function () { vcMetrics = { n: 0, sumMs: 0, fail: 0, last: [] }; vcSaveMetrics(); renderVcPanel(); return vcMetrics; },
+        mic: { tier: function () { return vcMicTier; }, set: vcSetMicTier, cycle: vcCycleMic, init: vcInitMic, status: function () { return vcStatus; }, setStatus: vcSetStatus, label: vcMicLabel },
+        data: { export: vcDataExport, exportCopy: vcDataExportCopy, reset: vcDataReset, keys: vcDataKeys },
+        situations: function () { return VC_SITUATIONS.slice(); },
+        engineNote: function () { return t('vc_engine_note'); }
       }
     };
     window.__golfV20 = {
@@ -18432,6 +20410,7 @@
   bindGreenSpeedRow();
   try { findBtnSet('find_idle'); } catch (_) {}
   $('puttStatus').textContent = t('putt_status_init');
+  try { renderSensorUI(); } catch (_) {}
   $('courseSelect').value = courseSel;
   refreshCourseState(false);
   updateWindUI();
@@ -18443,6 +20422,7 @@
   renderScore();
   renderVoiceUI();
   try { hookVoiceEvents(); } catch (_) {}
+  try { vcLoadCtx(); vcLoadMetrics(); renderVcPanel(); } catch (_) {}
   renderLiveWindStatus();
   renderWeather();
   renderShotClubChips();
