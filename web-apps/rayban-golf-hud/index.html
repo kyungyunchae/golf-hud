@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Caddie">
-<meta name="app-version" content="23.5">
+<meta name="app-version" content="23.6">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="AIMX Golf — SMART GOLF HUD · Smart Golf HUD for Display Glasses. See. Aim. Play. 메타 레이번 디스플레이·XREAL·Rokid·Android XR 등 스마트 디스플레이 안경과 폰·태블릿 공용 고대비 골프 GPS HUD">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%2308090b%27/%3E%3Ccircle%20cx=%2732%27%20cy=%2732%27%20r=%2719%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274%27/%3E%3Cpath%20d=%27M32%205v11M32%2048v11M5%2032h11M48%2032h11M24%2024l16%2016M40%2024L24%2040%27%20fill=%27none%27%20stroke=%27%23b4f000%27%20stroke-width=%274.5%27%20stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -523,7 +523,8 @@
   .lock-title { font-size: 21px; font-weight: 800; color: var(--text); line-height: 1.25; }
   .pro-list { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); line-height: 1.35; }
   .modal {
-    position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.84);
+    /* v23.6(#7558): 안경 HUD(.ultra-hud, z-index 10050)보다 위 — HUD 모드에서도 설정/코스/클럽 모달이 가려지지 않고 클릭된다 */
+    position: fixed; inset: 0; z-index: 10100; background: rgba(0, 0, 0, 0.84);
     display: flex; align-items: flex-start; justify-content: center;
     padding: 14px; overflow-y: auto;
   }
@@ -3675,7 +3676,8 @@
   .v233-setup-row label { font-size: 15px; font-weight: 800; color: #eef4e9; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .v233-setup-row input[type="number"] { width: 100%; min-height: 42px; font-size: 17px; font-weight: 800; text-align: center; border-radius: 9px; border: 1px solid #405440; background: #22322a; color: #fff; font-family: inherit; }
   .v233-setup-row .v233-u { font-size: 12px; color: var(--v232-muted); font-weight: 700; }
-  .v233-setup-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 10px; }
+  /* v23.6(#7558): 600×600 안경 화면에서도 저장/닫기가 스크롤 없이 항상 보이도록 하단 고정 */
+  .v233-setup-actions { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 10px; position: sticky; bottom: 0; z-index: 7; flex: 0 0 auto; background: var(--panel, #1A2420); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -10px 18px rgba(0, 0, 0, .45); }
   /* v23.3 컴팩트: 첫 화면에서 핵심 6블록(코스·홀·거리·추천·클럽 선택·위치/HUD)이 한 화면에 들어오도록 */
   #v232Top.v232-top { gap: 4px !important; padding: 2px 2px 0 !important; }
   #v232Top .v233-row-brand { min-height: 36px; }
@@ -4141,6 +4143,21 @@
   .v235-putter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px; border: 1px dashed #3D5A2C; border-radius: 11px; color: #ADBEA9; font-size: 13.5px; font-weight: 800; }
   .v235-putter-row .v235-tag { margin: 0; }
 
+  /* ===== v23.6(#7558): 안경 600×600 설정 모달 — 선택 상태 안내 · 클럽 입력으로 버튼 · D-pad 포커스 ===== */
+  .v236-setup-next-wrap { display: flex; flex-direction: column; gap: 6px; flex: 0 0 auto; }
+  .v236-setup-status { font-size: 12.5px; font-weight: 800; line-height: 1.4; color: #ADBEA9; min-height: 18px; }
+  .v236-setup-status.done { color: #B8F84A; }
+  .v236-setup-next { appearance: none; width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #B8F84A; background: #23371D; color: #B8F84A; font-family: inherit; font-size: 14.5px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .v236-setup-next.done { background: #B8F84A; color: #132004; }
+  .v236-setup-next:active { filter: brightness(1.12); }
+  .v234-gchip:focus-visible, .v236-setup-next:focus-visible, .v235-preset-btn:focus-visible,
+  .v233-setup-actions button:focus-visible, #clubSetupModal .modal-card input:focus-visible,
+  #clubSetupModal .modal-card select:focus-visible {
+    outline: 3px solid #B8F84A !important; outline-offset: 2px; box-shadow: 0 0 0 2px #132004;
+  }
+  @media (max-width: 640px), (max-height: 640px) {
+    .v234-gchip { min-height: 42px; font-size: 13px; padding: 0 12px; }
+  }
 </style>
 </head>
 <body>
@@ -5703,7 +5720,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v23.5</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v23.6</span>
       </div>
     </div>
   </div>
@@ -5996,7 +6013,7 @@
       </details>
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span data-i18n="tutorial_reopen_btn"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v23.5</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v23.6</span>
       </div>
     </div>
   </div>
@@ -6034,6 +6051,11 @@
         <div class="v234-guide-row"><span class="v234-guide-k" data-i18n="v234_setup_type">비거리 유형</span><span class="v234-guide-chips" id="v234SetupType"><button type="button" class="v234-gchip" data-dtype="short" aria-pressed="false" data-i18n="v234_setup_type_short">짧은</button><button type="button" class="v234-gchip" data-dtype="mid" aria-pressed="false" data-i18n="v234_setup_type_mid">중간</button><button type="button" class="v234-gchip" data-dtype="long" aria-pressed="false" data-i18n="v234_setup_type_long">장타</button></span></div>
         <div class="v234-guide-row"><span class="v234-guide-k" data-i18n="v234_setup_tee">티박스</span><span class="v234-guide-chips" id="v234SetupTee"><button type="button" class="v234-gchip" data-stee="red" aria-pressed="false">RED</button><button type="button" class="v234-gchip" data-stee="white" aria-pressed="false">WHITE</button><button type="button" class="v234-gchip" data-stee="blue" aria-pressed="false">BLUE</button></span></div>
         <div class="v234-guide-note" id="v234SetupHint" data-i18n="v234_setup_hint">유형은 입력 가이드일 뿐입니다. 추천과 거리 계산에는 항상 내가 입력한 개인 클럽 비거리를 우선 사용합니다.</div>
+      </div>
+      <!-- v23.6(#7558): 선택 상태 안내 + [선택 완료 · 클럽 입력으로 ↓] -->
+      <div class="v236-setup-next-wrap" id="v236SetupNextWrap">
+        <div class="v236-setup-status" id="v236SetupStatus" aria-live="polite">선택 1/3 — 성별 미선택 · 유형 미선택 · 티박스 WHITE</div>
+        <button type="button" class="v236-setup-next" id="v236SetupNext" data-i18n="v236_setup_next" data-i18n-aria="v236_setup_next_aria" aria-label="선택 완료 · 클럽과 비거리 입력으로 이동">선택 완료 · 클럽 입력으로 ↓</button>
       </div>
       <div class="v233-setup-unit" id="clubSetupUnit"></div>
       <div class="v235-clubadd" id="v235ClubAdd">
@@ -14585,6 +14607,10 @@
   };
   Object.keys(I18N_V235B).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V235B[lg]); });
 
+  // ===== v23.6(#7558) i18n — 선택 상태 안내 · 클럽 입력으로 버튼 · GPS 대기 샷 자동 시작 =====
+  const I18N_V236 = {"ko": {"v236_setup_none": "미선택", "v236_setup_status_pending": "선택 {n}/3 — 성별 {g} · 유형 {d} · 티박스 {tee}", "v236_setup_status_done": "3/3 선택 완료 — 성별 {g} · 유형 {d} · 티박스 {tee} · 클럽 입력으로 이동합니다", "v236_setup_next": "선택 완료 · 클럽 입력으로 ↓", "v236_setup_next_aria": "선택 완료 · 클럽과 비거리 입력으로 이동", "v236_shot_wait_status": "GPS 대기 중 · 위치 잡히면 자동 시작", "v236_shot_wait_hint": "선택한 {club} 그대로 대기 중이에요. GPS 위치가 잡히면 자동으로 샷을 시작합니다. (데모 모드는 즉시 시작)", "v236_shot_wait_fb": "GPS 대기 중 — 위치가 잡히면 {club} 샷을 자동 시작합니다", "v236_shot_auto_started": "GPS 확인 · {club} 샷을 시작합니다"}, "en": {"v236_setup_none": "Not set", "v236_setup_status_pending": "Selected {n}/3 — Gender {g} · Type {d} · Tee {tee}", "v236_setup_status_done": "3/3 selected — Gender {g} · Type {d} · Tee {tee} · Moving to club input", "v236_setup_next": "Done selecting · Go to club input ↓", "v236_setup_next_aria": "Done selecting · Go to club and distance input", "v236_shot_wait_status": "Waiting for GPS · starts automatically", "v236_shot_wait_hint": "Holding your {club} choice. The shot starts automatically once GPS locks on. (Demo mode starts immediately)", "v236_shot_wait_fb": "Waiting for GPS — the {club} shot will start automatically once a location is available", "v236_shot_auto_started": "GPS ready · starting {club} shot"}, "zh-Hans": {"v236_setup_none": "未选择", "v236_setup_status_pending": "已选 {n}/3 — 性别 {g} · 类型 {d} · 发球台 {tee}", "v236_setup_status_done": "已选 3/3 — 性别 {g} · 类型 {d} · 发球台 {tee} · 正在转到球杆输入", "v236_setup_next": "选择完成 · 输入球杆 ↓", "v236_setup_next_aria": "选择完成 · 转到球杆和距离输入", "v236_shot_wait_status": "等待 GPS · 定位后自动开始", "v236_shot_wait_hint": "已选择 {club}，正在等待。GPS 定位后会自动开始击球记录。（演示模式立即开始）", "v236_shot_wait_fb": "等待 GPS — 定位后会自动开始 {club} 击球", "v236_shot_auto_started": "GPS 已就绪 · 开始 {club} 击球"}, "zh-Hant": {"v236_setup_none": "未選擇", "v236_setup_status_pending": "已選 {n}/3 — 性別 {g} · 類型 {d} · 發球台 {tee}", "v236_setup_status_done": "已選 3/3 — 性別 {g} · 類型 {d} · 發球台 {tee} · 正在前往球桿輸入", "v236_setup_next": "選擇完成 · 輸入球桿 ↓", "v236_setup_next_aria": "選擇完成 · 前往球桿與距離輸入", "v236_shot_wait_status": "等待 GPS · 定位後自動開始", "v236_shot_wait_hint": "已選擇 {club}，正在等待。GPS 定位後會自動開始擊球記錄。（示範模式立即開始）", "v236_shot_wait_fb": "等待 GPS — 定位後會自動開始 {club} 擊球", "v236_shot_auto_started": "GPS 已就緒 · 開始 {club} 擊球"}, "fr": {"v236_setup_none": "Non choisi", "v236_setup_status_pending": "Sélection {n}/3 — Sexe {g} · Type {d} · Départ {tee}", "v236_setup_status_done": "3/3 sélectionné — Sexe {g} · Type {d} · Départ {tee} · Passage à la saisie des clubs", "v236_setup_next": "Choix terminé · Saisir les clubs ↓", "v236_setup_next_aria": "Choix terminé · Aller à la saisie des clubs et distances", "v236_shot_wait_status": "GPS en attente · démarre automatiquement", "v236_shot_wait_hint": "En attente avec {club} sélectionné. Le coup démarre automatiquement dès que le GPS se fixe. (Le mode démo démarre tout de suite)", "v236_shot_wait_fb": "GPS en attente — le coup {club} démarrera automatiquement dès qu'une position sera disponible", "v236_shot_auto_started": "GPS prêt · démarrage du coup {club}"}};
+  Object.keys(I18N_V236).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V236[lg]); });
+
 
   const PUTT_UNITS = {
     ko: [["1걸음 (1m)", "1m(1걸음)"], ["2걸음 (2m)", "2m(2걸음)"], ["3걸음 (3m)", "3m(3걸음)"], ["5걸음 (4.5m)", "4.5m(5걸음)"], ["8걸음 (7.5m)", "7.5m(8걸음)"]],
@@ -19296,6 +19322,7 @@
     try { maybeFetchRadar(currentPos); } catch (_) {}
     try { updateGpsInfo(); } catch (_) {}
     try { v233RenderGpsPill(); } catch (_) {}
+    try { v236ShotAutoStart(); } catch (_) {}
   }
 
   $('gpsBtn').addEventListener('click', () => {
@@ -19935,13 +19962,16 @@
   const SYNC_TOPIC_PREFIX = 'aimx-golfhud-r';
   const SYNC_MIN_INTERVAL_MS = 6000;   // ntfy.sh 요청 한도(실질 1건/5초)를 넘지 않게 발행 간격을 지킨다
   const SYNC_DEBOUNCE_MS = 700;
-  const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats', 'golf_profile_name', 'golf_home_course', 'golf_score_goal'];
+  const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats', 'golf_profile_name', 'golf_home_course', 'golf_score_goal',
+    // v23.6(#7558): 폰에서 설정한 내 클럽·커스텀 클럽·성별/유형/티박스·걸음 길이도 안경으로 동기화
+    'golf_custom_clubs', 'golf_setup_gender', 'golf_setup_dtype', 'golf_tee_color', 'golf_step_cm'];
   const BACKUP_DENY = [PRO_KEY, CLOUD_KEY_SESSION, SYNC_KEY_ON, SYNC_KEY_ROOM, SYNC_KEY_DEVICE];
 
   function isSyncedKey(k) {
     if (!k) return false;
     if (SYNC_KEYS_PLAIN.indexOf(k) >= 0) return true;
-    return /^golf_score_[\w-]+$/.test(k) || /^golf_hole_shots_[\w-]+$/.test(k) || /^golf_shot_pending_[\w-]+$/.test(k);
+    return /^golf_score_[\w-]+$/.test(k) || /^golf_hole_shots_[\w-]+$/.test(k) || /^golf_shot_pending_[\w-]+$/.test(k)
+      || /^golf_club_[\w-]+$/.test(k); // v23.6(#7558): 개인 클럽 비거리
   }
   function isBackupKey(k) {
     if (!k || k.indexOf('golf_') !== 0) return false;
@@ -20134,9 +20164,15 @@
   function syncBuildState() {
     const cid = scoreCourseId();
     const keys = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats',
-      'golf_score_' + cid, shotHoleKey(hole), shotPendingKey(hole)];
+      'golf_score_' + cid, shotHoleKey(hole), shotPendingKey(hole),
+      // v23.6(#7558): 개인 클럽 비거리 · 커스텀 클럽(5W 등) · 성별/비거리유형/티박스 · 걸음 길이
+      'golf_custom_clubs', 'golf_setup_gender', 'golf_setup_dtype', 'golf_tee_color', 'golf_step_cm'];
+    try { DEFAULT_CLUBS.forEach((c) => { const k = clubKey(c.id); if (keys.indexOf(k) < 0) keys.push(k); }); } catch (_) {}
     const data = {};
     keys.forEach((k) => { const v = store.get(k); if (v !== null && v !== undefined) data[k] = v; });
+    // v23.6(#7558): 저장된 값이 없어도 현재 티박스·걸음 길이는 항상 함께 보낸다 (안경이 기본값을 알 수 있도록)
+    if (data['golf_tee_color'] === undefined) { try { data['golf_tee_color'] = v234Tee || 'white'; } catch (_) {} }
+    if (data['golf_step_cm'] === undefined) { try { data['golf_step_cm'] = String(stepCm || 80); } catch (_) {} }
     return data;
   }
   function syncSend(kind) {
@@ -20214,10 +20250,11 @@
         if (v === null || v === undefined) store.remove(k); else store.set(k, String(v));
         n++;
       }
+      // v23.6(#7558): applySyncedState 안에서 v233AfterClubsChanged → syncPublishNow 가 다시 원격 발행하지 않도록 syncApplying 유지 중에 적용
+      if (n) { try { applySyncedState(); } catch (_) {} }
     } finally { syncApplying = false; }
     syncConnected = true;
     syncLastRecvTime = syncTimeLabel(new Date(at || Date.now()));
-    if (n) { try { applySyncedState(); } catch (_) {} }
     syncRenderState();
   }
   // 원격 상태를 화면 변수·UI 에 반영
@@ -20235,6 +20272,19 @@
     if (isFinite(ws)) windSpeed = Math.max(0, Math.min(20, ws));
     const wd = store.get('golf_wind_dir');
     if (wd === 'head' || wd === 'tail' || wd === 'left' || wd === 'right') windDir = wd;
+    // v23.6(#7558): 폰에서 받은 개인 클럽·커스텀 클럽·설정·걸음 길이를 즉시 화면에 반영
+    try {
+      const scm = Number(store.get('golf_step_cm'));
+      if (isFinite(scm) && scm >= 40 && scm <= 120) { stepCm = scm; try { refreshPuttDistances(); } catch (_) {} }
+      const tc = store.get('golf_tee_color');
+      if (tc && V234_TEES.indexOf(tc) >= 0) { v234Tee = tc; try { v234RenderTee(); } catch (_) {} }
+      const sg = store.get('golf_setup_gender'); v234SetupGender = (sg === 'male' || sg === 'female') ? sg : '';
+      const sd = store.get('golf_setup_dtype'); v234SetupType = (sd === 'short' || sd === 'mid' || sd === 'long') ? sd : '';
+      loadCustomClubs();
+      try { v232RenderMyClubs(); } catch (_) {}
+      try { v234SetupRender(); } catch (_) {}
+      try { v233AfterClubsChanged(); } catch (_) {}
+    } catch (_) {}
     scoreLoadedKey = null;
     try { ensureScoresLoaded(); } catch (_) {}
     try { renderCourseUI(); } catch (_) {}
@@ -23739,6 +23789,7 @@
     try { maybeFetchLiveWind(currentPos); } catch (_) {}
     try { maybeFetchRadar(currentPos); } catch (_) {}
     try { updateGpsInfo(); } catch (_) {}
+    try { v236ShotAutoStart(); } catch (_) {}
   }
   function setDemoMode(on) {
     on = !!on;
@@ -24727,7 +24778,7 @@
 
   // ===== v22: 💬 베타 테스트 피드백 — 만족도 1~5 · 사용 기기(폰/안경/워치) · 개선 의견 → 원탭 복사/공유 + 로컬 기록 =====
   const FEEDBACK_LOG_KEY = 'golf_feedback_log';
-  const FB_VERSION = '23.5';
+  const FB_VERSION = '23.6';
   const FB_STAR = String.fromCharCode(0x2605);      // filled star
   const FB_STAR_OFF = String.fromCharCode(0x2606);  // empty star
   let fbRating = 0;
@@ -25501,6 +25552,7 @@
   // ===== v23.4 샷 기록 — 전체 등록 클럽 한 화면 그리드 원터치 선택 → 즉시 샷 시작(GPS 시작 위치) → 도착 실측 → 저장·수정·삭제·되돌리기 =====
   let v232ShotPhase = 'before';
   let v232StartClub = null;      // 사용자가 직접 고른 클럽만 (추천 클럽 자동 선택 금지)
+  let v236ShotWaitClub = null;   // v23.6(#7558): GPS 수신 전 선택한 클럽 — 위치가 잡히면 자동 시작
   let v232NextClub = null;
   let v232Arrived = null;   // { rec, snap, idx }
   let v232DnaClub = null;
@@ -25569,11 +25621,13 @@
     const list = v233ShotClubs();
     if (v232StartClub && !list.some((c) => c.id === v232StartClub)) v232StartClub = null;
     if (v232NextClub && !list.some((c) => c.id === v232NextClub)) v232NextClub = null;
+    // v23.6(#7558): GPS 대기 중 선택된 클럽이 있으면 상태 배지·안내를 명확히 표시
+    const _v236Wait = (v232ShotPhase === 'before' && v236ShotWaitClub && list.some((c) => c.id === v236ShotWaitClub));
     const pill = $('v232TrackStatus');
-    if (pill) pill.textContent = v232ShotPhase === 'before' ? t('v234_shot_hint') : (v232ShotPhase === 'walk' ? t('x_shot_rec') : t('x_shot_arrived'));
+    if (pill) pill.textContent = v232ShotPhase === 'before' ? (_v236Wait ? t('v236_shot_wait_status') : t('v234_shot_hint')) : (v232ShotPhase === 'walk' ? t('x_shot_rec') : t('x_shot_arrived'));
     const hint = $('v233ShotHint');
     if (hint) {
-      hint.textContent = (!list.length) ? t('v233_shot_no_club') : '';
+      hint.textContent = (!list.length) ? t('v233_shot_no_club') : (_v236Wait ? t('v236_shot_wait_hint', { club: v232ClubLabel(v236ShotWaitClub) }) : '');
     }
     v232ShotBuildPick('v232StartClubs', v232ShotPhase === 'before' ? v232StartClub : null, 'data-start-club');
     v232ShotBuildPick('v232NextClubs', v232NextClub, 'data-next-club');
@@ -25607,16 +25661,35 @@
   function v232ShotFeedback(msg) { const el = $('v232ShotFeedback'); if (el) setT(el, msg || ''); }
   function v232ToMeters(v) { const n = Number(v); return unit === 'yd' ? n * 0.9144 : n; }
   function v232ShotStartNow(clubId) {
-    if (!currentPos) { v232ShotFeedback(t('x_shot_need_gps')); return false; }
     const id = clubId || v232StartClub;
     if (!id || !v233ShotClubs().some((c) => c.id === id)) { v232ShotFeedback(t('v233_shot_need_club')); return false; }
     v232StartClub = id;
+    // v23.6(#7558): GPS 미수신(실내·수신 전)에도 터치 즉시 반응 — 클럽 라임 활성 유지 + GPS 대기 안내, 위치가 잡히면 자동 시작
+    if (!currentPos) {
+      v236ShotWaitClub = id;
+      v232ShotFeedback(t('v236_shot_wait_fb', { club: v232ClubLabel(id) }));
+      v232ShotRender(); try { refreshShotUI(); } catch (_) {}
+      return false;
+    }
+    v236ShotWaitClub = null;
     shotPending = { club: id, f: [currentPos.lat, currentPos.lon], ts: Date.now() };
     saveShotPending();
     v232ShotPhase = 'walk'; v232Arrived = null;
     v232ShotFeedback('');
     v232ShotRender(); try { refreshShotUI(); } catch (_) {}
     return true;
+  }
+  // v23.6(#7558): GPS 대기 중 선택한 클럽은 위치가 잡히는 즉시 샷을 자동 시작한다 (데모 모드 전환 시에도 호출)
+  function v236ShotAutoStart() {
+    try {
+      if (!v236ShotWaitClub || v232ShotPhase !== 'before' || !currentPos) return false;
+      if (!v233ShotClubs().some((c) => c.id === v236ShotWaitClub)) { v236ShotWaitClub = null; return false; }
+      try { if (activeTabName() !== 'green') return false; } catch (_) {}
+      const id = v236ShotWaitClub;
+      const ok = v232ShotStartNow(id);
+      if (ok) { try { v232ShotFeedback(t('v236_shot_auto_started', { club: v232ClubLabel(id) })); } catch (_) {} }
+      return ok;
+    } catch (_) { return false; }
   }
   function v232ShotArrive() {
     if (!shotPending || !currentPos) { v232ShotFeedback(t('x_shot_need_gps')); return false; }
@@ -25669,6 +25742,7 @@
     // 다음 샷은 사용자가 클럽을 직접 선택할 때만 시작한다 (추천 클럽 자동 기록 금지)
     const nextId = (next && v232NextClub) ? v232NextClub : null;
     v232Arrived = null;
+    v236ShotWaitClub = null;
     if (nextId && currentPos) {
       v232StartClub = nextId; v232NextClub = null;
       shotPending = { club: nextId, f: [currentPos.lat, currentPos.lon], ts: Date.now() };
@@ -25690,7 +25764,7 @@
       try { holeShots = JSON.parse(v232Arrived.snap.shots); shotStats = JSON.parse(v232Arrived.snap.stats); saveHoleShots(); store.set(SHOT_STATS_KEY, JSON.stringify(shotStats)); } catch (_) {}
     }
     v232Arrived = null; shotPending = null; saveShotPending();
-    v232StartClub = null; v232NextClub = null;
+    v232StartClub = null; v232NextClub = null; v236ShotWaitClub = null;
     v232ShotPhase = 'before';
     v232ShotFeedback('');
     v232ShotRender(); try { refreshShotUI(); } catch (_) {}
@@ -25712,7 +25786,7 @@
     } catch (_) { return false; }
     v234LastUndo = null;
     v232Arrived = null; shotPending = null; saveShotPending();
-    v232StartClub = null; v232NextClub = null; v232ShotPhase = 'before';
+    v232StartClub = null; v232NextClub = null; v236ShotWaitClub = null; v232ShotPhase = 'before';
     v232ShotFeedback(t('v234_undone'));
     v232ShotRender(); try { refreshShotUI(); } catch (_) {}
     try { v232RenderGameHome(); v232RenderDna(); v232RenderMyClubs(); } catch (_) {}
@@ -26004,8 +26078,10 @@
     const m = $('clubSetupModal'); if (!m) return false;
     try { v233SetupReturnFocus = document.activeElement; } catch (_) { v233SetupReturnFocus = null; }
     v233RenderSetupList();
+    try { v236SetupBegin(); } catch (_) {}
     try { v234SetupRender(); } catch (_) {}
     m.classList.remove('hidden');
+    try { const card = m.querySelector ? m.querySelector('.modal-card') : null; if (card) card.scrollTop = 0; } catch (_) {}
     return true;
   }
   function v233CloseClubSetup() {
@@ -26078,6 +26154,8 @@
     try { renderClubEditor(); } catch (_) {}
     try { updateUltraHud(); } catch (_) {}
     try { v234ShotIqRender(); } catch (_) {}
+    // v23.6(#7558): 클럽/비거리 저장·추가·삭제 즉시 폰→안경 동기화 발행 (syncApplying 중에는 syncPublishNow 가 스스로 건너뛴다)
+    try { syncPublishNow(); } catch (_) {}
   }
   function v233Bind() {
     const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (_) {} try { fn(e); } catch (_) {} }); };
@@ -26856,6 +26934,47 @@
   // ---------- #7119 최초 설정 안내(성별 · 비거리 유형 · 티박스) — 개인 클럽 비거리 입력이 항상 최우선 ----------
   let v234SetupGender = (function () { try { const s = store.get('golf_setup_gender'); return (s === 'male' || s === 'female') ? s : ''; } catch (_) { return ''; } })();
   let v234SetupType = (function () { try { const s = store.get('golf_setup_dtype'); return (s === 'short' || s === 'mid' || s === 'long') ? s : ''; } catch (_) { return ''; } })();
+  // ===== v23.6(#7558): 선택 상태 안내 · 3/3 완료 시 자동 스크롤 · [선택 완료 · 클럽 입력으로 ↓] =====
+  let v236SetupPrevDone = null;
+  let v236SetupAutoScrolled = false;
+  function v236SetupCount() {
+    let n = 0;
+    if (v234SetupGender === 'male' || v234SetupGender === 'female') n++;
+    if (v234SetupType === 'short' || v234SetupType === 'mid' || v234SetupType === 'long') n++;
+    if (v234Tee && V234_TEES.indexOf(v234Tee) >= 0) n++;
+    return n;
+  }
+  function v236SetupDone() { return v236SetupCount() >= 3; }
+  function v236SetupStatusText() {
+    const n = v236SetupCount();
+    const g = (v234SetupGender === 'male' || v234SetupGender === 'female') ? t('v234_setup_gender_' + (v234SetupGender === 'female' ? 'f' : 'm')) : t('v236_setup_none');
+    const d = (v234SetupType === 'short' || v234SetupType === 'mid' || v234SetupType === 'long') ? t('v234_setup_type_' + v234SetupType) : t('v236_setup_none');
+    const tee = (v234Tee && V234_TEES.indexOf(v234Tee) >= 0) ? String(v234Tee).toUpperCase() : t('v236_setup_none');
+    return t(n >= 3 ? 'v236_setup_status_done' : 'v236_setup_status_pending', { n: n, g: g, d: d, tee: tee });
+  }
+  function v236SetupFocusClubs() {
+    try {
+      let f = null;
+      try { f = document.querySelector('#v235SetupPresets .v235-preset-btn') || $('v235SetupClubName') || document.querySelector('#clubSetupList [data-setup-dist]'); } catch (_) { f = null; }
+      if (f && typeof f.focus === 'function') { try { f.focus({ preventScroll: true }); } catch (_) { f.focus(); } }
+      return f;
+    } catch (_) { return null; }
+  }
+  function v236SetupScrollToClubs() {
+    try {
+      const target = $('v235ClubAdd') || $('clubSetupList');
+      if (target && typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      v236SetupFocusClubs();
+      // v13 전역 포커스 유지(클릭한 버튼으로 포커스 되돌리기, setTimeout 0)가 끝난 뒤에 한 번 더 포커스를 클럽 입력으로 옮긴다
+      try { if (typeof setTimeout === 'function') setTimeout(function () { v236SetupFocusClubs(); }, 40); } catch (_) {}
+      return true;
+    } catch (_) { return false; }
+  }
+  function v236SetupBegin() {
+    v236SetupAutoScrolled = false;
+    v236SetupPrevDone = v236SetupDone();
+    return v236SetupPrevDone;
+  }
   function v234SetupRender() {
     try {
       document.querySelectorAll('#v234SetupGender [data-gender]').forEach((b) => {
@@ -26872,6 +26991,14 @@
       });
       const hint = $('v234SetupHint');
       if (hint) hint.textContent = v234SetupType ? t('v234_setup_hint_' + v234SetupType) : t('v234_setup_hint');
+      // v23.6(#7558): 선택 상태 안내 + 3가지 완료 시 클럽 입력 영역으로 자동 스크롤(모달을 연 뒤 처음 완료된 순간 1회)
+      const done = v236SetupDone();
+      const st = $('v236SetupStatus');
+      if (st) { st.textContent = v236SetupStatusText(); st.classList.toggle('done', done); }
+      const nx = $('v236SetupNext');
+      if (nx) nx.classList.toggle('done', done);
+      if (done && v236SetupPrevDone === false && !v236SetupAutoScrolled) { v236SetupAutoScrolled = true; try { v236SetupScrollToClubs(); } catch (_) {} }
+      v236SetupPrevDone = done;
     } catch (_) {}
     return true;
   }
@@ -26898,6 +27025,12 @@
         const b = e.target && e.target.closest ? e.target.closest('[data-stee]') : null; if (!b) return;
         v234SetTee(b.getAttribute('data-stee')); v234SetupRender();
       } catch (_) {}
+    });
+    // v23.6(#7558): [선택 완료 · 클럽 입력으로 ↓] — 클럽 입력 영역으로 스크롤 + 포커스
+    const nx = $('v236SetupNext');
+    if (nx && nx.addEventListener) nx.addEventListener('click', (e) => {
+      try { if (e && e.preventDefault) e.preventDefault(); } catch (_) {}
+      try { v236SetupAutoScrolled = true; v236SetupScrollToClubs(); } catch (_) {}
     });
   }
   window.__golfV234Final = {
@@ -27277,6 +27410,28 @@
     gps: { start: function () { try { return startGpsWatch(); } catch (_) { return false; } }, stop: function () { try { stopRealGpsWatch(); } catch (_) {} return true; }, watchId: function () { return (typeof watchId !== 'undefined') ? watchId : null; }, starts: function () { return (typeof window !== 'undefined' && window.__v235WatchStarts) || 0; } },
     round: v235RoundState,
     releaseLocks: v235ReleaseDragLocks
+  };
+  // ===== v23.6(#7558) 훅 =====
+  window.__golfV236 = {
+    version: '23.6',
+    setup: {
+      status: function () { const el = $('v236SetupStatus'); return el ? el.textContent : ''; },
+      count: v236SetupCount, done: v236SetupDone, begin: v236SetupBegin,
+      next: v236SetupScrollToClubs,
+      autoScrolled: function () { return !!v236SetupAutoScrolled; }
+    },
+    shot: {
+      startNow: v232ShotStartNow,
+      waitClub: function () { return v236ShotWaitClub; },
+      autoStart: v236ShotAutoStart,
+      phase: function () { return v232ShotPhase; }
+    },
+    sync: {
+      build: syncBuildState, apply: applySyncedState, handleRaw: syncHandleRaw,
+      publish: syncPublishNow, isSyncedKey: isSyncedKey,
+      testRoom: function (room) { try { syncRoom = String(room || ''); syncActive = true; syncConnected = false; syncLastRemoteAt = 0; syncLastPublishAt = 0; syncLastPublishedData = ''; return syncRoom; } catch (_) { return ''; } },
+      info: function () { return { active: syncActive, room: syncRoom, applying: syncApplying, lastData: syncLastPublishedData }; }
+    }
   };
   try { v232XInit(); } catch (_) {}
   try { v233RenderGpsPill(); v233RenderSetupList(); } catch (_) {}
