@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="AIMX Caddie">
-<meta name="app-version" content="23.9">
+<meta name="app-version" content="23.9.1">
 <meta name="app-revision" content="8115">
   <meta name="app-revision" content="7919">
 <meta name="referrer" content="no-referrer">
@@ -3713,6 +3713,13 @@
   .v233-myclubs-add { display: block; width: 100%; min-height: 48px; margin-top: 8px; border-radius: 11px; border: 1.5px solid var(--v232-lime); background: transparent; color: var(--v232-lime); font-family: inherit; font-weight: 800; font-size: 14px; }
   .v233-myclub-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 50px; padding: 6px 2px; border-bottom: 1px solid #24332a; }
   .v233-myclub-row b { font-size: 15px; }
+  /* #9143: 휴대폰 내 클럽 순서 이동(↑/↓) — 휴대폰 전용(안경 HUD 편집 UI 없음) */
+  #v232MyClubsList .v233-ord { display: flex; flex-direction: column; gap: 3px; flex: none; }
+  .v233-ord-btn { appearance: none; -webkit-appearance: none; width: 34px; height: 25px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; border: 1.5px solid #405440; background: #22322a; color: #B8F84A; font-family: inherit; font-size: 13px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; }
+  .v233-ord-btn:disabled { opacity: .3; color: #849287; cursor: default; }
+  body.theme-outdoor .v233-ord-btn { border-color: #BDD1B1; background: #F4F9EF; color: #1C6B00; }
+  .v233-ord-hint { margin: 2px 2px 6px; font-size: 10.5px; font-weight: 700; color: #849287; }
+  body.theme-outdoor .v233-ord-hint { color: #3D5037; }
   @media (max-width: 360px) {
     .v233-bigbtn { font-size: 13px; padding: 0 4px; }
     .v233-clubgrid, .v232-fivepick { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
@@ -4188,7 +4195,14 @@
   .v237-hsm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .v237-hsm-head b { font-size: 15px; font-weight: 900; color: #B8F84A; letter-spacing: .02em; }
   .v237-hsm-close { min-width: 40px; min-height: 40px; border-radius: 10px; border: 1.5px solid #2a2a2a; background: #0c0c0c; color: #F0F4EF; font-size: 20px; font-weight: 900; cursor: pointer; }
-  .v237-hsm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  /* #9143: 안경 HUD 클럽 선택도 같은 목록·같은 순서(5열 · 5·5·4) — 순서 편집 UI는 넣지 않는다(원터치 선택만) */
+  .v237-hsm-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 349px) {
+    .v237-hsm-grid { gap: 4px; }
+    .v237-hsm-club { min-height: 48px; }
+    .v237-hsm-club b { font-size: 13.5px; }
+    .v237-hsm-club span { font-size: 9.5px; }
+  }
   .v237-hsm-club { min-height: 54px; padding: 4px 2px; border-radius: 12px; border: 1.5px solid #22352a; background: #111a14; color: #F0F4EF; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; touch-action: manipulation; }
   .v237-hsm-club b { font-size: 16px; font-weight: 900; color: #B8F84A; }
   .v237-hsm-club span { font-size: 10.5px; font-weight: 700; color: #ADBEA9; }
@@ -4554,7 +4568,8 @@
   .v239-sheet-title small { font-size: 11px; font-weight: 700; color: #849287; margin-left: 6px; }
   .v239-sheet-close { flex: none; height: 30px; padding: 0 12px; border-radius: 9px; border: 1px solid #22402D; background: #0E2116; color: #EFF7EC; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
   body.theme-outdoor .v239-sheet-close { border-color: #C2D6B6; background: #F5FAF0; color: #12230E; }
-  .v239-club-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  /* #9143: 5열 선택창 — 14개 등록 시 5·5·4 배열 */
+  .v239-club-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .v239-club-cell { appearance: none; -webkit-appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 44px; border-radius: 11px; border: 1.5px solid #223D2B; background: #11271A; color: #EFF7EC; font-family: inherit; cursor: pointer; touch-action: manipulation; padding: 0 2px; }
   .v239-club-cell b { font-size: 14.5px; font-weight: 900; line-height: 1.05; letter-spacing: .01em; }
   .v239-club-cell span { font-size: 9px; font-weight: 700; line-height: 1.1; color: #849287; }
@@ -4564,6 +4579,12 @@
   body.theme-outdoor .v239-club-cell span { color: #54674D; }
   body.theme-outdoor .v239-club-cell.on { border-color: #1C6B00; background: #E2F3D0; box-shadow: 0 0 0 1px #1C6B00; }
   body.theme-outdoor .v239-club-cell.on b { color: #1C6B00; }
+  @media (max-width: 349px) {
+    .v239-club-grid { gap: 4px; }
+    .v239-club-cell { height: 40px; border-radius: 9px; }
+    .v239-club-cell b { font-size: 12px; }
+    .v239-club-cell span { font-size: 8px; }
+  }
   .v239-sheet-note { margin: 8px 2px 0; font-size: 10.5px; font-weight: 600; color: #849287; text-align: center; }
   body.theme-outdoor .v239-sheet-note { color: #54674D; }
   .v239-sheet-setup { appearance: none; -webkit-appearance: none; width: 100%; margin-top: 8px; height: 40px; border-radius: 11px; border: 1px solid #22402D; background: transparent; color: #B8F84A; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; touch-action: manipulation; }
@@ -7378,7 +7399,7 @@
 
       <div class="sync-foot">
         <a id="privacyLink" href="privacy.html" data-i18n="privacy_link">개인정보처리방침</a>
-        <span class="plays-label" id="syncVersionTag">AIMX Golf · v23.9</span>
+        <span class="plays-label" id="syncVersionTag">AIMX Golf · v23.9.1</span>
       </div>
     </div>
   </div>
@@ -7671,7 +7692,7 @@
       </details>
       <div class="settings-row">
         <button type="button" class="btn-secondary tutorial-open-btn" id="tutorialBtn" data-tutorial-open data-focus-key="tutorial-btn" data-i18n-aria="tutorial_btn_aria" aria-label="튜토리얼 다시 보기" title="튜토리얼"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span data-i18n="tutorial_reopen_btn"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>튜토리얼 다시 보기</span></button>
-        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v23.9</span>
+        <span class="plays-label" id="settingsVersionTag">AIMX Golf · v23.9.1</span>
       </div>
     </div>
   </div>
@@ -17149,6 +17170,16 @@
     "fr": {"v239pp_flat_equiv": "Équiv. plat de ce green · Stimp {stimp}", "v239pp_flat_same": "Plat · égale la distance réelle", "v239pp_voice_putt": "{dir}, {dist} équivalent plat de ce green", "v239pp_extreme": "Condition extrême · indicatif", "v239pp_offscale": "hors cadre", "v239pp_dir_left": "Gauche {mag}", "v239pp_dir_right": "Droite {mag}", "putt_dist_yd": "{y}yd", "v239_cb_pick": "Choisir le golf", "v239_cb_tee_red": "Départ rouge", "v239_cb_tee_white": "Départ blanc", "v239_cb_tee_blue": "Départ bleu", "v239_hero_real": "Réel {a} {u}", "v239_hero_fb": "F {f} · B {b}", "v239_map_nodata": "Pas de données de plan", "v239_map_nodata_sub": "Aucune position mesurée ni géométrie de parcours — carte non affichée", "v239_shape_dogleg_right": "Dogleg droite", "v239_shape_dogleg_left": "Dogleg gauche", "v239_shape_straight": "Trou droit", "v239_shape_green_only": "Green et départ mesurés", "v239_map_expand": "Agrandir ↗", "v239pp_src_user": "Selon votre saisie · précision sur le terrain non vérifiée", "v239pp_src_sensor": "Selon la mesure du capteur · précision sur le terrain non vérifiée"}
   };
   Object.keys(I18N_V239PP).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V239PP[lg]); });
+  // ===== #9143: 내 클럽 순서 이동 버튼 문구 (새 키) =====
+  const I18N_V9143 = {
+    "ko": {"v9143_move_up": "위로 이동", "v9143_move_down": "아래로 이동", "v9143_order_hint": "↑ ↓ 로 클럽 순서를 바꿀 수 있어요. 변경한 순서는 PLAY·안경에도 그대로 동기화돼요."},
+    "en": {"v9143_move_up": "Move up", "v9143_move_down": "Move down", "v9143_order_hint": "Use ↑ ↓ to reorder clubs. The order syncs to PLAY and glasses."},
+    "ja": {"v9143_move_up": "上へ移動", "v9143_move_down": "下へ移動", "v9143_order_hint": "↑ ↓ でクラブの順番を変更できます。PLAY・メガネにも同期されます。"},
+    "zh-Hans": {"v9143_move_up": "上移", "v9143_move_down": "下移", "v9143_order_hint": "用 ↑ ↓ 调整球杆顺序，并同步到 PLAY 和眼镜。"},
+    "zh-Hant": {"v9143_move_up": "上移", "v9143_move_down": "下移", "v9143_order_hint": "用 ↑ ↓ 調整球桿順序，並同步到 PLAY 與眼鏡。"},
+    "fr": {"v9143_move_up": "Monter", "v9143_move_down": "Descendre", "v9143_order_hint": "Utilisez ↑ ↓ pour changer l'ordre des clubs. L'ordre se synchronise avec PLAY et les lunettes."}
+  };
+  Object.keys(I18N_V9143).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V9143[lg]); });
   // v23.7(#7680): 음성 패널 안경 마이크 안내도 SDK 지원 범위를 정확히 표기 (런타임에 t('vc_mic_glasses_note') 로 덮어쓰는 문구)
   try {
     if (I18N.ko) I18N.ko.vc_mic_glasses_note = "안경 마이크(getUserMedia)는 Meta Ray-Ban Display v131+ · Wearables Developer Center 인증 · 개발자 모드에서만 · Meta Wearables DAT/블루투스 HFP(8kHz)는 기기·앱 조건 필요 · 안 되면 폰/블루투스 마이크로 자동·수동 전환 (실기기 미검증)";
@@ -23117,6 +23148,8 @@
   const SYNC_KEYS_PLAIN = ['golf_hole', 'golf_course_sel', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats', 'golf_profile_name', 'golf_home_course', 'golf_score_goal',
     // v23.6(#7558): 폰에서 설정한 내 클럽·커스텀 클럽·성별/유형/티박스·걸음 길이도 안경으로 동기화
     'golf_custom_clubs', 'golf_setup_gender', 'golf_setup_dtype', 'golf_tee_color', 'golf_step_cm', 'golf_shot_tombs', 'golf_offload_state', 'golf_course_lock'];
+  // #9143: 내 클럽 표시 순서(휴대폰 지정 순서) — 휴대폰 ↔ 안경 양방향 동기화
+  if (SYNC_KEYS_PLAIN.indexOf('golf_club_order') < 0) SYNC_KEYS_PLAIN.push('golf_club_order');
   // v23.9-sync(SYNC-01 M3): 퍼팅 입력 9키 — 폰↔안경 동기화 (기존 PUTT 조작 방식·계산식·화면은 그대로)
   const SYNC_KEYS_PUTT = ['golf_green_speed', 'golf_putt_ud_pct', 'golf_putt_lr_pct', 'golf_putt_flow', 'golf_putt_level', 'golf_putt_pct', 'golf_aim_dist', 'golf_aim_slope', 'golf_aim_elev'];
   // v23.9-sync(SYNC-01 M1): 키별 로컬 수정 시각 맵(키별 LWW) — 동기화 상태에 함께 실려 양쪽이 같은 승자를 고른다
@@ -23142,7 +23175,7 @@
     const add = (k) => { if (out.indexOf(k) < 0) out.push(k); };
     ['golf_hole', 'golf_course_sel', 'golf_unit','golf_course_lock',  'golf_lang', 'golf_wind_speed', 'golf_wind_dir', 'golf_aim_dist',
       'golf_aim_slope', 'golf_aim_elev', 'golf_green_speed', 'golf_voice_auto', 'golf_putt_note', 'golf_practice_best',
-      'golf_shot_stats', 'golf_shot_tombs', 'golf_round_history', 'golf_profile_name', 'golf_home_course', 'golf_score_goal',
+      'golf_shot_stats', 'golf_shot_tombs', 'golf_round_history', 'golf_profile_name', 'golf_home_course', 'golf_score_goal', 'golf_club_order',
       'golf_map3d_mode', 'golf_map3d_on'].forEach(add);
     DEFAULT_CLUBS.forEach((c) => add(clubKey(c.id)));
     for (let h = 1; h <= 18; h++) add(holeKey(h));
@@ -23770,7 +23803,8 @@
     const keys = ['golf_hole', 'golf_course_sel', 'golf_course_lock', 'golf_unit', 'golf_wind_speed', 'golf_wind_dir', 'golf_shot_stats', 'golf_shot_tombs',
       'golf_score_' + cid, shotHoleKey(hole), shotPendingKey(hole),
       // v23.6(#7558): 개인 클럽 비거리 · 커스텀 클럽(5W 등) · 성별/비거리유형/티박스 · 걸음 길이
-      'golf_custom_clubs', 'golf_setup_gender', 'golf_setup_dtype', 'golf_tee_color', 'golf_step_cm'];
+      // #9143: 클럽 표시 순서(golf_club_order)
+      'golf_custom_clubs', 'golf_setup_gender', 'golf_setup_dtype', 'golf_tee_color', 'golf_step_cm', 'golf_club_order'];
 
     try { DEFAULT_CLUBS.forEach((c) => { const k = clubKey(c.id); if (keys.indexOf(k) < 0) keys.push(k); }); } catch (_) {}
     // v23.9-sync M3: 퍼팅 입력 9키도 상태에 포함
@@ -23780,6 +23814,8 @@
     // v23.6(#7558): 저장된 값이 없어도 현재 티박스·걸음 길이는 항상 함께 보낸다 (안경이 기본값을 알 수 있도록)
     if (data['golf_tee_color'] === undefined) { try { data['golf_tee_color'] = v234Tee || 'white'; } catch (_) {} }
     if (data['golf_step_cm'] === undefined) { try { data['golf_step_cm'] = String(stepCm || 80); } catch (_) {} }
+    // #9143: 클럽 순서는 저장값이 없어도 항상 함께 보낸다 (다른 기기가 기본/지정 순서를 그대로 따르도록)
+    if (data['golf_club_order'] === undefined) { try { data['golf_club_order'] = JSON.stringify(v9143ClubOrder || []); } catch (_) { data['golf_club_order'] = '[]'; } }
     // v23.9-sync M3: 저장값이 없어도 현재 퍼팅 입력값(그린 스피드·걸음·경사)은 항상 함께 보낸다 — 다른 기기가 같은 퍼팅 값을 보도록
     try {
       if (data['golf_green_speed'] === undefined) data['golf_green_speed'] = String(greenSpeed);
@@ -24203,7 +24239,9 @@
       const sg = store.get('golf_setup_gender'); v234SetupGender = (sg === 'male' || sg === 'female') ? sg : '';
       const sd = store.get('golf_setup_dtype'); v234SetupType = (sd === 'short' || sd === 'mid' || sd === 'long') ? sd : '';
       loadCustomClubs();
+      try { v9143OrderLoad(); } catch (_) {} // #9143: 원격 클럽 순서 재로드 후 아래에서 내 클럽·선택창 다시 그림
       try { v232RenderMyClubs(); } catch (_) {}
+      try { v239RenderClubSheet(); } catch (_) {} // #9143
       try { v234SetupRender(); } catch (_) {}
       try { v233AfterClubsChanged(); } catch (_) {}
     } catch (_) {}
@@ -27281,6 +27319,7 @@
     saveCustomClubs();
     try { renderClubEditor(); } catch (_) {}
     try { updateDistances(); } catch (_) {}
+    try { v9143ClubsUiRefresh(); } catch (_) {} // #9143: 5W 등 추가 클럽을 PLAY 선택창·안경 HUD·샷 기록·내 클럽에 즉시 표시
     return c;
   }
   function removeCustomClub(id) {
@@ -27290,6 +27329,7 @@
     saveCustomClubs();
     try { renderClubEditor(); } catch (_) {}
     try { updateDistances(); } catch (_) {}
+    try { v9143ClubsUiRefresh(); } catch (_) {} // #9143
     return true;
   }
   function updateCustomClub(id, patch) {
@@ -27299,6 +27339,7 @@
     if (patch && patch.dist != null) { const d = Math.round(Number(patch.dist)); if (isFinite(d)) c.dist = Math.max(CLUB_MIN, Math.min(CLUB_MAX, d)); }
     saveCustomClubs();
     try { updateDistances(); } catch (_) {}
+    try { v9143ClubsUiRefresh(); } catch (_) {} // #9143
     return c;
   }
   function onClubAdd() {
@@ -29555,10 +29596,111 @@
     return clubBadgeCode(id, nm);
   }
   // v23.7(#7630): 등록한 클럽(최대 14개, 퍼터 제외)을 빠짐없이 · 미설정(0개)이면 아마추어 기본 클럽으로 즉시 원터치
-  function v233ShotClubs() {
+  // #9143: 이 함수는 '거리순 원본 목록'(AI 추천·폴백 계산 전용, 퍼터 제외 · 거리 내림차순)이다.
+  //        화면(PLAY 선택창·안경 HUD·샷 기록·내 클럽)에는 아래 v9143PickClubs() 가 만든 표시 목록을 쓴다.
+  function v233ShotClubsBase() {
     const reg = clubs().filter((c) => c.id !== 'putter');
     if (reg.length) return reg.slice(0, 14);
     return v237AmateurClubs().slice(0, 14);
+  }
+  // ===== #9143: 클럽 표시 목록 · 기본 자동 정렬 · 사용자 지정 순서(golf_club_order) =====
+  //   기본 자동 정렬: DR → 3W → 5W → 7W → 유틸리티(HY/UT/H) → 아이언(2I~9I) → 웨지(PW/AW/GW/SW/LW/각도웨지) → PT
+  //   · 이 순서는 '화면 표시'에만 쓴다. 추천 계산(recClubs·recommendClub·planAiShots)은 거리순 원본(clubs())을 그대로 쓴다.
+  const V9143_ORDER_KEY = 'golf_club_order';
+  const V9143_PICK_MAX = 14; // 퍼터 포함 최대 14개 (v23.5 #7443 유지)
+  let v9143ClubOrder = [];
+  function v9143OrderLoad() {
+    try {
+      const j = JSON.parse(store.get(V9143_ORDER_KEY) || '[]');
+      v9143ClubOrder = Array.isArray(j) ? j.filter(function (x) { return typeof x === 'string' && !!x; }) : [];
+    } catch (_) { v9143ClubOrder = []; }
+    return v9143ClubOrder;
+  }
+  v9143OrderLoad();
+  function v9143OrderSave(ids) {
+    const seen = {}, out = [];
+    (ids || []).forEach(function (x) { if (typeof x === 'string' && x && !seen[x]) { seen[x] = 1; out.push(x); } });
+    v9143ClubOrder = out;
+    try { store.set(V9143_ORDER_KEY, JSON.stringify(out)); } catch (_) {}
+    // #9143: 동기화 방이 꺼져 있어도 '내가 마지막으로 순서를 바꿨다'는 시각을 남긴다 — 나중에 옛 상대 상태를 받아도 지정 순서가 덮이지 않게
+    try { if (syncKeyTs) { syncKeyTs[V9143_ORDER_KEY] = Date.now(); syncSaveKeyTs(); } } catch (_) {}
+    return out;
+  }
+  // 클럽 하나의 기본 정렬 키 [그룹, 세부순서, 이름] — 화면 표시 전용
+  function v9143ClubSortKey(c) {
+    const id = String((c && c.id) || '');
+    const nm = String((c && c.name) || '');
+    let canon = id, isDef = false;
+    try { isDef = DEFAULT_CLUBS.some(function (d) { return d.id === id; }); } catch (_) {}
+    if (!isDef) { try { canon = v235ClubCanon(nm || id); } catch (_) { canon = id; } }
+    let m;
+    if (canon === 'driver') return [10, 1, nm];
+    if ((m = /^wood(\d{1,2})$/.exec(canon))) return [20, Number(m[1]), nm];
+    if (canon === 'utility') return [30, 0, nm];
+    if ((m = /^hybrid(\d{1,2})$/.exec(canon))) return [30, Number(m[1]), nm];
+    if ((m = /^iron(\d{1,2})$/.exec(canon))) return [40, Number(m[1]), nm];
+    if (canon === 'pw') return [50, 46, nm];
+    if (canon === 'approach') return [50, 50, nm];
+    if ((m = /^wedge(\d{2})$/.exec(canon))) return [50, Number(m[1]), nm];
+    if (canon === 'putter') return [60, 0, nm];
+    return [55, 0, nm];
+  }
+  function v9143DefaultCompare(a, b) {
+    const ka = v9143ClubSortKey(a), kb = v9143ClubSortKey(b);
+    for (let i = 0; i < 3; i++) {
+      if (ka[i] < kb[i]) return -1;
+      if (ka[i] > kb[i]) return 1;
+    }
+    return String(a.id) < String(b.id) ? -1 : (String(a.id) > String(b.id) ? 1 : 0);
+  }
+  // 사용자 지정 순서(golf_club_order) 우선 → 순서에 없는 클럽(새로 추가 등)은 기본 자동 정렬로 뒤에 붙인다
+  function v9143SortClubs(list) {
+    const ord = v9143OrderLoad();
+    const pos = {};
+    ord.forEach(function (id, i) { if (pos[id] === undefined) pos[id] = i; });
+    return (list || []).slice().sort(function (a, b) {
+      const pa = pos[a.id], pb = pos[b.id];
+      const ha = (pa !== undefined), hb = (pb !== undefined);
+      if (ha && hb) return pa - pb;
+      if (ha) return -1;
+      if (hb) return 1;
+      return v9143DefaultCompare(a, b);
+    });
+  }
+  // #9143: PLAY 선택창·안경 HUD·샷 기록이 함께 쓰는 단일 클럽 목록 — 실제 저장된 개인 클럽(기본+추가) + 퍼터(항상 포함, 최대 14개)
+  function v9143PickClubs() {
+    const base = v233ShotClubsBase();
+    // 퍼터(1개)를 항상 포함하므로 개인 클럽은 최대 13개 + 퍼터 1 = 14개로 제한한다
+    const out = base.slice(0, V9143_PICK_MAX - 1);
+    try {
+      if (out.length && !out.some(function (c) { return c.id === 'putter'; })) {
+        out.push({ id: 'putter', name: t('club_putter'), dist: null, input: null, measured: false, n: 0, always: true });
+      }
+    } catch (_) {}
+    return v9143SortClubs(out);
+  }
+  function v233ShotClubs() { return v9143PickClubs(); }
+  // #9143: 클럽 추가/삭제/이름·비거리 변경 즉시 PLAY 선택창·안경 HUD·샷 기록·내 클럽에 반영 (새로고침 불필요)
+  function v9143ClubsUiRefresh() {
+    try { v232RenderMyClubs(); } catch (_) {}
+    try { v239RenderClubSheet(); } catch (_) {}
+    try { v239RenderPlay(); } catch (_) {}
+    try { v232ShotRender(); } catch (_) {}
+    try { v237RenderHudShot(); } catch (_) {}
+  }
+  // #9143: 휴대폰 내 클럽 순서 이동(↑/↓) — 순서를 golf_club_order 에 저장하고 동기화 발행
+  function v9143MoveClub(id, dir) {
+    const list = v9143SortClubs(clubs().filter(function (c) { return c.id !== 'putter'; }));
+    const ids = list.map(function (c) { return c.id; });
+    const i = ids.indexOf(id);
+    const j = i + (dir === 'up' ? -1 : 1);
+    if (i < 0 || j < 0 || j >= ids.length) return false;
+    const tmp = ids[i]; ids[i] = ids[j]; ids[j] = tmp;
+    v9143OrderSave(ids);
+    v9143ClubsUiRefresh();
+    try { updateUltraHud(); } catch (_) {}
+    try { syncPublishNow(); } catch (_) {}
+    return true;
   }
   function v232ClubLabel(id) {
     if (!id) return '--';
@@ -29853,12 +29995,25 @@
     del.addEventListener('click', () => { try { v234RemoveClub(c.id); } catch (_) {} });
     // v23.5: 목록에서 값을 고치면 change 즉시 저장 (다른 동작으로 목록이 다시 그려져도 입력이 사라지지 않는다)
     inp.addEventListener('change', () => { try { v235SaveMyClubRowInput(c.id, inp); } catch (_) {} });
-    row.appendChild(info); row.appendChild(inp); row.appendChild(del);
+    // #9143: 순서 이동 버튼 (↑ / ↓) — 휴대폰 내 클럽에서만 편집 (안경 HUD 에는 편집 UI 없음 · 원터치 선택만)
+    const ord = document.createElement('div'); ord.className = 'v233-ord';
+    const up = document.createElement('button'); up.type = 'button'; up.className = 'v233-ord-btn'; up.setAttribute('data-club-up', c.id);
+    up.setAttribute('aria-label', t('v9143_move_up') + ' ' + v232ClubLabel(c.id)); up.textContent = '↑';
+    const dn = document.createElement('button'); dn.type = 'button'; dn.className = 'v233-ord-btn'; dn.setAttribute('data-club-down', c.id);
+    dn.setAttribute('aria-label', t('v9143_move_down') + ' ' + v232ClubLabel(c.id)); dn.textContent = '↓';
+    const ordIds = v9143SortClubs(clubs().filter((x) => x.id !== 'putter')).map((x) => x.id);
+    const oi = ordIds.indexOf(c.id);
+    if (oi <= 0) { up.disabled = true; up.setAttribute('aria-disabled', 'true'); }
+    if (oi < 0 || oi >= ordIds.length - 1) { dn.disabled = true; dn.setAttribute('aria-disabled', 'true'); }
+    up.addEventListener('click', () => { try { v9143MoveClub(c.id, 'up'); } catch (_) {} });
+    dn.addEventListener('click', () => { try { v9143MoveClub(c.id, 'down'); } catch (_) {} });
+    ord.appendChild(up); ord.appendChild(dn);
+    row.appendChild(info); row.appendChild(ord); row.appendChild(inp); row.appendChild(del);
     return row;
   }
   function v232RenderMyClubs() {
     const box = $('v232MyClubsList'); if (!box) return;
-    const list = clubs().filter((c) => c.id !== 'putter');
+    const list = v9143SortClubs(clubs().filter((c) => c.id !== 'putter')); // #9143: PLAY·안경과 같은 표시 순서
     box.innerHTML = '';
     if (!list.length) {
       const d = document.createElement('div'); d.className = 'v232-small'; d.textContent = t('v233_myclubs_empty');
@@ -31545,9 +31700,9 @@
           b.className = 'v237-hsm-club' + (c.id === cur ? ' active' : '');
           b.setAttribute('data-hud-club', c.id);
           b.setAttribute('aria-pressed', c.id === cur ? 'true' : 'false');
-          b.setAttribute('aria-label', v234GridCode(c.id, c.name) + ' ' + fmt(c.dist) + unit);
+          b.setAttribute('aria-label', v234GridCode(c.id, c.name) + (c.dist != null ? ' ' + fmt(c.dist) + unit : ''));
           const code = document.createElement('b'); code.textContent = v234GridCode(c.id, c.name);
-          const dist = document.createElement('span'); dist.textContent = fmt(c.dist) + unit;
+          const dist = document.createElement('span'); dist.textContent = (c.dist != null) ? (fmt(c.dist) + unit) : '';
           b.appendChild(code); b.appendChild(dist);
           box.appendChild(b);
         }
@@ -32727,9 +32882,10 @@
   function v239ClubCountText() {
     var reg = [];
     try { reg = clubs().filter(function (c) { return c.id !== 'putter'; }); } catch (_) { reg = []; }
-    if (reg.length) return t('v239_club_all', { n: reg.length });
-    var am = []; try { am = v237AmateurClubs(); } catch (_) { am = []; }
-    if (am.length) return t('v239_club_default', { n: am.length });
+    // #9143: 개수는 선택창 셀 수(v9143PickClubs — 저장된 개인 클럽 + 항상 포함 퍼터, 최대 14개)와 100% 일치
+    var pick = []; try { pick = v9143PickClubs(); } catch (_) { pick = []; }
+    if (reg.length) return t('v239_club_all', { n: pick.length });
+    if (pick.length) return t('v239_club_default', { n: pick.length });
     return t('v239_club_all', { n: 0 });
   }
   // 한 틱(위치 갱신 등)에서 v232AfterDistances·v233RenderGpsPill·v232ShotRender 가 연달아 불려도 렌더는 1회만
@@ -32886,7 +33042,8 @@
   function v239ClubFor(strat, memo) {
     var S = v239S();
     var st = (strat === 'attack' || strat === 'safe') ? strat : S.strat;
-    var list = []; try { list = v233ShotClubs(); } catch (_) { list = []; }
+    // #9143: 사용자가 선택창에서 고른 클럽(추가 등록 5W·퍼터 포함)을 그대로 인정한다
+    var list = []; try { list = v9143PickClubs(); } catch (_) { list = []; }
     var has = function (id) { return !!id && list.some(function (c) { return c.id === id; }); };
     if (st === S.strat && S.club && has(S.club)) return S.club;
     var eng = (st === 'safe') ? 'A' : 'B';
@@ -32897,7 +33054,9 @@
       var c2 = v239Calc(st, memo);
       if (c2.ok) { var rc = recommendClub(c2.playsD * (unit === 'yd' ? 0.9144 : 1)); if (rc && rc.id && has(rc.id)) return rc.id; }
     } catch (_) {}
-    return list.length ? list[0].id : null;
+    // #9143: 최종 폴백은 표시 순서와 무관한 거리순 원본(퍼터 제외)에서 고른다 — 화면 순서 변경이 AI 추천을 바꾸지 않는다
+    var v9143fb = []; try { v9143fb = v233ShotClubsBase(); } catch (_) { v9143fb = []; }
+    return v9143fb.length ? v9143fb[0].id : null;
   }
   function v239CardSub(strat, memo) {
     var P = (memo && memo.plans) ? memo.plans : null;
