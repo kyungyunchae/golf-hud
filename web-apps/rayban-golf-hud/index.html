@@ -4725,6 +4725,607 @@
     body.v239.v239-play-on .wrap > .col-left { display: flex !important; flex-direction: column; gap: 4px !important; min-width: 0; }
     body.v239.v239-play-on #tab-green { grid-area: auto !important; grid-column: auto !important; grid-row: auto !important; }
   }
+  /* =====================================================================
+     v23.9-play-polish (#8505/#8559/#8580): PLAY·PUTT·SCORE·MY CLUBS 디자인 안정화
+     · 기존 규칙·검증 문자열은 그대로 두고 '뒤에서 덮어쓰기'만 한다.
+     · 계산식·저장(localStorage)·M1~M4 동기화·안경 HUD(#ultraHud)는 무변경.
+     ===================================================================== */
+
+  /* ---------- 0. 공통: 승인 시안과 같은 폰트 폴백 순서(환경에 Pretendard가 없을 때 sans 유지) ---------- */
+  html, body { font-family: Pretendard, Inter, 'Noto Sans KR', 'Liberation Sans', Roboto, 'Malgun Gothic', 'Segoe UI', sans-serif; }
+
+  /* ---------- 1. PLAY 상단 압축: AIMX / [코스·티 ▾] [GPS] … / ‹ HOLE N · PAR N › ---------- */
+  .v239-top-toggle, .v239-topgps, .v239-crumb { display: none; }
+  body.v239.v239-play-on #v232Top .v239-logo-golf { display: none; }
+  body.v239.v239-play-on #v232Top .v233-logo { font-size: 19px; letter-spacing: .01em; color: #EFF7EC; font-weight: 900; }
+  body.v239.v239-play-on #v232Top .v233-logo b { color: #B8F84A; }
+  body.v239.v239-play-on #v232Top.v232-top { gap: 4px !important; padding: 0 1px !important; }
+  body.v239.v239-play-on #v232Top .v233-row-brand { order: 1; min-height: 30px; gap: 5px; }
+  body.v239.v239-play-on #v232Top .v234-hole-row { order: 2; grid-template-columns: 36px minmax(0, 1fr) 36px !important; gap: 6px !important; padding: 0 !important; min-height: 32px; }
+  body.v239.v239-play-on #v232Top .v234-loc-card { order: 3; }
+  body.v239.v239-play-on #v232Top .v234-tee-row { order: 4; }
+  body.v239.v239-play-on #v232Top .v237-lock-state,
+  body.v239.v239-play-on #v232Top #gpsStatus,
+  body.v239.v239-play-on #v232Top .v233-gpsline-row,
+  body.v239.v239-play-on #v232Top .v233-suggest,
+  body.v239.v239-play-on #v232Top #courseBar { order: 5; }
+  body.v239.v239-play-on:not(.v239-top-open) #v232Top .v234-loc-card,
+  body.v239.v239-play-on:not(.v239-top-open) #v232Top .v234-tee-row { display: none !important; }
+  body.v239.v239-play-on.v239-top-open #v232Top .v234-loc-card { display: flex !important; }
+  body.v239.v239-play-on.v239-top-open #v232Top .v234-tee-row { display: flex !important; }
+  body.v239.v239-play-on .v239-top-toggle {
+    appearance: none; -webkit-appearance: none; flex: none; display: inline-flex; align-items: center; gap: 4px;
+    height: 28px; padding: 0 8px; border-radius: 9px; border: 1px solid #2A4634; background: #11271A; color: #EFF7EC;
+    font-family: inherit; font-size: 11px; font-weight: 800; letter-spacing: .01em; white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  }
+  .v239-top-toggle .v239-tt-ico { display: inline-flex; }
+  .v239-top-toggle .v239-tt-ico svg { width: 12px; height: 12px; display: block; }
+  .v239-top-toggle .v239-tt-chev { font-size: 10px; line-height: 1; color: #B8F84A; }
+  body.v239.v239-play-on .v239-top-toggle[aria-expanded="true"] { border-color: #B8F84A; color: #B8F84A; background: #16301F; }
+  body.v239.v239-play-on .v239-topgps { display: inline-flex; align-items: center; gap: 4px; height: 28px; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; color: #BFD4C5; white-space: nowrap; flex: none; }
+  .v239-topgps .v239-topgps-dot { width: 7px; height: 7px; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px #6F8370; flex: none; }
+  .v239-topgps[data-state="ok"] .v239-topgps-dot { background: #B8F84A; box-shadow: none; }
+  body.v239.v239-play-on #v232Top .v234-holebtn { width: 36px !important; height: 30px !important; min-width: 36px !important; min-height: 30px !important; border-radius: 9px !important; background: #11271A !important; border: 1px solid #223D2B !important; color: #EFF7EC !important; }
+  body.v239.v239-play-on #v232Top .v234-holebtn .svg-ico { width: 18px; height: 18px; }
+  body.v239.v239-play-on #v232Top .v234-hole-center { gap: 7px; }
+  body.v239.v239-play-on #v232Top .v234-hole-center .v233-hole { font-size: 19px !important; letter-spacing: .2px !important; color: #EFF7EC !important; font-weight: 900; }
+  body.v239.v239-play-on #v232Top .v234-hole-center .v233-par { font-size: 13.5px !important; color: #BFD4C5 !important; }
+  body.v239.v239-play-on #v232Top .v234-hole-sep { font-size: 14px; color: #849287; }
+
+  /* ---------- 2. PLAY 밀도·카드 대비·미니 지도 ---------- */
+  .v239-play { gap: 5px; }
+  .v239-play .v239-hero-group { gap: 0; }
+  .v239-play .v239-plays { font-size: 12px; line-height: 1.1; }
+  .v239-play .v239-hero { line-height: .88; gap: 7px; }
+  .v239-play .v239-hero-num { line-height: .86; }
+  .v239-play .v239-hero-unit { line-height: .9; }
+  .v239-play .v239-realdist { font-size: 12px; line-height: 1.2; }
+  .v239-play .v239-gpsnote { font-size: 11px; line-height: 1.2; padding: 0 4px; }
+  .v239-play .v239-play-demo { top: 0; right: 0; width: 30px; height: 30px; padding: 0; justify-content: center; border-radius: 50%; background: #11271A; border: 1px solid #2A4634; color: #BFD4C5; font-size: 8px; letter-spacing: .04em; }
+  .v239-play .v239-corr { padding: 6px 2px; border-radius: 13px; }
+  .v239-play .v239-cor-col { gap: 2px; }
+  .v239-play .v239-cor-k { font-size: 10.5px; }
+  .v239-play .v239-cor-v b { font-size: clamp(15px, 4.5vw, 17px); }
+  .v239-play .v239-strat { gap: 7px; }
+  .v239-play .v239-scard { padding: 8px 10px 9px; border-radius: 15px; background: #0F2317; border: 1.5px solid #2B4D38; }
+  .v239-play .v239-sk { font-size: clamp(11px, 3vw, 12px); letter-spacing: .05em; color: #EFF7EC; }
+  .v239-play .v239-skind { font-size: clamp(10px, 2.8vw, 11px); color: #BFD4C5; }
+  .v239-play .v239-check svg { width: 14px; height: 14px; }
+  .v239-play .v239-scard .v239-club { font-size: clamp(25px, 7.4vw, 30px); line-height: 1.06; margin-top: 2px; color: #EFF7EC; }
+  .v239-play .v239-scard.on { border-color: #B8F84A; background: linear-gradient(180deg,#1B4226 0%,#173722 100%); box-shadow: 0 0 0 1.5px rgba(184,248,74,.95), 0 10px 26px rgba(140,230,50,.14); }
+  .v239-play .v239-scard.on .v239-club { color: #B8F84A; }
+  .v239-play .v239-scard .v239-st { margin-top: 4px; font-size: clamp(10.5px, 3vw, 12px); font-weight: 800; color: #EFF7EC; }
+  .v239-play .v239-scard .v239-ss { margin-top: 2px; font-size: clamp(10px, 2.8vw, 11px); font-weight: 600; color: #BFD4C5; }
+  /* GPS 미확인(--)에도 카드 구조·라벨은 선명하게 (임의 추천 클럽은 JS가 '--' 유지) */
+  .v239-play.gps-off .v239-scard { opacity: 1; }
+  .v239-play.gps-off .v239-strat { pointer-events: none; }
+  .v239-play .v239-mapwrap { height: auto; aspect-ratio: 364 / 110; border-radius: 15px; border: 1px solid #2B4D38; }
+  .v239-play .v239-map .v239-m-fair { stroke-width: 30; }
+  .v239-play .v239-map .v239-m-fair-in { stroke-width: 15; }
+  .v239-play .v239-map .v239-m-line { stroke-width: 2.6; stroke-dasharray: 7 6; }
+  .v239-play .v239-map .v239-m-tg-o { stroke-width: 2.8; }
+  .v239-play .v239-map .v239-m-tee { fill: var(--p-map-tee); }
+  .v239-play .v239-map .v239-m-me { fill: #F2F7EE; stroke: var(--p-map-line); stroke-width: 1.8; }
+  .v239-play .v239-map .v239-m-me-halo { fill: rgba(184,248,74,.22); }
+  .v239-play .v239-map-wait { left: 8px; top: 6px; right: auto; transform: none; text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; background: rgba(8,21,14,.8); border: 1px solid #2B4D38; color: #BFD4C5; max-width: calc(100% - 52px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .v239-play .v239-map-wait.hidden { display: none !important; }
+  .v239-play .v239-map-demo { color: #90BE75; }
+  .v239-play .v239-mapopen { width: 26px; height: 26px; right: 5px; top: 5px; background: rgba(14,33,22,.86); border-color: #2B4D38; color: #BFD4C5; }
+  .v239-play .v239-mapopen svg { width: 13px; height: 13px; }
+  .v239-play.gps-off .v239-map .v239-m-line,
+  .v239-play.gps-off .v239-map .v239-m-tg-o,
+  .v239-play.gps-off .v239-map .v239-m-tg-i,
+  .v239-play.gps-off .v239-map .v239-m-me,
+  .v239-play.gps-off .v239-map .v239-m-me-halo { opacity: 0; }
+  .v239-play.gps-off .v239-map .v239-m-fair,
+  .v239-play.gps-off .v239-map .v239-m-fair-in,
+  .v239-play.gps-off .v239-map .v239-m-green { opacity: .45; }
+  .v239-play .v239-clubrow { height: 42px; font-size: 13px; padding: 0 13px; border-radius: 13px; border-color: #2B4D38; }
+  body.v239 #v239ClubSheet:not(.open) { display: none !important; }
+  .v239-play .v239-cta { height: 50px; font-size: 17px; border-radius: 15px; }
+  body.v239.v239-play-on #tab-green #moreTools:not([open]) .v233-more-body { display: none !important; }
+  body.v239.v239-play-on #tab-green #moreTools.v233-more { margin-top: 2px; }
+
+  /* ---------- 3. PUTT: 상단 압축(AIMX / HOLE N · PUTT) · 가로 카드 · 전체 너비 세로 그린 ---------- */
+  body.v239-putt-on #v232Top .v234-loc-card,
+  body.v239-putt-on #v232Top .v234-tee-row,
+  body.v239-putt-on #v232Top .v234-hole-row,
+  body.v239-putt-on #v232Top #gpsStatus,
+  body.v239-putt-on #v232Top .v233-gpsline-row,
+  body.v239-putt-on #v232Top .v233-suggest,
+  body.v239-putt-on #v232Top .v237-lock-state,
+  body.v239-putt-on #v232Top #courseBar { display: none !important; }
+  body.v239-putt-on #v232Top.v232-top { gap: 2px !important; padding: 0 1px !important; }
+  body.v239-putt-on #v232Top .v233-row-brand { min-height: 28px; gap: 5px; }
+  body.v239-putt-on #v232Top .v233-logo { font-size: 19px; letter-spacing: .01em; color: #EFF7EC; font-weight: 900; }
+  body.v239-putt-on #v232Top .v233-logo b { color: #B8F84A; }
+  body.v239-putt-on #v232Top .v233-voicebtn,
+  body.v239-putt-on #v232Top .v233-hudbtn,
+  body.v239-putt-on #v232Top .settings-open-btn,
+  body.v239-putt-on #v232Top .outdoor-quick-btn { min-height: 28px !important; height: 28px !important; min-width: 28px !important; padding: 0 7px !important; border-radius: 8px !important; font-size: 11px !important; }
+  body.v239-putt-on #v232Top .v233-voicebtn { width: 28px !important; padding: 0 !important; }
+  body.v239-putt-on .v239-crumb { display: flex; align-items: center; gap: 6px; min-height: 22px; padding: 0 2px; font-size: 13px; font-weight: 900; letter-spacing: .05em; color: #EFF7EC; }
+  body.v239-putt-on .v239-crumb b { color: #B8F84A; }
+  body.v239-putt-on .v239-crumb i { font-style: normal; color: #849287; }
+  body.v239.theme-outdoor #v232Top .v233-logo { color: #12230E; }
+  body.v239.theme-outdoor #v232Top .v233-logo b { color: #1C6B00; }
+  body.v239.theme-outdoor .v239-crumb { color: #12230E; }
+  body.v239.theme-outdoor .v239-crumb b { color: #1C6B00; }
+  body.v239.theme-outdoor .v239-crumb i { color: #54674D; }
+
+  body.v239-putt-on #tab-putt { padding: 8px 8px 8px !important; border-radius: 16px !important; }
+  body.v239-putt-on #v234Putt { gap: 5px; padding: 0 0 2px; }
+  body.v239-putt-on #v234Putt .v234-p-head { position: static; margin: 0; padding: 0 2px; min-height: 26px; background: transparent; border-radius: 0; order: 1; }
+  body.v239-putt-on #v234Putt .v234-p-card { order: 2; }
+  body.v239-putt-on #v234Putt .v239p-greenwrap { order: 3; }
+  body.v239-putt-on #v234Putt .v234-p-distrow { order: 4; }
+  body.v239-putt-on #v234Putt #v234PuttStepCmRow { order: 5; }
+  body.v239-putt-on #v234Putt .v234-p-sec { order: 6; }
+  body.v239-putt-on #v234Putt #v234PuttLevels { order: 7; }
+  body.v239-putt-on #v234Putt #v235PuttAxisHint { order: 8; }
+  body.v239-putt-on #v234Putt #v234PuttDone { order: 9; }
+  body.v239-putt-on #v234Putt .v234-p-speedrow { order: 10; }
+  body.v239-putt-on #v234Putt #v234PuttSpeedPanel { order: 11; }
+  body.v239-putt-on #v234Putt #v235PuttNote { order: 12; }
+  body.v239-putt-on #v234Putt .v237-quick-putt { order: 13; }
+  body.v239-putt-on #v234Putt .v238-putt-row { order: 14; }
+  body.v239-putt-on #v234Putt .v234-p-title { font-size: 17px; }
+  body.v239-putt-on #v234Putt .v234-p-exit { min-height: 26px; font-size: 12.5px; }
+  body.v239-putt-on #v234Putt .v234-p-card { display: block; padding: 8px 12px 9px; border-radius: 15px; border: 1.5px solid rgba(184,248,74,.55); background: #23371D; }
+  body.v239-putt-on #v234Putt .v234-p-right { display: none !important; }
+  body.v239-putt-on #v234Putt .v234-p-left { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto auto auto; grid-auto-flow: column; column-gap: 10px; row-gap: 1px; align-items: start; justify-items: center; text-align: center; }
+  body.v239-putt-on #v234Putt .v234-p-left::after { content: ''; position: absolute; left: 50%; top: 2px; bottom: 2px; width: 1px; background: rgba(173,190,169,.30); }
+  body.v239-putt-on #v234Putt .v234-p-left .v234-p-hr { display: none; }
+  body.v239-putt-on #v234Putt .v234-p-left > .v234-p-k { font-size: 12px; color: #BFD4C5; }
+  body.v239-putt-on #v234Putt .v234-p-big,
+  body.v239-putt-on #v234Putt .v234-p-big.lime { font-size: clamp(24px, 7.6vw, 32px); letter-spacing: -.5px; line-height: 1.12; color: #B8F84A; }
+  body.v239-putt-on #v234Putt .v234-p-sub { font-size: 12px; color: #EFF7EC; line-height: 1.25; }
+
+  /* 전체 너비 세로형 그린 그림 + 범례 */
+  body.v239-putt-on .v239p-greenwrap { display: flex; flex-direction: column; gap: 5px; }
+  body.v239-putt-on .v239p-green { display: block; width: 100%; height: auto; border-radius: 16px; background: #0F2716; border: 1px solid #2B4D38; }
+  .v239p-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px; padding: 0 2px; font-size: 11px; font-weight: 800; color: #BFD4C5; line-height: 1.3; }
+  .v239p-lg { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .v239p-lg i { display: inline-block; width: 16px; height: 0; flex: none; }
+  .v239p-lg .v239p-lg-dash { border-top: 2.5px dashed #B8F84A; }
+  .v239p-lg .v239p-lg-solid { border-top: 2.5px solid #EFF7EC; }
+  .v239p-lg .v239p-lg-ring { width: 10px; height: 10px; border: 2.5px solid #B8F84A; border-radius: 50%; }
+  .v239p-green .pg-turf { fill: rgba(47,107,64,.26); }
+  .v239p-green .pg-grid { stroke: rgba(191,212,197,.10); stroke-width: 1; }
+  .v239p-green .pg-cup { fill: #06100A; stroke: #EFF7EC; stroke-width: 2.4; }
+  .v239p-green .pg-pole { stroke: #EFF7EC; stroke-width: 2.2; stroke-linecap: round; }
+  .v239p-green .pg-flag { fill: #B8F84A; }
+  .v239p-green .pg-ball { fill: #F2F7EE; stroke: #B8F84A; stroke-width: 2; }
+  .v239p-green .pg-curve { fill: none; stroke: #B8F84A; stroke-width: 3; stroke-dasharray: 8 7; stroke-linecap: round; }
+  .v239p-green .pg-aimline { stroke: #EFF7EC; stroke-width: 2.2; stroke-linecap: round; }
+  .v239p-green .pg-aimpt { fill: #0F2716; stroke: #B8F84A; stroke-width: 2.8; }
+  .v239p-green .pg-aimdot { fill: #B8F84A; }
+  .v239p-green .pg-hi { fill: #B8F84A; }
+  .v239p-green .pg-hi-ring { fill: none; stroke: rgba(184,248,74,.45); stroke-width: 1.5; }
+  .v239p-green .pg-chip-bg { fill: rgba(8,21,14,.84); stroke: #2B4D38; stroke-width: 1; }
+  .v239p-green .pg-txt { fill: #EFF7EC; font-weight: 800; }
+  .v239p-green .pg-txt-lime { fill: #B8F84A; font-weight: 900; }
+  .v239p-green .pg-txt-muted { fill: #BFD4C5; font-weight: 700; }
+
+  /* PUTT 하단 조작: 걸음·경사 방향·강도·완료 압축 */
+  body.v239-putt-on #v234Putt .v234-p-distrow { padding: 0 2px 2px; min-height: 44px; }
+  body.v239-putt-on #v234Putt .v234-p-h { font-size: 14px; }
+  body.v239-putt-on #v234Putt .v234-p-distsub { font-size: 12px; }
+  body.v239-putt-on #v234Putt .v234-p-stepbtn { width: 36px; height: 36px; border-radius: 10px; font-size: 19px; }
+  body.v239-putt-on #v234Putt .v234-p-stepval { min-width: 54px; font-size: 16px; }
+  body.v239-putt-on #v234Putt .v234-p-sec { gap: 3px; }
+  body.v239-putt-on #v234Putt .v234-p-cross { gap: 4px; }
+  body.v239-putt-on #v234Putt .v234-cross-btn { min-height: 32px; padding: 2px 4px; border-radius: 11px; font-size: 13.5px; }
+  body.v239-putt-on #v234Putt .v234-cross-up, body.v239-putt-on #v234Putt .v234-cross-down { min-height: 32px !important; }
+  body.v239-putt-on #v234Putt .v234-cross-left,
+  body.v239-putt-on #v234Putt .v234-cross-right { min-height: 44px; }
+  body.v239-putt-on #v234Putt .v234-cross-mid { width: 54px; height: 54px; }
+  body.v239-putt-on #v234Putt .v234-cross-ring { width: 36px; height: 36px; }
+  body.v239-putt-on #v234Putt .v235-cross-pct { font-size: 12px; }
+  body.v239-putt-on #v234Putt .v234-p-level { min-height: 34px; flex-direction: row; gap: 5px; border-radius: 11px; font-size: 13px; }
+  body.v239-putt-on #v234Putt .v235-lv-name { font-size: 12.5px; }
+  body.v239-putt-on #v234Putt .v235-lv-pct { font-size: 12px; }
+  body.v239-putt-on #v234Putt .v235-p-axishint { font-size: 11.5px; margin-top: 0; line-height: 1.2; }
+  body.v239-putt-on #v234Putt .v234-p-done { min-height: 44px; border-radius: 14px; font-size: 15.5px; }
+  body.v239-putt-on #v234Putt .v234-p-speedrow { min-height: 30px; padding: 0 2px; }
+  body.v239-putt-on #v234Putt .v234-p-speedbtn { min-height: 30px; font-size: 13.5px; }
+  body.v239-putt-on #v234Putt .v234-p-note { font-size: 10.5px; }
+  body.v239-putt-on #v234Putt .v238-putt-row { margin-top: 0; }
+  body.v239-putt-on #v234Putt .v238-putt-score { min-height: 42px; }
+  body.v239-putt-on #v234Putt .v237-quick-putt { display: none; }
+
+  /* ---------- 4. SCORE: 좌우 분리·겹침 제거 · MY CLUBS: 상단 코스 정보 제거 + 전체 너비 ---------- */
+  body.v239-score-on #tab-score .v238-row { gap: 8px; }
+  body.v239-score-on #tab-score .score-field { min-width: 0; }
+  body.v239-score-on #tab-score .v238-stepper { grid-template-columns: clamp(34px, 12vw, 56px) minmax(0, 1fr) clamp(34px, 12vw, 56px); gap: clamp(3px, 1.2vw, 6px); }
+  body.v239-score-on #tab-score .v238-step { min-width: 0; width: auto; min-height: clamp(42px, 13vw, 56px); height: clamp(42px, 13vw, 56px); font-size: clamp(20px, 6vw, 30px); }
+  body.v239-score-on #tab-score .v238-val { min-width: 0; text-align: center; font-size: clamp(24px, 8.4vw, 40px); line-height: 1; }
+  body.v239-score-on #tab-score .v238-field { padding: 7px 7px 6px; min-width: 0; }
+
+  body.v239-profile-on #v232Top .v234-loc-card,
+  body.v239-profile-on #v232Top .v234-tee-row,
+  body.v239-profile-on #v232Top .v234-hole-row,
+  body.v239-profile-on #v232Top #gpsStatus,
+  body.v239-profile-on #v232Top .v233-gpsline-row,
+  body.v239-profile-on #v232Top .v233-suggest,
+  body.v239-profile-on #v232Top .v237-lock-state,
+  body.v239-profile-on #v232Top #courseBar,
+  body.v239-profile-on #v232Top .v239-topgps,
+  body.v239-profile-on #v232Top .v239-top-toggle { display: none !important; }
+  body.v239-profile-on #v232Top.v232-top { gap: 0 !important; padding: 0 1px !important; }
+  body.v239-profile-on #v232Top .v233-row-brand { min-height: 28px; gap: 5px; }
+  body.v239-profile-on #v232Top .v233-logo { font-size: 19px; letter-spacing: .01em; color: #EFF7EC; font-weight: 900; }
+  body.v239-profile-on #v232Top .v233-logo b { color: #B8F84A; }
+  body.v239-profile-on #v232Top .v233-voicebtn,
+  body.v239-profile-on #v232Top .v233-hudbtn,
+  body.v239-profile-on #v232Top .settings-open-btn,
+  body.v239-profile-on #v232Top .outdoor-quick-btn { min-height: 28px !important; height: 28px !important; min-width: 28px !important; padding: 0 7px !important; border-radius: 8px !important; font-size: 11px !important; }
+  body.v239-profile-on #v232Top .v233-voicebtn { width: 28px !important; padding: 0 !important; }
+  body.v239-profile-on #tab-profile { padding: 8px 8px 10px !important; }
+  body.v239-profile-on #tab-profile .v232-myclubs { width: 100%; }
+
+  /* ---------- 5. 공통: 데스크톱(≥1024)에서 SCORE·MY CLUBS 도 전체 너비 단일 컬럼 ---------- */
+  @media (min-width: 760px) and (min-aspect-ratio: 1/1), (min-width: 1024px) {
+    body.v239-score-on .wrap, body.v239-profile-on .wrap { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 8px !important; }
+    body.v239-score-on .wrap > .col-left, body.v239-profile-on .wrap > .col-left { display: flex !important; flex-direction: column; gap: 8px !important; min-width: 0; }
+    body.v239-score-on #tab-score, body.v239-profile-on #tab-profile { grid-area: auto !important; grid-column: auto !important; grid-row: auto !important; }
+    body.v239-score-on #v232Top, body.v239-profile-on #v232Top { max-width: 480px; width: 100%; margin: 0 auto; }
+    body.v239-score-on #tab-score, body.v239-profile-on #tab-profile { max-width: 760px; width: 100%; margin: 0 auto; }
+  }
+
+  /* ---------- 6. 320px대(≤349px) PLAY·PUTT 초압축 — 핵심 조작 노스크롤 ---------- */
+  @media (max-width: 349px) {
+    body.v239.v239-play-on #v232Top .v233-row-brand { min-height: 26px; gap: 4px; }
+    body.v239.v239-play-on #v232Top .v233-logo { font-size: 15px; }
+    body.v239.v239-play-on .v239-top-toggle { height: 25px; padding: 0 6px; font-size: 10px; gap: 3px; }
+    body.v239.v239-play-on .v239-topgps { height: 25px; }
+    body.v239.v239-play-on .v239-topgps-txt { display: none; }
+    body.v239.v239-play-on #v232Top .v234-hole-row { grid-template-columns: 32px minmax(0, 1fr) 32px !important; min-height: 30px; }
+    body.v239.v239-play-on #v232Top .v234-holebtn { width: 32px !important; height: 27px !important; min-width: 32px !important; min-height: 27px !important; }
+    body.v239.v239-play-on #v232Top .v234-hole-center .v233-hole { font-size: 17px !important; }
+    body.v239.v239-play-on #v232Top .v234-hole-center .v233-par { font-size: 12px !important; }
+    .v239-play { gap: 3px; }
+    .v239-play .v239-plays { font-size: 11px; }
+    .v239-play .v239-hero { gap: 6px; }
+    .v239-play .v239-play-demo { width: 25px; height: 25px; font-size: 7px; }
+    .v239-play .v239-realdist { font-size: 11px; }
+    .v239-play .v239-gpsnote { font-size: 10px; }
+    .v239-play .v239-corr { padding: 3px 2px 4px; border-radius: 11px; }
+    .v239-play .v239-cor-k { font-size: 9.5px; }
+    .v239-play .v239-cor-v b { font-size: 14.5px; }
+    .v239-play .v239-strat { gap: 5px; }
+    .v239-play .v239-scard { padding: 6px 7px 7px; border-radius: 12px; }
+    .v239-play .v239-sk { font-size: 10px; }
+    .v239-play .v239-skind { font-size: 9px; }
+    .v239-play .v239-scard .v239-club { font-size: 23px; }
+    .v239-play .v239-scard .v239-st { font-size: 10px; margin-top: 2px; }
+    .v239-play .v239-scard .v239-ss { font-size: 9.5px; margin-top: 1px; }
+    .v239-play .v239-mapwrap { aspect-ratio: 364 / 100; border-radius: 12px; }
+    .v239-play .v239-mapopen { width: 22px; height: 22px; right: 4px; top: 4px; }
+    .v239-play .v239-mapopen svg { width: 11px; height: 11px; }
+    .v239-play .v239-map-wait { left: 6px; top: 4px; font-size: 9.5px; padding: 1px 7px; }
+    .v239-play .v239-clubrow { height: 31px; font-size: 11.5px; padding: 0 10px; border-radius: 10px; }
+    .v239-play .v239-cta { height: 42px; font-size: 15px; border-radius: 12px; }
+    .v239-play .v239-cta .v239-ring { font-size: 16px; }
+
+    body.v239-putt-on #v232Top .v233-row-brand { min-height: 26px; gap: 4px; }
+    body.v239-putt-on #v232Top .v233-logo { font-size: 15px; }
+    body.v239-putt-on #v232Top .v233-voicebtn,
+    body.v239-putt-on #v232Top .v233-hudbtn,
+    body.v239-putt-on #v232Top .settings-open-btn,
+    body.v239-putt-on #v232Top .outdoor-quick-btn { min-height: 25px !important; height: 25px !important; min-width: 25px !important; padding: 0 5px !important; font-size: 10px !important; }
+    body.v239-putt-on .v239-crumb { min-height: 19px; font-size: 12px; }
+    body.v239-putt-on #tab-putt { padding: 6px 6px 8px !important; }
+    body.v239-putt-on #v234Putt { gap: 2px; }
+    body.v239-putt-on #v234Putt .v234-p-head { min-height: 19px; padding: 0 2px; }
+    body.v239-putt-on #v234Putt .v234-p-title { font-size: 14px; }
+    body.v239-putt-on #v234Putt .v234-p-exit { min-height: 19px; font-size: 11.5px; }
+    body.v239-putt-on #v234Putt .v234-p-card { padding: 5px 8px 6px; border-radius: 12px; }
+    body.v239-putt-on #v234Putt .v234-p-left > .v234-p-k { font-size: 10px; }
+    body.v239-putt-on #v234Putt .v234-p-big,
+    body.v239-putt-on #v234Putt .v234-p-big.lime { font-size: 21px; }
+    body.v239-putt-on #v234Putt .v234-p-sub { font-size: 10px; }
+    body.v239-putt-on .v239p-greenwrap { gap: 2px; }
+    .v239p-legend { font-size: 9px; gap: 0 7px; }
+    .v239p-lg { gap: 4px; }
+    .v239p-lg i { width: 11px; }
+    body.v239-putt-on #v234Putt .v234-p-distrow { padding: 0 2px 0; min-height: 0; }
+    body.v239-putt-on #v234Putt .v234-p-h { font-size: 12.5px; line-height: 1.2; }
+    body.v239-putt-on #v234Putt .v234-p-distsub { font-size: 10.5px; min-height: 0; line-height: 1.25; }
+    body.v239-putt-on #v234Putt .v234-p-stepbtn { width: 28px; height: 28px; font-size: 15px; border-radius: 8px; }
+    body.v239-putt-on #v234Putt .v234-p-stepval { min-width: 42px; font-size: 13.5px; }
+    body.v239-putt-on #v234Putt .v234-p-sec { gap: 1px; }
+    body.v239-putt-on #v234Putt .v234-p-sec .v234-p-h { font-size: 12px; }
+    body.v239-putt-on #v234Putt .v234-p-cross { gap: 2px; }
+    body.v239-putt-on #v234Putt .v234-cross-btn { min-height: 24px; padding: 0 3px; font-size: 11.5px; border-radius: 8px; }
+    body.v239-putt-on #v234Putt .v234-cross-up, body.v239-putt-on #v234Putt .v234-cross-down { min-height: 24px !important; }
+    body.v239-putt-on #v234Putt .v234-cross-left,
+    body.v239-putt-on #v234Putt .v234-cross-right { min-height: 34px; }
+    body.v239-putt-on #v234Putt .v234-cross-mid { width: 36px; height: 36px; }
+    body.v239-putt-on #v234Putt .v234-cross-ring { width: 24px; height: 24px; }
+    body.v239-putt-on #v234Putt .v235-cross-dir { font-size: 11px; line-height: 1.04; }
+    body.v239-putt-on #v234Putt .v235-cross-pct { font-size: 9.5px; line-height: 1.05; }
+    body.v239-putt-on #v234Putt .v234-p-level { min-height: 24px; font-size: 10.5px; gap: 2px; }
+    body.v239-putt-on #v234Putt .v235-lv-name { font-size: 10.5px; }
+    body.v239-putt-on #v234Putt .v235-lv-pct { font-size: 10px; }
+    body.v239-putt-on #v234Putt .v235-p-axishint { display: none; }
+    body.v239-putt-on #v234Putt .v234-p-done { min-height: 36px; font-size: 14px; border-radius: 12px; }
+  }
+
+  /* ---------- 7. DSN-01: 햇빛 모드 — PLAY 외 3개 화면도 흰 배경 + 진녹(#1C6B00)/먹색(#12230E) ---------- */
+  body.theme-outdoor.v239 #tab-putt, body.theme-outdoor.v239 #tab-score, body.theme-outdoor.v239 #tab-profile { background: #FFFFFF !important; border-color: #BBD0AF !important; }
+  body.theme-outdoor .v239-play .v239-scard { background: #F5FAF0; border-color: #BDD1B1; }
+  body.theme-outdoor .v239-play .v239-scard.on { background: linear-gradient(180deg,#E2F3D0 0%,#EFFAE3 100%); border-color: #1C6B00; box-shadow: 0 0 0 1.5px #1C6B00, 0 8px 20px rgba(28,107,0,.14); }
+  body.theme-outdoor .v239-play .v239-scard.on .v239-club { color: #1C6B00; }
+  body.theme-outdoor .v239-play .v239-scard .v239-club { color: #12230E; }
+  body.theme-outdoor .v239-play .v239-scard .v239-st { color: #12230E; }
+  body.theme-outdoor .v239-play .v239-scard .v239-ss { color: #3D5037; }
+  body.theme-outdoor .v239-play .v239-sk { color: #12230E; }
+  body.theme-outdoor .v239-play .v239-skind { color: #3D5037; }
+  body.theme-outdoor .v239-play .v239-mapwrap { border-color: #BBD0AF; }
+  body.theme-outdoor .v239-play .v239-map-wait { background: rgba(241,248,235,.94); border-color: #BBD0AF; color: #3D5037; }
+  body.theme-outdoor .v239-play .v239-map-demo { color: #2E7D1A; }
+  body.theme-outdoor .v239-play .v239-mapopen { background: #F5FAF0; border-color: #BBD0AF; color: #1C6B00; }
+  body.theme-outdoor .v239-play .v239-clubrow { border-color: #C2D6B6; background: #F5FAF0; color: #12230E; }
+  body.theme-outdoor .v239-play .v239-play-demo { background: #F1F8EB; border-color: #BBD0AF; color: #3D5037; }
+  body.theme-outdoor .v239-play .v239-cor-k { color: #3D5037; }
+  body.theme-outdoor .v239-play .v239-realdist { color: #12230E; }
+  body.theme-outdoor .v239-play .v239-plays { color: #12230E; }
+  body.theme-outdoor .v239-play .v239-gpsnote { color: #3D5037; }
+  body.theme-outdoor .v239-top-toggle { background: #F1F8EB; border-color: #BBD0AF; color: #12230E; }
+  body.theme-outdoor .v239-top-toggle .v239-tt-chev { color: #1C6B00; }
+  body.theme-outdoor .v239-top-toggle[aria-expanded="true"] { border-color: #1C6B00; color: #1C6B00; background: #E2F3D0; }
+  body.theme-outdoor .v239-topgps { color: #3D5037; }
+  body.theme-outdoor .v239-topgps .v239-topgps-dot { box-shadow: inset 0 0 0 1.5px #54674D; }
+  body.theme-outdoor .v239-topgps[data-state="ok"] .v239-topgps-dot { background: #1C6B00; box-shadow: none; }
+
+  /* PUTT — 햇빛 모드 */
+  body.theme-outdoor .v234-p-head { background: transparent; }
+  body.theme-outdoor .v234-p-title { color: #1C6B00; }
+  body.theme-outdoor .v234-p-exit { color: #12230E; }
+  body.theme-outdoor .v234-p-card { background: #F1F8EB; border-color: #1C6B00; }
+  body.theme-outdoor .v234-p-left::after { background: rgba(61,80,55,.25); }
+  body.theme-outdoor .v234-p-k { color: #3D5037; }
+  body.theme-outdoor .v234-p-big, body.theme-outdoor .v234-p-big.lime { color: #1C6B00; }
+  body.theme-outdoor .v234-p-sub { color: #12230E; }
+  body.theme-outdoor .v234-p-h, body.theme-outdoor .v234-p-h2 { color: #12230E; }
+  body.theme-outdoor .v234-p-distsub { color: #3D5037; }
+  body.theme-outdoor .v234-p-stepbtn, body.theme-outdoor .v234-p-chip { background: #F1F8EB; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor .v234-p-stepval { color: #12230E; }
+  body.theme-outdoor .v234-p-chip.active { background: #E2F3D0; border-color: #1C6B00; color: #1C6B00; }
+  body.theme-outdoor .v234-p-distrow { border-bottom-color: #C2D6B6; }
+  body.theme-outdoor .v234-cross-btn, body.theme-outdoor .v234-p-level { background: #F4F9EF; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor .v235-cross-pct { color: #3D5037; }
+  body.theme-outdoor .v234-cross-mid { background: #F1F8EB; border-color: #9FBC90; }
+  body.theme-outdoor .v234-cross-btn.active, body.theme-outdoor .v234-p-level.active { background: #1C6B00; border-color: #1C6B00; color: #FFFFFF; }
+  body.theme-outdoor .v234-cross-btn.active .v235-cross-pct { color: #FFFFFF; }
+  body.theme-outdoor .v234-p-level.active .v235-lv-pct { color: #FFFFFF; }
+  body.theme-outdoor .v235-lv-pct { color: #1C6B00; }
+  body.theme-outdoor .v235-p-axishint { color: #3D5037; }
+  body.theme-outdoor .v234-p-speedbtn { color: #12230E; }
+  body.theme-outdoor .v234-p-note { color: #3D5037; }
+  body.theme-outdoor .v234-p-done { background: #1C6B00; border-color: #1C6B00; color: #FFFFFF; }
+  body.theme-outdoor .v238-putt-score { border-color: #1C6B00; background: #E2F3D0; color: #12230E; }
+  body.theme-outdoor .v239p-green { background: #FFFFFF; border-color: #BBD0AF; }
+  body.theme-outdoor .v239p-green .pg-turf { fill: rgba(28,107,0,.08); }
+  body.theme-outdoor .v239p-green .pg-grid { stroke: rgba(18,35,14,.10); }
+  body.theme-outdoor .v239p-green .pg-cup { fill: #FFFFFF; stroke: #12230E; }
+  body.theme-outdoor .v239p-green .pg-pole { stroke: #12230E; }
+  body.theme-outdoor .v239p-green .pg-flag { fill: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-ball { fill: #FFFFFF; stroke: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-curve { stroke: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-aimline { stroke: #12230E; }
+  body.theme-outdoor .v239p-green .pg-aimpt { fill: #FFFFFF; stroke: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-aimdot { fill: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-hi { fill: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-hi-ring { stroke: rgba(28,107,0,.4); }
+  body.theme-outdoor .v239p-green .pg-chip-bg { fill: #FFFFFF; stroke: #BBD0AF; }
+  body.theme-outdoor .v239p-green .pg-txt { fill: #12230E; }
+  body.theme-outdoor .v239p-green .pg-txt-lime { fill: #1C6B00; }
+  body.theme-outdoor .v239p-green .pg-txt-muted { fill: #3D5037; }
+  body.theme-outdoor .v239p-legend { color: #3D5037; }
+  body.theme-outdoor .v239p-lg .v239p-lg-dash { border-top-color: #1C6B00; }
+  body.theme-outdoor .v239p-lg .v239p-lg-solid { border-top-color: #12230E; }
+  body.theme-outdoor .v239p-lg .v239p-lg-ring { border-color: #1C6B00; }
+
+  /* SCORE — 햇빛 모드 */
+  body.theme-outdoor .v238-course-line { color: #3D5037; }
+  body.theme-outdoor .v238-cl-name { color: #12230E; }
+  body.theme-outdoor .v238-cl-meta { color: #1C6B00; }
+  body.theme-outdoor .v238-live { background: #F1F8EB; border-color: #1C6B00; }
+  body.theme-outdoor .v238-live.is-recorded { background: #E2F3D0; border-color: #1C6B00; }
+  body.theme-outdoor .v238-live-sub { color: #3D5037; }
+  body.theme-outdoor .v238-live-sub.saved { color: #1C6B00; }
+  body.theme-outdoor .v238-field { background: #FFFFFF; border-color: #C2D6B6; }
+  body.theme-outdoor .v238-val { color: #1C6B00; }
+  body.theme-outdoor .v238-step { background: #F1F8EB; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor .v238-save { background: #F1F8EB; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor .v238-card { background: #F1F8EB; border-color: #C2D6B6; }
+  body.theme-outdoor .v238-card .score-nine-cell { background: #FFFFFF; }
+  body.theme-outdoor .v238-card-title { color: #12230E; }
+  body.theme-outdoor .v238-card-live { color: #1C6B00; }
+  body.theme-outdoor .v238-live .stat-toggle { background: #FFFFFF; border-color: #C2D6B6; color: #12230E; }
+  body.theme-outdoor .v238-live .stat-toggle .st-val { color: #3D5037; }
+  body.theme-outdoor #v238ScoreCard .score-nine-val { color: #12230E; }
+  body.theme-outdoor #v238ScoreCard .score-nine-par, body.theme-outdoor #v238ScoreCard .score-hint, body.theme-outdoor #scorePuttsTotal { color: #3D5037; }
+  body.theme-outdoor .v238-nine-head, body.theme-outdoor .v238-nine-par, body.theme-outdoor .v238-nine-putts { color: #3D5037; }
+  body.theme-outdoor .v238-nine-name, body.theme-outdoor .v238-nine-tot { color: #12230E; }
+  body.theme-outdoor .v238-nine-grid .score-cell { background: #FFFFFF; border-color: #D3E0C9; color: #12230E; }
+  body.theme-outdoor .v238-nine-grid .score-cell.current { background: #E2F3D0; }
+  body.theme-outdoor .v238-nine-grid .score-cell.empty .sc-score, body.theme-outdoor .v238-nine-grid .score-cell.empty .sc-putts { color: #54674D; }
+  body.theme-outdoor .v238-rlbl { color: #3D5037; }
+  body.theme-outdoor .v238-rv { color: #12230E; }
+  body.theme-outdoor .v238-rv-par { color: #3D5037; }
+  body.theme-outdoor .v238-rv-cum { background: rgba(28,107,0,.07); color: #3D5037; }
+  body.theme-outdoor .v238-rv-cum i { color: #54674D; }
+
+  /* MY CLUBS(내 클럽) — 햇빛 모드 */
+  body.theme-outdoor #tab-profile .v232-panel,
+  body.theme-outdoor #tab-profile .v232-highlight,
+  body.theme-outdoor #tab-profile .v234-shotiq,
+  body.theme-outdoor #tab-profile .round-history-box,
+  body.theme-outdoor #tab-profile .v232-stridebox { background: #F1F8EB !important; border-color: #C2D6B6 !important; color: #12230E !important; }
+  body.theme-outdoor #tab-profile .v232-sectiontitle,
+  body.theme-outdoor #tab-profile .v232-panel-title { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v232-label,
+  body.theme-outdoor #tab-profile .v232-small { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .club-row,
+  body.theme-outdoor #tab-profile .my-club-row { color: #12230E; }
+  body.theme-outdoor #tab-profile .club-input,
+  body.theme-outdoor #tab-profile .club-name-input { background: #FFFFFF !important; color: #12230E !important; border-color: #9FBC90 !important; }
+  body.theme-outdoor #tab-profile .v233-myclubs-add { color: #1C6B00; border-color: #1C6B00; }
+  body.theme-outdoor #tab-profile .v232-pill { color: #1C6B00; border-color: #1C6B00; background: #E2F3D0; }
+  body.theme-outdoor #tab-profile .club-del-btn { background: #FFFFFF; color: #B3261E; border-color: #E0B4B0; }
+  body.theme-outdoor #tab-profile .v232-myclubs-save,
+  body.theme-outdoor #tab-profile #v232MyClubsSave { background: #1C6B00; color: #FFFFFF; border-color: #1C6B00; }
+
+  /* 보조: 경사 화살표 선 · 라벨 테두리(가독성) */
+  .v239p-green .pg-hi-stroke { stroke: #B8F84A; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  body.theme-outdoor .v239p-green .pg-hi-stroke { stroke: #1C6B00; }
+  .v239p-green .pg-halo { stroke: #0F2716; stroke-width: 3; paint-order: stroke; stroke-linejoin: round; }
+  body.theme-outdoor .v239p-green .pg-halo { stroke: #FFFFFF; }
+  .v239p-green .pg-grid { fill: none; }
+  .v239p-green .pg-aimline, .v239p-green .pg-curve { pointer-events: none; }
+
+  /* ---------- 7b. DSN-01 보강: 햇빛 모드에서 v239 ID 규칙·하드코딩 다크 색을 이긴다 ---------- */
+  body.theme-outdoor {
+    --v234-lime: #1C6B00; --v232-lime: #1C6B00; --v232-muted: #3D5037; --v234-sec: #3D5037; --v234-ink: #12230E; --v234-line: #C2D6B6;
+  }
+  body.theme-outdoor .attr { color: #4A5944; }
+  /* 상단 크롬 (SCORE 등 비플레이 탭 포함) */
+  body.v239.theme-outdoor #v232Top .v234-loc-card { background: #F1F8EB !important; border-color: #BBD0AF !important; }
+  body.v239.theme-outdoor #v232Top .v234-loc-label { color: #3D5037 !important; }
+  body.v239.theme-outdoor #v232Top .v234-loc-name { color: #12230E !important; }
+  body.v239.theme-outdoor #v232Top .v234-loc-link { color: #1C6B00 !important; }
+  body.v239.theme-outdoor #v232Top .v234-gps-pill { color: #3D5037 !important; }
+  body.v239.theme-outdoor #v232Top .v234-tee-label { color: #43553D !important; }
+  body.v239.theme-outdoor #v232Top .v234-tee-btn { background: #F4F9EF !important; border-color: #BDD1B1 !important; color: #12230E !important; }
+  body.v239.theme-outdoor #v232Top .v234-tee-btn.active { background: #E2F3D0 !important; border-color: #1C6B00 !important; color: #1C6B00 !important; }
+  body.v239.theme-outdoor #v232Top .v234-hole-center .v233-hole { color: #12230E !important; }
+  body.v239.theme-outdoor #v232Top .v234-hole-center .v233-par { color: #3D5037 !important; }
+  body.v239.theme-outdoor #v232Top .v234-hole-sep { color: #54674D !important; }
+  body.v239.theme-outdoor #v232Top .v234-holebtn { background: #F1F8EB !important; border-color: #BBD0AF !important; color: #1C6B00 !important; }
+  body.v239.theme-outdoor #v232Top { color: #12230E; }
+  body.v239.theme-outdoor #v232Top #gpsStatus, body.v239.theme-outdoor #v232Top .gps-info { color: #3D5037 !important; }
+  /* PLAY 상단 토글·GPS 칩 */
+  body.theme-outdoor.v239.v239-play-on .v239-top-toggle { background: #F1F8EB; border-color: #BBD0AF; color: #12230E; }
+  body.theme-outdoor.v239.v239-play-on .v239-top-toggle .v239-tt-chev { color: #1C6B00; }
+  body.theme-outdoor.v239.v239-play-on .v239-top-toggle[aria-expanded="true"] { border-color: #1C6B00; color: #1C6B00; background: #E2F3D0; }
+  body.theme-outdoor.v239.v239-play-on .v239-topgps { color: #3D5037; }
+  body.theme-outdoor.v239.v239-play-on .v239-topgps .v239-topgps-dot { box-shadow: inset 0 0 0 1.5px #54674D; }
+  body.theme-outdoor.v239.v239-play-on .v239-topgps[data-state="ok"] .v239-topgps-dot { background: #1C6B00; box-shadow: none; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-map-demo { color: #1C6B00; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-cor-v b { color: #1C6B00; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-cor-v .v239-u { color: #3D5037; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-unknown { color: #3D5037; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-hero-num, body.theme-outdoor.v239.v239-play-on .v239-play .v239-hero-unit { color: #1C6B00; }
+  body.theme-outdoor.v239.v239-play-on .v239-play.gps-off .v239-hero-num, body.theme-outdoor.v239.v239-play-on .v239-play.gps-off .v239-hero-unit { color: #54674D; }
+  body.theme-outdoor.v239.v239-play-on .v239-play .v239-pl-en, body.theme-outdoor.v239.v239-play-on .v239-play .v239-dot { color: #3D5037; }
+  /* PUTT (v239-putt-on ID 규칙보다 우선) */
+  body.theme-outdoor.v239-putt-on #tab-putt { background: #FFFFFF !important; border-color: #BBD0AF !important; color: #12230E !important; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-head { background: transparent; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-title { color: #1C6B00; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-exit { color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-card { background: #F1F8EB !important; border-color: #1C6B00 !important; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-left::after { background: rgba(61,80,55,.25); }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-left > .v234-p-k { color: #3D5037; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-big,
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-big.lime { color: #1C6B00; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-sub { color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-h,
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-h2 { color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-distsub { color: #3D5037; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-distrow { border-bottom-color: #C2D6B6; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-stepbtn,
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-chip { background: #F1F8EB; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-stepval { color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-chip.active { background: #E2F3D0; border-color: #1C6B00; color: #1C6B00; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-cross-btn,
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-level { background: #F4F9EF; border-color: #9FBC90; color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v235-cross-pct { color: #3D5037; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-cross-mid { background: #F1F8EB; border-color: #9FBC90; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-cross-btn.active { background: #1C6B00; border-color: #1C6B00; color: #FFFFFF; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-cross-btn.active .v235-cross-pct { color: #FFFFFF; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-level.active { background: #1C6B00; border-color: #1C6B00; color: #FFFFFF; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-level.active .v235-lv-pct { color: #FFFFFF; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v235-lv-pct { color: #1C6B00; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v235-p-axishint { color: #3D5037; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-speedbtn { color: #12230E; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-note { color: #3D5037; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v234-p-done { background: #1C6B00; border-color: #1C6B00; color: #FFFFFF; }
+  body.theme-outdoor.v239-putt-on #v234Putt .v238-putt-score { border-color: #1C6B00; background: #E2F3D0; color: #12230E; }
+  /* SCORE */
+  body.theme-outdoor.v239 #tab-score { color: #12230E !important; }
+  body.theme-outdoor #tab-score .plays-label { color: #3D5037 !important; }
+  body.theme-outdoor #tab-score .v232-sectiontitle { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-score .v232-small { color: #3D5037 !important; }
+  body.theme-outdoor #tab-score #v232GameHome .v232-panel,
+  body.theme-outdoor #tab-score .stats-card, body.theme-outdoor #tab-score .stats-goal-card, body.theme-outdoor #tab-score .stats-mini,
+  body.theme-outdoor #tab-score .stats-bar-card, body.theme-outdoor #tab-score .stats-handicap-card, body.theme-outdoor #tab-score .stats-par-row,
+  body.theme-outdoor #tab-score .round-entry, body.theme-outdoor #tab-score .profile-stat { background: #F1F8EB !important; border-color: #C2D6B6 !important; color: #12230E !important; }
+  body.theme-outdoor #tab-score .v232-metric, body.theme-outdoor #tab-score #v232GameAvg, body.theme-outdoor #tab-score #v232GamePutts { color: #12230E !important; }
+  body.theme-outdoor #tab-score .status-line, body.theme-outdoor #tab-profile .status-line,
+  body.theme-outdoor #tab-score .ico-t, body.theme-outdoor #tab-profile .ico-t { color: #3D5037 !important; }
+  body.theme-outdoor #tab-score .v238-nine-grid .score-cell .sc-hole { color: #3D5037; }
+  /* MY CLUBS + SHOT IQ */
+  body.theme-outdoor.v239 #tab-profile { color: #12230E !important; }
+  body.theme-outdoor #tab-profile .plays-label { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-sec { border-top-color: #C2D6B6; }
+  body.theme-outdoor #tab-profile .v234-sq-sec-title { color: #12230E !important; }
+  body.theme-outdoor #tab-profile .v234-sq-ai { background: #FFFFFF !important; border-color: #C2D6B6 !important; color: #12230E !important; }
+  body.theme-outdoor #tab-profile .v234-sq-ai-h { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-ai-line b { color: #12230E !important; }
+  body.theme-outdoor #tab-profile .v234-sq-ai-line.on { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-ai-line.wait { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-date, body.theme-outdoor #tab-profile .v234-sq-score { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-round { background: #FFFFFF; border-color: #C2D6B6; color: #12230E; }
+  body.theme-outdoor #tab-profile .v234-sq-round.active { border-color: #1C6B00; background: #E2F3D0; }
+  body.theme-outdoor #tab-profile .v234-sq-course-row { border-bottom-color: #C2D6B6; }
+  body.theme-outdoor #tab-profile .v234-sq-course-row b { color: #12230E; }
+  body.theme-outdoor #tab-profile .v234-sq-hole { background: #FFFFFF; border-color: #C2D6B6; color: #12230E; }
+  body.theme-outdoor #tab-profile .v234-sq-hole b { color: #12230E; }
+  body.theme-outdoor #tab-profile .v234-sq-hole.birdie b { color: #1C6B00; }
+  body.theme-outdoor #tab-profile .v234-sq-hole.bogey b { color: #8A4B00; }
+  body.theme-outdoor #tab-profile .v234-sq-hole.double b { color: #B3261E; }
+  body.theme-outdoor #tab-profile .v234-sq-hole.empty b { color: #54674D; }
+  body.theme-outdoor #tab-profile .v234-sq-empty, body.theme-outdoor #tab-profile .v234-sq-pathhint,
+  body.theme-outdoor #tab-profile .v234-sq-card-label, body.theme-outdoor #tab-profile .v234-sq-round span,
+  body.theme-outdoor #tab-profile .v234-sq-course-row span { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-table th { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-table td { color: #12230E !important; border-top-color: #D3E0C9 !important; }
+  body.theme-outdoor #tab-profile .v234-sq-table td.set { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v232-green { color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v234-clubdel { color: #B3261E !important; }
+  body.theme-outdoor #tab-profile #v232ProfileDna .v232-panel,
+  body.theme-outdoor #tab-profile .v232-stridebox,
+  body.theme-outdoor #tab-profile #statsDash .v232-panel { background: #F1F8EB !important; border-color: #C2D6B6 !important; color: #12230E !important; }
+
+  /* ---------- 7c. DSN-01 보강 2 ---------- */
+  body.v239.theme-outdoor #v232Top .v234-loc-dot { color: #54674D !important; }
+  body.theme-outdoor #tab-score .btn-primary .ico-t, body.theme-outdoor #tab-profile .btn-primary .ico-t,
+  body.theme-outdoor .btn-primary .ico-t, body.theme-outdoor .btn-primary .ico-w, body.theme-outdoor .btn-primary { color: #FFFFFF !important; }
+  body.theme-outdoor #v232StrideSave { background: #1C6B00 !important; border-color: #1C6B00 !important; color: #FFFFFF !important; }
+  body.theme-outdoor #tab-profile .v234-path-tile { background: #FFFFFF !important; border-color: #C2D6B6 !important; }
+  body.theme-outdoor #tab-profile .v234-path-tile.has { border-color: #1C6B00 !important; }
+  body.theme-outdoor #tab-profile .v234-path-tile-head { color: #12230E !important; }
+  body.theme-outdoor #tab-profile .v234-path-tile-head em { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-path-svg { background: #EEF5E8 !important; }
+  body.theme-outdoor #tab-profile .v234-path-txt { color: #3D5037 !important; }
+  body.theme-outdoor #tab-profile .v234-path-tile.has .v234-path-txt { color: #12230E !important; }
+
+  /* ---------- 8. DSN-02: 작은 회색 보조 글씨 최소 대비(다크 ≥4.5:1) ---------- */
+  body.v239:not(.theme-outdoor) .attr { color: #7F9080; }
+  body.v239:not(.theme-outdoor) #tab-score .quick-btn.q-double .q-label { color: #F2908C; }
+  body.v239:not(.theme-outdoor) #tab-score .quick-btn.q-bogey .q-label { color: #F3BA79; }
+  body.v239:not(.theme-outdoor) #tab-score .v238-nine-grid .score-cell.empty .sc-score,
+  body.v239:not(.theme-outdoor) #tab-score .v238-nine-grid .score-cell.empty .sc-putts { color: #8FA291; }
+
+  /* ---------- 8b. DSN-02 보강: 통계 차트 빈 안내(SVG text)도 outdoor 에서 읽히게 ---------- */
+  body.theme-outdoor #tab-score svg.stats-chart text { fill: #3D5037 !important; }
+
+  /* ---------- 8c. DSN-02: 18홀 기록표 행 라벨 최소 10px ---------- */
+  body.v239 #tab-score .v238-rlbl { font-size: 10px; }
+
 </style>
 </head>
 <body>
@@ -4742,7 +5343,9 @@
   </div>
   <div class="v232-top" id="v232Top">
     <div class="v233-row v233-row-brand">
-      <span class="v233-logo" data-i18n-aria="app_name_aria" aria-label="앱 이름"><b class="brand-name" data-i18n="brand">AIMX</b> GOLF</span>
+      <span class="v233-logo" data-i18n-aria="app_name_aria" aria-label="앱 이름"><b class="brand-name" data-i18n="brand">AIMX</b><span class="v239-logo-golf"> GOLF</span></span>
+      <button type="button" class="v239-top-toggle" id="v239TopToggle" aria-expanded="false" aria-controls="v234LocCard v234TeeRow" data-focus-key="top-settings" data-i18n-aria="v239_top_settings" aria-label="코스·티 설정"><span class="v239-tt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span data-i18n="v239_top_settings">코스·티</span><span class="v239-tt-chev" aria-hidden="true">▾</span></button>
+      <span class="v239-topgps" id="v239TopGps" data-state="wait" role="status" aria-live="polite"><i class="v239-topgps-dot" aria-hidden="true"></i><span class="v239-topgps-txt" id="v239TopGpsText">GPS --</span></span>
       <span class="v233-sp"></span>
       <span class="sleep-badge hidden" id="sleepBadge" data-i18n="sleep_badge" role="status" aria-live="polite">절전 중</span>
       <span class="tour-badge hidden" id="tourBadge" data-i18n="tour_badge" role="status">대회 모드</span>
@@ -4788,6 +5391,7 @@
       <button type="button" class="btn-icon v233-holebtn v234-holebtn" id="nextHole" data-i18n-aria="next_hole" aria-label="다음 홀"><svg class="svg-ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
       <span class="v232-holemeta v233-holemeta hidden" id="playHoleMeta">HOLE 1 · PAR 4</span>
     </div>
+    <div class="v239-crumb" id="v239PuttCrumb" aria-live="polite"><b>HOLE 1</b><i>·</i><span data-i18n="v234_putt_title_short">PUTT</span></div>
     <div class="status-line" id="gpsStatus"></div>
     <div class="v233-row v233-gpsline-row">
       <!-- v23: GPS 출처(데모 가상 GPS / 실제 GPS) · 정확도 · 측정 시각 · 데이터 출처 -->
@@ -5397,7 +6001,7 @@
           </div>
         </div>
         <details class="pcs-dist-more" id="pqDistMore">
-          <summary data-i18n="pcs_quick_dist">1~8걸음 빠른 선택</summary>
+          <summary data-i18n="pcs_quick_dist">1~20걸음 빠른 선택</summary>
           <div class="pq-row pq-dist-grid" id="pqDistRow" role="group" data-i18n-aria="pq_dist_aria" aria-label="거리(걸음) 원탭 선택"></div>
         </details>
       </div>
@@ -5416,7 +6020,7 @@
           </svg>
           <button type="button" class="v232-stepper" id="pddPlus" aria-label="걸음 수 늘리기">+</button>
         </div>
-        <input type="range" class="v232-range" id="pddRange" min="0" max="7" step="1" value="2" aria-label="퍼팅 걸음 수" />
+        <input type="range" class="v232-range" id="pddRange" min="0" max="19" step="1" value="2" aria-label="퍼팅 걸음 수" />
       </div>
 
       <!-- ④ 앞뒤 경사 원터치 (-3% ~ +3%) -->
@@ -7125,7 +7729,7 @@
   let sensorActive = false;
   let baseBeta = 0, baseGamma = 0;
   // v21: 퍼팅 거리 = 걸음(1~8) × 내 보폭(golf_step_cm, 기본 80cm) · 경사는 '공 흐르는 방향 + 경사%' 분리
-  const PUTT_STEPS = [1, 2, 3, 4, 5, 6, 7, 8];
+  const PUTT_STEPS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
   const PUTT_STEP_CM_OPTS = [70, 80, 90, 100];
   const STEP_CM_KEY = 'golf_step_cm';
   let stepCm = Number(store.get(STEP_CM_KEY) || 80);
@@ -7137,7 +7741,7 @@
   const PUTT_ELEVS = ['uphill', 'flat', 'downhill'];
   const PUTT_LEVELS = ['weak', 'normal', 'strong'];
   const ELEV_LEVEL_MUL = { weak: [1.06, 0.94], normal: [1.15, 0.85], strong: [1.28, 0.72] };
-  let puttDistIdx = Number(store.get('golf_aim_dist') || 2); // 0..7 → 1..8걸음 (기본 3걸음)
+  let puttDistIdx = Number(store.get('golf_aim_dist') || 2); // 0..19 → 1..20걸음 (기본 3걸음)
   if (!(puttDistIdx >= 0 && puttDistIdx < PUTT_STEPS.length)) puttDistIdx = 2;
   let puttSlopeIdx = Number(store.get('golf_aim_slope') || 3);
   if (!(puttSlopeIdx >= 0 && puttSlopeIdx < PUTT_SLOPES.length)) puttSlopeIdx = 3;
@@ -8314,7 +8918,7 @@
       tutorial_c2_i2: "고저차(슬로프)는 자동 계산 — 보정 거리 아래에 오르막/내리막 표시",
       tutorial_c2_i3: "대회 모드에서는 슬로프·바람 보정을 끄고 직선 거리만 표시",
       tutorial_c3_title: "퍼팅 라이 · 스코어",
-      tutorial_c3_i1: "퍼팅 — 높낮이 · 공 흐르는 방향 · 경사% · 거리(1~8걸음)를 누르면 에이밍과 세기 안내",
+      tutorial_c3_i1: "퍼팅 — 높낮이 · 공 흐르는 방향 · 경사% · 거리(1~20걸음)를 누르면 에이밍과 세기 안내",
       tutorial_c3_i2: "내 보폭(70~100cm)과 그린 스피드(스팀프 7~13)를 설정에서 바꿔요",
       tutorial_c3_i3: "퍼팅 결과를 한 번에 기록하면 AI 라운드 분석에 반영돼요",
       tutorial_prev_aria: "이전 카드",
@@ -15881,7 +16485,17 @@
     "v239_sc_need_gps_start": "GPS 위치가 확인되면 샷을 기록할 수 있어요",
     "v239_sc_started": "샷 기록 시작 · {club}",
     "v239_club_default": "기본 {n}개",
-    "v239_myclubs_count": "{n}개 등록"
+    "v239_myclubs_count": "{n}개 등록",
+    "v239_top_settings": "코스·티",
+    "v239_map_denied": "GPS 권한 거부",
+    "v239_map_offcourse": "코스 밖",
+    "v239p_green_aria": "세로형 그린 그림",
+    "v239p_hi_label": "높은 쪽",
+    "v239p_flat": "평지",
+    "v239p_lg_path": "예상 퍼팅 경로",
+    "v239p_lg_aim": "조준 방향",
+    "v239p_lg_pt": "조준점 · 홀컵",
+    "v234_putt_title_short": "PUTT"
   },
   "en": {
     "v239_plays_like": "PLAYS LIKE",
@@ -15943,7 +16557,17 @@
     "v239_sc_need_gps_start": "A GPS fix is needed to record a shot",
     "v239_sc_started": "Shot started · {club}",
     "v239_club_default": "Default {n}",
-    "v239_myclubs_count": "{n} registered"
+    "v239_myclubs_count": "{n} registered",
+    "v239_top_settings": "Course·Tee",
+    "v239_map_denied": "Location off",
+    "v239_map_offcourse": "Outside course",
+    "v239p_green_aria": "Vertical green view",
+    "v239p_hi_label": "High side",
+    "v239p_flat": "Flat",
+    "v239p_lg_path": "Predicted path",
+    "v239p_lg_aim": "Aim line",
+    "v239p_lg_pt": "Aim point · cup",
+    "v234_putt_title_short": "PUTT"
   },
   "zh-Hans": {
     "v239_plays_like": "PLAYS LIKE",
@@ -16005,7 +16629,17 @@
     "v239_sc_need_gps_start": "定位完成后即可记录击球",
     "v239_sc_started": "开始击球记录 · {club}",
     "v239_club_default": "默认 {n} 支",
-    "v239_myclubs_count": "已登记 {n} 支"
+    "v239_myclubs_count": "已登记 {n} 支",
+    "v239_top_settings": "球场·发球台",
+    "v239_map_denied": "GPS 权限关闭",
+    "v239_map_offcourse": "球场外",
+    "v239p_green_aria": "竖版果岭图",
+    "v239p_hi_label": "较高一侧",
+    "v239p_flat": "平坡",
+    "v239p_lg_path": "预计路径",
+    "v239p_lg_aim": "瞄准方向",
+    "v239p_lg_pt": "瞄准点 · 洞杯",
+    "v234_putt_title_short": "PUTT"
   },
   "zh-Hant": {
     "v239_plays_like": "PLAYS LIKE",
@@ -16084,7 +16718,17 @@
     "guide_ops_3": "用頂部 ◀ ▶ 按鈕換洞。果嶺距離、坡度、實時風力修正、球桿推薦與推桿：1~4 洞免費 · 5~18 洞 Pro",
     "guide_free_note": "1~4 洞免費 · 5~18 洞 Pro",
     "v239_club_default": "預設 {n} 支",
-    "v239_myclubs_count": "已登記 {n} 支"
+    "v239_myclubs_count": "已登記 {n} 支",
+    "v239_top_settings": "球場·發球台",
+    "v239_map_denied": "GPS 權限關閉",
+    "v239_map_offcourse": "球場外",
+    "v239p_green_aria": "直幅果嶺圖",
+    "v239p_hi_label": "較高一側",
+    "v239p_flat": "平坡",
+    "v239p_lg_path": "預估路徑",
+    "v239p_lg_aim": "瞄準方向",
+    "v239p_lg_pt": "瞄準點 · 洞杯",
+    "v234_putt_title_short": "PUTT"
   },
   "fr": {
     "v239_plays_like": "PLAYS LIKE",
@@ -16146,7 +16790,17 @@
     "v239_sc_need_gps_start": "Une position GPS est nécessaire pour noter un coup",
     "v239_sc_started": "Coup démarré · {club}",
     "v239_club_default": "Par défaut {n}",
-    "v239_myclubs_count": "{n} enregistrés"
+    "v239_myclubs_count": "{n} enregistrés",
+    "v239_top_settings": "Parcours·Tee",
+    "v239_map_denied": "Localisation désactivée",
+    "v239_map_offcourse": "Hors parcours",
+    "v239p_green_aria": "Vue verticale du green",
+    "v239p_hi_label": "Côté haut",
+    "v239p_flat": "Plat",
+    "v239p_lg_path": "Trajectoire prévue",
+    "v239p_lg_aim": "Ligne de visée",
+    "v239p_lg_pt": "Point de visée · trou",
+    "v234_putt_title_short": "PUTT"
   }
 };
   Object.keys(I18N_V239).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V239[lg]); });
@@ -20776,6 +21430,15 @@
     });
     // v23.9(#8046): 상단 슬림 스타일은 플레이 탭 활성 시에만 적용 (퍼팅·스코어·내 클럽 디자인 무변경)
     try { if (document.body && document.body.classList) document.body.classList.toggle('v239-play-on', target === 'green'); } catch (_) {}
+    try {
+      if (document.body && document.body.classList) {
+        document.body.classList.toggle('v239-putt-on', target === 'putt');
+        document.body.classList.toggle('v239-score-on', target === 'score');
+        document.body.classList.toggle('v239-profile-on', target === 'profile');
+        if (target !== 'green') document.body.classList.remove('v239-top-open');
+      }
+      var tb0 = $('v239TopToggle'); if (tb0 && target !== 'green') tb0.setAttribute('aria-expanded', 'false');
+    } catch (_) {}
     try { updateBottomNav(target); } catch (_) {}
     // v23.5(#7258): 탭을 바꾸면 항상 맨 위로 — 이전 탭의 스크롤 위치가 남아 상단 HUD·⚙·× 종료가 화면 밖으로 밀리지 않게 한다
     try { if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') window.scrollTo(0, 0); } catch (_) {}
@@ -31636,10 +32299,12 @@
   }
   function v239DrawMap(calc, usable, reliable) {
     var svg = $('v239MiniMap'); if (!svg) return;
-    var W = 364, H = 110, pad = 12;
+    var W = 364, H = 110;
     var wait = $('v239MapWait'), demo = $('v239MapDemo');
     var h = null; try { h = currentHoleObj(); } catch (_) {}
     var frame = null; try { frame = (h && h.g && h.g.length >= 3 && h.c) ? holeLocalFrame(h) : null; } catch (_) {}
+    // v23.9-polish: GPS 대기/권한 거부/코스 밖처럼 현재 코스가 비어도 기준 코스 홀 모양은 그려서 빈 상자 대신 지도 윤곽을 보여준다(표시 전용).
+    if (!frame) { try { var rh0 = offCourseRefHole(); if (rh0 && rh0.g && rh0.g.length >= 3 && rh0.c) { h = rh0; frame = holeLocalFrame(rh0); } } catch (_) {} }
     var isDemo = false; try { isDemo = !!(demoMode || gpsFixKind === 'demo'); } catch (_) {}
     // 변경 없으면 SVG 재생성 생략 (매 위치 갱신마다 DOM 재구축 방지)
     var _sig = [hole, usable ? 1 : 0, reliable ? 1 : 0, isDemo ? 1 : 0, unit,
@@ -31671,36 +32336,44 @@
     } catch (_) {}
     if (tLocal) { minX = Math.min(minX, tLocal.x); maxX = Math.max(maxX, tLocal.x); minY = Math.min(minY, tLocal.y); maxY = Math.max(maxY, tLocal.y); }
     var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);   // bw = 좌우(lateral) 폭 · bh = 티→그린(along) 길이
-    var padX = 16, padY = 10;
+    var padX = 20, padY = 16;
     var aw = W - padX * 2, ah = H - padY * 2;
     // 가로 = 티→그린(along, y축) · 세로 = 좌우(lateral, x축) — 균일 배율로 실제 홀 비율 유지
     var sc = Math.min(aw / bh, ah / bw);
     if (!isFinite(sc) || sc <= 0) sc = Math.min(aw / bh, 1);
-    var offX = padX + Math.max(0, (aw - bh * sc) * 0.10);
+    var offX = padX + Math.max(0, (aw - bh * sc) * 0.5);
     var offY = (H - bw * sc) / 2;
     var pt = function (p) { return { x: offX + (p.y - minY) * sc, y: offY + (p.x - minX) * sc }; };
-    var gp = frame.ring.map(function (p) { var s = pt(p); return s.x.toFixed(1) + ',' + s.y.toFixed(1); }).join(' ');
     var gc = pt({ x: 0, y: 0 });
     var tee = frame.tee ? pt(frame.tee) : null;
-    // 페어웨이 밴드 (티 → 그린 중앙)
-    if (tee) {
-      var mx = (tee.x + gc.x) / 2, my = (tee.y + gc.y) / 2 - Math.min(14, Math.hypot(gc.x - tee.x, gc.y - tee.y) * 0.08);
-      var dpath = 'M ' + tee.x.toFixed(1) + ' ' + tee.y.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + gc.x.toFixed(1) + ' ' + gc.y.toFixed(1);
+    var startPt = tee || (meLocal ? pt(meLocal) : null) || gc;
+    // 그린: 홀 방향에 맞춘 타원 (승인 시안)
+    var ang = 0; try { ang = Math.atan2(gc.y - startPt.y, gc.x - startPt.x) * 180 / Math.PI; } catch (_) { ang = 0; }
+    var bandLen = Math.hypot(gc.x - startPt.x, gc.y - startPt.y);
+    var gRx = Math.max(24, Math.min(38, bandLen * 0.14 + 14));
+    var gRy = Math.max(12, Math.min(17, gRx * 0.48));
+    // 페어웨이 밴드 (티 → 그린 중앙, 자연스러운 곡선)
+    if (startPt) {
+      var dx = gc.x - startPt.x, dy = gc.y - startPt.y, len = Math.hypot(dx, dy) || 1;
+      var nx = -dy / len, ny = dx / len;
+      var bow = Math.max(7, Math.min(15, len * 0.08)) * ((ny >= 0 || (ny === 0 && nx <= 0)) ? 1 : -1);
+      var mx = (startPt.x + gc.x) / 2 + nx * bow, my = (startPt.y + gc.y) / 2 + ny * bow;
+      var dpath = 'M ' + startPt.x.toFixed(1) + ' ' + startPt.y.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + gc.x.toFixed(1) + ' ' + gc.y.toFixed(1);
       v239SvgEl(svg, 'path', { d: dpath, class: 'v239-m-fair' });
       v239SvgEl(svg, 'path', { d: dpath, class: 'v239-m-fair-in' });
     }
-    // 그린 윤곽
-    v239SvgEl(svg, 'polygon', { points: gp, class: 'v239-m-green' });
-    // 목표선 + 목표점
+    v239SvgEl(svg, 'ellipse', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), rx: gRx.toFixed(1), ry: gRy.toFixed(1), transform: 'rotate(' + ang.toFixed(1) + ' ' + gc.x.toFixed(1) + ' ' + gc.y.toFixed(1) + ')', class: 'v239-m-green' });
+    // 목표선(라임 점선) + 목표점(링) + 티/내 위치
     var tgPt = tLocal ? pt(tLocal) : gc;
-    var from = tee || meLocal ? (meLocal ? pt(meLocal) : tee) : null;
+    var from = meLocal ? pt(meLocal) : tee;
     if (from) v239SvgEl(svg, 'line', { x1: from.x.toFixed(1), y1: from.y.toFixed(1), x2: tgPt.x.toFixed(1), y2: tgPt.y.toFixed(1), class: 'v239-m-line' });
-    v239SvgEl(svg, 'circle', { cx: tgPt.x.toFixed(1), cy: tgPt.y.toFixed(1), r: 6.4, class: 'v239-m-tg-o' });
-    v239SvgEl(svg, 'circle', { cx: tgPt.x.toFixed(1), cy: tgPt.y.toFixed(1), r: 2.2, class: 'v239-m-tg-i' });
-    if (tee) v239SvgEl(svg, 'circle', { cx: tee.x.toFixed(1), cy: tee.y.toFixed(1), r: 3.2, class: 'v239-m-tee' });
+    v239SvgEl(svg, 'circle', { cx: tgPt.x.toFixed(1), cy: tgPt.y.toFixed(1), r: 7.4, class: 'v239-m-tg-o' });
+    v239SvgEl(svg, 'circle', { cx: tgPt.x.toFixed(1), cy: tgPt.y.toFixed(1), r: 2.6, class: 'v239-m-tg-i' });
+    if (tee) v239SvgEl(svg, 'circle', { cx: tee.x.toFixed(1), cy: tee.y.toFixed(1), r: 4.6, class: 'v239-m-tee' });
     if (meLocal) {
       var mp = pt(meLocal);
-      v239SvgEl(svg, 'circle', { cx: mp.x.toFixed(1), cy: mp.y.toFixed(1), r: 4.2, class: 'v239-m-me' });
+      v239SvgEl(svg, 'circle', { cx: mp.x.toFixed(1), cy: mp.y.toFixed(1), r: 9.5, class: 'v239-m-me-halo' });
+      v239SvgEl(svg, 'circle', { cx: mp.x.toFixed(1), cy: mp.y.toFixed(1), r: 4.4, class: 'v239-m-me' });
     }
     try { svg.setAttribute('aria-label', t('v239_map_aria', { t: t(calc && calc.target ? calc.target.labelKey : 'v239_target_center') })); } catch (_) {}
   }
@@ -31837,6 +32510,17 @@
       noteEl.classList.toggle('on', !!noteTxt);
       noteTx.textContent = noteTxt;
     }
+    // v23.9-polish(#8505): 상단 GPS 표시 · 미니 지도 안내 문구 상태 반영
+    try {
+      var tgEl = document.getElementById('v239TopGps'), tgTx = document.getElementById('v239TopGpsText');
+      if (tgEl) {
+        tgEl.setAttribute('data-state', reliable ? 'ok' : (code || 'wait'));
+        if (tgTx) tgTx.textContent = (reliable && currentPos) ? ('GPS \u00b1' + Math.max(1, Math.round(Number(currentPos.acc) || 0)) + 'm') : 'GPS --';
+        tgEl.setAttribute('aria-label', (gst && gst.text) ? gst.text : 'GPS');
+      }
+      var mwEl2 = document.getElementById('v239MapWait');
+      if (mwEl2) mwEl2.textContent = (off && reliable) ? t('v239_map_offcourse') : (code === 'denied' ? t('v239_map_denied') : t('v239_map_wait'));
+    } catch (_) {}
     // 샷 점검 열려 있으면 실시간 거리 갱신
     v239Rendering = false;
     try { if (v239State && v239State.scOpen) v239RenderShotCheck(); } catch (_) {}
@@ -32076,6 +32760,7 @@
   }
   function v239Init() {
     v239Bind();
+    try { v239TopBind(); } catch (_) {}
     try { v239RenderPlay(); } catch (_) {}
     try { v239RenderShotCheck(); } catch (_) {}
     return true;
@@ -32219,6 +32904,7 @@
 
   // v12 초기화: 통계·프로필·나침반·입체 퍼팅·3D 위성지도·하단 탭바
   try { updateBottomNav(activeTabName()); } catch (_) {}
+  try { (function () { var at0 = null; try { at0 = activeTabName(); } catch (_) { at0 = 'green'; } if (document.body && document.body.classList) { document.body.classList.toggle('v239-play-on', at0 === 'green'); document.body.classList.toggle('v239-putt-on', at0 === 'putt'); document.body.classList.toggle('v239-score-on', at0 === 'score'); document.body.classList.toggle('v239-profile-on', at0 === 'profile'); } })(); } catch (_) {}
   try { renderStatsDash(); } catch (_) {}
   try { renderProfile(); } catch (_) {}
   try { updateCompassUI(); } catch (_) {}
@@ -32261,6 +32947,190 @@
   try { applyBuddyArt(); } catch (_) {}
   try { updateWindHero(); } catch (_) {}
   try { maybeAutoOpenTutorial(); } catch (_) {}
+  // =====================================================================================
+  // v23.9-play-polish (#8505/#8559/#8580): PLAY 상단 토글 · 미니 지도 시안 · PUTT 세로 그린 그림
+  //   · 계산식(computeAim 등)·저장·동기화·안경 HUD(#ultraHud)는 건드리지 않는다. 표시만 담당.
+  // =====================================================================================
+  function v239TopSetOpen(open) {
+    var on = !!open;
+    try { if (document.body && document.body.classList) document.body.classList.toggle('v239-top-open', on); } catch (_) {}
+    var b = $('v239TopToggle'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    try { v239RequestRender(); } catch (_) {}
+    return on;
+  }
+  function v239TopBind() {
+    var b = $('v239TopToggle');
+    if (b && b.addEventListener) b.addEventListener('click', function () { try { v239TopSetOpen(!document.body.classList.contains('v239-top-open')); } catch (_) {} });
+    return true;
+  }
+
+  // PUTT 세로형 그린 그림 컨테이너 — #v234Putt HTML 은 v23.8 안정본과 바이트 동일 유지(회귀 S-10), 그림은 런타임에 추가
+  function v239pEnsureGreenWrap() {
+    var wrap = $('v239pPuttGreenWrap');
+    if (wrap) return wrap;
+    var root = $('v234Putt'); if (!root) return null;
+    var card = null; try { card = root.querySelector ? root.querySelector('.v234-p-card') : null; } catch (_) { card = null; }
+    wrap = document.createElement('div');
+    wrap.setAttribute('class', 'v239p-greenwrap');
+    wrap.setAttribute('id', 'v239pPuttGreenWrap');
+    var svg = null;
+    try { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); } catch (_) { svg = document.createElement('svg'); }
+    svg.setAttribute('id', 'v239pPuttGreen'); svg.setAttribute('class', 'v239p-green'); svg.setAttribute('viewBox', '0 0 360 206');
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', t('v239p_green_aria'));
+    wrap.appendChild(svg);
+    var lg = document.createElement('div'); lg.setAttribute('class', 'v239p-legend'); lg.setAttribute('id', 'v239pPuttLegend');
+    var items = [['dash', 'v239p_lg_path'], ['solid', 'v239p_lg_aim'], ['ring', 'v239p_lg_pt']];
+    for (var i = 0; i < items.length; i++) {
+      var sp = document.createElement('span'); sp.setAttribute('class', 'v239p-lg');
+      var ic = document.createElement('i'); ic.setAttribute('class', 'v239p-lg-' + items[i][0]); ic.setAttribute('aria-hidden', 'true');
+      sp.appendChild(ic);
+      var tx = document.createElement('span'); tx.setAttribute('data-i18n', items[i][1]); tx.textContent = t(items[i][1]);
+      sp.appendChild(tx); lg.appendChild(sp);
+    }
+    wrap.appendChild(lg);
+    try {
+      if (card && card.parentNode && card.parentNode.insertBefore) card.parentNode.insertBefore(wrap, card.nextSibling || null);
+      else root.appendChild(wrap);
+    } catch (_) { try { root.appendChild(wrap); } catch (_) {} }
+    return wrap;
+  }
+  // PUTT 세로형 그린 그림 — computeAim() 결과(a)를 읽어서 표시만 한다(계산 무변경).
+  function v239pPuttRender(a) {
+    try { v239pEnsureGreenWrap(); } catch (_) {}
+    try {
+      var cr = $('v239PuttCrumb');
+      if (cr) {
+        var hb = cr.querySelector ? cr.querySelector('b') : null;
+        var ht = ($('holeTitle') && $('holeTitle').textContent) ? String($('holeTitle').textContent).trim() : '';
+        if (!ht) { try { ht = 'HOLE ' + hole; } catch (_) { ht = 'HOLE --'; } }
+        if (hb) hb.textContent = ht; else cr.textContent = ht + ' · PUTT';
+      }
+    } catch (_) {}
+    try { v239pPuttDraw(a); } catch (_) {}
+    return true;
+  }
+  function v239pPuttDraw(a) {
+    var svg = $('v239pPuttGreen'); if (!svg) return false;
+    var narrow = false; try { narrow = ((window && window.innerWidth) || 390) < 360; } catch (_) {}
+    var W = 360, H = narrow ? 130 : 206;
+    try { svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); } catch (_) {}
+    try { svg.innerHTML = ''; } catch (_) {}
+    var valid = !!(a && a.valid !== false);
+    var dir = (!valid || !a || a.tournament) ? 0 : (a.aimDir === 'left' ? -1 : (a.aimDir === 'right' ? 1 : 0));
+    var cups = (a && isFinite(a.cups)) ? Number(a.cups) : 0;
+    var cx = W / 2, cupY = narrow ? 40 : 58, ballX = cx, ballY = H - (narrow ? 14 : 26);
+    var flagTop = narrow ? 4 : 12;
+    var off = dir === 0 ? 0 : Math.min(W * 0.27, 26 + cups * 24) * dir;
+    var aimX = Math.max(30, Math.min(W - 30, cx + off));
+    var aimY = dir === 0 ? cupY : cupY + (narrow ? 4 : 6);
+    var cy = (cupY + ballY) / 2;
+
+    // 잔디(그린) 영역 + 거리 링
+    v239SvgEl(svg, 'ellipse', { cx: cx, cy: cy.toFixed(1), rx: (W * 0.44).toFixed(1), ry: ((ballY - cupY) / 2 + (narrow ? 12 : 16)).toFixed(1), class: 'pg-turf' });
+    for (var i = 0; i < 3; i++) v239SvgEl(svg, 'circle', { cx: cx, cy: cupY, r: String(Math.round((ballY - cupY) * (0.34 + i * 0.33))), class: 'pg-grid' });
+
+    // 예상 퍼팅 경로(라임 점선) + 조준 방향(실선)
+    if (valid) {
+      var chordX = 'M ' + ballX + ' ' + (ballY - 8) + ' Q ' + aimX.toFixed(1) + ' ' + aimY.toFixed(1) + ' ' + cx + ' ' + cupY;
+      if (dir !== 0) {
+        // 실선: 공 → 조준점(연장 6%)
+        var lx = ballX + (aimX - ballX) * 1.05, ly = (ballY - 8) + (aimY - (ballY - 8)) * 1.05;
+        v239SvgEl(svg, 'line', { x1: ballX, y1: (ballY - 8), x2: lx.toFixed(1), y2: ly.toFixed(1), class: 'pg-aimline' });
+        // 점선: 공 → 홀컵 (조준선 방향으로 출발해 휘어 들어감)
+        v239SvgEl(svg, 'path', { d: chordX, class: 'pg-curve' });
+        v239SvgEl(svg, 'circle', { cx: aimX.toFixed(1), cy: aimY.toFixed(1), r: 8.2, class: 'pg-aimpt' });
+        v239SvgEl(svg, 'circle', { cx: aimX.toFixed(1), cy: aimY.toFixed(1), r: 3, class: 'pg-aimdot' });
+      } else {
+        // 직선: 조준 방향(실선, 앞 62%) + 예상 경로(점선)
+        var sx = ballX + (cx - ballX) * 0.62, sy = (ballY - 8) + (cupY - (ballY - 8)) * 0.62;
+        v239SvgEl(svg, 'line', { x1: ballX, y1: (ballY - 8), x2: sx.toFixed(1), y2: sy.toFixed(1), class: 'pg-aimline' });
+        v239SvgEl(svg, 'line', { x1: ballX, y1: (ballY - 8), x2: cx, y2: cupY, class: 'pg-curve' });
+      }
+    }
+
+    // 홀컵 + 깃발
+    v239SvgEl(svg, 'line', { x1: cx, y1: cupY, x2: cx, y2: flagTop, class: 'pg-pole' });
+    v239SvgEl(svg, 'path', { d: 'M ' + cx + ' ' + flagTop + ' L ' + (cx + 24) + ' ' + (flagTop + 8) + ' L ' + cx + ' ' + (flagTop + 16) + ' Z', class: 'pg-flag' });
+    v239SvgEl(svg, 'circle', { cx: cx, cy: cupY, r: 8.4, class: 'pg-cup' });
+
+    // 공
+    v239SvgEl(svg, 'circle', { cx: ballX, cy: ballY, r: 7.6, class: 'pg-ball' });
+
+    // 경사 높은 쪽 화살표 (좌상단)
+    var elev = (a && a.elev) ? a.elev : 'flat';
+    var flow = (a && a.flow) ? a.flow : 'none';
+    var hvx = (flow === 'right') ? -1 : ((flow === 'left') ? 1 : 0);   // 공이 오른쪽으로 흐르면 왼쪽이 높음
+    var hvy = (elev === 'uphill') ? -1 : ((elev === 'downhill') ? 1 : 0);
+    var hcx = 46, hcy = narrow ? 30 : 44, hr = narrow ? 18 : 24;
+    v239SvgEl(svg, 'circle', { cx: hcx, cy: hcy, r: hr, class: 'pg-hi-ring' });
+    if (hvx !== 0 || hvy !== 0) {
+      var deg = Math.atan2(hvy, hvx) * 180 / Math.PI;
+      var g = v239SvgEl(svg, 'g', { transform: 'translate(' + hcx + ' ' + hcy + ') rotate(' + deg.toFixed(1) + ')' });
+      var al = v239SvgEl(g, 'line', { x1: -hr + 7, y1: 0, x2: hr - 10, y2: 0, class: 'pg-hi-stroke' });
+      var ah = v239SvgEl(g, 'path', { d: 'M ' + (hr - 4) + ' 0 L ' + (hr - 13) + ' -6.5 L ' + (hr - 13) + ' 6.5 Z', class: 'pg-hi' });
+    }
+    var ht1 = t('v239p_hi_label');
+    var ht2 = t('v239p_flat');
+    if (hvx !== 0 || hvy !== 0) {
+      if (hvy < 0) ht2 = t('v234_putt_uphill') + (a && a.udPct ? ' ' + a.udPct + '%' : '');
+      else if (hvy > 0) ht2 = t('v234_putt_downhill') + (a && a.udPct ? ' ' + a.udPct + '%' : '');
+      else if (hvx < 0) ht2 = t('v234_putt_left_high_l1') + t('v234_putt_left_high_l2') + (a && a.lrPct ? ' ' + a.lrPct + '%' : '');
+      else ht2 = t('v234_putt_right_high_l1') + t('v234_putt_right_high_l2') + (a && a.lrPct ? ' ' + a.lrPct + '%' : '');
+    }
+    if (hvx !== 0 || hvy !== 0) {
+      var htx1 = v239SvgEl(svg, 'text', { x: hcx, y: hcy + hr + (narrow ? 9 : 12), 'text-anchor': 'middle', class: 'pg-txt pg-txt-muted', 'font-size': narrow ? 9.5 : 10.5 });
+      htx1.textContent = ht1;
+    }
+    var htx2 = v239SvgEl(svg, 'text', { x: hcx, y: hcy + hr + ((hvx !== 0 || hvy !== 0) ? (narrow ? 19 : 25) : (narrow ? 12 : 16)), 'text-anchor': 'middle', class: 'pg-txt pg-txt-lime', 'font-size': narrow ? 10.5 : 11.5 });
+    htx2.textContent = ht2;
+
+    // 조준점 라벨 — 카드에 실제로 그려진 값(추천 에이밍/보조 문구)과 '글자 그대로' 일치시킨다.
+    if (valid && a) {
+      var ab = String(a.aimBig || ''), as = String(a.aimSub || '');
+      try {
+        var bEl = document.querySelector('#v234Putt .v234-p-big'), sEl = document.querySelector('#v234Putt .v234-p-sub');
+        if (bEl && String(bEl.textContent || '').trim() !== '') ab = String(bEl.textContent).trim().replace(/\s+/g, ' ');
+        if (sEl && String(sEl.textContent || '').trim() !== '') as = String(sEl.textContent).trim().replace(/\s+/g, ' ');
+      } catch (_) {}
+      var tw = Math.max(ab.length * 11.5, as.length * 8.2);
+      var tx;
+      if (dir === 0) { tx = Math.min(W - 14 - tw / 2, cx + 22 + tw / 2); }
+      else { tx = Math.max(14 + tw / 2, Math.min(W - 14 - tw / 2, aimX)); if (tx > W - 14 - tw / 2) tx = W - 14 - tw / 2; }
+      tx = Math.max(14 + tw / 2, Math.min(W - 14 - tw / 2, tx));
+      var ty1 = dir === 0 ? cupY + (narrow ? 22 : 32) : aimY + (narrow ? 19 : 26);
+      var ty2 = ty1 + (narrow ? 11 : 15);
+      var t1 = v239SvgEl(svg, 'text', { x: tx.toFixed(1), y: ty1, 'text-anchor': 'middle', class: 'pg-txt-lime pg-halo', 'font-size': narrow ? 13 : 14.5 });
+      t1.textContent = ab;
+      var t2 = v239SvgEl(svg, 'text', { x: tx.toFixed(1), y: ty2, 'text-anchor': 'middle', class: 'pg-txt pg-txt-muted pg-halo', 'font-size': narrow ? 10.5 : 11.5 });
+      t2.textContent = as;
+    }
+    try { svg.setAttribute('aria-label', t('v239p_green_aria') + ' · ' + (valid && a ? (a.aimBig + ' ' + a.aimSub) : '--')); } catch (_) {}
+    return true;
+  }
+
+  // v234PuttRender 는 v23.9-stable 과 바이트 동일 유지(M1~M4 A-2 가드) — 호출을 런타임 래퍼로 감싸 새 세로 그림만 갱신한다.
+  (function v239pWrapPuttRender() {
+    try {
+      if (typeof v234PuttRender === 'function' && !v234PuttRender.__v239pWrapped) {
+        var orig = v234PuttRender;
+        var wrapped = function () {
+          var r = orig.apply(this, arguments);
+          try { v239pPuttRender(computeAim()); } catch (_) {}
+          return r;
+        };
+        wrapped.__v239pWrapped = true;
+        v234PuttRender = wrapped;
+        try { v239pPuttRender(computeAim()); } catch (_) {}
+      }
+    } catch (_) {}
+  })();
+
+  window.__golfV239p = {
+    version: '23.9-polish',
+    top: { open: function () { return !!(document.body && document.body.classList && document.body.classList.contains('v239-top-open')); }, setOpen: v239TopSetOpen },
+    putt: { draw: v239pPuttDraw, render: v239pPuttRender }
+  };
+
 })();
 </script>
 </body>
