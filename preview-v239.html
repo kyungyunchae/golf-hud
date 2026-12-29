@@ -4708,6 +4708,23 @@
   body.v239.v239-play-on.theme-outdoor #v232Top .v234-hole-sep { color: #54674D; }
   body.v239.v239-play-on.theme-outdoor #v232Top .v234-holebtn { background: #F1F8EB !important; border-color: #BBD0AF !important; color: #1C6B00 !important; }
   body.v239.theme-outdoor .v239-toast { background: #1C6B00; color: #FFFFFF; border-color: #1C6B00; }
+
+  /* ===== v23.9(#8335): PLAY 상단 DEMO 배지 · 데스크톱(1280×800·1440×900) PLAY 단일 컬럼 정상 배치 ===== */
+  .v239-play { position: relative; }
+  .v239-play-demo {
+    position: absolute; top: 1px; right: 0; z-index: 2;
+    display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px;
+    background: #F5C542; color: #1A1503; font-size: 9.5px; font-weight: 900; letter-spacing: .09em; line-height: 1;
+  }
+  .v239-play-demo.hidden { display: none; }
+  /* 데스크톱(≥760px 가로 / ≥1024px): 기존 2단 grid(grid-area card / display:contents col-left) 규칙이
+     v23.9 PLAY(최대 480px 단일 컬럼)에서 헤더·코스명·티박스·홀 선택을 PLAY 아래로 밀어내던 문제 수정 —
+     PLAY 탭 활성(v239-play-on)일 때만 단일 컬럼 흐름으로 되돌린다. (다른 탭·v23.6~8 배포본은 무변경) */
+  @media (min-width: 760px) and (min-aspect-ratio: 1/1), (min-width: 1024px) {
+    body.v239.v239-play-on .wrap { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 4px !important; }
+    body.v239.v239-play-on .wrap > .col-left { display: flex !important; flex-direction: column; gap: 4px !important; min-width: 0; }
+    body.v239.v239-play-on #tab-green { grid-area: auto !important; grid-column: auto !important; grid-row: auto !important; }
+  }
 </style>
 </head>
 <body>
@@ -4807,7 +4824,7 @@
   <!-- 그린 거리 탭 -->
   <section class="card" id="tab-green">
     <div class="lock-box" id="holeLock">
-      <div class="lock-title" id="holeLockTitle"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>4번 홀은 Pro 전용이에요</div>
+      <div class="lock-title" id="holeLockTitle"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>5번 홀부터 Pro 전용이에요 (1~4번 홀 무료)</div>
       <div class="status-line" data-i18n="lock_green_desc">1~4번 홀 무료 · 5~18번 홀 Pro — 그린 거리·슬로프·실시간 바람 보정·추천 클럽·퍼팅 라이. 라이 연습·스코어카드는 무료.</div>
       <div class="status-line pro-price-note" data-i18n="lock_pro_price">1~4번 홀 무료 · 5~18번 홀 Pro | 7일 체험 | 폰 PRO 월 $2.99 | 안경 PREMIUM 월 $7.99 · 연 $59.99</div>
       <button class="btn-primary" id="holeLockBtn" type="button" data-pro-open="" data-i18n="pro_unlock"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></span>Pro 잠금 해제</button>
@@ -4837,6 +4854,7 @@
       </div>
       <!-- v23.9(#8046/#8115): 승인 PLAY 화면 — PLAYS LIKE 히어로 · 보정 3열 · ATTACK/SAFE 2열 · 미니 홀 지도 · 클럽 바꾸기 · 샷 기록 CTA -->
       <div class="v239-play" id="v239Play">
+        <span class="v239-play-demo hidden" id="v239PlayDemo" role="status">DEMO</span>
         <div class="v239-hero-group">
           <div class="v239-plays"><span class="v239-pl-en" data-i18n="v239_plays_like">PLAYS LIKE</span><span class="v239-dot" aria-hidden="true">·</span><span class="v239-target" id="v239TargetLabel">그린 중앙</span></div>
           <div class="v239-hero" aria-live="polite"><span class="v239-hero-num" id="v239HeroNum">--</span><span class="v239-hero-unit" id="v239HeroUnit">yd</span></div>
@@ -15861,7 +15879,9 @@
     "v239_sc_need_gps": "GPS 위치를 확인할 수 없어 샷을 저장하지 못했어요",
     "v239_sc_too_short": "실제 샷 거리가 너무 짧아 저장할 수 없어요",
     "v239_sc_need_gps_start": "GPS 위치가 확인되면 샷을 기록할 수 있어요",
-    "v239_sc_started": "샷 기록 시작 · {club}"
+    "v239_sc_started": "샷 기록 시작 · {club}",
+    "v239_club_default": "기본 {n}개",
+    "v239_myclubs_count": "{n}개 등록"
   },
   "en": {
     "v239_plays_like": "PLAYS LIKE",
@@ -15921,7 +15941,9 @@
     "v239_sc_need_gps": "No GPS position — the shot can’t be saved",
     "v239_sc_too_short": "The shot is too short to save",
     "v239_sc_need_gps_start": "A GPS fix is needed to record a shot",
-    "v239_sc_started": "Shot started · {club}"
+    "v239_sc_started": "Shot started · {club}",
+    "v239_club_default": "Default {n}",
+    "v239_myclubs_count": "{n} registered"
   },
   "zh-Hans": {
     "v239_plays_like": "PLAYS LIKE",
@@ -15981,7 +16003,9 @@
     "v239_sc_need_gps": "无法获取 GPS 位置，未能保存击球",
     "v239_sc_too_short": "击球距离太短，无法保存",
     "v239_sc_need_gps_start": "定位完成后即可记录击球",
-    "v239_sc_started": "开始击球记录 · {club}"
+    "v239_sc_started": "开始击球记录 · {club}",
+    "v239_club_default": "默认 {n} 支",
+    "v239_myclubs_count": "已登记 {n} 支"
   },
   "zh-Hant": {
     "v239_plays_like": "PLAYS LIKE",
@@ -16058,7 +16082,9 @@
     "ai_strat_locked": "本洞爲 Pro 專享 — 1~4 洞可免費查看攻略（1~4 洞免費 · 5~18 洞 Pro）",
     "club_sub_pro": "球桿推薦從第 5 洞起需 Pro（1~4 洞免費 · 5~18 洞 Pro）",
     "guide_ops_3": "用頂部 ◀ ▶ 按鈕換洞。果嶺距離、坡度、實時風力修正、球桿推薦與推桿：1~4 洞免費 · 5~18 洞 Pro",
-    "guide_free_note": "1~4 洞免費 · 5~18 洞 Pro"
+    "guide_free_note": "1~4 洞免費 · 5~18 洞 Pro",
+    "v239_club_default": "預設 {n} 支",
+    "v239_myclubs_count": "已登記 {n} 支"
   },
   "fr": {
     "v239_plays_like": "PLAYS LIKE",
@@ -16118,7 +16144,9 @@
     "v239_sc_need_gps": "Position GPS indisponible — coup non enregistré",
     "v239_sc_too_short": "Coup trop court pour être enregistré",
     "v239_sc_need_gps_start": "Une position GPS est nécessaire pour noter un coup",
-    "v239_sc_started": "Coup démarré · {club}"
+    "v239_sc_started": "Coup démarré · {club}",
+    "v239_club_default": "Par défaut {n}",
+    "v239_myclubs_count": "{n} enregistrés"
   }
 };
   Object.keys(I18N_V239).forEach((lg) => { if (I18N[lg]) Object.assign(I18N[lg], I18N_V239[lg]); });
@@ -25773,6 +25801,7 @@
     const ub = $('ultraDemoBadge');
     if (ub) ub.classList.toggle('hidden', !demoMode);
     try { if (document.body && document.body.classList) document.body.classList.toggle('demo-on', demoMode); } catch (_) {}
+    try { if (typeof v239RenderPlay === 'function') v239RenderPlay(); } catch (_) {}
   }
   function stopRealGpsWatch() {
     if (watchId != null) {
@@ -27906,7 +27935,7 @@
     } else {
       for (const c of list) box.appendChild(v233MyClubRow(c));
     }
-    const cnt = $('v232MyClubsCount'); if (cnt) { try { cnt.textContent = t('v235_count_fmt', { n: v235BagCount(), max: V235_BAG_MAX }); cnt.setAttribute('title', t('v235_count_note')); } catch (_) { cnt.textContent = t('x_my_clubs_count', { n: list.length }); } }
+    const cnt = $('v232MyClubsCount'); if (cnt) { try { cnt.textContent = t('v239_myclubs_count', { n: list.length }); cnt.setAttribute('title', t('v233_myclubs_edit_note')); } catch (_) { cnt.textContent = t('x_my_clubs_count', { n: list.length }); } }
     const st = $('v232Stride'); if (st) { try { st.value = String(stepCm); st.setAttribute('value', String(stepCm)); } catch (_) {} }
   }
   function v232SaveMyClubs() {
@@ -30748,6 +30777,16 @@
   var v239Rendering = false;
   var v239LastMapSig = '';
   function v239SetText(el, txt) { if (el && el.textContent !== String(txt)) el.textContent = String(txt); }
+  // v23.9(#8335): 클럽 수 표시는 실제 등록 클럽 배열(clubs(), 퍼터 제외)과 100% 일치한다.
+  //   등록 클럽이 있으면 "전체 N개"(=clubs() 수 = 클럽 그리드 셀 수), 미등록(0개)이면 아마추어 기본 클럽을 보여 주므로 "기본 N개".
+  function v239ClubCountText() {
+    var reg = [];
+    try { reg = clubs().filter(function (c) { return c.id !== 'putter'; }); } catch (_) { reg = []; }
+    if (reg.length) return t('v239_club_all', { n: reg.length });
+    var am = []; try { am = v237AmateurClubs(); } catch (_) { am = []; }
+    if (am.length) return t('v239_club_default', { n: am.length });
+    return t('v239_club_all', { n: 0 });
+  }
   // 한 틱(위치 갱신 등)에서 v232AfterDistances·v233RenderGpsPill·v232ShotRender 가 연달아 불려도 렌더는 1회만
   function v239RequestRender() {
     if (v239Rendering) return;
@@ -31032,6 +31071,8 @@
     var calc = v239Calc(S.strat, memo);
     var usable = !!(calc.ok && reliable && !locked && !off);
     try { root.classList.toggle('gps-off', !usable); root.setAttribute('data-gps', usable ? 'ok' : (code || 'wait')); } catch (_) {}
+    // v23.9(#8335): 데모 가상 GPS(?demo=1 포함)로 동작 중이면 PLAY 상단에 DEMO 배지를 명확히 표시
+    try { var dmBadge = document.getElementById('v239PlayDemo'); if (dmBadge) dmBadge.classList.toggle('hidden', !(demoMode || gpsFixKind === 'demo')); } catch (_) {}
 
     // ---- 히어로 ----
     setT(document.getElementById('v239TargetLabel'), t(calc.target.labelKey));
@@ -31102,7 +31143,8 @@
         card.setAttribute('aria-disabled', usable ? 'false' : 'true');
         try { card.disabled = !usable; } catch (_) {}
       }
-      var cEl = document.getElementById(defs[i][2]); if (cEl) cEl.textContent = cClub ? v239CodeOf(cClub) : '--';
+      // v23.9(#8335): GPS 미확인(--) 상태에서는 임의 클럽(DR/7I 등)을 표시하지 않고 '--' (측정 대기)
+      var cEl = document.getElementById(defs[i][2]); if (cEl) cEl.textContent = (usable && cClub) ? v239CodeOf(cClub) : '--';
       var tEl2 = document.getElementById(defs[i][3]);
       if (tEl2) tEl2.textContent = t(cCalc.target.labelKey) + ' · ' + (usable && cCalc.ok ? (cCalc.playsD + ' ' + unit) : '--');
       var sEl = document.getElementById(defs[i][4]);
@@ -31112,7 +31154,7 @@
     try { v239DrawMap(calc, usable, reliable); } catch (_) {}
     // ---- 클럽 바꾸기 한 줄 / 샷 기록 CTA ----
     var list = []; try { list = v233ShotClubs(); } catch (_) { list = []; }
-    var cntTxt = t('v239_club_all', { n: list.length });
+    var cntTxt = v239ClubCountText();
     var cc1 = document.getElementById('v239ClubCount'); if (cc1) cc1.textContent = cntTxt;
     var cc2 = document.getElementById('v239ClubSheetCount'); if (cc2) cc2.textContent = cntTxt;
     var recClub = null;
@@ -31121,7 +31163,7 @@
       else if (v232ShotPhase === 'walk' && shotPending) recClub = shotPending.club;
     } catch (_) {}
     if (!recClub) recClub = v239ClubFor(S.strat, memo);
-    var rClubEl = document.getElementById('v239RecordClub'); if (rClubEl) rClubEl.textContent = recClub ? v239CodeOf(recClub) : '--';
+    var rClubEl = document.getElementById('v239RecordClub'); if (rClubEl) rClubEl.textContent = (usable && recClub) ? v239CodeOf(recClub) : '--';
     var recBtn = document.getElementById('v239RecordBtn');
     if (recBtn) {
       recBtn.disabled = !usable;
@@ -31171,7 +31213,7 @@
         grid.appendChild(b);
       })(list[i]);
     }
-    var cntTxt = t('v239_club_all', { n: list.length });
+    var cntTxt = v239ClubCountText();
     var cc1 = $('v239ClubCount'); if (cc1) cc1.textContent = cntTxt;
     var cc2 = $('v239ClubSheetCount'); if (cc2) cc2.textContent = cntTxt;
   }
@@ -31550,7 +31592,7 @@
   // navigator.geolocation 이 있으면 페이지 로드 시 자동으로 1회 시작한다.
   // 권한 거부·미지원이어도 크래시 없이 조용히 수동 안내만 표시한다.
   function autoStartGps() {
-    if (watchMode) return;
+    if (watchMode || demoMode) return;
     try {
       if (!navigator.geolocation) {
         $('gpsStatus').textContent = t('gps_unsupported');
@@ -31561,6 +31603,8 @@
       if (ok) $('gpsStatus').textContent = t('gps_locating');
     } catch (_) {}
   }
+  // v23.9(#8335): ?demo=1 → 데모 가상 GPS 모드로 시작 (PLAY 상단 DEMO 배지 표시)
+  try { if (!watchMode && new URLSearchParams(location.search).get('demo') === '1') setDemoMode(true); } catch (_) {}
   autoStartGps();
   // v15 초기화: AIMX 버디 그림(data URI) · 바람 히어로 · 첫 실행 요약 튜토리얼
   try { applyBuddyArt(); } catch (_) {}
