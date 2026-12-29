@@ -8105,7 +8105,8 @@
   if (puttPctUd === 0) puttElevIdx = PUTT_ELEVS.indexOf('flat');
   if (puttPctLr === 0) puttFlow = 'none';
   let v235PuttAxis = (puttPctUd > 0) ? 'ud' : ((puttPctLr > 0) ? 'lr' : null);
-  let puttSlopeSource = 'user';   // #8909: 'user' = 사용자 직접 입력 · 'sensor' = 센서 측정 반영
+  const PUTT_SRC_KEY = 'golf_putt_src';   // v23.9-putt-physics #8971 B1: 경사 출처(사용자 입력/센서)를 재시작·새로고침 뒤에도 유지
+  let puttSlopeSource = (function () { try { return store.get(PUTT_SRC_KEY) === 'sensor' ? 'sensor' : 'user'; } catch (_) { return 'user'; } })();   // #8909: 'user' = 사용자 직접 입력 · 'sensor' = 센서 측정 반영
   function v235SyncLegacyPutt() {
     if (puttPctLr !== null && isFinite(puttPctLr)) puttPct = Math.max(1, Math.min(3, puttPctLr || 1));
     if (isFinite(puttPctUd)) puttLevel = puttPctUd <= 1 ? 'weak' : (puttPctUd === 2 ? 'normal' : 'strong');
@@ -8143,6 +8144,7 @@
       v235PuttAxis = puttPctLr > 0 ? 'lr' : ((isFinite(puttPctUd) && puttPctUd > 0) ? 'ud' : null);
     } else return false;
     puttSlopeSource = 'user';
+    try { store.set(PUTT_SRC_KEY, 'user'); } catch (_) {}
     try { syncSlopeFromFlow(); } catch (_) {}
     v235SyncLegacyPutt();
     try { renderAimUI(); } catch (_) {}
@@ -8172,6 +8174,7 @@
     else { puttPctLr = n; try { store.set('golf_putt_lr_pct', String(n)); } catch (_) {} }
     v235PuttAxis = ax.axis;
     puttSlopeSource = 'user';
+    try { store.set(PUTT_SRC_KEY, 'user'); } catch (_) {}
     v235SyncLegacyPutt();
     try { renderAimUI(); } catch (_) {}
     return true;
@@ -8181,6 +8184,7 @@
     puttElevIdx = PUTT_ELEVS.indexOf('flat'); puttFlow = 'none';
     puttPctUd = 0; puttPctLr = 0; v235PuttAxis = null;
     puttSlopeSource = 'user';
+    try { store.set(PUTT_SRC_KEY, 'user'); } catch (_) {}
     try { store.set('golf_aim_elev', String(puttElevIdx)); store.set('golf_putt_flow', 'none'); store.set('golf_putt_ud_pct', '0'); store.set('golf_putt_lr_pct', '0'); } catch (_) {}
     try { syncSlopeFromFlow(); } catch (_) {}
     v235SyncLegacyPutt();
@@ -22831,6 +22835,7 @@
     v235PuttAxis = udPctNew > 0 ? 'ud' : (lrPctNew > 0 ? 'lr' : null);
     puttSlopeSource = 'sensor';
     try {
+      store.set(PUTT_SRC_KEY, 'sensor');
       store.set('golf_putt_flow', puttFlow);
       store.set('golf_putt_pct', String(puttPct));
       store.set('golf_putt_lr_pct', String(puttPctLr));
@@ -23940,7 +23945,7 @@
           if (scoreMerged) changed++;
           n++; continue;
         }
-        if (SYNC_KEYS_PUTT.indexOf(k) >= 0) puttTouched = true; // v23.9-sync M3
+        if (SYNC_KEYS_PUTT.indexOf(k) >= 0 || k === 'golf_step_cm') puttTouched = true; // v23.9-sync M3 · #8971 B3: 보폭만 담긴 메시지도 즉시 갱신
         if (k === SHOT_STATS_KEY) { shotTouched = true; n++; continue; } // 통계는 아래에서 전체 저장 샷 기준으로 재계산
         if (/^golf_hole_shots_/.test(k)) {
           if (v === null || v === undefined) continue;
