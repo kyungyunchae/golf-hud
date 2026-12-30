@@ -7016,6 +7016,203 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
   .v240hud-mid, .v240hud-putt-mid { height: 150px; }
 }
 
+/* =====================================================================
+   v24.0f 최종 보완 (#10442 · 2026-12-30)
+   1) 모바일/HUD PLAY: PLAYS LIKE 최우선 Hero · F/C/B 한 단계 보조 크기
+   2) 홀 줄 간격(> 포커스 링 겹침 0) · 지도 여백 13% + 라벨/깃발 자동 fit(JS)
+   3) PUTT 스크롤 최소화 (크기·여백만 조정 — 컨트롤·계산식 무변경)
+   4) HUD 풍속 m/s (모바일과 같은 숫자/단위)
+   5) SCORE 1줄 단일 헤더 (글로벌 바 숨김 · 모드/야외/설정 도구를 스코어 헤더로 이동)
+   ===================================================================== */
+
+/* ---- 1) 모바일 PLAY — PLAYS LIKE Hero · F/C/B 보조 크기 ---- */
+body.v240 .v240-dn { font-size: 40px; line-height: 1.0; }
+body.v240 .v240-pl-num { font-size: 104px; }
+body.v240 .v240-pl-unit { font-size: 28px; }
+body.v240 .v240-dcard { padding: 6px 6px 5px; }
+@media (max-width: 360px) {
+  body.v240 .v240-dn { font-size: 33px; }
+  body.v240 .v240-pl-num { font-size: 86px; }
+  body.v240 .v240-pl-unit { font-size: 22px; }
+  body.v240 .v240-dcard { padding: 4px 4px 3px; }
+  body.v240 .v240-pl { margin-top: -3px; }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  body.v240 .v240-dn { font-size: 30px; }
+  body.v240 .v240-pl-num { font-size: 76px; }
+}
+
+/* ---- 2) 홀 줄: < HOLE N · PAR M > 간격 — 다음 홀 > 포커스 링이 PAR M 과 겹치지 않게 ---- */
+body.v240.v239-play-on #v232Top .v234-hole-row { gap: 7px !important; }
+body.v240.v239-play-on #v232Top .v234-hole-row .v234-holebtn { width: 16px !important; min-width: 16px !important; }
+body.v240.v239-play-on #v232Top .v234-tee-row .v234-tee-btn { padding-left: 7px !important; padding-right: 7px !important; }
+@media (max-width: 360px) {
+  body.v240.v239-play-on #v232Top .v234-tee-row .v234-tee-btn { padding-left: 6px !important; padding-right: 6px !important; }
+}
+@media (max-width: 330px) {
+  body.v240.v239-play-on #v232Top .v234-tee-row .v234-tee-btn { padding-left: 5px !important; padding-right: 5px !important; }
+}
+
+/* ---- 3) PUTT — 그린 SVG 크기·섹션 여백만 타이트하게 (모든 버튼/3선/계산식 그대로) ---- */
+body.v240 #v240Putt { gap: 8px; }
+body.v240 #v240Putt .v240p-card { gap: 5px; padding: 8px 10px 9px; }
+body.v240 #v240Putt .v240p-head { min-height: 24px; }
+body.v240 #v240Putt .v240p-brand { font-size: 18px; line-height: 1.05; }
+body.v240 #v240Putt .v240p-top2 { padding-top: 0; }
+body.v240 #v240Putt .v240p-big.lime { font-size: 28px; }
+body.v240 #v240Putt .v240p-big.white { font-size: 21px; }
+body.v240 #v240Putt .v240p-big small { font-size: 14px; }
+body.v240 #v240Putt .v240p-sub { font-size: 11px; line-height: 1.25; }
+body.v240 #v240Putt .v240p-rec { padding: 6px 10px 7px; }
+body.v240 #v240Putt .v240p-rec .v240p-big.lime { font-size: 23px; }
+body.v240 #v240Putt .v240p-rec .v240p-big.mid { font-size: 21px; }
+body.v240 #v240Putt .v240p-greenwrap { padding: 5px 8px 5px; }
+body.v240 #v240Putt .v240p-ghead { padding: 0 2px 2px; min-height: 26px; }
+body.v240 #v240Putt .v240p-gtitle { font-size: 14px; }
+body.v240 #v240Putt .v240p-playbtn { min-height: 26px; padding: 0 10px 0 8px; font-size: 12px; }
+body.v240 #v240pGreen { height: 184px; width: 100%; }
+body.v240 #v240Putt .v240p-legend { padding-top: 0; font-size: 10.5px; gap: 10px; }
+body.v240 #v240Putt .v240p-distrow { gap: 6px; }
+body.v240 #v240Putt .v240p-distinfo b { font-size: 14px; }
+body.v240 #v240Putt .v240p-distinfo span { font-size: 10.5px; }
+body.v240 #v240Putt .v240p-stepbtn { width: 38px; height: 38px; border-radius: 12px; font-size: 20px; }
+body.v240 #v240Putt .v240p-stepval { font-size: 18px; min-width: 58px; }
+body.v240 #v240Putt .v240p-chip { min-height: 34px; font-size: 12.5px; }
+body.v240 #v240Putt .v240p-sec-lbl { font-size: 13.5px; }
+body.v240 #v240Putt .v240p-dpad { gap: 6px; grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr); }
+body.v240 #v240Putt .v240p-dir { min-height: 44px; padding: 3px 6px; border-radius: 12px; }
+body.v240 #v240Putt .v240p-dir b { font-size: 12.5px; }
+body.v240 #v240Putt .v240p-dir span { font-size: 12px; }
+body.v240 #v240Putt .v240p-flat { width: 56px; height: 56px; }
+body.v240 #v240Putt .v240p-flat svg { width: 28px; height: 28px; }
+body.v240 #v240Putt .v240p-note { font-size: 10.5px; }
+body.v240 #v240Putt .v240p-cta { min-height: 44px; font-size: 16px; }
+body.v240 #v240Putt .v240p-cta.outline { min-height: 38px; font-size: 13.5px; }
+body.v240 #v240Putt .v240p-speedrow { gap: 6px; }
+body.v240 #v240Putt #v240pSpeedSel { padding: 5px 22px 5px 9px; font-size: 11.5px; }
+@media (max-width: 360px) {
+  body.v240 #v240pGreen { height: 168px; }
+  body.v240 #v240Putt .v240p-dpad { grid-template-columns: minmax(0,1fr) 58px minmax(0,1fr); }
+  body.v240 #v240Putt .v240p-flat { width: 50px; height: 50px; }
+  body.v240 #v240Putt .v240p-dir { min-height: 42px; }
+  body.v240 #v240Putt .v240p-dir b { font-size: 11.5px; }
+  body.v240 #v240Putt .v240p-dir span { font-size: 11px; }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  body.v240 #v240pGreen { height: 152px; }
+}
+
+/* ---- 4) HUD PLAY(#04) — PLAYS LIKE 최우선 Hero(상단·중앙) · F/C/B 한 단계 보조 ---- */
+body.v240 .v240hud-hero { display: flex; flex-direction: column; align-items: center; gap: 0; flex: none; padding-top: 2px; }
+body.v240 .v240hud-herok { font-size: 12px; font-weight: 800; letter-spacing: .14em; color: var(--t-accent-text); line-height: 1.2; white-space: nowrap; }
+body.v240 .v240hud-hero .v240hud-plays { gap: 5px; margin-top: 0; }
+body.v240 .v240hud-plays b { font-size: 108px; line-height: .86; letter-spacing: -.035em; }
+body.v240 .v240hud-plays i { font-size: 30px; font-weight: 800; }
+body.v240 .v240hud-herosub { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--t-text); opacity: .9; line-height: 1.3; white-space: nowrap; margin-top: 2px; }
+body.v240 .v240hud-herosub .v240hud-hsep { color: var(--t-sub); opacity: .8; }
+body.v240 .v240hud-pinhead { font-size: 12px; padding: 0 3px; }
+body.v240 .v240hud-pin { flex-direction: row; align-items: baseline; justify-content: center; gap: 6px; min-height: 46px; padding: 3px 8px 4px; border-radius: 12px; }
+body.v240 .v240hud-pin span { font-size: 11px; }
+body.v240 .v240hud-pin b { font-size: 30px; line-height: 1; letter-spacing: -.01em; }
+body.v240 .v240hud-mid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 8px; flex: 1 1 auto; min-height: 110px; }
+body.v240 .v240hud-mid .left { display: flex; flex-direction: column; gap: 8px; justify-content: center; min-width: 0; padding: 0; }
+body.v240 .v240hud-mid .left .v240hud-cc { flex: 1 1 0; min-height: 0; max-height: 64px; }
+body.v240 .v240hud-cc .val { font-size: 19px; }
+body.v240 .v240hud-minimap { min-height: 110px; }
+
+/* ---- 5) SCORE(#03) — 1줄 단일 헤더 ---- */
+body.v240.v239-score-on #v232Top { display: none !important; }
+body.v240.v239-score-on .wrap { padding-top: 6px !important; }
+body.v240 #v240Score .v240s-top { gap: 6px; min-height: 32px; }
+body.v240 #v240Score .v240s-brand { gap: 5px; }
+body.v240 #v240Score .v240s-brand svg { width: 24px; height: 24px; }
+body.v240 #v240Score .v240s-brand b { font-size: 19px; }
+body.v240 #v240Score .v240s-brand span { font-size: 9px; letter-spacing: .14em; }
+body.v240 #v240Score .v240s-topr { gap: 4px; }
+body.v240 #v240Score .v240s-parpill { height: 30px; padding: 0 10px; font-size: 12px; }
+body.v240 #v240Score .v240s-hudbtn { height: 30px; padding: 0 9px; font-size: 12px; gap: 4px; }
+body.v240 #v240Score .v240s-hudbtn svg { width: 14px; height: 14px; }
+body.v240 .v240s-tools { display: inline-flex; align-items: center; gap: 1px; flex: none; }
+body.v240 .v240s-tools .v240-mode-seg { padding: 1px; gap: 0; }
+body.v240 .v240s-tools .v240-mode-btn { width: 20px; height: 20px; }
+body.v240 .v240s-tools .v240-mode-btn svg { width: 12px; height: 12px; }
+body.v240 .v240s-tools #outdoorBtn,
+body.v240 .v240s-tools #settingsBtn { appearance: none; -webkit-appearance: none; display: inline-flex !important; align-items: center; justify-content: center; width: 28px !important; min-width: 28px !important; height: 28px !important; min-height: 28px !important; padding: 0 !important; border: 0 !important; border-radius: 10px !important; background: transparent !important; color: var(--t-sub) !important; }
+body.v240 .v240s-tools #outdoorBtn svg,
+body.v240 .v240s-tools #settingsBtn svg { width: 16px !important; height: 16px !important; }
+body.v240 .v240s-tools #outdoorBtn.on { color: var(--t-accent-text) !important; }
+@media (max-width: 360px) {
+  body.v240 .v240s-tools #outdoorBtn { display: none !important; }
+}
+@media (max-width: 340px) {
+  body.v240 #v240Score .v240s-brand > div { display: none; }
+}
+body.v240.v239-play-on #v232Top .v234-hole-row .v234-holebtn:focus-visible { outline-offset: 1px; }
+
+/* ---- v24.0f + #10744: HUD 공백 정리 (세로 600 여유 공간 활용) ---- */
+body.v240 .v240hud-putt-mid { flex: 1 1 auto; height: auto; min-height: 150px; }
+body.v240 .v240hud-pctl { justify-content: space-between; }
+body.v240 #v240HudScore { justify-content: space-between; }
+
+/* ---- v24.0f + #10744: HUD 가로 화면(640×480·800×480 등 낮은 높이) — 잘림/스크롤 0 ---- */
+@media (max-height: 560px) {
+  body.v240.v240-mode-display .v240hud-frame { padding-top: 6px; gap: 5px; }
+  body.v240 .v240hud-top { min-height: 22px; }
+  body.v240 .v240hud-rowhd b { font-size: 15px; }
+  body.v240 .v240hud-tee { height: 30px; font-size: 12px; }
+  body.v240 .v240hud-hero { padding-top: 0; }
+  body.v240 .v240hud-herok { font-size: 11px; }
+  body.v240 .v240hud-plays b { font-size: 60px; }
+  body.v240 .v240hud-plays i { font-size: 20px; }
+  body.v240 .v240hud-herosub { font-size: 11.5px; margin-top: 0; }
+  body.v240 .v240hud-pinhead { font-size: 11px; }
+  body.v240 .v240hud-pin { min-height: 34px; padding: 2px 8px 3px; }
+  body.v240 .v240hud-pin span { font-size: 10.5px; }
+  body.v240 .v240hud-pin b { font-size: 22px; }
+  body.v240 .v240hud-mid { flex: 1 1 auto; height: auto; min-height: 80px; }
+  body.v240 .v240hud-minimap { min-height: 80px; }
+  body.v240 .v240hud-mid .left { gap: 5px; }
+  body.v240 .v240hud-cc .mid b { font-size: 12px; }
+  body.v240 .v240hud-cc .mid span { font-size: 10px; }
+  body.v240 .v240hud-cc .val { font-size: 16px; }
+  body.v240 .v240hud-cc svg { width: 15px; height: 15px; }
+  body.v240 .v240hud-strat span { font-size: 12px; }
+  body.v240 .v240hud-tabs { padding: 3px 0 calc(4px + env(safe-area-inset-bottom)); }
+  body.v240 .v240hud-tab { height: 32px; font-size: 12px; }
+  /* HUD PUTT */
+  body.v240 .v240hud-putt-top .v240hud-k { font-size: 11px; }
+  body.v240 .v240hud-aim b, body.v240 .v240hud-flat b { font-size: 32px; }
+  body.v240 .v240hud-aim i { font-size: 14px; }
+  body.v240 .v240hud-flat i { font-size: 15px; }
+  body.v240 .v240hud-putt-top .v240hud-sub { font-size: 11px; }
+  body.v240 .v240hud-putt-mid { min-height: 100px; }
+  body.v240 .v240hud-stepbtn { width: 38px; height: 36px; font-size: 19px; }
+  body.v240 .v240hud-stepval { font-size: 17px; }
+  body.v240 .v240hud-lrow { min-height: 24px; }
+  body.v240 .v240hud-glegend { font-size: 10px; }
+  body.v240 .v240hud-dirhead b { font-size: 12px; }
+  body.v240 .v240hud-dir { min-height: 38px; padding: 2px 4px; }
+  body.v240 .v240hud-dir b { font-size: 11.5px; }
+  body.v240 .v240hud-dir span { font-size: 11px; }
+  body.v240 .v240hud-note { font-size: 10px; }
+  /* HUD SCORE */
+  body.v240 .v240hud-holebar { grid-template-columns: 38px minmax(0,1fr) 38px; }
+  body.v240 .v240hud-hnav { width: 38px; height: 34px; }
+  body.v240 .v240hud-badge { height: 24px; font-size: 11.5px; }
+  body.v240 .v240hud-sstat { padding: 5px 8px 6px; gap: 2px; }
+  body.v240 .v240hud-sstep { width: 36px; height: 34px; font-size: 19px; }
+  body.v240 .v240hud-sval { font-size: 34px; }
+  body.v240 .v240hud-save { min-height: 40px; font-size: 15px; }
+  body.v240 .v240hud-sum { padding: 5px 10px 6px; }
+  body.v240 .v240hud-sum b { font-size: 20px; }
+  body.v240 .v240hud-mobilenote { padding: 5px 8px; font-size: 11.5px; }
+}
+body.v240 #v240HudScore .v240hud-tabs { margin-top: 0; }
+body.v240.v239-putt-on .wrap { padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
+@media (min-width: 421px) {
+  body.v240 .wrap { padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
+}
+
 </style>
 </head>
 <body>
@@ -8257,6 +8454,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
         <div class="v240s-topr">
           <span class="v240s-parpill" id="v240sParPill">PAR --</span>
           <button type="button" class="v240s-hudbtn" id="v240sHudBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="3.6"/><circle cx="18" cy="15" r="3.6"/><path d="M14 15a2 2 0 0 0-4 0"/><path d="M2.6 13.4 5 7.4c.6-1.1 1.2-1.7 2.7-1.7"/><path d="M21.4 13.4 19 7.4c-.6-1.1-1.3-1.8-2.7-1.8"/></svg>HUD 보기</button>
+          <span class="v240s-tools" id="v240sTools"></span>
         </div>
       </div>
       <div class="v240s-course">
@@ -9486,7 +9684,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
         </div>
       </div>
 
-      <!-- 04 HUD PLAY -->
+      <!-- 04 HUD PLAY — v24.0f: PLAYS LIKE 최우선 Hero · F/C/B 한 단계 보조 크기 -->
       <section class="v240hud-screen" id="v240HudPlay" aria-label="HUD PLAY">
         <div class="v240hud-rowhd"><b id="v240hudPlayHole">HOLE -- · PAR --</b><span>PLAY</span></div>
         <div class="v240hud-tees" id="v240hudTees" role="radiogroup" aria-label="티 선택">
@@ -9494,30 +9692,29 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
           <button type="button" class="v240hud-tee on" data-vtee="white" role="radio" aria-checked="true"><i class="white" aria-hidden="true"></i>WHITE</button>
           <button type="button" class="v240hud-tee" data-vtee="blue" role="radio" aria-checked="false"><i class="blue" aria-hidden="true"></i>BLUE</button>
         </div>
+        <div class="v240hud-hero" id="v240hudHero">
+          <div class="v240hud-herok" id="v240hudPlaysK">PLAYS LIKE · CENTER</div>
+          <div class="v240hud-plays"><b id="v240hudPlays">--</b><i id="v240hudPlaysU">yd</i></div>
+          <div class="v240hud-herosub"><span id="v240hudActual">실제 중핀 -- yd</span><span class="v240hud-hsep" aria-hidden="true">·</span><span id="v240hudLie">라이 · 평지</span></div>
+        </div>
         <div class="v240hud-pinhead"><span id="v240hudPinK">실제 핀 거리</span><span id="v240hudPinU">yd</span></div>
         <div class="v240hud-pins" id="v240hudPins" role="radiogroup" aria-label="실제 핀 거리 (앞핀 · 중핀 · 뒷핀)">
           <button type="button" class="v240hud-pin" data-vtarget="front" role="radio" aria-checked="false"><span id="v240hudPFrontT">앞핀 · F</span><b id="v240hudPFront">--</b></button>
           <button type="button" class="v240hud-pin on" data-vtarget="center" role="radio" aria-checked="true"><span id="v240hudPCenterT">중핀 · C</span><b id="v240hudPCenter">--</b></button>
           <button type="button" class="v240hud-pin" data-vtarget="back" role="radio" aria-checked="false"><span id="v240hudPBackT">뒷핀 · B</span><b id="v240hudPBack">--</b></button>
         </div>
-        <div class="v240hud-corr2">
-          <div class="v240hud-cc" id="v240hudSlopeCard">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 26 12.5 9l5 8 2.8-4L28 26Z"/><path d="M23 10V4.5"/><path d="m20 7.5 3-3 3 3"/></svg>
-            <div class="mid"><b id="v240hudSlopeTitle">목표 고저차</b><span id="v240hudSlopeState">미확인</span></div>
-            <div class="val unk" id="v240hudSlopeVal">미확인</div>
-          </div>
-          <div class="v240hud-cc" id="v240hudWindCard">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5h14.5a3.1 3.1 0 1 0-3.1-3.1"/><path d="M3 17.5h19a3.3 3.3 0 1 1-3.3 3.3"/><path d="M3 23.5h7.5"/></svg>
-            <div class="mid"><b id="v240hudWindTitle">바람</b><span id="v240hudWindSub">-- m/s</span></div>
-            <div class="val unk" id="v240hudWindVal">미확인</div>
-          </div>
-        </div>
         <div class="v240hud-mid">
           <div class="left">
-            <div class="v240hud-k" id="v240hudPlaysK">추천 보정 거리</div>
-            <div class="v240hud-plays"><b id="v240hudPlays">--</b><i id="v240hudPlaysU">yd</i></div>
-            <div class="v240hud-sub" id="v240hudActual">실제 중핀 -- yd</div>
-            <div class="v240hud-sub dim" id="v240hudLie">라이 · 평지</div>
+            <div class="v240hud-cc" id="v240hudSlopeCard">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 26 12.5 9l5 8 2.8-4L28 26Z"/><path d="M23 10V4.5"/><path d="m20 7.5 3-3 3 3"/></svg>
+              <div class="mid"><b id="v240hudSlopeTitle">목표 고저차</b><span id="v240hudSlopeState">미확인</span></div>
+              <div class="val unk" id="v240hudSlopeVal">미확인</div>
+            </div>
+            <div class="v240hud-cc" id="v240hudWindCard">
+              <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 11.5h14.5a3.1 3.1 0 1 0-3.1-3.1"/><path d="M3 17.5h19a3.3 3.3 0 1 1-3.3 3.3"/><path d="M3 23.5h7.5"/></svg>
+              <div class="mid"><b id="v240hudWindTitle">바람</b><span id="v240hudWindSub">-- m/s</span></div>
+              <div class="val unk" id="v240hudWindVal">미확인</div>
+            </div>
           </div>
           <div class="right" style="display:flex;min-width:0">
             <div class="v240hud-minimap" id="v240hudMiniWrap">
@@ -37089,8 +37286,13 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
       cv.setAttribute('aria-label', v240T(mini ? 'map_aria' : 'map_aria'));
     } catch (_) {}
 
-    // ---- 여백 9% (8~10% 요구) ----
-    var padX = Math.max(8, Math.round(W * 0.09)), padY = Math.max(8, Math.round(H * 0.09));
+    // ---- v24.0f: 여백 13%(미니 12%) + 라벨·깃발·선 두께 바운딩 포함 자동 fit (경계 잘림 0) ----
+    var padRatio = mini ? 0.12 : 0.13;
+    var padX = Math.max(6, Math.round(W * padRatio)), padY = Math.max(6, Math.round(H * padRatio));
+    var FS0 = big ? 14 : (mini ? 0 : 12);
+    var flagH0 = big ? 34 : (mini ? 15 : 22), flagW0 = big ? 19 : (mini ? 9 : 13);
+    var greenLabLen = 0, teeLabLen = 0;
+    try { greenLabLen = String(v240T('map_green') || '').length; teeLabLen = String(v240T('map_tee') || '').length; } catch (_) {}
 
     // ---- 회전: 티(좌하) → 그린(우상) 이 프레임 대각선을 따라가게 (최대 확대 + 자동 회전) ----
     var thetaT = Math.atan2(W - 2 * padX, H - 2 * padY);   // 위(0)에서 시계방향
@@ -37150,23 +37352,80 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
     if (!isFinite(sc) || sc <= 0) sc = 1;
     var ox = W / 2 - ((mnx + mxx) / 2) * sc;
     var oy = H / 2 + ((mny + mxy) / 2) * sc;
-    var S = function (p) { var r3 = rot(p); return { x: ox + r3.x * sc, y: oy - r3.y * sc }; };
-
-    // 그린·티만 실측된 홀: 그린 링을 화면에 보이게 확대(기존 규칙 유지)
-    var gc = S({ x: 0, y: 0 });
-    var gMag = 1;
-    if (!hasFair) {
-      var gB = v240BBox(frame.ring.map(S));
-      var gPx = Math.max(gB.w, gB.h);
-      var want = Math.min(W, H) * (big ? 0.34 : (mini ? 0.42 : 0.26));
-      gMag = Math.max(1, Math.min(6, want / Math.max(1, gPx)));
+    var S, gc, gMag, SG, ringS;
+    var strokePad = Math.max(2, (hasFair ? (big ? 23 : (mini ? 12 : 15)) : 4) / 2 + 1);
+    // 라벨·깃발은 화면 px 고정 크기 → 실제로 그려지는 전체 범위를 반복 계산해 안전 여백 안에 들어오게 미세 조정
+    for (var iter = 0; iter < 8; iter++) {
+      S = function (p) { var r3 = rot(p); return { x: ox + r3.x * sc, y: oy - r3.y * sc }; };
+      gc = S({ x: 0, y: 0 });
+      gMag = 1;
+      if (!hasFair) {
+        var gB = v240BBox(frame.ring.map(S));
+        var gPx = Math.max(gB.w, gB.h);
+        var want = Math.min(W, H) * (big ? 0.34 : (mini ? 0.42 : 0.26));
+        gMag = Math.max(1, Math.min(6, want / Math.max(1, gPx)));
+      }
+      SG = function (p) { var q3 = S(p); if (gMag === 1) return q3; return { x: gc.x + (q3.x - gc.x) * gMag, y: gc.y + (q3.y - gc.y) * gMag }; };
+      ringS = [];
+      for (var r2a = 0; r2a < frame.ring.length; r2a++) ringS.push(SG(frame.ring[r2a]));
+      var gR0 = 0;
+      for (var gr00 = 0; gr00 < ringS.length; gr00++) { var rr00 = Math.hypot(ringS[gr00].x - gc.x, ringS[gr00].y - gc.y); if (rr00 > gR0) gR0 = rr00; }
+      var gbb0 = v240BBox(ringS);
+      gR0 = Math.max(gR0, Math.max(gbb0.w, gbb0.h) / 2);
+      var bMinX = Infinity, bMaxX = -Infinity, bMinY = Infinity, bMaxY = -Infinity;
+      var addB = function (x, y) { if (x < bMinX) bMinX = x; if (x > bMaxX) bMaxX = x; if (y < bMinY) bMinY = y; if (y > bMaxY) bMaxY = y; };
+      var addArr = function (arr, pad) { for (var ia = 0; ia < arr.length; ia++) { addB(arr[ia].x - pad, arr[ia].y - pad); addB(arr[ia].x + pad, arr[ia].y + pad); } };
+      var fairA = []; for (var iA = 0; iA < geo.fair.length; iA++) { fairA.push(geo.fair[iA].map(S)); addArr(fairA[iA], strokePad); }
+      for (var jA = 0; jA < geo.haz.length; jA++) addArr(geo.haz[jA].pts.map(S), 2);
+      addArr(ringS, 2);
+      var routeA = []; for (var oA = 0; oA < routeLocal.length; oA++) routeA.push(S(routeLocal[oA]));
+      addArr(routeA, 2);
+      if (frame.tee) addArr([S(frame.tee)], big ? 7 : 5);
+      if (me) addArr([S(me)], big ? 6.5 : 5);
+      addArr([S(ringLocal)], big ? 8.6 : 6.6);
+      if (tLocal) { var tS0 = S(tLocal); addB(tS0.x, tS0.y); }
+      // 깃발(그린 중심에서 화면 위로 flagH0 · 오른쪽으로 flagW0)
+      addB(gc.x - 2, gc.y - flagH0 - 1.5); addB(gc.x + flagW0 + 1.5, gc.y + 2);
+      if (!mini) {
+        // 그린 라벨 (text-anchor middle · gc.x + gR*0.55, gc.y - gR - 7 · font FS0)
+        var glx = gc.x + gR0 * 0.55, gly = gc.y - gR0 - 7;
+        var glw = Math.max(22, greenLabLen * FS0 * 0.66 + 4);
+        addB(glx - glw / 2, gly - FS0 * 0.95); addB(glx + glw / 2, gly + FS0 * 0.3);
+        // 티 라벨 (text-anchor middle · teeS.x, teeS.y + 15)
+        if (frame.tee) {
+          var tS1 = S(frame.tee);
+          var tly = tS1.y + 15, tlw = Math.max(16, teeLabLen * FS0 * 0.66 + 4);
+          addB(tS1.x - tlw / 2, tly - FS0 * 0.95); addB(tS1.x + tlw / 2, tly + FS0 * 0.3);
+        }
+      }
+      var over = Math.max(padX - bMinX, bMaxX - (W - padX), padY - bMinY, bMaxY - (H - padY));
+      if (over <= 0.4) break;
+      var bwv = Math.max(1e-6, bMaxX - bMinX), bhv = Math.max(1e-6, bMaxY - bMinY);
+      var kk2 = Math.min((W - padX * 2) / bwv, (H - padY * 2) / bhv);
+      if (!isFinite(kk2) || kk2 <= 0) break;
+      kk2 = Math.max(0.35, Math.min(0.999, kk2));
+      var ncx = (bMinX + bMaxX) / 2, ncy = (bMinY + bMaxY) / 2;
+      ox = W / 2 + (ox - ncx) * kk2;
+      oy = H / 2 + (oy - ncy) * kk2;
+      sc = sc * kk2;
     }
-    var SG = function (p) { var q3 = S(p); if (gMag === 1) return q3; return { x: gc.x + (q3.x - gc.x) * gMag, y: gc.y + (q3.y - gc.y) * gMag }; };
+    // 최종 스케일로 다시 계산
+    S = function (p) { var r3 = rot(p); return { x: ox + r3.x * sc, y: oy - r3.y * sc }; };
+    gc = S({ x: 0, y: 0 });
+    gMag = 1;
+    if (!hasFair) {
+      var gB2 = v240BBox(frame.ring.map(S));
+      var gPx2 = Math.max(gB2.w, gB2.h);
+      var want2 = Math.min(W, H) * (big ? 0.34 : (mini ? 0.42 : 0.26));
+      gMag = Math.max(1, Math.min(6, want2 / Math.max(1, gPx2)));
+    }
+    SG = function (p) { var q3 = S(p); if (gMag === 1) return q3; return { x: gc.x + (q3.x - gc.x) * gMag, y: gc.y + (q3.y - gc.y) * gMag }; };
 
-    var fairS = [], hazS = [], ringS = [], routeS = [];
+    var fairS = [], hazS = [], ringS2 = [], routeS = [];
     for (var i2 = 0; i2 < geo.fair.length; i2++) fairS.push(geo.fair[i2].map(S));
     for (var j2 = 0; j2 < geo.haz.length; j2++) hazS.push({ kind: geo.haz[j2].kind, pts: geo.haz[j2].pts.map(S) });
-    for (var r2 = 0; r2 < frame.ring.length; r2++) ringS.push(SG(frame.ring[r2]));
+    for (var r2 = 0; r2 < frame.ring.length; r2++) ringS2.push(SG(frame.ring[r2]));
+    ringS = ringS2;
     for (var o2 = 0; o2 < routeLocal.length; o2++) routeS.push(S(routeLocal[o2]));
     var teeS = frame.tee ? S(frame.tee) : null;
     var meS = me ? S(me) : null;
@@ -37183,7 +37442,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
     // ---- 1. 배경 + 은은한 지형선 ----
     A(cv, 'rect', { x: 0, y: 0, width: W, height: H, fill: COL.bg });
     if (!mini) {
-      var gC = A(cv, 'g', { 'pointer-events': 'none', fill: 'none' });
+      var gC = A(cv, 'g', { 'pointer-events': 'none', fill: 'none', 'data-deco': '1' });
       for (var c0 = 0; c0 < 5; c0++) {
         var y0 = H * (0.16 + c0 * 0.18) + (((hole * 7 + c0 * 13) % 9) - 4);
         A(gC, 'path', { d: 'M -12 ' + (y0 + 16).toFixed(1) + ' Q ' + (W * 0.42).toFixed(1) + ' ' + (y0 - 14).toFixed(1) + ' ' + (W * 0.62).toFixed(1) + ' ' + (y0 + 4).toFixed(1) + ' T ' + (W + 12).toFixed(1) + ' ' + (y0 - 8).toFixed(1), stroke: '#FFFFFF', 'stroke-opacity': 0.055, 'stroke-width': 1 });
@@ -37319,7 +37578,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
     } catch (_) { deg = 0; }
     if (!mini) {
       var cxC = big ? 24 : 19, cyC = big ? 24 : 18;
-      var gN = A(cv, 'g', { 'pointer-events': 'none' });
+      var gN = A(cv, 'g', { 'pointer-events': 'none', 'data-compass': '1' });
       A(gN, 'path', { d: 'M 0 -6.5 L 5.6 4.4 L -5.6 4.4 Z', fill: '#FFFFFF', transform: 'translate(' + cxC + ' ' + (cyC + 1) + ') rotate(' + deg.toFixed(1) + ')' });
       var nT = A(gN, 'text', { x: cxC + 10, y: cyC + 5, 'font-size': FS, 'font-weight': 700, fill: '#FFFFFF', 'letter-spacing': '.02em' });
       nT.textContent = 'N';
@@ -37339,7 +37598,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
       cv.setAttribute('data-ring', strat === 'safe' ? '0.85' : '1');
       cv.setAttribute('data-strat', strat);
       cv.setAttribute('data-me-clamped', meClamped ? '1' : '0');
-      cv.setAttribute('data-margin', '9');
+      cv.setAttribute('data-margin', String(Math.round(padRatio * 100)));
     } catch (_) {}
     return true;
   }
@@ -37705,6 +37964,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
      ===================================================================== */
   function v240bDiffTxt(diff) { if (diff === 0) return 'E'; return diff > 0 ? ('+' + diff) : String(diff); }
   function v240bScoreRender() {
+    try { v240bScoreHeaderFix(); } catch (_) {}
     var root = v240bE('v240Score'); if (!root) return false;
     try { ensureScoresLoaded(); } catch (_) {}
     var cur = currentCourse; var unnum = !!(cur && cur.unnumbered);
@@ -37787,6 +38047,26 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
   var v240bHudMiniSig = '';
   var v240bHudGreenSig = '';
 
+  /* v24.0f — SCORE 1줄 단일 헤더: SCORE 탭에서는 글로벌 AIMX GOLF 바를 숨기고
+     모드 세그·야외·설정 도구를 스코어 헤더(#v240sTools) 안으로 옮긴다. 다른 탭으로 나가면 원위치. */
+  function v240bScoreHeaderFix() {
+    var on = false; try { on = !!(document.body && document.body.classList && document.body.classList.contains('v239-score-on')); } catch (_) {}
+    var host = v240bE('v240sTools'); var row = null; try { row = document.querySelector('#v232Top .v233-row-brand'); } catch (_) {}
+    var seg = v240bE('v240ModeSeg'), od = v240bE('outdoorBtn'), st = v240bE('settingsBtn');
+    if (!host || !row || !seg || !od || !st) return false;
+    try {
+      if (on) {
+        if (host.contains(seg) && host.contains(od) && host.contains(st)) return true;
+        host.appendChild(seg); host.appendChild(od); host.appendChild(st);
+      } else {
+        if (row.contains(seg) && row.contains(od) && row.contains(st)) return true;
+        var vq = v240bE('voiceQuickBtn');
+        if (vq && vq.parentNode === row) row.insertBefore(seg, vq); else row.insertBefore(seg, row.firstChild);
+        row.appendChild(od); row.appendChild(st);
+      }
+    } catch (_) {}
+    return true;
+  }
   function v240bHolePar(n) { try { var p = holeParByNum(n); return (p == null) ? null : p; } catch (_) { return null; } }
   function v240bReadTxt(id) { var el = v240bE(id); return el ? String(el.textContent || '').trim() : ''; }
   function v240bPlayState() {
@@ -37856,16 +38136,16 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
           var ws = Math.round((Number(windSpeed) || 0) * 10) / 10;
           var ww = ''; try { ww = v240WindWord(windDir); } catch (_) { ww = String(windDir || ''); }
           ww = String(ww).replace(/[↓↑]/g, '').trim();
-          v240bTxt(wTitle, ww + (windDir === 'head' ? ' ↓' : (windDir === 'tail' ? ' ↑' : ''))); v240bTxt(wSub, Math.round(ws * 3.6) + ' km/h');
+          v240bTxt(wTitle, ww + (windDir === 'head' ? ' ↓' : (windDir === 'tail' ? ' ↑' : ''))); v240bTxt(wSub, ws + ' m/s');
           setVal(wVal, calc.windD, true, false);
         }
       }
     } else {
       v240bTxt(slState, v240bT('slope_unk')); setVal(slVal, 0, false, false);
-      v240bTxt(wTitle, v240bT('wind_k')); v240bTxt(wSub, '-- km/h'); setVal(wVal, 0, false, false);
+      v240bTxt(wTitle, v240bT('wind_k')); v240bTxt(wSub, '-- m/s'); setVal(wVal, 0, false, false);
     }
     // 추천 보정 거리 · 실제 핀 · 라이
-    v240bTxt(v240bE('v240hudPlaysK'), v240bT('plays_k'));
+    v240bTxt(v240bE('v240hudPlaysK'), 'PLAYS LIKE · ' + (S.target === 'front' ? 'FRONT' : (S.target === 'back' ? 'BACK' : 'CENTER')));
     v240bTxt(v240bE('v240hudPlays'), usable ? String(calc.playsD) : '--'); v240bTxt(v240bE('v240hudPlaysU'), unit);
     var pinLab = S.target === 'front' ? (v240bLang() === 'en' ? 'Front' : '앞핀') : (S.target === 'back' ? (v240bLang() === 'en' ? 'Back' : '뒷핀') : (v240bLang() === 'en' ? 'Center' : '중핀'));
     var tgtNum = S.target === 'front' ? (usable ? fNum : '--') : (S.target === 'back' ? (usable ? bNum : '--') : (usable ? cNum : '--'));
@@ -38654,6 +38934,7 @@ body.v240.v239-score-on #v232Top #v239CourseBarBtn { display: none !important; }
         var oAT = activateTab;
         activateTab = function (target) {
           var r = oAT.apply(this, arguments);
+          try { v240bScoreHeaderFix(); } catch (_) {}
           try {
             var cur = target === 'wind' ? 'green' : target;
             if (cur === 'putt') { v240bPuttLowPower(true); v240bPuttRender(); }
