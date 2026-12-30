@@ -5943,7 +5943,6 @@ body.v240.v239-play-on #v232Top #gpsCourseSuggestBox { display: none !important;
 .v240-mapwrap { position: relative; flex: 1 1 auto; min-height: 88px; overflow: hidden; background: #0A1A10; cursor: pointer; touch-action: manipulation; }
 .v240-map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .v240-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-body.v240 #v234MapBigSvg { visibility: hidden; }
 .v240-bigcanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: #071A0E; }
 body.v240 .v234-mapbig-wrap { position: relative; }
 .v240-map-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 12px; text-align: center; background: #0A1A10; }
@@ -6285,6 +6284,104 @@ body.theme-outdoor.v240 #tab-score .score-cell, body.theme-outdoor.v240 #tab-sco
 body.theme-outdoor.v240 #tab-score .stats-mini, body.theme-outdoor.v240 #tab-profile .v232-panel,
 body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab-profile .v234-path-tile { background: #FFFFFF !important; color: #0A1A10 !important; }
 
+/* =====================================================================
+   #9675/#9683 — PLAY 홀 지도 최종 기준: 고급스럽고 심플한 2D 벡터 SVG 지도
+   · 배경 #13291E · 러프 #254532 · 페어웨이 #699255 · 그린 #A6CC72
+     벙커 #EBE0B9 · 워터 #16465F · 전략 경로 #B7F64D
+   · 지도 카드 헤더(홀 지도 + 부제 + SAFE/ATTACK) · 하단 범례 · 공략 안내
+   ===================================================================== */
+.v240-mapcard { padding: 0 !important; gap: 0; }
+.v240-maphead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 14px 7px; min-width: 0; }
+.v240-mh-l { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v240-mh-title { font-size: 17px; font-weight: 800; color: var(--t-text); letter-spacing: -.01em; line-height: 1.15; }
+.v240-mh-sub { font-size: 11px; font-weight: 600; color: var(--t-sub); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.v240-seg { flex: none; display: inline-flex; align-items: center; gap: 0; padding: 3px; border-radius: 999px; border: 1px solid var(--t-border-soft); background: var(--t-surface2); }
+.v240-seg-btn {
+  appearance: none; -webkit-appearance: none; height: 30px; padding: 0 12px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--t-sub); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .04em; line-height: 1;
+  cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+.v240-seg-btn.on { background: var(--t-lime); color: var(--t-lime-ink); }
+body.theme-outdoor .v240-seg { background: #FFFFFF; border-color: rgba(10,26,16,0.10); }
+body.theme-outdoor .v240-seg-btn { color: #4C6252; }
+body.theme-outdoor .v240-seg-btn.on { background: #B8F84A; color: #0A1A10; }
+.v240-mapwrap { border-radius: 12px; margin: 0 10px; border: 1px solid var(--t-border-soft); }
+.v240-mapsvg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.v240-maplegend { flex: none; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 6px 12px 0; font-size: 11px; font-weight: 600; color: var(--t-sub); line-height: 1.2; }
+.v240-maplegend.hidden { display: none !important; }
+.v240-lgi { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.v240-lgi.hidden { display: none !important; }
+.v240-lgi-line { display: inline-block; width: 18px; height: 0; border-top: 2px dashed var(--t-accent-text); }
+.v240-lgi-sq { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.v240-lgi-sq.bk { background: #EBE0B9; }
+.v240-lgi-sq.wt { background: #2E6E8E; }
+.v240-mapbar { border-top: 0 !important; padding: 7px 14px 9px !important; background: transparent !important; }
+@media (max-width: 360px) {
+  .v240-maphead { padding: 9px 10px 7px; }
+  .v240-mh-title { font-size: 15px; }
+  .v240-mh-sub { font-size: 10px; }
+  .v240-seg { padding: 2px; }
+  .v240-seg-btn { height: 26px; padding: 0 9px; font-size: 11px; }
+  .v240-mapwrap { margin: 0 8px; }
+  .v240-maplegend { padding: 6px 8px 0; gap: 10px; font-size: 10px; }
+  .v240-lgi-line { width: 14px; }
+  .v240-mapbar { padding: 7px 10px 9px !important; }
+}
+
+/* =====================================================================
+   #9721 AIMX v24.0 SIMPLE — 클럽 선택·샷 기록·AI 클럽 추천·내 클럽 UI 비노출
+   (기존 데이터(localStorage golf_club_* 등)와 DOM 은 삭제하지 않고 숨김만)
+   ===================================================================== */
+body.v240 .v240-hide { display: none !important; }
+body.v240 #tab-profile { display: none !important; }
+body.v240 #clubSetupCard, body.v240 #clubSetupModal, body.v240 #clubEditor,
+body.v240 #v232StartClubs, body.v240 .v233-setup-card { display: none !important; }
+body.v240 #bottomNav.bottom-nav { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+body.v240 .v240-mapsvg { border-radius: 12px; }
+body.v240 svg#v234MapBigSvg { width: 100%; max-height: 56vh; display: block; border-radius: 16px; background: #13291E; border: 1px solid rgba(255,255,255,0.08); }
+
+/* 320·짧은 화면 추가 압축 (#9721 후 지도 헤더/범례 포함 노스크롤) */
+@media (max-width: 360px) {
+  .v240-maphead { padding: 7px 10px 5px; gap: 6px; }
+  .v240-mh-title { font-size: 14px; }
+  .v240-mh-sub { font-size: 9.5px; }
+  .v240-seg { padding: 2px; }
+  .v240-seg-btn { height: 24px; padding: 0 8px; font-size: 10.5px; }
+  .v240-maplegend { padding: 4px 8px 0; font-size: 9.5px; gap: 8px; }
+  .v240-mapbar { padding: 5px 10px 7px !important; }
+  .v240-mb-text { font-size: 12px; }
+  .v240-mb-ico svg { width: 15px; height: 15px; }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  .v240-play { gap: 5px; }
+  .v240-dcard { min-height: 62px; padding: 4px 4px 3px; }
+  .v240-dn { font-size: 44px; }
+  .v240-pl { margin-top: -7px; }
+  .v240-pl-num { font-size: 72px; }
+  .v240-cc { padding: 5px 9px; min-height: 42px; }
+  .v240-lie-btn { height: 36px; }
+  .v240-lie { margin-top: -3px; }
+  .v240-mapwrap { min-height: 80px; }
+  .v240-mapbar { padding: 4px 10px 6px !important; }
+  .v240-gpsnote.on { font-size: 11px; }
+  body.v240 #bottomNav .bnav-btn { min-height: 36px !important; }
+  body.v240.v239-play-on .wrap { padding-bottom: calc(44px + env(safe-area-inset-bottom)) !important; }
+}
+@media (max-width: 360px) and (max-height: 640px) {
+  body.v240.v239-play-on .wrap { padding-top: 4px !important; padding-bottom: calc(40px + env(safe-area-inset-bottom)) !important; }
+  .v240-play { gap: 4px; }
+  body.v240.v239-play-on #v232Top .v239-coursebar-btn .v239-cb-name { font-size: 22px !important; line-height: 1.05 !important; }
+  body.v240.v239-play-on #v232Top .v239-coursebar-btn { padding-top: 4px !important; padding-bottom: 2px !important; }
+  .v240-dcard { padding: 2px 4px 2px; min-height: 60px; }
+  .v240-dn { line-height: 1.0; margin-top: 0; }
+  .v240-du { margin-top: 0; line-height: 1.05; }
+  .v240-cc { padding: 4px 9px; min-height: 40px; }
+  .v240-lie-btn { height: 34px; }
+  .v240-maphead { padding: 5px 10px 4px; }
+  .v240-maplegend { padding: 3px 8px 0; }
+  .v240-mapbar { padding: 3px 10px 5px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -6539,12 +6636,24 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
         </div>
 
         <div class="v240-mapcard" id="v240MapCard">
-          <div class="v240-mapwrap" id="v240MapWrap" role="button" tabindex="0" aria-label="실측 홀 지도 확대">
-            <canvas id="v240MapCanvas" class="v240-canvas" role="img" aria-label="실측 홀 지도" data-rendered="0" data-fairway="0" data-hazards="0" data-shape="none" data-src=""></canvas>
+          <div class="v240-maphead">
+            <div class="v240-mh-l">
+              <b class="v240-mh-title" id="v240MapTitle">홀 지도</b>
+              <span class="v240-mh-sub" id="v240MapSub">실측 홀 데이터 확인 중</span>
+            </div>
+            <div class="v240-seg" id="v240StratSeg" role="radiogroup" aria-label="공략 전략 (SAFE · ATTACK)">
+              <button type="button" class="v240-seg-btn" id="v240StratSafe" data-v240-strat="safe" role="radio" aria-checked="false" data-focus-key="v240-strat-safe">SAFE</button>
+              <button type="button" class="v240-seg-btn on" id="v240StratAttack" data-v240-strat="attack" role="radio" aria-checked="true" data-focus-key="v240-strat-attack">ATTACK</button>
+            </div>
+          </div>
+          <div class="v240-mapwrap" id="v240MapWrap" role="button" tabindex="0" aria-label="홀 지도 확대">
+            <svg id="v240Map" class="v240-mapsvg" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="홀 지도" data-rendered="0" data-fairway="0" data-hazards="0" data-shape="none" data-src=""></svg>
             <div class="v240-map-empty hidden" id="v240MapEmpty"><b id="v240MapEmptyTitle">코스 지도 데이터 없음</b><span id="v240MapEmptySub">실측 홀 데이터가 없어 지도를 표시하지 않습니다</span></div>
-            <div class="v240-map-shape hidden" id="v240MapShape"><b id="v240MapShapeTxt">우측 도그렉</b></div>
-            <div class="v240-compass hidden" id="v240Compass" aria-hidden="true"><span class="v240-compass-n">N</span><span class="v240-compass-arrow" id="v240CompassArrow">▲</span></div>
-            <span class="v240-map-src hidden" id="v240MapSrc"></span>
+          </div>
+          <div class="v240-maplegend hidden" id="v240MapLegend">
+            <span class="v240-lgi"><i class="v240-lgi-line" aria-hidden="true"></i>전략 경로</span>
+            <span class="v240-lgi" id="v240LgBunker"><i class="v240-lgi-sq bk" aria-hidden="true"></i>벙커</span>
+            <span class="v240-lgi" id="v240LgWater"><i class="v240-lgi-sq wt" aria-hidden="true"></i>워터</span>
           </div>
           <div class="v240-mapbar">
             <span class="v240-mb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6"/></svg></span>
@@ -8115,12 +8224,6 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
         <button class="btn-icon" id="settingsClose" type="button" data-i18n-aria="settings_close_aria" aria-label="설정 닫기"><span class="ico-w" aria-hidden="true"><svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span></button>
       </div>
 
-      <!-- v24.0 (#9317): PLAY 간결화로 옮긴 보조 진입 — 내 클럽(탭) · 샷 도구(공격/안정·클럽·기록) -->
-      <div class="v240-setlinks" id="v240SetLinks">
-        <button type="button" class="v240-setlink" id="v240MyClubsBtn"><span class="v240-sl-t">내 클럽</span><span class="v240-sl-s">등록 클럽 · 비거리 · ↑↓ 순서 변경</span><span class="v240-sl-a" aria-hidden="true">›</span></button>
-        <button type="button" class="v240-setlink" id="v240ToolsBtn"><span class="v240-sl-t">샷 도구</span><span class="v240-sl-s">공격/안정 추천 · 클럽 바꾸기 · 샷 기록</span><span class="v240-sl-a" aria-hidden="true">›</span></button>
-      </div>
-
       <div class="settings-row settings-lang-row" id="langRow">
         <div class="settings-row-label" data-i18n="lang_label">언어</div>
     <div class="lang-group" id="langBar" role="group" data-i18n-aria="lang_label" aria-label="언어">
@@ -8402,18 +8505,6 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     </div>
   </div>
 
-
-  <!-- v24.0 (#9317): 샷 도구 모달 — 기존 v23.9 PLAY 도구(공격/안정·클럽 바꾸기·샷 기록)를 그대로 옮겨 담는다 -->
-  <div class="modal hidden" id="v240ToolsModal" role="dialog" aria-modal="true" aria-labelledby="v240ToolsTitle">
-    <div class="modal-card v240-tools-card">
-      <div class="modal-head">
-        <div><div class="plays-label">AIMX · SHOT TOOLS</div><div class="lock-title" id="v240ToolsTitle">샷 도구</div></div>
-        <button class="btn-icon" id="v240ToolsClose" type="button" aria-label="닫기">×</button>
-      </div>
-      <div class="status-line">기존 PLAY 도구 — 공격/안정 전략 · 클럽 바꾸기 · 샷 기록</div>
-      <div class="v240-tools-body" id="v240ToolsBody"></div>
-    </div>
-  </div>
 
   <!-- v23.4: 홀 지도 확대 모달 -->
   <div class="modal hidden" id="v234MapModal" role="dialog" aria-modal="true" aria-labelledby="v234MapTitle">
@@ -34779,7 +34870,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: '기온', lie: '라이', lie_flat: '평지', lie_up: '오르막', lie_down: '내리막',
       dogleg_r: '우측 도그렉', dogleg_l: '좌측 도그렉', straight: '스트레이트', green_only: '그린·티 실측',
       src_osm: 'OSM 실측 홀 데이터', src_db: '그린·티 실측',
-      st_center: '페어웨이 중앙 공략', st_green: '그린 중앙 공략', st_front: '그린 앞쪽 공략', st_back: '그린 뒤쪽 공략',
+      st_center: '페어웨이 중앙 공략', st_safe: '페어웨이 중앙 공략', st_green: '그린 중앙 공략', atk_center: '그린 중앙 공략', st_front: '그린 앞쪽 공략', st_back: '그린 뒤쪽 공략', map_water: '워터', map_green: '그린', map_tee: '티',
       plain: '페어웨이 유지', hz_r_bunker: '우측 벙커 주의', hz_l_bunker: '좌측 벙커 주의', hz_r_water: '우측 워터 주의', hz_l_water: '좌측 워터 주의',
       nodata_title: '코스 지도 데이터 없음', nodata_sub: '실측 홀 데이터가 없어 지도를 표시하지 않습니다', nodata_strategy: '코스 지도 데이터 없음', loading: '코스 데이터를 불러오는 중',
       map_aria: '실측 홀 지도', map_aria_no: '홀 지도 데이터 없음', expand_aria: '실측 홀 지도 확대' },
@@ -34787,7 +34878,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: 'Temp', lie: 'Lie', lie_flat: 'Flat', lie_up: 'Uphill', lie_down: 'Downhill',
       dogleg_r: 'Right dogleg', dogleg_l: 'Left dogleg', straight: 'Straight', green_only: 'Green · tee measured',
       src_osm: 'OSM measured hole', src_db: 'Green · tee measured',
-      st_center: 'Aim fairway center', st_green: 'Aim green center', st_front: 'Aim front of green', st_back: 'Aim back of green',
+      st_center: 'Aim fairway center', st_safe: 'Aim fairway center', st_green: 'Aim green center', atk_center: 'Aim green center', st_front: 'Aim front of green', st_back: 'Aim back of green', map_water: 'Water', map_green: 'Green', map_tee: 'Tee',
       plain: 'Hold the fairway', hz_r_bunker: 'Right bunker', hz_l_bunker: 'Left bunker', hz_r_water: 'Right water', hz_l_water: 'Left water',
       nodata_title: 'No course map data', nodata_sub: 'No measured hole data — no map is drawn', nodata_strategy: 'No course map data', loading: 'Loading course data',
       map_aria: 'Measured hole map', map_aria_no: 'No hole map data', expand_aria: 'Open measured hole map' },
@@ -34795,7 +34886,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: '気温', lie: 'ライ', lie_flat: '平坦', lie_up: '登り', lie_down: '下り',
       dogleg_r: '右ドッグレッグ', dogleg_l: '左ドッグレッグ', straight: 'ストレート', green_only: 'グリーン·ティ実測',
       src_osm: 'OSM 実測ホール', src_db: 'グリーン·ティ実測',
-      st_center: 'フェアウェイ中央攻め', st_green: 'グリーン中央攻め', st_front: 'グリーン手前攻め', st_back: 'グリーン奥攻め',
+      st_center: 'フェアウェイ中央攻め', st_safe: 'フェアウェイ中央攻め', st_green: 'グリーン中央攻め', atk_center: 'グリーン中央攻め', st_front: 'グリーン手前攻め', st_back: 'グリーン奥攻め', map_water: 'ウォーター', map_green: 'グリーン', map_tee: 'ティー',
       plain: 'フェアウェイキープ', hz_r_bunker: '右バンカー注意', hz_l_bunker: '左バンカー注意', hz_r_water: '右ウォーター注意', hz_l_water: '左ウォーター注意',
       nodata_title: 'コース地図データなし', nodata_sub: '実測ホールデータがないため地図を表示しません', nodata_strategy: 'コース地図データなし', loading: 'コースデータ読込中',
       map_aria: '実測ホール地図', map_aria_no: 'ホール地図データなし', expand_aria: '実測ホール地図を拡大' },
@@ -34803,7 +34894,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: '气温', lie: '球位', lie_flat: '平地', lie_up: '上坡', lie_down: '下坡',
       dogleg_r: '右狗腿', dogleg_l: '左狗腿', straight: '直道', green_only: '仅实测果岭·发球台',
       src_osm: 'OSM 实测球洞', src_db: '果岭·发球台实测',
-      st_center: '攻球道中央', st_green: '攻果岭中央', st_front: '攻果岭前部', st_back: '攻果岭后部',
+      st_center: '攻球道中央', st_safe: '攻球道中央', st_green: '攻果岭中央', atk_center: '攻果岭中央', st_front: '攻果岭前部', st_back: '攻果岭后部', map_water: '水障碍', map_green: '果岭', map_tee: '发球台',
       plain: '保住球道', hz_r_bunker: '右侧沙坑注意', hz_l_bunker: '左侧沙坑注意', hz_r_water: '右侧水障碍注意', hz_l_water: '左侧水障碍注意',
       nodata_title: '无球场地图数据', nodata_sub: '无实测球洞数据，因此不显示地图', nodata_strategy: '无球场地图数据', loading: '正在加载球场数据',
       map_aria: '实测球洞地图', map_aria_no: '无球洞地图数据', expand_aria: '放大实测球洞地图' },
@@ -34811,7 +34902,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: '氣溫', lie: '球位', lie_flat: '平地', lie_up: '上坡', lie_down: '下坡',
       dogleg_r: '右狗腿', dogleg_l: '左狗腿', straight: '直道', green_only: '僅實測果嶺·發球台',
       src_osm: 'OSM 實測球洞', src_db: '果嶺·發球台實測',
-      st_center: '攻球道中央', st_green: '攻果嶺中央', st_front: '攻果嶺前部', st_back: '攻果嶺後部',
+      st_center: '攻球道中央', st_safe: '攻球道中央', st_green: '攻果嶺中央', atk_center: '攻果嶺中央', st_front: '攻果嶺前部', st_back: '攻果嶺後部', map_water: '水障礙', map_green: '果嶺', map_tee: '發球台',
       plain: '保住球道', hz_r_bunker: '右側沙坑注意', hz_l_bunker: '左側沙坑注意', hz_r_water: '右側水障礙注意', hz_l_water: '左側水障礙注意',
       nodata_title: '無球場地圖資料', nodata_sub: '無實測球洞資料，因此不顯示地圖', nodata_strategy: '無球場地圖資料', loading: '正在載入球場資料',
       map_aria: '實測球洞地圖', map_aria_no: '無球洞地圖資料', expand_aria: '放大實測球洞地圖' },
@@ -34819,7 +34910,7 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       temp: 'Temp.', lie: 'Appui', lie_flat: 'Plat', lie_up: 'Montée', lie_down: 'Descente',
       dogleg_r: 'Dogleg droite', dogleg_l: 'Dogleg gauche', straight: 'Droit', green_only: 'Green · départ mesurés',
       src_osm: 'Trou mesuré OSM', src_db: 'Green · départ mesurés',
-      st_center: 'Viser le centre du fairway', st_green: 'Viser le centre du green', st_front: 'Viser l’avant du green', st_back: 'Viser l’arrière du green',
+      st_center: 'Viser le centre du fairway', st_safe: 'Viser le centre du fairway', st_green: 'Viser le centre du green', atk_center: 'Viser le centre du green', st_front: 'Viser l’avant du green', st_back: 'Viser l’arrière du green', map_water: 'Eau', map_green: 'Green', map_tee: 'Départ',
       plain: 'Garder le fairway', hz_r_bunker: 'Bunker à droite', hz_l_bunker: 'Bunker à gauche', hz_r_water: 'Eau à droite', hz_l_water: 'Eau à gauche',
       nodata_title: 'Pas de carte du parcours', nodata_sub: 'Pas de données de trou mesurées — aucune carte affichée', nodata_strategy: 'Pas de carte du parcours', loading: 'Chargement du parcours',
       map_aria: 'Carte du trou mesurée', map_aria_no: 'Pas de carte du trou', expand_aria: 'Agrandir la carte du trou' }
@@ -34853,10 +34944,11 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
   var v240DemoAttached = '';
   function v240S() {
     if (!v240St) {
-      var tg = 'center', lie = 'flat';
+      var tg = 'center', lie = 'flat', strat = 'safe';
       try { var a = store.get('golf_v240_target'); if (a === 'front' || a === 'center' || a === 'back') tg = a; } catch (_) {}
       try { var b = store.get('golf_v240_lie'); if (b === 'flat' || b === 'up' || b === 'down') lie = b; } catch (_) {}
-      v240St = { target: tg, lie: lie };
+      try { var c = store.get('golf_v240_strat'); if (c === 'safe' || c === 'attack') strat = c; } catch (_) {}
+      v240St = { target: tg, lie: lie, strat: strat };
     }
     return v240St;
   }
@@ -34865,6 +34957,13 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     v240S().target = tg;
     try { store.set('golf_v240_target', tg); } catch (_) {}
     try { v240MaybeFetchSlope(true); } catch (_) {}
+    try { v240RenderPlay(); } catch (_) {}
+    return true;
+  }
+  function v240SetStrat(strat) {
+    if (strat !== 'safe' && strat !== 'attack') return false;
+    v240S().strat = strat;
+    try { store.set('golf_v240_strat', strat); } catch (_) {}
     try { v240RenderPlay(); } catch (_) {}
     return true;
   }
@@ -35157,42 +35256,23 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     var thr = Math.max(5, (frame.tee ? Math.abs(frame.tee.y) : 60) * 0.06);
     return avx > thr ? 'dogleg-right' : (avx < -thr ? 'dogleg-left' : 'straight');
   }
-  function v240DrawMapSvg(svg, big, calc) { return v240DrawMapCanvas(svg, big, calc); }
-  // ===== 2x HiDPI <canvas> 실사풍 홀 지도 (검증된 실측 좌표만 · #9447 최종 기준) =====
-  //   · 숲 바닥 #071A0E + 잔디 노이즈 → 가장자리 숲 캐노피(불규칙 브러시·잎 질감) → 실측 지형만 위에
-  //   · 페어웨이 #2E7D32(다층 그라데이션 + 깎기 줄무늬) · 그린 #66BB6A · 벙커 #E8DCC3 · 워터 #1565C0~#0A2E4E
-  //   · 오버레이: 라임 점선 공략선 · 흰 현재위치 · 라임 핀/깃발. 데이터 없으면 아무것도 그리지 않는다.
-  function v240CtxPath(ctx, pts, closed) {
-    var n = pts.length; if (n < 2) return;
-    ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    if (n === 2) { ctx.lineTo(pts[1].x, pts[1].y); return; }
-    var t = 1 / 6, cnt = closed ? n : n - 1;
-    for (var i = 0; i < cnt; i++) {
-      var p0 = closed ? pts[(i - 1 + n) % n] : pts[Math.max(0, i - 1)];
-      var p1 = pts[i];
-      var p2 = closed ? pts[(i + 1) % n] : pts[Math.min(n - 1, i + 1)];
-      var p3 = closed ? pts[(i + 2) % n] : pts[Math.min(n - 1, i + 2)];
-      ctx.bezierCurveTo(p1.x + (p2.x - p0.x) * t, p1.y + (p2.y - p0.y) * t, p2.x - (p3.x - p1.x) * t, p2.y - (p3.y - p1.y) * t, p2.x, p2.y);
-    }
-    if (closed) ctx.closePath();
-  }
-  function v240DrawMapCanvas(cv, big, calc) {
+  function v240DrawMapCanvas(cv, big, calc) { return v240DrawMapSvg(cv, big, calc); }
+  // ===== #9675/#9683 최종 기준: 고급스럽고 심플한 2D 벡터 SVG 홀 지도 (검증된 실측 좌표만) =====
+  //   배경 #13291E · 러프 #254532 · 페어웨이 #699255 · 그린 #A6CC72 · 벙커 #EBE0B9 · 워터 #16465F · 경로 #B7F64D
+  //   SAFE/ATTACK: 기존(v23.9) 공략 계산(전략별 목표·추천 클럽)에 따라 목표 지점 원 위치만 바뀐다 (홀 지형 고정)
+  function v240DrawMapSvg(cv, big, calc) {
     if (!cv) return false;
+    try { cv.innerHTML = ''; } catch (_) {}
+    try { cv.removeAttribute('data-shape'); } catch (_) {}
     var h = null; try { h = currentHoleObj(); } catch (_) {}
     var frame = null; try { frame = (h && h.g && h.g.length >= 3 && h.c) ? holeLocalFrame(h) : null; } catch (_) {}
-    var ctx = null; try { ctx = cv.getContext ? cv.getContext('2d') : null; } catch (_) {}
     var setAttrs = function (rendered, fw, hz, shape, src) {
       try {
         cv.setAttribute('data-rendered', rendered); cv.setAttribute('data-fairway', fw); cv.setAttribute('data-hazards', hz);
-        cv.setAttribute('data-shape', shape); if (src) cv.setAttribute('data-src', src);
+        cv.setAttribute('data-shape', shape); if (src != null) cv.setAttribute('data-src', src);
       } catch (_) {}
     };
-    if (!frame || !ctx) {
-      if (ctx) { try { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width || 1, cv.height || 1); } catch (_) {} }
-      setAttrs('0', '0', '0', 'none', '');
-      return false;
-    }
+    if (!frame) { setAttrs('0', '0', '0', 'none', ''); return false; }
     var geo = v240MapGeom(h, frame);
     var shape = v240MapShapeOf(geo, frame);
     var hasFair = geo.fair.length > 0;
@@ -35229,6 +35309,12 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       }
     }
     routeLocal.push(tLocal || { x: 0, y: 0 });
+    // SAFE / ATTACK (#9721) — 클럽 추천 없이 해저드·페어웨이·그린 기준 목표 지점 전환 (홀 지형 고정)
+    var strat = 'safe'; try { strat = v240S().strat || 'safe'; } catch (_) {}
+    var frontLocal = null;
+    try { if (strat === 'safe') { var fp = v239GreenFrontPoint(h); if (fp && fp.lat != null) frontLocal = frame.toLocal(fp.lat, fp.lon); } } catch (_) { frontLocal = null; }
+    if (!frontLocal) { try { frontLocal = { x: 0, y: 0 }; } catch (_) {} }
+    var ringLocal = (strat === 'safe') ? frontLocal : (tLocal || { x: 0, y: 0 });
     // fit 에 쓰는 점들
     var fitPts = [];
     for (var i = 0; i < geo.fair.length; i++) for (var a = 0; a < geo.fair[i].length; a++) fitPts.push(geo.fair[i][a]);
@@ -35238,20 +35324,16 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     if (me) fitPts.push(me);
     if (tLocal) fitPts.push(tLocal);
     if (!fitPts.length) fitPts = frame.ring.slice(0);
-    if (!v240RealDom()) {
-      setAttrs('1', String(geo.fair.length), String(geo.haz.length), shape, hasFair ? 'osm' : 'db');
-      return true;
-    }
+    if (!v240RealDom()) { setAttrs('1', String(geo.fair.length), String(geo.haz.length), shape, hasFair ? 'osm' : 'db'); return true; }
     var rect = null; try { rect = cv.getBoundingClientRect ? cv.getBoundingClientRect() : null; } catch (_) {}
     var W = Math.round((rect && rect.width) || (big ? 320 : 360));
-    var H = Math.round((rect && rect.height) || (big ? 420 : 240));
-    if (W < 40) W = 360; if (H < 40) H = 240;
-    var dpr = 2; try { dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 2)); } catch (_) {}
-    try { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } catch (_) {}
-    try { ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); cv.setAttribute('aria-label', v240T('map_aria')); } catch (_) {}
+    var H = Math.round((rect && rect.height) || (big ? 400 : 200));
+    if (W < 40) W = 360; if (H < 40) H = 200;
+    try { cv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); cv.setAttribute('preserveAspectRatio', big ? 'xMidYMid meet' : 'xMidYMid slice'); cv.setAttribute('aria-label', v240T('map_aria')); } catch (_) {}
+    var A = function (parent, tag, attrs) { return v239SvgEl(parent, tag, attrs); };
 
     // ---- 최적 방향(φ): 홀(티→그린)을 왼쪽 아래 → 오른쪽 위 대각선으로 눕혀 가장 크게 채운다 ----
-    var padX = big ? 24 : 18, padY = big ? 24 : 16;
+    var padX = big ? 26 : 22, padY = big ? 30 : 24;
     var bestPhi = 0, bestSc = -1;
     for (var phi = 0; phi <= 78; phi += 3) {
       var cr = Math.cos(phi * Math.PI / 180), sr = Math.sin(phi * Math.PI / 180);
@@ -35277,17 +35359,15 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     var ox = W / 2 - ((rminx + rmaxx) / 2) * sc;
     var oy = H / 2 + ((rminy + rmaxy) / 2) * sc;
     var S = function (p) { return { x: ox + (p.x * cph + p.y * sph) * sc, y: oy - (-p.x * sph + p.y * cph) * sc }; };
-    // 그린 확대(그린·티만 실측일 때): 실측 그린 폴리곤을 확대해 보여준다(출처 표기 유지)
     var gc = S({ x: 0, y: 0 });
     var gMag = 1;
     if (!hasFair) {
       var gB = v240BBox(frame.ring);
       var gPx = Math.max(gB.w, gB.h) * sc;
-      var want = Math.min(W, H) * (big ? 0.36 : 0.30);
+      var want = Math.min(W, H) * (big ? 0.34 : 0.26);
       gMag = Math.max(1, Math.min(6, want / Math.max(1, gPx)));
     }
     var SG = function (p) { var q3 = S(p); if (gMag === 1) return q3; return { x: gc.x + (q3.x - gc.x) * gMag, y: gc.y + (q3.y - gc.y) * gMag }; };
-
     var fairS = [], hazS = [], ringS = [], routeS = [];
     for (var i2 = 0; i2 < geo.fair.length; i2++) fairS.push(geo.fair[i2].map(S));
     for (var j2 = 0; j2 < geo.haz.length; j2++) hazS.push({ kind: geo.haz[j2].kind, pts: geo.haz[j2].pts.map(S) });
@@ -35295,114 +35375,28 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     for (var o2 = 0; o2 < routeLocal.length; o2++) routeS.push(S(routeLocal[o2]));
     var teeS = frame.tee ? S(frame.tee) : null;
     var meS = me ? S(me) : null;
-    var tgS = tLocal ? S(tLocal) : gc;
 
-    var rnd = v240Rng((Number(hole) || 1) * 7919 + (hasFair ? 31 : 7) + (big ? 101 : 0));
-    var U = big ? 1.3 : 1;   // 확대 모달 스케일
-    var cx0 = ctx;
+    var COL = { bg: '#13291E', rough: '#254532', fair: '#699255', green: '#A6CC72', bunker: '#EBE0B9', water: '#16465F', path: '#B7F64D', white: '#FFFFFF' };
+    var idp = 'v240m' + (big ? 'B' : 'S');
+    var defs = A(cv, 'defs', {});
+    // 페어웨이 깎기 줄무늬 패턴(은은한 잔디 결)
+    var pat = A(defs, 'pattern', { id: idp + '-st', width: big ? 16 : 11, height: big ? 16 : 11, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(36)' });
+    A(pat, 'rect', { width: big ? 8 : 5.5, height: big ? 16 : 11, fill: '#FFFFFF', 'fill-opacity': 0.06 });
+    A(pat, 'rect', { x: big ? 8 : 5.5, width: big ? 8 : 5.5, height: big ? 16 : 11, fill: '#0A1F14', 'fill-opacity': 0.07 });
 
-    // ---------- 0. 숲 바닥: 어두운 그라데이션 + 미세 잔디 노이즈 ----------
-    var bgG = cx0.createLinearGradient(0, 0, W * 0.35, H);
-    bgG.addColorStop(0, '#0A2314'); bgG.addColorStop(0.45, '#071A0E'); bgG.addColorStop(1, '#05130B');
-    cx0.fillStyle = bgG; cx0.fillRect(0, 0, W, H);
-    var nGrain = Math.round(W * H / 34);
-    for (var gi = 0; gi < nGrain; gi++) {
-      var gx0 = rnd() * W, gy0 = rnd() * H, gw = 0.8 + rnd() * 1.8;
-      cx0.fillStyle = rnd() < 0.55 ? 'rgba(120,180,100,' + (0.015 + rnd() * 0.03).toFixed(3) + ')' : 'rgba(0,10,5,' + (0.03 + rnd() * 0.05).toFixed(3) + ')';
-      cx0.fillRect(gx0, gy0, gw, gw);
+    // ---- 1. 배경 #13291E + 은은한 지형선(등고선 느낌) ----
+    A(cv, 'rect', { x: 0, y: 0, width: W, height: H, fill: COL.bg });
+    var gC = A(cv, 'g', { 'pointer-events': 'none', fill: 'none' });
+    var nCont = 5;
+    for (var c0 = 0; c0 < nCont; c0++) {
+      var y0 = H * (0.16 + c0 * 0.18) + ((hole * 7 + c0 * 13) % 9 - 4);
+      A(gC, 'path', { d: 'M -12 ' + (y0 + 16).toFixed(1) + ' Q ' + (W * 0.42).toFixed(1) + ' ' + (y0 - 14).toFixed(1) + ' ' + (W * 0.62).toFixed(1) + ' ' + (y0 + 4).toFixed(1) + ' T ' + (W + 12).toFixed(1) + ' ' + (y0 - 8).toFixed(1), stroke: '#FFFFFF', 'stroke-opacity': 0.055, 'stroke-width': 1 });
     }
 
-    // ---------- 1. 숲 테두리: 어두운 가장자리 비네트 + 불규칙 잎 브러시 (원형 도트 0개) ----------
-    //   · 가장자리 어둠 그라데이션(#04120A → 투명) + 작은 잎사귀 타원 브러시만.
-    //   · 페어웨이·워터·벙커·그린은 이 뒤에 불투명하게 그려지므로 숲이 지형을 덮지 않는다.
-    var band = big ? 56 : 40;
-    var edgeGrad = function (x0, y0, x1, y1, a0, len) {
-      var g = cx0.createLinearGradient(x0, y0, x1, y1);
-      g.addColorStop(0, 'rgba(4,18,10,' + a0 + ')');
-      g.addColorStop(0.55, 'rgba(4,18,10,' + (a0 * 0.55).toFixed(3) + ')');
-      g.addColorStop(1, 'rgba(4,18,10,0)');
-      return g;
-    };
-    cx0.fillStyle = edgeGrad(0, 0, 0, band * 1.9, 0.92); cx0.fillRect(0, 0, W, band * 1.9);
-    cx0.fillStyle = edgeGrad(0, H, 0, H - band * 1.9, 0.92); cx0.fillRect(0, H - band * 1.9, W, band * 1.9);
-    cx0.fillStyle = edgeGrad(0, 0, band * 1.9, 0, 0.92); cx0.fillRect(0, 0, band * 1.9, H);
-    cx0.fillStyle = edgeGrad(W, 0, W - band * 1.9, 0, 0.92); cx0.fillRect(W - band * 1.9, 0, band * 1.9, H);
-    // 모서리 어둠(자연스러운 비네트)
-    var vg = cx0.createRadialGradient(W / 2, H * 0.52, Math.min(W, H) * 0.34, W / 2, H * 0.52, Math.max(W, H) * 0.72);
-    vg.addColorStop(0, 'rgba(4,18,10,0)'); vg.addColorStop(1, 'rgba(4,18,10,0.62)');
-    cx0.fillStyle = vg; cx0.fillRect(0, 0, W, H);
-
-    var oc = null, o = null;
-    try {
-      oc = document.createElement('canvas'); oc.width = cv.width; oc.height = cv.height;
-      o = oc.getContext('2d'); o.setTransform(dpr, 0, 0, dpr, 0, 0);
-    } catch (_) { oc = null; o = null; }
-    if (o) {
-      var phase = (Number(hole) || 1) * 1.37;
-      var canopyAt = function (x, y) {
-        var d = Math.min(x, W - x, y, H - y);
-        var nz = Math.sin(x * 0.043 + phase) * 0.5 + Math.sin(y * 0.051 + phase * 0.7) * 0.5 + Math.sin((x + y) * 0.028 + phase * 1.9) * 0.5;
-        var lim = band + nz * (big ? 13 : 9);
-        return Math.max(0, Math.min(1, (lim - d) / (big ? 22 : 15)));
-      };
-      var rgbaOf = function (r_, g_, b_, a_) { return 'rgba(' + r_ + ',' + g_ + ',' + b_ + ',' + a_ + ')'; };
-      // 잎사귀 브러시 스탬프: 작은 회전 타원 여러 개(불규칙) — 원형 도트 아님
-      var makeLeafStamp = function (cr, cg, cb) {
-        var sc0 = 44, c0 = document.createElement('canvas'); c0.width = c0.height = sc0;
-        var g0 = c0.getContext('2d');
-        try { g0.filter = 'blur(0.6px)'; } catch (_) {}
-        for (var i = 0; i < 18; i++) {
-          var lx = sc0 / 2 + (rnd() - 0.5) * 24, ly = sc0 / 2 + (rnd() - 0.5) * 24;
-          var la = rnd() * Math.PI, ll = 2.6 + rnd() * 4.2, lw = 0.9 + rnd() * 1.4;
-          g0.save(); g0.translate(lx, ly); g0.rotate(la);
-          g0.fillStyle = rgbaOf(cr, cg, cb, (0.45 + rnd() * 0.4).toFixed(2));
-          g0.beginPath(); g0.ellipse(0, 0, ll, lw, 0, 0, 6.2832); g0.fill();
-          g0.restore();
-        }
-        return c0;
-      };
-      var leafPalette = [[9, 29, 16], [12, 38, 20], [16, 48, 24], [20, 58, 28], [25, 70, 33], [36, 92, 42], [50, 108, 44]];
-      var leafStamps = [];
-      for (var sd = 0; sd < leafPalette.length; sd++) leafStamps.push(makeLeafStamp(leafPalette[sd][0], leafPalette[sd][1], leafPalette[sd][2]));
-      // 잎 브러시 스탬프 배치 (테두리 띠에만)
-      for (var st = 0; st < (big ? 900 : 620); st++) {
-        var sx1 = rnd() * W, sy1 = rnd() * H, sa = canopyAt(sx1, sy1); if (sa <= 0.08) continue;
-        var pk = rnd(), si = pk < 0.26 ? 0 : (pk < 0.52 ? 1 : (pk < 0.74 ? 2 : (pk < 0.88 ? 3 : (pk < 0.96 ? 4 : 5))));
-        if (sa < 0.5 && si > 2) si = 1 + (si % 2);
-        var ssz = (big ? 40 : 30) * (0.5 + rnd() * 0.75);
-        o.save();
-        o.translate(sx1, sy1); o.rotate(rnd() * 6.2832);
-        o.globalAlpha = Math.min(1, (0.22 + rnd() * 0.3) * (0.3 + sa * 0.7));
-        o.drawImage(leafStamps[si], -ssz / 2, -ssz / 2, ssz, ssz);
-        o.restore();
-      }
-      o.globalAlpha = 1;
-      // 가는 잎 질감 점 (1~2px 사각 — 원형 아님)
-      var leafTones = [[14, 42, 22], [18, 54, 26], [23, 66, 31], [29, 80, 37], [40, 100, 46], [10, 32, 18]];
-      var leafN = Math.round(W * H / (big ? 7 : 9));
-      for (var c3 = 0; c3 < leafN; c3++) {
-        var x3 = rnd() * W, y3 = rnd() * H, a3 = canopyAt(x3, y3); if (a3 <= 0) continue;
-        var lt = leafTones[Math.floor(rnd() * leafTones.length)];
-        o.globalAlpha = (0.05 + rnd() * 0.11) * (0.35 + a3);
-        o.fillStyle = rgbaOf(lt[0], lt[1], lt[2], 1);
-        o.fillRect(x3, y3, 0.8 + rnd() * 1.1, 0.7 + rnd() * 1.2);
-      }
-      o.globalAlpha = 1;
-      cx0.drawImage(oc, 0, 0, W, H);
-    }
-
-    // ---------- 2. 세미러프(부드러운 그라데이션 경계) + 페어웨이 ----------
-    var strokeSoft = function (pts, closed, widths, cols, blurPx) {
-      try { cx0.filter = 'blur(' + blurPx + 'px)'; } catch (_) {}
-      for (var k = 0; k < widths.length; k++) {
-        v240CtxPath(cx0, pts, closed);
-        cx0.strokeStyle = cols[k]; cx0.lineWidth = widths[k] * U; cx0.lineJoin = 'round'; cx0.lineCap = 'round'; cx0.stroke();
-      }
-      try { cx0.filter = 'none'; } catch (_) {}
-    };
+    // ---- 2. 러프(#254532) — 페어웨이 바깥 밴드 + 티 연결부 (홀 형태 고정) ----
+    var roughW = big ? 23 : 15;
     if (hasFair) {
-      // 티 → 페어웨이 시작점 연결 (세미러프 + 잔디 연결부)
-      var teeLink = null;
+      var gRough = A(cv, 'g', { 'pointer-events': 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
       if (teeS) {
         var bestP = null, bestD = Infinity;
         for (var fl1 = 0; fl1 < fairS.length; fl1++) {
@@ -35416,136 +35410,105 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
             if (dd1 < bestD) { bestD = dd1; bestP = { x: qx1, y: qy1 }; }
           }
         }
-        if (bestP && bestD > 2) teeLink = [teeS, bestP];
+        if (bestP && bestD > 1) {
+          A(gRough, 'line', { x1: teeS.x.toFixed(1), y1: teeS.y.toFixed(1), x2: bestP.x.toFixed(1), y2: bestP.y.toFixed(1), stroke: COL.rough, 'stroke-width': (big ? 26 : 17) });
+          A(gRough, 'circle', { cx: teeS.x.toFixed(1), cy: teeS.y.toFixed(1), r: (big ? 12 : 8).toFixed(1), fill: COL.rough });
+        }
       }
-      for (var f0 = 0; f0 < fairS.length; f0++) strokeSoft(fairS[f0], true, [17, 10], ['rgba(12,36,18,0.9)', 'rgba(24,62,28,0.8)'], big ? 4.4 : 2.8);
+      for (var f0 = 0; f0 < fairS.length; f0++) {
+        A(gRough, 'path', { d: v240Smooth(fairS[f0], true), fill: COL.rough, stroke: COL.rough, 'stroke-width': roughW });
+      }
+      // 페어웨이 #699255 + 은은한 잔디 결
+      for (var f2 = 0; f2 < fairS.length; f2++) {
+        var dF2 = v240Smooth(fairS[f2], true);
+        A(gRough, 'path', { d: dF2, fill: COL.fair, stroke: 'rgba(255,255,255,0.10)', 'stroke-width': 1 });
+        A(gRough, 'path', { d: dF2, fill: 'url(#' + idp + '-st)' });
+      }
+      if (teeS && teeLinkExists(fairS, teeS)) {
+        // (연결부 페어웨이 톤은 아래에서 그림)
+      }
       if (teeS) {
-        // 티 주변 세미러프 — 블러·글로우 없이 차분한 잔디 톤만
-        cx0.fillStyle = '#1C4B23'; cx0.beginPath(); cx0.arc(teeS.x, teeS.y, (big ? 13 : 8.5), 0, 6.2832); cx0.fill();
-        if (teeLink) {
-          v240CtxPath(cx0, teeLink, false);
-          cx0.strokeStyle = '#1C4B23'; cx0.lineWidth = (big ? 11 : 7.5); cx0.lineCap = 'round'; cx0.stroke();
+        // 티 → 페어웨이 시작점: 러프 밴드 안쪽을 같은 페어웨이 색으로 이어 홀 형태를 자연스럽게 연결
+        var bestP2 = null, bestD2 = Infinity;
+        for (var fl3 = 0; fl3 < fairS.length; fl3++) {
+          var r3 = fairS[fl3];
+          for (var fl4 = 0; fl4 < r3.length; fl4++) {
+            var a3 = r3[fl4], b3 = r3[(fl4 + 1) % r3.length];
+            var vx3 = b3.x - a3.x, vy3 = b3.y - a3.y, L23 = vx3 * vx3 + vy3 * vy3;
+            var tq3 = L23 > 0 ? Math.max(0, Math.min(1, ((teeS.x - a3.x) * vx3 + (teeS.y - a3.y) * vy3) / L23)) : 0;
+            var qx3 = a3.x + tq3 * vx3, qy3 = a3.y + tq3 * vy3;
+            var dd3 = Math.hypot(teeS.x - qx3, teeS.y - qy3);
+            if (dd3 < bestD2) { bestD2 = dd3; bestP2 = { x: qx3, y: qy3 }; }
+          }
         }
-      }
-      // 페어웨이: 다층 그라데이션 + 깎기 줄무늬
-      var ang = Math.atan2(gc.y - (teeS ? teeS.y : gc.y + 1), gc.x - (teeS ? teeS.x : gc.x - 1));
-      for (var f1 = 0; f1 < fairS.length; f1++) {
-        var ptsF = fairS[f1];
-        var fb = v240BBox(ptsF);
-        var fg = cx0.createLinearGradient(fb.cx - Math.cos(ang) * fb.w, fb.cy - Math.sin(ang) * fb.w, fb.cx + Math.cos(ang) * fb.w, fb.cy + Math.sin(ang) * fb.w);
-        fg.addColorStop(0, '#398E3F'); fg.addColorStop(0.42, '#2E7D32'); fg.addColorStop(1, '#21662A');
-        v240CtxPath(cx0, ptsF, true); cx0.fillStyle = fg; cx0.fill();
-        cx0.save();
-        v240CtxPath(cx0, ptsF, true); cx0.clip();
-        // 깎기 줄무늬
-        cx0.save();
-        cx0.translate(fb.cx, fb.cy); cx0.rotate(ang + Math.PI / 4);
-        var span = Math.hypot(fb.w, fb.h) + 40, sw = (big ? 26 : 19), half = sw / 2;
-        for (var sxx = -span; sxx < span; sxx += sw) {
-          cx0.fillStyle = 'rgba(255,255,255,0.055)'; cx0.fillRect(sxx, -span, half, span * 2);
-          cx0.fillStyle = 'rgba(0,20,8,0.05)'; cx0.fillRect(sxx + half, -span, half, span * 2);
+        if (bestP2 && bestD2 > 1) {
+          A(gRough, 'line', { x1: teeS.x.toFixed(1), y1: teeS.y.toFixed(1), x2: bestP2.x.toFixed(1), y2: bestP2.y.toFixed(1), stroke: COL.fair, 'stroke-width': (big ? 13 : 8.5) });
+          A(gRough, 'circle', { cx: teeS.x.toFixed(1), cy: teeS.y.toFixed(1), r: (big ? 6.5 : 4.3).toFixed(1), fill: COL.fair });
         }
-        cx0.restore();
-        // 잔디 결 노이즈
-        var fgN = Math.round(fb.w * fb.h / 55);
-        for (var g2 = 0; g2 < fgN; g2++) {
-          var fx1 = fb.minX + rnd() * fb.w, fy1 = fb.minY + rnd() * fb.h;
-          cx0.fillStyle = rnd() < 0.5 ? 'rgba(190,235,150,0.05)' : 'rgba(10,40,15,0.06)';
-          cx0.fillRect(fx1, fy1, 1 + rnd() * 1.6, 1 + rnd() * 1.2);
-        }
-        // 가장자리 자연스러운 음영
-        var eg = cx0.createRadialGradient(fb.cx, fb.cy, Math.min(fb.w, fb.h) * 0.15, fb.cx, fb.cy, Math.max(fb.w, fb.h) * 0.78);
-        eg.addColorStop(0, 'rgba(255,255,255,0.02)'); eg.addColorStop(1, 'rgba(0,26,10,0.16)');
-        cx0.fillStyle = eg; cx0.fillRect(fb.minX, fb.minY, fb.w, fb.h);
-        cx0.restore();
-        v240CtxPath(cx0, ptsF, true); cx0.strokeStyle = 'rgba(196,240,170,0.26)'; cx0.lineWidth = 1; cx0.lineJoin = 'round'; cx0.stroke();
-      }
-      // 티 연결부 페어웨이 톤(가는 길) — 은은하게, 블러 없음
-      if (teeLink) {
-        v240CtxPath(cx0, teeLink, false);
-        cx0.strokeStyle = '#2A7330'; cx0.lineWidth = (big ? 5.2 : 3.6); cx0.lineCap = 'round'; cx0.stroke();
       }
     }
-
-    // ---------- 3. 워터 해저드: 불투명 깊은 물 ----------
+    // ---- 3. 워터 #16465F (불투명) + 라벨 ----
+    var gW = A(cv, 'g', { 'pointer-events': 'none' });
+    var hasWater = false, hasBunker = false;
     for (var j3 = 0; j3 < hazS.length; j3++) {
       if (hazS[j3].kind !== 'water') continue;
-      var wpts = hazS[j3].pts, wb = v240BBox(wpts);
-      var wg = cx0.createLinearGradient(wb.cx - wb.w * 0.3, wb.minY, wb.cx + wb.w * 0.3, wb.maxY);
-      wg.addColorStop(0, '#1A6DC4'); wg.addColorStop(0.45, '#1565C0'); wg.addColorStop(1, '#0A2E4E');
-      v240CtxPath(cx0, wpts, true); cx0.fillStyle = wg; cx0.fill();
-      cx0.save(); v240CtxPath(cx0, wpts, true); cx0.clip();
-      // 잔물결(얇은 물가·표면 하이라이트)
-      cx0.strokeStyle = 'rgba(170,210,245,0.10)'; cx0.lineWidth = (big ? 2 : 1.4); cx0.lineCap = 'round';
-      for (var wr = 0; wr < 3; wr++) {
-        var wy = wb.minY + wb.h * (0.28 + wr * 0.2), wx = wb.cx - wb.w * (0.3 - wr * 0.12);
-        cx0.beginPath(); cx0.moveTo(wx, wy); cx0.quadraticCurveTo(wx + wb.w * 0.16, wy - wb.h * 0.05, wx + wb.w * 0.34, wy); cx0.stroke();
+      hasWater = true;
+      var wpts = hazS[j3].pts, wb = v240BBox(wpts), dW = v240Smooth(wpts, true);
+      A(gW, 'path', { d: dW, fill: COL.water, stroke: 'rgba(150,205,235,0.32)', 'stroke-width': 1, 'stroke-linejoin': 'round' });
+      // 잔물결(은은한 곡선 하이라이트)
+      A(gW, 'path', { d: 'M ' + (wb.cx - wb.w * 0.22).toFixed(1) + ' ' + (wb.minY + wb.h * 0.3).toFixed(1) + ' Q ' + wb.cx.toFixed(1) + ' ' + (wb.minY + wb.h * 0.16).toFixed(1) + ' ' + (wb.cx + wb.w * 0.18).toFixed(1) + ' ' + (wb.minY + wb.h * 0.3).toFixed(1), fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.14, 'stroke-width': 1.5, 'stroke-linecap': 'round' });
+      if (wb.w > (big ? 34 : 26) && wb.h > (big ? 20 : 14)) {
+        var wt = A(gW, 'text', { x: wb.cx.toFixed(1), y: (wb.cy + 4).toFixed(1), 'text-anchor': 'middle', 'font-size': big ? 13 : 10.5, 'font-weight': 700, fill: '#FFFFFF', 'fill-opacity': 0.95, 'paint-order': 'stroke', stroke: '#123A50', 'stroke-width': 2.5 });
+        wt.textContent = v240T('map_water');
       }
-      cx0.restore();
-      v240CtxPath(cx0, wpts, true); cx0.strokeStyle = 'rgba(10,30,50,0.6)'; cx0.lineWidth = 1.6; cx0.lineJoin = 'round'; cx0.stroke();
     }
-    // ---------- 4. 벙커: 모래 그라데이션 + 안쪽 립 그림자 ----------
+    // ---- 4. 벙커 #EBE0B9 ----
+    var gB = A(cv, 'g', { 'pointer-events': 'none' });
     for (var j4 = 0; j4 < hazS.length; j4++) {
       if (hazS[j4].kind !== 'bunker') continue;
-      var bpts = hazS[j4].pts, bb = v240BBox(bpts);
-      var bg2 = cx0.createLinearGradient(bb.cx - bb.w * 0.4, bb.minY, bb.cx + bb.w * 0.4, bb.maxY);
-      bg2.addColorStop(0, '#F2E5C6'); bg2.addColorStop(0.5, '#E8DCC3'); bg2.addColorStop(1, '#CCB78E');
-      v240CtxPath(cx0, bpts, true); cx0.fillStyle = bg2; cx0.fill();
-      cx0.save(); v240CtxPath(cx0, bpts, true); cx0.clip();
-      var bs = cx0.createLinearGradient(0, bb.minY, 0, bb.maxY);
-      bs.addColorStop(0, 'rgba(70,52,25,0.30)'); bs.addColorStop(0.4, 'rgba(70,52,25,0)'); bs.addColorStop(0.75, 'rgba(255,255,255,0)'); bs.addColorStop(1, 'rgba(255,255,255,0.22)');
-      cx0.fillStyle = bs; cx0.fillRect(bb.minX, bb.minY, bb.w, bb.h);
-      cx0.restore();
-      v240CtxPath(cx0, bpts, true); cx0.strokeStyle = 'rgba(105,82,45,0.55)'; cx0.lineWidth = 1; cx0.lineJoin = 'round'; cx0.stroke();
+      hasBunker = true;
+      var bpts = hazS[j4].pts, bb = v240BBox(bpts), dB = v240Smooth(bpts, true);
+      A(gB, 'path', { d: dB, fill: COL.bunker, stroke: 'rgba(130,105,60,0.38)', 'stroke-width': 1, 'stroke-linejoin': 'round' });
+      A(gB, 'path', { d: 'M ' + (bb.minX + bb.w * 0.22).toFixed(1) + ' ' + (bb.minY + bb.h * 0.84).toFixed(1) + ' Q ' + (bb.cx).toFixed(1) + ' ' + (bb.maxY + 1).toFixed(1) + ' ' + (bb.maxX - bb.w * 0.2).toFixed(1) + ' ' + (bb.minY + bb.h * 0.84).toFixed(1), fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.28, 'stroke-width': 1.2, 'stroke-linecap': 'round' });
     }
-    // ---------- 5. 그린: 부드러운 블렌딩 ----------
-    var gb = v240BBox(ringS);
-    // 바깥 페어웨이 톤 링(그린 주변 세미러프)
-    strokeSoft(ringS, true, [8, 4.5], ['rgba(26,72,32,0.75)', 'rgba(52,110,52,0.7)'], big ? 3 : 1.8);
-    var gg = cx0.createLinearGradient(gb.cx - gb.w * 0.4, gb.minY, gb.cx + gb.w * 0.4, gb.maxY);
-    gg.addColorStop(0, '#7BCB7E'); gg.addColorStop(0.5, '#66BB6A'); gg.addColorStop(1, '#4F9F58');
-    v240CtxPath(cx0, ringS, true); cx0.fillStyle = gg; cx0.fill();
-    cx0.save(); v240CtxPath(cx0, ringS, true); cx0.clip();
-    var gr = cx0.createRadialGradient(gb.cx - gb.w * 0.15, gb.cy - gb.h * 0.2, 1, gb.cx, gb.cy, Math.max(gb.w, gb.h) * 0.7);
-    gr.addColorStop(0, 'rgba(255,255,255,0.10)'); gr.addColorStop(1, 'rgba(0,40,10,0.10)');
-    cx0.fillStyle = gr; cx0.fillRect(gb.minX - 2, gb.minY - 2, gb.w + 4, gb.h + 4);
-    // 그린 잔디 결
-    var gn = Math.round(gb.w * gb.h / 30);
-    for (var g3 = 0; g3 < gn; g3++) {
-      cx0.fillStyle = rnd() < 0.5 ? 'rgba(230,255,220,0.06)' : 'rgba(20,70,30,0.07)';
-      cx0.fillRect(gb.minX + rnd() * gb.w, gb.minY + rnd() * gb.h, 1 + rnd(), 1 + rnd());
+    // ---- 5. 그린 #A6CC72 + 동심원 + 홀컵 + 라임 깃발 + "그린" 라벨 ----
+    var gG = A(cv, 'g', { 'pointer-events': 'none' });
+    var dG = v240Smooth(ringS, true);
+    var gbb = v240BBox(ringS);
+    var gR = 0; for (var gr0 = 0; gr0 < ringS.length; gr0++) { var rr0 = Math.hypot(ringS[gr0].x - gc.x, ringS[gr0].y - gc.y); if (rr0 > gR) gR = rr0; }
+    gR = Math.max(gR, Math.max(gbb.w, gbb.h) / 2);
+    A(gG, 'path', { d: dG, fill: COL.green, stroke: 'rgba(255,255,255,0.34)', 'stroke-width': 1, 'stroke-linejoin': 'round' });
+    A(gG, 'circle', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), r: (gR * 0.94).toFixed(1), fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.24, 'stroke-width': 1 });
+    A(gG, 'circle', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), r: (gR * 0.66).toFixed(1), fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.22, 'stroke-width': 1 });
+    A(gG, 'circle', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), r: (gR * 0.38).toFixed(1), fill: 'none', stroke: '#FFFFFF', 'stroke-opacity': 0.22, 'stroke-width': 1 });
+    var flagH = big ? 34 : 22, flagW = big ? 19 : 13;
+    A(gG, 'line', { x1: gc.x.toFixed(1), y1: gc.y.toFixed(1), x2: gc.x.toFixed(1), y2: (gc.y - flagH).toFixed(1), stroke: COL.white, 'stroke-width': big ? 2.2 : 1.8, 'stroke-linecap': 'round' });
+    A(gG, 'path', { d: 'M ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH).toFixed(1) + ' L ' + (gc.x + flagW).toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.4).toFixed(1) + ' L ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.8).toFixed(1) + ' Z', fill: COL.path });
+    A(gG, 'circle', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), r: big ? 3.2 : 2.4, fill: '#0B1F14', stroke: COL.white, 'stroke-width': 1.2 });
+    var gLab = A(gG, 'text', { x: (gc.x + gR * 0.55).toFixed(1), y: (gc.y - gR - (big ? 10 : 7)).toFixed(1), 'text-anchor': 'middle', 'font-size': big ? 13 : 11, 'font-weight': 700, fill: '#FFFFFF', 'paint-order': 'stroke', stroke: COL.bg, 'stroke-width': 3 });
+    gLab.textContent = v240T('map_green');
+    // "티" 라벨
+    if (teeS) {
+      var tLab = A(cv, 'text', { x: teeS.x.toFixed(1), y: (teeS.y + (big ? 20 : 15)).toFixed(1), 'text-anchor': 'middle', 'font-size': big ? 13 : 11, 'font-weight': 700, fill: '#FFFFFF', 'paint-order': 'stroke', stroke: COL.bg, 'stroke-width': 3, 'pointer-events': 'none' });
+      tLab.textContent = v240T('map_tee');
     }
-    cx0.restore();
-    v240CtxPath(cx0, ringS, true); cx0.strokeStyle = 'rgba(214,255,190,0.45)'; cx0.lineWidth = 1.2; cx0.lineJoin = 'round'; cx0.stroke();
 
-    // ---------- 6. 핀 & 깃발 ----------
-    var flagH = (big ? 32 : 20), flagW = (big ? 18 : 12);
-    cx0.save();
-    cx0.fillStyle = 'rgba(0,8,4,0.4)'; cx0.beginPath(); cx0.ellipse(gc.x, gc.y + 1.2, flagW * 0.32, 1.6, 0, 0, 6.2832); cx0.fill();
-    cx0.strokeStyle = '#FFFFFF'; cx0.lineWidth = big ? 2 : 1.6; cx0.lineCap = 'round';
-    cx0.beginPath(); cx0.moveTo(gc.x, gc.y); cx0.lineTo(gc.x, gc.y - flagH); cx0.stroke();
-    cx0.fillStyle = '#B8F84A';
-    cx0.beginPath(); cx0.moveTo(gc.x, gc.y - flagH); cx0.lineTo(gc.x + flagW, gc.y - flagH + flagW * 0.36); cx0.lineTo(gc.x, gc.y - flagH + flagW * 0.72); cx0.closePath(); cx0.fill();
-    cx0.fillStyle = '#06110B'; cx0.beginPath(); cx0.arc(gc.x, gc.y, big ? 2.4 : 1.9, 0, 6.2832); cx0.fill();
-    cx0.strokeStyle = '#FFFFFF'; cx0.lineWidth = 1; cx0.stroke();
-    cx0.restore();
-
-    // ---------- 7. 라임 점선 공략선 · 목표점 · 현재 위치 ----------
-    cx0.save();
-    v240CtxPath(cx0, routeS, false);
-    cx0.strokeStyle = '#B8F84A'; cx0.lineWidth = big ? 2.3 : 2; cx0.setLineDash(big ? [7, 6] : [6, 5]); cx0.lineCap = 'round'; cx0.lineJoin = 'round';
-    cx0.stroke(); cx0.setLineDash([]);
-    if (tLocal) { cx0.strokeStyle = '#B8F84A'; cx0.lineWidth = 1.5; cx0.beginPath(); cx0.arc(tgS.x, tgS.y, big ? 5.6 : 4, 0, 6.2832); cx0.stroke(); }
-    if (meS) {
-      cx0.fillStyle = '#FFFFFF'; cx0.beginPath(); cx0.arc(meS.x, meS.y, big ? 5.4 : 4.2, 0, 6.2832); cx0.fill();
-      cx0.strokeStyle = '#B8F84A'; cx0.lineWidth = 1.8; cx0.stroke();
-    } else if (teeS) {
-      cx0.fillStyle = '#FFFFFF'; cx0.beginPath(); cx0.arc(teeS.x, teeS.y, big ? 4 : 3.2, 0, 6.2832); cx0.fill();
-      cx0.strokeStyle = 'rgba(255,255,255,0.45)'; cx0.lineWidth = 1; cx0.stroke();
+    // ---- 6. 전략 경로 #B7F64D 점선 · 현재 위치 흰 점 · 전략 목표 원 ----
+    var dR = v240Smooth(routeS, false);
+    var gP = A(cv, 'g', { 'pointer-events': 'none' });
+    A(gP, 'path', { d: dR, fill: 'none', stroke: COL.path, 'stroke-width': big ? 2.6 : 2.1, 'stroke-dasharray': big ? '8 6' : '6 5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    // 전략 목표 지점 원 — SAFE: 그린 앞쪽(안전) / ATTACK: 선택 목표(그린 중앙·앞·뒤)
+    var ringPt = S(ringLocal || { x: 0, y: 0 });
+    if (ringPt) {
+      A(gP, 'circle', { cx: ringPt.x.toFixed(1), cy: ringPt.y.toFixed(1), r: big ? 7 : 5.4, fill: COL.bg, 'fill-opacity': 0.55, stroke: COL.path, 'stroke-width': big ? 2.4 : 2 });
+      A(gP, 'circle', { cx: ringPt.x.toFixed(1), cy: ringPt.y.toFixed(1), r: big ? 2.2 : 1.7, fill: COL.path });
     }
-    cx0.restore();
+    var startDot = meS || teeS;
+    if (startDot) {
+      A(gP, 'circle', { cx: startDot.x.toFixed(1), cy: startDot.y.toFixed(1), r: big ? 5.4 : 4, fill: '#FFFFFF' });
+    }
 
-    // 방위(나침반): 이 지도에서 북쪽이 향하는 화면 각도
+    // ---- 7. 나침반: 지도 방향과 일치하는 N (좌상단 ▲N) ----
     var deg = 0;
     try {
       var mLat2 = 111320, mLon2 = 111320 * Math.cos(h.c[0] * Math.PI / 180);
@@ -35559,6 +35522,12 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       var nrx = nlx * cph + nly * sph, nry = -nlx * sph + nly * cph;
       deg = Math.atan2(nrx, nry) * 180 / Math.PI;
     } catch (_) { deg = 0; }
+    var cxC = big ? 24 : 18, cyC = big ? 24 : 17;
+    var gN = A(cv, 'g', { 'pointer-events': 'none' });
+    A(gN, 'path', { d: 'M 0 -6.5 L 5.6 4.4 L -5.6 4.4 Z', fill: '#FFFFFF', transform: 'translate(' + cxC + ' ' + (cyC + 1) + ') rotate(' + deg.toFixed(1) + ')' });
+    var nT = A(gN, 'text', { x: cxC + (big ? 11 : 9), y: cyC + 5, 'font-size': big ? 13 : 11.5, 'font-weight': 700, fill: '#FFFFFF', 'letter-spacing': '.02em' });
+    nT.textContent = 'N';
+
     try {
       cv.setAttribute('data-rendered', '1');
       cv.setAttribute('data-fairway', String(geo.fair.length));
@@ -35567,17 +35536,26 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       cv.setAttribute('data-src', hasFair ? 'osm' : 'db');
       cv.setAttribute('data-rot', String(bestPhi));
       cv.setAttribute('data-north', deg.toFixed(1));
+      cv.setAttribute('data-water', hasWater ? '1' : '0');
+      cv.setAttribute('data-bunker', hasBunker ? '1' : '0');
+      cv.setAttribute('data-ring', strat === 'safe' ? '0.85' : '1');
+      cv.setAttribute('data-strat', strat);
       cv.setAttribute('data-me-clamped', meClamped ? '1' : '0');
     } catch (_) {}
     v240LastNorth = deg;
     return true;
   }
+  function teeLinkExists(a, b) { return false; }
   var v240LastNorth = 0;
   function v240StrategyText(calc, shape, geo) {
     var st = v240S().target;
+    var strat = 'safe'; try { strat = v240S().strat || 'safe'; } catch (_) {}
     var parts = [];
-    if (shape === 'green-only') parts.push(v240T(st === 'front' ? 'st_front' : (st === 'back' ? 'st_back' : 'st_green')));
-    else parts.push(v240T(st === 'front' ? 'st_front' : (st === 'back' ? 'st_back' : 'st_center')));
+    if (strat === 'safe') {
+      parts.push(v240T('st_safe'));
+    } else {
+      parts.push(v240T(st === 'front' ? 'st_front' : (st === 'back' ? 'st_back' : 'atk_center')));
+    }
     try {
       if (geo && geo.haz && geo.haz.length) {
         var side = { right: {}, left: {} };
@@ -35601,74 +35579,59 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     return parts.join(' · ');
   }
   function v240UpdateMapUi(ok, shape, geo, calc) {
-    var emptyEl = v240El('v240MapEmpty'), shapeEl = v240El('v240MapShape'), shapeTx = v240El('v240MapShapeTxt');
-    var comp = v240El('v240Compass'), srcEl = v240El('v240MapSrc'), demoEl = v240El('v240MapDemo');
-    var strat = v240El('v240MapStrategy'), wrap = v240El('v240MapWrap'), svg = v240El('v240MapCanvas');
-    var isDemo = false; try { isDemo = !!(demoMode || gpsFixKind === 'demo'); } catch (_) {}
+    var emptyEl = v240El('v240MapEmpty'), strat = v240El('v240MapStrategy'), wrap = v240El('v240MapWrap'), svg = v240El('v240Map');
+    var legend = v240El('v240MapLegend'), lgB = v240El('v240LgBunker'), lgW = v240El('v240LgWater');
+    var subEl = v240El('v240MapSub');
     if (emptyEl) {
       emptyEl.classList.toggle('hidden', !!ok);
       if (!ok) { v240SetT(v240El('v240MapEmptyTitle'), v240T('nodata_title')); v240SetT(v240El('v240MapEmptySub'), v240T('nodata_sub')); }
     }
-    if (shapeEl) {
-      shapeEl.classList.toggle('hidden', !ok);
-      if (ok) {
-        var k = shape === 'dogleg-right' ? 'dogleg_r' : (shape === 'dogleg-left' ? 'dogleg_l' : (shape === 'straight' ? 'straight' : 'green_only'));
-        v240SetT(shapeTx, v240T(k));
-      }
+    if (legend) legend.classList.toggle('hidden', !ok);
+    if (lgB) { var hb = false; try { hb = !!(geo && geo.haz && geo.haz.some ? geo.haz.some(function (z) { return z.kind === 'bunker'; }) : false); } catch (_) {} lgB.classList.toggle('hidden', !hb); }
+    if (lgW) { var hw = false; try { hw = !!(geo && geo.haz && geo.haz.some ? geo.haz.some(function (z) { return z.kind === 'water'; }) : false); } catch (_) {} lgW.classList.toggle('hidden', !hw); }
+    if (subEl) {
+      var st = v240T('src_osm');
+      if (!ok) st = v240T('nodata_strategy');
+      else if (shape === 'green-only') st = v240T('src_db');
+      v240SetT(subEl, st + (ok ? ' · ' + (v240S().strat === 'safe' ? 'SAFE' : 'ATTACK') : ''));
     }
-    if (comp) comp.classList.toggle('hidden', !ok);
-    if (comp && ok) {
-      var arrow = v240El('v240CompassArrow');
-      if (arrow) { try { arrow.style.transform = 'rotate(' + (Number(v240LastNorth) || 0).toFixed(1) + 'deg)'; } catch (_) {} }
-    }
-    if (srcEl) {
-      srcEl.classList.toggle('hidden', !ok);
-      if (ok) v240SetT(srcEl, v240T(shape === 'green-only' ? 'src_db' : 'src_osm'));
-    }
-    if (demoEl) demoEl.classList.toggle('hidden', !(ok && isDemo));
     if (strat) v240SetT(strat, ok ? v240StrategyText(calc, shape, geo) : v240T('nodata_strategy'));
     if (wrap) { try { wrap.setAttribute('aria-label', v240T(ok ? 'expand_aria' : 'map_aria_no')); wrap.setAttribute('aria-disabled', ok ? 'false' : 'true'); } catch (_) {} }
     if (svg) { try { svg.setAttribute('aria-label', v240T(ok ? 'map_aria' : 'map_aria_no')); } catch (_) {} }
+    // SAFE / ATTACK 세그먼트 상태
+    try {
+      var isS = v240S().strat === 'safe';
+      var bS = v240El('v240StratSafe'), bA = v240El('v240StratAttack');
+      if (bS) { bS.classList.toggle('on', isS); bS.setAttribute('aria-checked', isS ? 'true' : 'false'); }
+      if (bA) { bA.classList.toggle('on', !isS); bA.setAttribute('aria-checked', isS ? 'false' : 'true'); }
+    } catch (_) {}
   }
   function v240DrawMap(calc) {
-    var cv = v240El('v240MapCanvas'); if (!cv) return false;
+    var svg = v240El('v240Map'); if (!svg) return false;
     var h = null; try { h = currentHoleObj(); } catch (_) {}
     var frame = null; try { frame = (h && h.g && h.g.length >= 3 && h.c) ? holeLocalFrame(h) : null; } catch (_) {}
     if (!frame) {
-      try { v240DrawMapCanvas(cv, false, calc); } catch (_) {}
+      try { v240DrawMapSvg(svg, false, calc); } catch (_) {}
       v240UpdateMapUi(false, 'none', null, calc);
       return false;
     }
     var geo = v240MapGeom(h, frame);
     var shape = v240MapShapeOf(geo, frame);
-    var rect = null; try { rect = cv.getBoundingClientRect ? cv.getBoundingClientRect() : null; } catch (_) {}
-    var sig = [hole, currentCourse ? currentCourse.id : '', v240S().target, v240S().lie, unit,
+    var rect = null; try { rect = svg.getBoundingClientRect ? svg.getBoundingClientRect() : null; } catch (_) {}
+    var sig = [hole, currentCourse ? currentCourse.id : '', v240S().target, v240S().lie, v240S().strat, unit,
       rect ? Math.round(rect.width) : 0, rect ? Math.round(rect.height) : 0, frame ? frame.minX.toFixed(1) : '',
       currentPos ? currentPos.lat.toFixed(5) + ',' + currentPos.lon.toFixed(5) : '',
       (h.fairway ? h.fairway.length : 0), (h.hazPoly ? h.hazPoly.length : 0),
       calc && calc.tp ? Number(calc.tp.lat).toFixed(4) + ',' + Number(calc.tp.lon).toFixed(4) : ''].join('|');
     if (sig !== v240MapSig) {
       v240MapSig = sig;
-      var ok = false; try { ok = v240DrawMapCanvas(cv, false, calc); } catch (e) { ok = false; try { window.__v240MapErr = '' + (e && e.stack || e); } catch (_) {} }
+      var ok = false; try { ok = v240DrawMapSvg(svg, false, calc); } catch (e) { ok = false; try { window.__v240MapErr = '' + (e && e.stack || e); } catch (_) {} }
       v240UpdateMapUi(ok, shape, geo, calc);
-      try { if (typeof v234MapOpen === 'function' && v234MapOpen()) v240MountBigCanvas(calc); } catch (_) {}
+      try { if (typeof v234MapOpen === 'function' && v234MapOpen()) v240DrawMapSvg(v240El('v234MapBigSvg'), true, calc); } catch (_) {}
+    } else {
+      try { v240UpdateMapUi(true, shape, geo, calc); } catch (_) {}
     }
     return true;
-  }
-  function v240MountBigCanvas(calc) {
-    try {
-      var svg = v240El('v234MapBigSvg'); if (!svg) return false;
-      var wrap = svg.parentElement; if (!wrap) return false;
-      wrap.style.position = 'relative';
-      var cv = v240El('v240MapBigCanvas');
-      if (!cv) {
-        cv = document.createElement('canvas'); cv.id = 'v240MapBigCanvas'; cv.className = 'v240-bigcanvas';
-        wrap.appendChild(cv);
-      }
-      svg.style.visibility = 'hidden';
-      v240DrawMapCanvas(cv, true, calc || v240Calc());
-      return true;
-    } catch (_) { return false; }
   }
 
   /* ===================== PLAY 렌더 ===================== */
@@ -35805,10 +35768,10 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
   }
   function v240OpenMapModal() {
     try {
-      var svg = v240El('v240MapCanvas');
+      var svg = v240El('v240Map');
       if (!svg || svg.getAttribute('data-rendered') !== '1') return false;
       if (typeof v234OpenMapModal === 'function') v234OpenMapModal();
-      setTimeout(function () { try { v240MountBigCanvas(v240Calc()); } catch (_) {} setTimeout(function () { try { v240MountBigCanvas(v240Calc()); } catch (_) {} }, 160); }, 40);
+      setTimeout(function () { try { v240DrawMapSvg(v240El('v234MapBigSvg'), true, v240Calc()); } catch (_) {} setTimeout(function () { try { v240DrawMapSvg(v240El('v234MapBigSvg'), true, v240Calc()); } catch (_) {} }, 120); }, 30);
       return true;
     } catch (_) { return false; }
   }
@@ -35823,25 +35786,8 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
       }
     } catch (_) {}
   }
-  function v240MoveTools() {
-    try {
-      var body = v240El('v240ToolsBody'); if (!body) return false;
-      var ids = ['v239Strat', 'v239ClubRowBtn', 'v239RecordBtn'];
-      for (var i = 0; i < ids.length; i++) {
-        var el = v240El(ids[i]);
-        if (el && body.appendChild) body.appendChild(el);
-      }
-      return true;
-    } catch (_) { return false; }
-  }
-  function v240OpenTools(open) {
-    try {
-      var m = v240El('v240ToolsModal'); if (!m) return false;
-      m.classList.toggle('hidden', !open);
-      if (open) { try { v239RenderPlay(); } catch (_) {} }
-      return true;
-    } catch (_) { return false; }
-  }
+  function v240MoveTools() { return false; }   // #9721 SIMPLE: 클럽 선택·샷 기록·전략 카드 UI 비노출 (레거시 DOM 은 숨김 상태 유지)
+  function v240OpenTools(open) { return false; }   // #9721 SIMPLE: 샷 도구 모달 제거
   function v240CloseSettings() {
     try {
       var m = v240El('settingsModal'); if (m) m.classList.add('hidden');
@@ -35864,19 +35810,38 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
         (function (b) { on(b, 'click', function () { v240SetLie(b.getAttribute('data-v240-lie')); }); })(lbs[j]);
       }
     } catch (_) {}
+    on(v240El('v240StratSafe'), 'click', function () { v240SetStrat('safe'); });
+    on(v240El('v240StratAttack'), 'click', function () { v240SetStrat('attack'); });
     on(v240El('v240MapWrap'), 'click', function () { v240OpenMapModal(); });
     on(v240El('v240MapWrap'), 'keydown', function (e) { if (e && (e.key === 'Enter' || e.key === ' ')) { try { e.preventDefault(); } catch (_) {} v240OpenMapModal(); } });
-    on(v240El('v240MyClubsBtn'), 'click', function () { v240CloseSettings(); try { activateTab('profile'); } catch (_) {} });
-    on(v240El('v240ToolsBtn'), 'click', function () { v240CloseSettings(); v240OpenTools(true); });
-    on(v240El('v240ToolsClose'), 'click', function () { v240OpenTools(false); });
-    try {
-      var mm = v240El('v240ToolsModal');
-      if (mm && mm.addEventListener) mm.addEventListener('click', function (e) { if (e && e.target === mm) v240OpenTools(false); });
-    } catch (_) {}
+    // #9721 SIMPLE: 내 클럽·샷 도구 진입 제거 (설정의 내 클럽/샷 항목은 v240SlimUi 가 숨긴다)
     return true;
+  }
+  function v240SlimUi() {
+    // #9721 SIMPLE — 클럽 선택·설정·샷 기록·AI 클럽 추천 UI 비노출 (데이터는 localStorage 에 그대로 보존)
+    try {
+      var ms = v240El('settingsModal');
+      if (ms) {
+        var rows = ms.querySelectorAll ? ms.querySelectorAll('.settings-row, .btn-secondary, .btn-primary') : [];
+        var bad = /클럽|비거리|샷 기록|샷 분석|추천|club/i;
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          // 유지할 설정(언어/단위/보폭/야외/HUD/대회 모드/음성/날씨/튜토리얼)은 건드리지 않는다
+          if (r.querySelector && r.querySelector('#langBar,#unitBtn,#stepChips,#outdoorModeBtn,#hudModeBtn,#tourModeBtn,#tutorialBtn,#v232VoiceSettings,#voiceAutoBtn,#clubEditBtn,#clubSetupOpenBtn,#v232StartClubs')) continue;
+          if (r.id && /^(langRow|stepSettingRow)$/.test(r.id)) continue;
+          var lbl = r.querySelector ? r.querySelector('.settings-row-label') : null;
+          var txt = lbl ? (lbl.textContent || '') : (r.textContent || '');
+          var hasClubUi = (r.querySelector && !!r.querySelector('#clubEditBtn,#clubEditor,#clubGrid,#clubRows,#clubSetupOpenBtn,#v232StartClubs'));
+          if ((hasClubUi || bad.test(txt)) && !/튜토리얼|음성|언어|단위|보폭/.test(txt)) { r.classList.add('v240-hide'); }
+        }
+      }
+    } catch (_) {}
+    // 레거시 동작 함수는 건드리지 않는다(데이터 보존·기존 코드 경로 유지) — 화면 비노출은 CSS/DOM 숨김으로만 처리
+    try { var cc = v240El('clubSetupCard'); if (cc) cc.classList.add('hidden'); } catch (_) {}
   }
   function v240Init() {
     try { if (document.body && document.body.classList) document.body.classList.add('v240'); } catch (_) {}
+    try { v240SlimUi(); } catch (_) {}
     try { v240Bind(); } catch (_) {}
     try { v240MoveTools(); } catch (_) {}
     try { v240NavLabels(); } catch (_) {}
@@ -35915,6 +35880,8 @@ body.theme-outdoor.v240 #tab-profile .profile-stat, body.theme-outdoor.v240 #tab
     setTarget: v240SetTarget,
     lie: function () { return v240S().lie; },
     setLie: v240SetLie,
+    strat: function () { return v240S().strat; },
+    setStrat: v240SetStrat,
     calc: function (md) { try { return JSON.parse(JSON.stringify(v240Calc(md))); } catch (_) { return null; } },
     backPoint: function () { try { var h = currentHoleObj(); return h ? v240GreenBackPoint(h) : null; } catch (_) { return null; } },
     render: v240RenderPlay,
