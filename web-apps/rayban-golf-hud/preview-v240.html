@@ -7551,6 +7551,119 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
   body.v240 .v240p-rec .v240p-big.lime { line-height: 1.04; }
 }
 
+/* =====================================================================
+   v24.0i (#11043) — 컬러·가독성 정밀 보정 (프리뷰 전용 · 계산식·레이아웃·버튼 위치·터치·동기화 무변경)
+   · 보고 색상 ≠ 렌더 색상 원인: 지도 SVG 면/선은 CSS 가 아니라 JS COL 팔레트(속성 fill/stroke)로 칠해졌고
+     그 값 자체가 v24.0h 에서 밝은 #3F6B4B/#5E9455 + 15px 러프 밴드 #4F8368 + 테두리 #8FBE8E 였음.
+     라임은 --t-lime · --t-accent-text · --v232-lime · --v234-lime · --green 이 모두 #B8F84A 로 묶여
+     버튼·배지·라벨·지도 경로·깃발까지 라임으로 렌더됨.
+   1) 다크 토큰: 라임 #B8F84A 는 '핵심 숫자'와 '예상 퍼팅 경로'에만
+      · --t-lime(버튼·선택 채움) #1F5B3C · --t-lime-ink #FFFFFF · --t-accent-text(라벨·보조) #CFE3D4
+      · --t-border rgba(207,227,212,.22) · 선택 테두리 #3F9166
+   2) 지도: 페어웨이 #356747 · 그린 #24543A · 러프 #13291E / 배경 #0D1F15 / 외곽 #1B3A28 (JS COL)
+      전략 경로·목표(SAFE/ATTACK) = 앰버 #F2B84B 점선 (흰·하늘·라임과 혼동 없음) · 깃발 흰색
+   3) 퍼팅 그린 #24543A (모바일 다크·야외·HUD 공통) · 홀 직선 흰 점선 #FFFFFF · 조준선 하늘 점선 #56CCF2 ·
+      예상 퍼팅 경로 라임 실선 #B8F84A · 범례 100% 일치
+   4) 네온 광택 제거(brand-name text-shadow, score-cell current glow, listening ring)
+   ===================================================================== */
+
+/* ---------- 1) 다크 토큰 (body.v240.theme-outdoor 는 더 높은 우선순위로 유지) ---------- */
+body.v240 {
+  --t-lime: #1F5B3C; --t-lime-ink: #FFFFFF;
+  --t-accent-text: #CFE3D4;
+  --t-border: rgba(207,227,212,0.22);
+  --green: #CFE3D4; --v232-lime: #CFE3D4; --v232-hl-edge: #3F9166; --v234-lime: #CFE3D4;
+}
+/* 야외 모드에서도 Meta HUD(#v240Hud)는 다크 고정 — 같은 절제된 토큰 사용 */
+body.v240.theme-outdoor #v240Hud {
+  --t-lime: #1F5B3C; --t-lime-ink: #FFFFFF; --t-accent-text: #CFE3D4;
+  --t-border: rgba(207,227,212,0.22);
+}
+
+/* 핵심 숫자에만 라임 #B8F84A (모바일 다크 전용 — 야외 흰 배경 위 라임 글자 금지) */
+body.v240:not(.theme-outdoor) .v240-pl-num,
+body.v240:not(.theme-outdoor) .v240-pl-unit,
+body.v240:not(.theme-outdoor) .v240-dcard.on .v240-dn,
+body.v240:not(.theme-outdoor) .v240p-big.lime,
+body.v240:not(.theme-outdoor) #v240pFlatVal,
+body.v240:not(.theme-outdoor) #v240Score .v240s-val,
+body.v240:not(.theme-outdoor) #v240Score .v240s-ninecell.total b { color: #B8F84A; }
+/* HUD 는 야외 상태에서도 다크 고정 → 같은 규칙 */
+body.v240 .v240hud-plays b,
+body.v240 .v240hud-plays i,
+body.v240 .v240hud-pin.on b,
+body.v240 .v240hud-aim,
+body.v240 .v240hud-aim b,
+body.v240 .v240hud-aim i,
+body.v240 .v240hud-flat,
+body.v240 .v240hud-flat b,
+body.v240 .v240hud-flat i,
+body.v240 .v240hud-sval { color: #B8F84A; }
+
+/* 선택 테두리·탭·보조 강조는 차분한 미드 그린 / 연회색-그린 (라임 남용 제거) */
+body.v240:not(.theme-outdoor) .v240p-chip.on { border-color: #3F9166; }
+body.v240:not(.theme-outdoor) .v240s-q.on { border-color: #3F9166; }
+body.v240 #bottomNav .bnav-btn.active { color: #CFE3D4 !important; background: transparent !important; }
+body.v240 #bottomNav .bnav-btn.active .bnav-ico svg { stroke: #CFE3D4 !important; }
+body.v240 #v232Top .v233-logo b.brand-name { text-shadow: none !important; }
+body.v240:not(.theme-outdoor).v239-putt-on #v232Top .v233-logo b.brand-name { color: #FFFFFF !important; }
+body.v240 .v240-compass-arrow { color: #CFE3D4; }
+body.v240 .v240-setlink .v240-sl-a { color: #CFE3D4; }
+body.v240:not(.theme-outdoor) .v238-nine-grid .score-cell.current { box-shadow: inset 0 0 0 1.5px #3F9166; background: rgba(63,145,102,0.14); }
+body.v240 .v240v-mic.listening { box-shadow: 0 0 0 8px rgba(207,227,212,0.14); }
+body.v240 .v240hud-net.link { background: rgba(207,227,212,0.08); }
+body.v240 .v240nb.link { color: #CFE3D4; border-color: rgba(207,227,212,0.45); }
+/* 지도 범례 = 지도 면 색과 일치 (전략 경로 앰버 · 벙커 · 워터) */
+body.v240 .v240-lgi-line { border-top-color: #F2B84B; }
+body.v240 .v240-lgi-sq.bk { background: #BFAE7E; }
+body.v240 .v240-lgi-sq.wt { background: #1B4A63; }
+body.v240 .v240-mapwrap, body.v240.theme-outdoor .v240-mapwrap { background: #0D1F15; }
+body.v240 #v234MapBigSvg { background: #0D1F15; }
+
+/* ---------- 2) PUTT 그린 — #24543A · 3선 명확 구분 (모바일 다크/야외 + HUD 공통) ---------- */
+body.v240 .v239p-green .pg2-turf { fill: #24543A; stroke: #17402E; }
+body.v240 .v239p-green .pg2-holeline { stroke: #FFFFFF; stroke-width: 2.6; }
+body.v240 .v239p-green .pg2-aimline { stroke: #56CCF2; stroke-width: 2.4; }
+body.v240 .v239p-green .pg2-aimgap { stroke: #56CCF2; }
+body.v240 .v239p-green .pg2-aimpt { fill: #0B2116; stroke: #56CCF2; }
+body.v240 .v239p-green .pg2-path { stroke: #B8F84A; stroke-width: 4; stroke-dasharray: none; }
+body.v240 .v239p-green .pg2-txt-sky { fill: #7FD8F7; }
+body.v240 .v239p-green .pg2-ball { fill: #FFFFFF; stroke: #CFE3D4; }
+body.v240.theme-outdoor .v239p-green .pg2-turf { fill: #24543A; stroke: #17402E; }
+body.v240.theme-outdoor .v239p-green .pg2-holeline { stroke: #FFFFFF; }
+body.v240.theme-outdoor .v239p-green .pg2-aimline,
+body.v240.theme-outdoor .v239p-green .pg2-aimgap { stroke: #56CCF2; }
+body.v240.theme-outdoor .v239p-green .pg2-aimpt { fill: #0B2116; stroke: #56CCF2; }
+body.v240.theme-outdoor .v239p-green .pg2-path { stroke: #B8F84A; stroke-width: 4; stroke-dasharray: none; }
+body.v240.theme-outdoor .v239p-green .pg2-txt-sky { fill: #7FD8F7; }
+body.v240.theme-outdoor .v239p-green .pg2-ball { fill: #FFFFFF; stroke: #CFE3D4; }
+body.v240.theme-outdoor #v240Hud .v239p-green .pg2-turf { fill: #24543A; stroke: #17402E; }
+body.v240.theme-outdoor #v240Hud .v239p-green .pg2-txt-sky { fill: #7FD8F7; }
+
+/* 모바일 PUTT 범례 — 실제 3선과 100% 일치 (다크 그린 칩 위 흰 점선 / 하늘 점선 / 라임 실선) */
+body.v240 .v240p-lg i { position: relative; display: inline-block; width: 22px; height: 12px; border-radius: 3px; background: #24543A; border-top: 0; }
+body.v240 .v240p-lg i::before { content: ''; position: absolute; left: 2px; right: 2px; top: 50%; height: 0; margin-top: -1.25px; }
+body.v240 .v240p-lg .hole::before { border-top: 2.5px dashed #FFFFFF; }
+body.v240 .v240p-lg .aim::before { border-top: 2.5px dashed #56CCF2; }
+body.v240 .v240p-lg .path::before { border-top: 2.5px solid #B8F84A; }
+body.v240.theme-outdoor .v240p-lg .hole,
+body.v240.theme-outdoor .v240p-lg .aim,
+body.v240.theme-outdoor .v240p-lg .path { border-top: 0; }
+
+/* ---------- 3) 포커스 링 — 다크에서 네온 라임(#b4f000) 링·번짐 제거, 차분한 연회색-그린 (기하 크기 동일) ---------- */
+body.v240:not(.theme-outdoor) button:focus-visible,
+body.v240:not(.theme-outdoor) a:focus-visible,
+body.v240:not(.theme-outdoor) select:focus-visible,
+body.v240:not(.theme-outdoor) input:focus-visible,
+body.v240:not(.theme-outdoor) [tabindex]:focus-visible,
+body.v240:not(.theme-outdoor) button:focus,
+body.v240:not(.theme-outdoor) select:focus,
+body.v240:not(.theme-outdoor) input:focus { outline-color: #CFE3D4 !important; box-shadow: 0 0 0 3px rgba(207,227,212,0.16) !important; }
+body.v240.theme-outdoor #v240Hud button:focus-visible,
+body.v240.theme-outdoor #v240Hud [tabindex]:focus-visible,
+body.v240.theme-outdoor #v240Hud button:focus,
+body.v240.theme-outdoor #v240Voice button:focus-visible { outline-color: #CFE3D4 !important; box-shadow: 0 0 0 3px rgba(207,227,212,0.16) !important; }
+
 </style>
 </head>
 <body>
@@ -37486,7 +37599,7 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
       strategy_0: '코스 지도 데이터 없음', slope_unk: '미확인', tour_off: '꺼짐', slope_k: '목표 고저차', wind_k: '바람',
       putt_hole: 'HOLE {n} · PUTT', putt_slope_tag: '{name} {p}%', putt_aim_k: '추천 에이밍', putt_flat_k: '평지 환산 거리', actual_dist: '실제 거리 {m} m',
       steps_n: '{n}걸음', stride_k: '보폭', speed_k: '빠르기', stride_v: '{cm}cm',
-      glegend1: '흰 점선: 직선 · 청색: 조준', glegend2: '라임: 예상 경로', glegend_slope: '화살표: 경사 흐름',
+      glegend1: '흰 점선: 홀 직선 · 하늘 점선: 조준선', glegend2: '라임 실선: 예상 경로', glegend_slope: '화살표: 경사 흐름',
       dir_head: '경사 방향', dir_sub: '누를 때마다 +1%', dir_up: '오르막', dir_down: '내리막', dir_left: '왼쪽 높음', dir_right: '오른쪽 높음',
       putt_note: '추천 수치: 화면과 같은 계산 엔진 실시간 연동',
       total_k: '총합 TOTAL', prog_k: '입력 진행', putt_sum: '퍼트 합 {n}', mobile_note: '전체 스코어카드는 모바일 SCORE 화면에서 확인',
@@ -37521,7 +37634,7 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
       strategy_0: 'No course map data', slope_unk: 'Unknown', tour_off: 'Off', slope_k: 'Target elevation', wind_k: 'Wind',
       putt_hole: 'HOLE {n} · PUTT', putt_slope_tag: '{name} {p}%', putt_aim_k: 'Suggested aim', putt_flat_k: 'Flat-equivalent distance', actual_dist: 'Actual {m} m',
       steps_n: '{n} steps', stride_k: 'Stride', speed_k: 'Speed', stride_v: '{cm}cm',
-      glegend1: 'White dashed: straight · Blue: aim', glegend2: 'Lime: predicted path', glegend_slope: 'Arrows: slope flow',
+      glegend1: 'White dashed: hole line · Sky dashed: aim line', glegend2: 'Lime solid: predicted path', glegend_slope: 'Arrows: slope flow',
       dir_head: 'Slope direction', dir_sub: 'Tap = +1%', dir_up: 'Uphill', dir_down: 'Downhill', dir_left: 'Left high', dir_right: 'Right high',
       putt_note: 'Live values from the same engine as the screen',
       total_k: 'TOTAL', prog_k: 'Entered', putt_sum: 'Putts {n}', mobile_note: 'Full scorecard is on the MOBILE SCORE screen',
@@ -37569,6 +37682,27 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
       }
     } catch (_) {}
   })();
+  // v24.0i — 확대 지도 범례 문구를 새 색(전략 경로 앰버 점선 · 전략 목표 ◆ · 내 위치 ●)에 맞춤
+  var V240_MAP_LEGEND = {
+    ko: '점선 = 추천 전략 경로(티 → 그린) · ◆ = 전략 목표 · ● = 내 위치 · 밝은 테두리 = 그린',
+    en: 'Dashed = strategy route (tee → green) · ◆ = strategy target · ● = my position · light edge = green',
+    'zh-Hans': '虚线 = 推荐策略路线(发球台 → 果岭) · ◆ = 策略目标 · ● = 我的位置 · 亮色轮廓 = 果岭',
+    'zh-Hant': '虛線 = 推薦策略路線(發球台 → 果嶺) · ◆ = 策略目標 · ● = 我的位置 · 亮色輪廓 = 果嶺',
+    fr: 'Pointillés = itinéraire conseillé (départ → green) · ◆ = cible · ● = ma position · bord clair = green'
+  };
+  try {
+    Object.keys(V240_MAP_LEGEND).forEach(function (lg) {
+      try { if (typeof I18N_V234 !== 'undefined' && I18N_V234[lg]) I18N_V234[lg].v234_map_legend = V240_MAP_LEGEND[lg]; } catch (_) {}
+      try { if (typeof I18N !== 'undefined' && I18N[lg]) I18N[lg].v234_map_legend = V240_MAP_LEGEND[lg]; } catch (_) {}
+    });
+  } catch (_) {}
+  function v240bMapLegendFix() {
+    try {
+      var el = v240bE('v234MapLegend'); if (!el) return;
+      var lg = v240bLang(); var txt = V240_MAP_LEGEND[lg] || V240_MAP_LEGEND.ko;
+      if (el.textContent !== txt) el.textContent = txt;
+    } catch (_) {}
+  }
 
   function v240bMiniIs(cv) { try { return cv && cv.getAttribute && cv.getAttribute('data-mini') === '1'; } catch (_) { return false; } }
 
@@ -37770,10 +37904,13 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
     var teeS = frame.tee ? S(frame.tee) : null;
     var meS = me ? S(me) : null;
 
-    // v24.0h — 차분한 단색 팔레트 (등고선·패턴·동심원·광택·그림자 없음)
-    var COL = { bg: '#12251B', rough: '#213A2B', roughEdge: '#4F8368', fair: '#3F6B4B', fairEdge: '#8FBE8E',
-      green: '#5E9455', greenEdge: '#C9E2A9', bunker: '#D8CCA4', bunkerEdge: '#8A7B4E', water: '#1E5673', waterEdge: '#7FB6D2',
-      path: '#B8F84A', white: '#FFFFFF', label: '#FFFFFF', pill: '#08130D', cup: '#0B1F14' };
+    // v24.0i — 어두운 브랜드 팔레트 (파스텔 민트·밝은 연두 제거)
+    //   페어웨이 #356747 · 그린 #24543A · 러프/배경/외곽은 그보다 더 어두운 톤 · 벙커/워터는 눈부시지 않게
+    //   전략 경로(SAFE/ATTACK)·목표 다이아 = 앰버 #F2B84B 점선 → 흰(홀 직선)·하늘(조준선)·라임(예상 퍼팅 경로)과 혼동 없음
+    //   라임 #B8F84A 는 지도 면·선·깃발에 쓰지 않는다
+    var COL = { bg: '#0D1F15', rough: '#13291E', roughEdge: '#1B3A28', fair: '#356747', fairEdge: '#4A7F5E',
+      green: '#24543A', greenEdge: '#4A8565', bunker: '#BFAE7E', bunkerEdge: '#6F6240', water: '#1B4A63', waterEdge: '#4F8FB0',
+      path: '#F2B84B', flag: '#F4F7F2', white: '#FFFFFF', label: '#FFFFFF', pill: '#08130D', cup: '#0B1F14' };
     var idp = 'v240m' + (big ? 'B' : (mini ? 'H' : 'S')) + (opts.idp ? String(opts.idp) : '');
     var A = function (parent, tag, attrs) { return v239SvgEl(parent, tag, attrs); };
     var K = mini ? 0.8 : 1;   // 미니 지도 선 두께 배율
@@ -37882,7 +38019,7 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
     A(gG, 'path', { d: dG, fill: COL.green, stroke: COL.greenEdge, 'stroke-width': edgeW, 'stroke-linejoin': 'round' });
     var flagH = big ? 34 : (mini ? 15 : 22), flagW = big ? 19 : (mini ? 9 : 13);
     A(gG, 'line', { x1: gc.x.toFixed(1), y1: gc.y.toFixed(1), x2: gc.x.toFixed(1), y2: (gc.y - flagH).toFixed(1), stroke: COL.white, 'stroke-width': big ? 2.2 : (mini ? 1.6 : 1.8), 'stroke-linecap': 'round' });
-    A(gG, 'path', { d: 'M ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH).toFixed(1) + ' L ' + (gc.x + flagW).toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.4).toFixed(1) + ' L ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.8).toFixed(1) + ' Z', fill: COL.path });
+    A(gG, 'path', { d: 'M ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH).toFixed(1) + ' L ' + (gc.x + flagW).toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.4).toFixed(1) + ' L ' + gc.x.toFixed(1) + ' ' + (gc.y - flagH + flagW * 0.8).toFixed(1) + ' Z', fill: COL.flag });
     A(gG, 'circle', { cx: gc.x.toFixed(1), cy: gc.y.toFixed(1), r: big ? 3.2 : (mini ? 2.6 : 2.4), fill: COL.cup, stroke: COL.white, 'stroke-width': 1.2 });
     if (!mini) label(gG, v240T('map_green'), gc.x + gR * 0.55, gc.y - gR - 7, 'middle', FS, COL.label);
     if (teeS && !mini) label(gG, v240T('map_tee'), teeS.x, teeS.y + 19, 'middle', FS, COL.label);
@@ -38098,6 +38235,9 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
       : 'M 180 20 C 234 15 292 19 318 40 C 342 60 346 100 342 136 C 338 178 326 216 294 236 C 262 254 214 258 172 254 C 120 250 68 238 42 208 C 18 180 12 140 18 102 C 24 62 52 32 96 23 C 124 18 152 22 180 20 Z';
     E(svg, 'path', { d: blob, class: 'pg2-turf', 'data-role': 'turf' });
     // 경사 흐름 화살표 + 높은 쪽 / 낮은 쪽 / 경사 흐름 라벨
+    // v24.0i — 라벨 오프셋만 미세 조정: 화살표·홀컵 선과 겹치지 않게 분리 (도형·좌표계·기능 무변경)
+    var fTopY = cupY + H * 0.105;                 // 화살표 위 밴드 기준선
+    var flX = W - (mini ? 18 : 44), flY = ballY - H * 0.06, flAnchor = 'end';
     if (fx !== 0 || fy !== 0) {
       var ang = Math.atan2(fy, fx) * 180 / Math.PI;
       var pos = (fx === 0) ? [[cx - W * 0.24, cy], [cx + W * 0.24, cy]] : [[cx - W * 0.255, cy - H * 0.075], [cx + W * 0.255, cy - H * 0.075], [cx - W * 0.255, cy + H * 0.185], [cx + W * 0.255, cy + H * 0.185]];
@@ -38108,13 +38248,20 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
         E(ag, 'path', { d: 'M 21 0 L 5.5 -7.5 L 5.5 7.5 Z', class: 'pg2-arrowhead' });
       }
       var hiP, loP;
-      if (fx === 0) { var lx = cx + W * 0.255; if (fy > 0) { hiP = [lx, cupY + H * 0.194]; loP = [lx, ballY - H * 0.157]; } else { hiP = [lx, ballY - H * 0.157]; loP = [lx, cupY + H * 0.194]; } }
-      else if (fy === 0) { hiP = [cx - fx * W * 0.267, cy + H * 0.075]; loP = [cx + fx * W * 0.267, cy + H * 0.075]; }
-      else { var yTopC = cupY + H * 0.216, yBotC = ballY - H * 0.164; hiP = [cx - fx * W * 0.289, fy > 0 ? yTopC : yBotC]; loP = [cx + fx * W * 0.289, fy > 0 ? yBotC : yTopC]; }
+      if (fx === 0) {
+        // 상하 경사 (화살표 2개) — 위/아래 라벨을 화살표 위·아래 밴드에 분리, 경사 흐름은 왼쪽 위 모서리
+        var lx = cx + W * 0.255;
+        if (fy > 0) { hiP = [lx, cupY + H * 0.15]; loP = [lx, ballY - H * 0.10]; } else { hiP = [lx, ballY - H * 0.10]; loP = [lx, cupY + H * 0.15]; }
+        flX = mini ? 16 : 24; flY = fTopY; flAnchor = 'start';
+      } else {
+        // 좌우 경사(화살표 4개: 좌우 열 × 상하 2줄) · 좌우+상하 복합 — 높은 쪽·낮은 쪽 모두 화살표 위 라인, 경사 흐름은 볼 왼쪽 아래
+        hiP = [cx - fx * W * 0.289, fTopY]; loP = [cx + fx * W * 0.289, fTopY];
+        flX = cx - (mini ? 10 : 14); flY = ballY + (mini ? 4 : 6); flAnchor = 'end';
+      }
       var hiT = E(svg, 'text', { x: hiP[0].toFixed(1), y: hiP[1].toFixed(1), 'text-anchor': 'middle', class: 'pg2-txt', 'font-family': GFONT, 'font-size': fs, 'data-role': 'high' }); hiT.textContent = v240bT('high');
       var loT = E(svg, 'text', { x: loP[0].toFixed(1), y: loP[1].toFixed(1), 'text-anchor': 'middle', class: 'pg2-txt', 'font-family': GFONT, 'font-size': fs, 'data-role': 'low' }); loT.textContent = v240bT('low');
     }
-    var flT = E(svg, 'text', { x: W - (mini ? 18 : 44), y: ballY - H * 0.06, 'text-anchor': 'end', class: 'pg2-txt-muted', 'font-family': GFONT, 'font-size': fsSm, 'data-role': 'flowlabel' });
+    var flT = E(svg, 'text', { x: flX.toFixed(1), y: flY.toFixed(1), 'text-anchor': flAnchor, class: 'pg2-txt-muted', 'font-family': GFONT, 'font-size': fsSm, 'data-role': 'flowlabel' });
     flT.textContent = (fx !== 0 || fy !== 0) ? v240bT('flow') : v240bT('flat');
 
     E(svg, 'path', { d: 'M ' + cx + ' ' + (ballY - 10) + ' L ' + cx + ' ' + (cupY + 8), class: 'pg2-holeline', 'data-role': 'holeline' });
@@ -38137,13 +38284,18 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
     E(svg, 'ellipse', { cx: cx, cy: cupY, rx: mini ? 8 : 10, ry: mini ? 5.6 : 7, class: 'pg2-cup' });
     E(svg, 'circle', { cx: cx, cy: ballY, r: mini ? 7.8 : 9.6, class: 'pg2-ball', 'data-role': 'ball' });
     var bLbl = E(svg, 'text', { x: cx + 14, y: ballY + 5, class: 'pg2-txt', 'font-family': GFONT, 'font-size': fsSm, 'data-role': 'balllabel' }); bLbl.textContent = v240bT('ball');
-    var cLbl = E(svg, 'text', { x: cx + 15, y: cupY + 16, class: 'pg2-txt', 'font-family': GFONT, 'font-size': fsSm, 'data-role': 'cuplabel' }); cLbl.textContent = v240bT('cup');
+    // v24.0i — 홀컵 라벨은 조준 방향 반대쪽으로 비켜 홀 직선·조준선과 분리
+    var cupSide = (dir < 0) ? 1 : -1;
+    var cLbl = E(svg, 'text', { x: (cx + cupSide * (mini ? 9 : 12)).toFixed(1), y: (cupY + (mini ? 4 : 5)).toFixed(1), 'text-anchor': (cupSide > 0) ? 'start' : 'end', class: 'pg2-txt', 'font-family': GFONT, 'font-size': fsSm, 'data-role': 'cuplabel' }); cLbl.textContent = v240bT('cup');
     if (valid && dir !== 0) {
       var lblX = Math.max(36, Math.min(W - 36, aimX));
       var aLbl = E(svg, 'text', { x: lblX.toFixed(1), y: cupY - (mini ? 13 : 24), 'text-anchor': 'middle', class: 'pg2-txt', 'font-family': GFONT, 'font-size': fs, 'data-role': 'aimlabel' }); aLbl.textContent = v240bT('aimpt');
       var cmVal = (a && isFinite(a.cm)) ? Number(a.cm) : 0;
       if (Math.abs(offPx) >= (mini ? 34 : 46) && cmVal > 0) {
-        var cmLbl = E(svg, 'text', { x: ((cx + aimX) / 2).toFixed(1), y: cupY - (mini ? 4 : 5), 'text-anchor': 'middle', class: 'pg2-txt-sky', 'font-family': GFONT, 'font-size': mini ? 10.5 : 13.5, 'data-role': 'aimcm' }); cmLbl.textContent = cmVal + 'cm';
+        // v24.0i — 거리(46cm) 라벨은 조준점 원 바깥 옆으로 (홀컵·조준점 라벨과 분리)
+        var cmSide = (dir > 0 && aimX > W * 0.72) ? -1 : ((dir < 0 && aimX < W * 0.28) ? 1 : dir);
+        var cmX = aimX + cmSide * ((mini ? 7.5 : 9) + (mini ? 3 : 4));
+        var cmLbl = E(svg, 'text', { x: cmX.toFixed(1), y: (cupY + (mini ? 3 : 5)).toFixed(1), 'text-anchor': cmSide > 0 ? 'start' : 'end', class: 'pg2-txt-sky', 'font-family': GFONT, 'font-size': mini ? 10.5 : 13.5, 'data-role': 'aimcm' }); cmLbl.textContent = cmVal + 'cm';
       }
     }
     try { svg.setAttribute('aria-label', '그린 시뮬레이션 · ' + (valid && a ? (a.aimBig + ' ' + a.aimSub) : '--')); } catch (_) {}
@@ -39290,10 +39442,26 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
     try { v240bRenderRec(); } catch (_) {}
     try { v240bVoiceRender(); } catch (_) {}
     try { v240bUpdateNetUi(); } catch (_) {}
+    try { v240bMapLegendFix(); } catch (_) {}
+  }
+
+  /* v24.0i — 실기기 캐시 판별용 버전 표기: 설정 맨 아래 "버전 v24.0i" + meta app-version + sync 푸터 */
+  function v240bVersionTag() {
+    try {
+      var mv = document.querySelector('meta[name="app-version"]'); if (mv) mv.setAttribute('content', '24.0i');
+      try { var sv = v240bE('syncVersionTag'); if (sv) sv.textContent = 'AIMX Golf · v24.0i'; } catch (_) {}
+      try { var sv2 = v240bE('settingsVersionTag'); if (sv2) sv2.textContent = 'AIMX Golf · v24.0i'; } catch (_) {}
+      var card = document.querySelector('#settingsModal .settings-card'); if (!card) return;
+      var ex = v240bE('v240VerRow'); if (ex) { v240bTxt(v240bE('v240VerTxt'), 'v24.0i'); return; }
+      var row = document.createElement('div'); row.className = 'settings-row'; row.id = 'v240VerRow';
+      row.innerHTML = '<div class="settings-row-label">버전</div><span class="status-line" id="v240VerTxt" style="font-weight:800">v24.0i</span>';
+      card.appendChild(row);
+    } catch (_) {}
   }
 
   function v240bInit() {
     try { document.body.classList.add('v240'); } catch (_) {}
+    try { v240bVersionTag(); } catch (_) {}
     // 모드 초기값: URL ?mode= → 저장값 → mobile
     var qmode = ''; try { var mm = /[?&]mode=(mobile|display|voice)/.exec(String(location.search || '')); if (mm) qmode = mm[1]; } catch (_) {}
     var qhud = ''; try { var mh = /[?&]hudtab=(play|putt|score)/.exec(String(location.search || '')); if (mh) qhud = mh[1]; } catch (_) {}
@@ -39418,6 +39586,7 @@ body.v240.theme-outdoor #settingsModal .lang-btn[aria-pressed="true"] { backgrou
   // window.__golfV240 확장 — 테스트/검증 훅
   try {
     var __g = window.__golfV240 || (window.__golfV240 = {});
+    __g.version = '24.0i';
     __g.mode = function () { return v240bModeCur; };
     __g.setMode = function (m) { return v240bSetMode(m); };
     __g.hudTab = function () { return v240bHudTabCur; };
